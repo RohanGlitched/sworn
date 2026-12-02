@@ -46,8 +46,8 @@ const starter = (reason: string, actor: string) => {
   return `the ${(WHO[actor] ?? actor).toLowerCase()}`;
 };
 
-export default async function AgentPage({ searchParams }: { searchParams: Promise<{ actor?: string; day?: string; f?: string; p?: string }> }) {
-  const { actor, day, f, p: pageParam } = await searchParams;
+export default async function AgentPage({ searchParams }: { searchParams: Promise<{ actor?: string; day?: string; f?: string; p?: string; run?: string }> }) {
+  const { actor, day, f, p: pageParam, run: runParam } = await searchParams;
   const slug = f && /^[a-z0-9-]{1,40}$/.test(f) ? f : "jito";
   const [days, health, hb, stats, bench, reg] = await Promise.all([getLogDays(), getHealth(), getHeartbeat(), callStats(), benchFiling(slug).then((b) => b ?? benchFiling("jito")), getRegister()]);
   // log subjects are filing slugs; show the issuer's name
@@ -69,7 +69,11 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
   const pages = Math.max(1, Math.ceil(runs.length / PER));
   const want = Number(pageParam);
   const pg = Number.isInteger(want) && want >= 1 && want <= pages ? want : 1;
-  const shown = runs.slice((pg - 1) * PER, pg * PER);
+  const one = runParam ? runs.find((r) => r.id === runParam) : undefined;
+  const shown = one ? [one] : runs.slice((pg - 1) * PER, pg * PER);
+  // a long run shows its newest entries; the whole run is one link away
+  const CAP = one ? Infinity : 30;
+  const runHref = (id: string) => `/agent?${new URLSearchParams({ ...(actor ? { actor } : {}), ...(day ? { day } : {}), run: id }).toString()}#log`;
   const pageHref = (n: number) => `/agent?${new URLSearchParams({ ...(actor ? { actor } : {}), ...(day ? { day } : {}), ...(f ? { f } : {}), ...(n > 1 ? { p: String(n) } : {}) }).toString()}#log`;
   const dayCost = all.reduce(
     (s, e) => ({ credits: s.credits + (e.cost?.credits ?? 0), inT: s.inT + (e.cost?.inputTokens ?? 0), outT: s.outT + (e.cost?.outputTokens ?? 0), lamports: s.lamports + (e.cost?.lamports ?? 0), calls: s.calls + (e.calls?.filter((c) => !c.cached).length ?? 0) }),
@@ -147,7 +151,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
               const calls = r.items.reduce((s, x) => s + (x.e.calls?.filter((c) => !c.cached).length ?? 0), 0);
               const first = r.items[0].e;
               return (
-                <details key={r.id} className="run" open={pg === 1 && k < 2}>
+                <details key={r.id} className="run" open={!!one || (pg === 1 && k < 2)}>
                   <summary>
                     <span className="run-t">
                       Run started {fmtTimeUtc(r.at)} ({starter(first.reason, first.actor)})
@@ -160,6 +164,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
                     {r.items
                       .slice()
                       .reverse()
+                      .slice(0, CAP)
                       .map(({ e, i }) => (
                         <li key={i} id={`e-${i}`} className={`le a-${e.actor}`}>
                           <span className="le-time tiny">{e.at.slice(11, 19)}</span>
@@ -198,10 +203,20 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
                         </li>
                       ))}
                   </ol>
+                  {r.items.length > CAP ? (
+                    <p className="small run-more">
+                      The newest {CAP} of {r.items.length} entries. <Link href={runHref(r.id)}>Show the whole run</Link>
+                    </p>
+                  ) : null}
                 </details>
               );
             })}
-            {pages > 1 && (
+            {one ? (
+              <p className="small">
+                <Link href={pageHref(1)}>Back to every run of {fmtDate(d)}</Link>
+              </p>
+            ) : null}
+            {!one && pages > 1 && (
               <nav className="run-pages" aria-label="Pages of runs">
                 <span className="small soft">
                   Runs {(pg - 1) * PER + 1} to {Math.min(runs.length, pg * PER)} of {runs.length} on {fmtDate(d)}

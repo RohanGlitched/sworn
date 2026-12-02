@@ -860,3 +860,7 @@ select {
   display: flex;
   gap: 10px;
 }
+.run-more {
+  margin: 0;
+  padding: 0 20px 16px;
+}
