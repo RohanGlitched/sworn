@@ -46,7 +46,7 @@ export default async function DocsPage() {
   const API: { id: string; method: "GET" | "POST"; path: string; does: string; curl: string; tryable?: boolean; note?: string }[] = [
     { id: "api-rulings", method: "GET", path: "/api/rulings", does: "Every filing on the register with its verdict counts.", curl: `curl -s ${origin}/api/rulings`, tryable: true },
     { id: "api-ruling", method: "GET", path: "/api/rulings/jito", does: "One filing's rulings, each with its exhibits, its hash and the Merkle proof that puts it in the seal.", curl: `curl -s ${origin}/api/rulings/jito`, tryable: true },
-    { id: "api-notices", method: "GET", path: "/api/notices", does: "Every notice, newest first, including withdrawn ones and their reasons.", curl: `curl -s ${origin}/api/notices`, tryable: true },
+    { id: "api-notices", method: "GET", path: "/api/notices", does: "Every notice, newest first, including withdrawn ones and their reasons. A notice about a real issuer that is still under review lists only its number, filing and status.", curl: `curl -s ${origin}/api/notices`, tryable: true },
     { id: "api-seal", method: "GET", path: "/api/seal", does: "The latest seal: root, leaves, memo text and the devnet transaction.", curl: `curl -s ${origin}/api/seal`, tryable: true },
     { id: "api-wallets", method: "GET", path: "/api/declared-wallets", does: "Every wallet each filing declares, with its role and current balance, in one file a data provider can load.", curl: `curl -s ${origin}/api/declared-wallets`, tryable: true },
     { id: "api-bench", method: "GET", path: "/api/bench/jito", does: "One filing as the bench replays it: rulings in claim order, each call with its recorded time.", curl: `curl -s ${origin}/api/bench/jito`, tryable: true },
@@ -70,7 +70,7 @@ export default async function DocsPage() {
     { id: "rule-3", title: "How a verdict is reached", label: "Rule 3", group: "The rules of the register", subs: [] },
     { id: "verifiers", title: "The verifier schedule", label: "Rule 4", group: "The rules of the register", subs: families.map((f) => ({ id: famId(f), title: f })) },
     { id: "rule-5", title: "Exhibits", label: "Rule 5", group: "The rules of the register", subs: [] },
-    { id: "rule-6", title: "Seals on Solana", label: "Rule 6", group: "The rules of the register", subs: [{ id: "rule-6-memo", title: "The memo formats" }] },
+    { id: "rule-6", title: "Seals on Solana devnet", label: "Rule 6", group: "The rules of the register", subs: [{ id: "rule-6-memo", title: "The memo formats" }] },
     { id: "rule-7", title: "Notices", label: "Rule 7", group: "The rules of the register", subs: [] },
     { id: "sources", title: "Data sources", label: "Rule 8", group: "The rules of the register", subs: [{ id: "sources-cg", title: "Coingecko endpoints" }, { id: "sources-rpc", title: "Solana RPC methods" }] },
     { id: "reply", title: "Explanations from issuers", label: "Rule 9", group: "The rules of the register", subs: [] },
@@ -220,13 +220,13 @@ export default async function DocsPage() {
 
             <section id="rule-6" data-doc className="doc-s">
               <h2>
-                <span>Rule 6.</span> Seals on Solana
+                <span>Rule 6.</span> Seals on Solana devnet
               </h2>
-              <p>6.1 A ruling&apos;s hash is the sha256 of its canonical JSON (keys sorted, no whitespace) without the hash field.</p>
+              <p>6.1 A ruling&apos;s hash is the sha256 of the canonical JSON (keys sorted, no whitespace) of its content: the verdict, the wording, the evidence and the transactions it cites. The time it was checked, the slot and the dollar prices are left out, so re-checking an unchanged ruling gives the same hash.</p>
               <p>6.2 When rulings change, the hourly run builds a Merkle tree over all ruling hashes (leaf = sha256(&ldquo;leaf:&rdquo; + hash), node = sha256(&ldquo;node:&rdquo; + left + right), an odd node carried up) and the notary writes one memo with the Solana Memo program.</p>
               <h3 id="rule-6-memo">The memo formats</h3>
               <pre className="code">sworn:v1:root:&lt;merkle root&gt;:&lt;count&gt;:&lt;epoch hour&gt;{"\n"}sworn:v1:notice:&lt;notice id&gt;:&lt;ruling hash&gt;{"\n"}sworn:v1:withdraw:&lt;notice id&gt;:&lt;sha256 of the reason&gt;</pre>
-              <p>6.3 Every notice is sealed when it is filed, not at the next hour, and so is every withdrawal.</p>
+              <p>6.3 Every notice is sealed when it is filed, not at the next hour, and so is every withdrawal and cure. When the ruling under an open notice changes, the notice is sealed again with the new hash and the earlier seals stay listed. Seals are on Solana devnet; nothing is written to mainnet.</p>
               <p>6.4 All seals are written to Solana devnet. Mainnet seals need the operator&apos;s approval and a funded notary.</p>
               <p>
                 6.5 &ldquo;Verify in your browser&rdquo;, on every filing page, recomputes the hashes and the root with your browser&apos;s own crypto and reads the memo from devnet RPC directly.

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { postable, STANDING_DISCLAIMER, type Notice } from "@/lib/core/types";
+import { CONTACT_URL } from "@/lib/core/notices";
 import { fmtDateTimeUtc } from "@/lib/core/numbers";
 import { explorerTx, rotFor, writtenBy } from "@/lib/view/ui";
 import { Stamp } from "./Stamp";
@@ -25,7 +26,10 @@ const secs = (ms?: number) => (typeof ms === "number" ? `${(ms / 1000).toFixed(1
 /** A notice as the paper itself. In a list the whole sheet opens the notice; on its own page it carries the heading. */
 export function NoticeCard({ n, full, slot }: { n: Notice; full?: boolean; slot?: number | null }) {
   const [copied, setCopied] = useState(false);
-  const withdrawn = n.status === "withdrawn";
+  if (n.underReview) return <UnderReview n={n} full={full} />;
+  const cured = n.status === "cured";
+  const withdrawn = n.status === "withdrawn" || cured;
+  const closedWord = cured ? "Cured" : "Withdrawn";
   const post = postable(n);
   const H = full ? "h1" : "h2";
   return (
@@ -46,13 +50,13 @@ export function NoticeCard({ n, full, slot }: { n: Notice; full?: boolean; slot?
             )}
           </H>
           <p className="tiny soft">
-            {withdrawn ? `Withdrawn ${n.withdrawnAt ? fmtDateTimeUtc(n.withdrawnAt) : ""}.` : KIND_LINE[n.kind]} {writtenBy({ authoredBy: n.authoredBy, issuer: n.issuer, demo: n.demo })}.
+            {withdrawn ? `${closedWord} ${n.withdrawnAt ? fmtDateTimeUtc(n.withdrawnAt) : ""}.` : KIND_LINE[n.kind]} {writtenBy({ authoredBy: n.authoredBy, issuer: n.issuer, demo: n.demo })}.
           </p>
         </div>
         <div className="nt-stamps">
           {withdrawn ? (
             <span className="stamp v-changed nt-filed" style={{ ["--rot" as any]: `${rotFor(n.id)}deg` }}>
-              Withdrawn
+              {closedWord}
             </span>
           ) : (
             <Stamp verdict={n.kind} id={n.claimId} />
@@ -67,11 +71,11 @@ export function NoticeCard({ n, full, slot }: { n: Notice; full?: boolean; slot?
       </header>
       {withdrawn ? (
         <div className="note-box">
-          <strong>Why it was withdrawn.</strong> {n.withdrawnReason}
+          <strong>{cured ? "How it was cured." : "Why it was withdrawn."}</strong> {n.withdrawnReason}
           {n.withdrawalSeal?.tx ? (
             <>
               {" "}
-              Withdrawal sealed on devnet in <a href={explorerTx(n.withdrawalSeal.tx, "devnet")}>{n.withdrawalSeal.tx.slice(0, 8)}…</a>.
+              {cured ? "Cure" : "Withdrawal"} sealed on devnet in <a href={explorerTx(n.withdrawalSeal.tx, "devnet")}>{n.withdrawalSeal.tx.slice(0, 8)}…</a>.
             </>
           ) : null}
         </div>
@@ -143,6 +147,41 @@ export function NoticeCard({ n, full, slot }: { n: Notice; full?: boolean; slot?
         )}
       </p>
       <p className="tiny soft">{STANDING_DISCLAIMER}</p>
+    </article>
+  );
+}
+
+/** A notice about a real issuer before its hand check: only that it exists. */
+function UnderReview({ n, full }: { n: Notice; full?: boolean }) {
+  const H = full ? "h1" : "h2";
+  return (
+    <article className={`paper paper-pad notice${full ? " is-full" : " is-list"}`} id={full ? undefined : n.id}>
+      <header className="nt-cap">
+        <div className="nt-cap-text">
+          <p className="nt-no">Notice No. {n.id}</p>
+          <H className="nt-title">
+            {full ? (
+              <>In the matter of the {n.issuer} token ({n.ticker})</>
+            ) : (
+              <Link href={`/notices/${n.id}`} className="nt-hit">
+                {n.issuer} ({n.ticker})
+              </Link>
+            )}
+          </H>
+          <p className="tiny soft">Filed {fmtDateTimeUtc(n.createdAt)}. {writtenBy({ authoredBy: n.authoredBy, issuer: n.issuer, demo: false })}.</p>
+        </div>
+        <div className="nt-stamps">
+          <span className="stamp small v-cant_check nt-filed" style={{ ["--rot" as any]: `${rotFor(n.id)}deg` }}>
+            Under review
+          </span>
+        </div>
+      </header>
+      <p className="note-box">
+        Under review. What this notice says is published only after a hand check and 48 hours&apos; notice to the issuer. Issuer notified: {n.issuerNotifiedAt ? fmtDateTimeUtc(n.issuerNotifiedAt) : "not yet"}.
+      </p>
+      <p className="tiny soft">
+        Are you the issuer, or do you know this filing? Write on <a href={CONTACT_URL}>the project&apos;s GitHub issues</a>. A reply is free and is published beside the notice.
+      </p>
     </article>
   );
 }

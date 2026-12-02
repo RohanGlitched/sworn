@@ -288,11 +288,11 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
               <ul className="docket fl-list">
                 {mine.map((n) => (
                   <li key={n.id} style={{ padding: "12px 0", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-                    {n.status === "withdrawn" ? <span className="pill">Withdrawn</span> : <Stamp verdict={n.kind} id={n.claimId} small />}
+                    {n.underReview ? <span className="pill">Under review</span> : n.status === "withdrawn" || n.status === "cured" ? <span className="pill">{n.status === "cured" ? "Cured" : "Withdrawn"}</span> : <Stamp verdict={n.kind} id={n.claimId} small />}
                     <Link href={`/notices/${n.id}`}>
                       Notice {n.id}, §{n.section}
                     </Link>
-                    <span className="small soft">{n.shows.length > 120 ? n.shows.slice(0, 117) + "…" : n.shows}</span>
+                    <span className="small soft">{n.underReview ? "Published after a hand check and 48 hours' notice to the issuer." : n.shows.length > 120 ? n.shows.slice(0, 117) + "…" : n.shows}</span>
                   </li>
                 ))}
               </ul>

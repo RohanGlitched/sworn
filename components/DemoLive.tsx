@@ -122,7 +122,7 @@ export function DemoLive({ initialLatency = null }: { initialLatency?: Status["l
           time: run.cureTx ? t(run.curedAt) : undefined,
           body: run.cureTx ? (
             <>
-              Tokens sent back (<a href={explorerTx(run.cureTx, "devnet")}>transaction</a>){run.cureVerdict ? `. W-202 holds again, the notice is withdrawn with the reason` : ""}
+              Tokens sent back (<a href={explorerTx(run.cureTx, "devnet")}>transaction</a>){run.cureVerdict ? `. W-202 holds again, the notice is marked cured` : ""}
               {run.withdrawalSealTx ? (
                 <>
                   , and <a href={explorerTx(run.withdrawalSealTx, "devnet")}>the withdrawal is sealed</a>

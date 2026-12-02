@@ -39,7 +39,7 @@ const mono = localFont({
 
 export const metadata: Metadata = {
   title: { default: "Sworn: token filings checked against the chain", template: "%s | Sworn" },
-  description: "Token issuers publish sworn disclosure filings. Sworn checks every claim in them against Coingecko and the Solana chain, files a public ruling with the evidence, and seals it on Solana.",
+  description: "Solana token disclosure filings, written by the issuer or prepared by Blockworks from public sources. Sworn checks every claim in them against Coingecko and the Solana chain, files a public ruling with the evidence, and seals it on Solana devnet.",
 };
 
 export const viewport: Viewport = {

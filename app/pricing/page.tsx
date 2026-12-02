@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Pricing", description: "The register
 const PLAN_DETAIL: Record<string, { why: string; who: string }> = {
   analyst: {
     who: "Fund analysts and researchers",
-    why: "Research desks want the gap between what was sworn and what the chain shows, sized in dollars and exportable. Analyst is planned to cover 50 followed tokens, an alert when a ruling changes, and CSV export of rulings with their exhibits.",
+    why: "Research desks want the gap between what was filed and what the chain shows, sized in dollars and exportable. Analyst is planned to cover 50 followed tokens, an alert when a ruling changes, and CSV export of rulings with their exhibits.",
   },
   desk: {
     who: "Exchange listing and compliance teams",
@@ -20,7 +20,7 @@ const PLAN_DETAIL: Record<string, { why: string; who: string }> = {
   },
   issuer: {
     who: "Token foundations and investor relations",
-    why: "Issuers want to show a filing is accurate. Issuer is planned to let a team countersign a declared wallet on chain for a verified badge, pre-check a filing before it is published, and reply next to a notice. None of this is built yet.",
+    why: "Issuers want to show a filing is accurate. Issuer is planned to let a team countersign a declared wallet on chain for a verified badge, and pre-check a filing before it is published. None of this is built yet. Replying to a notice is not part of any plan: it is free for every issuer.",
   },
 };
 

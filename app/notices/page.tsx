@@ -11,8 +11,9 @@ import type { Notice } from "@/lib/core/types";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Notices", description: "Every claim that differs from the chain, doesn't add up, or changed since filing." };
 
-const KINDS: { k: Notice["kind"] | "" | "withdrawn"; label: string }[] = [
+const KINDS: { k: Notice["kind"] | "" | "withdrawn" | "under_review"; label: string }[] = [
   { k: "", label: "All" },
+  { k: "under_review", label: "Under review" },
   { k: "differs", label: "Differs" },
   { k: "doesnt_add_up", label: "Doesn't add up" },
   { k: "changed", label: "Changed since filing" },
@@ -28,9 +29,9 @@ export default async function NoticesPage({ searchParams }: { searchParams: Prom
   const latestDemo = every.find((n) => n.demo);
   const all = every.filter((n) => !n.demo || n === latestDemo);
   const olderDemo = every.filter((n) => n.demo).length - (latestDemo ? 1 : 0);
-  const match = (n: Notice, k: string) => (k === "withdrawn" ? n.status === "withdrawn" : n.kind === k && n.status !== "withdrawn");
+  const match = (n: Notice, k: string) => (k === "under_review" ? !!n.underReview : k === "withdrawn" ? n.status === "withdrawn" : !n.underReview && n.kind === k && (n.status ?? "open") === "open");
   // open notices about real issuers first, then withdrawn ones, then the demonstration; newest first inside each
-  const rank = (n: Notice) => (n.demo ? 2 : n.status === "withdrawn" ? 1 : 0);
+  const rank = (n: Notice) => (n.demo ? 2 : (n.status ?? "open") !== "open" ? 1 : 0);
   const list = (kind ? all.filter((n) => match(n, kind)) : all).slice().sort((a, b) => rank(a) - rank(b));
   const count = (k: string) => (k ? all.filter((n) => match(n, k)).length : all.length);
   const real = all.filter((n) => !n.demo);
@@ -50,7 +51,7 @@ export default async function NoticesPage({ searchParams }: { searchParams: Prom
             className="pg-docket"
             head="Notices on the register"
             items={[
-              { n: real.filter((n) => n.status !== "withdrawn").length, label: "open", tone: "find" },
+              { n: real.filter((n) => (n.status ?? "open") === "open").length, label: "open, under review until a hand check", tone: "find" },
               { n: real.filter((n) => n.status === "withdrawn").length, label: "withdrawn, with the reason" },
               { n: every.filter((n) => n.demo).length, label: "demonstration runs on devnet", href: "/demo" },
               { n: 0, label: "ever deleted" },
@@ -88,7 +89,7 @@ export default async function NoticesPage({ searchParams }: { searchParams: Prom
           <div>
             <h2>How notices reach people</h2>
             <p className="soft">
-              Every notice is on this page and in <a href="/api/notices">/api/notices</a> as JSON. Each carries a post of at most 270 characters built from its fields: who, which section, what the chain shows and what is asked, with no tags. A notice about a real issuer is shown for posting only after a hand check and 48 hours&apos; notice to the issuer; until then the post text stays hidden.
+              Every notice is on this page and in <a href="/api/notices">/api/notices</a> as JSON. Each carries a post of at most 270 characters built from its fields: who, which section, what the chain shows and what is asked, with no tags. A notice about a real issuer stays under review until a hand check and 48 hours&apos; notice to the issuer: until then only its number and filing are listed, here and in the API, and there is no post text.
             </p>
           </div>
           <div>

@@ -94,8 +94,8 @@ export default async function Home() {
   const sample = jito?.rulings?.rulings.find((r) => r.claimId === "withheld-claim");
   const recall = Math.round((ev?.totals?.recall ?? 0) * 100);
   const cantReal = facts.counts.cant_check - facts.existence;
-  // differs, breached and doesn't add up ask the issuer to explain; changed since filing asks nothing
-  const explain = facts.counts.differs + facts.counts.breached + facts.counts.doesnt_add_up;
+  // what needs an explanation: the open notices about real issuers (the same count on every page)
+  const explain = facts.openNotices.length;
 
   return (
     <>
@@ -103,9 +103,9 @@ export default async function Home() {
       <section className="hero" aria-labelledby="h1">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <h1 id="h1">Token issuers swear to their filings. Sworn checks them against the chain.</h1>
+            <h1 id="h1">Tokens publish disclosure filings. Sworn checks them against the chain.</h1>
             <p className="lede hero-sub">
-              Sworn reads each Token Transparency filing, checks every claim it can against Coingecko and Solana, and files a public ruling with the evidence attached. Where a claim differs, it asks the issuer to explain.
+              Sworn reads each Token Transparency filing, whether the issuer wrote it or Blockworks prepared it from public sources, checks every claim it can against Coingecko and Solana, and files a public ruling with the evidence attached. Where a claim differs, it asks the issuer to explain.
             </p>
             <div className="actions hero-actions">
               <Link className="btn btn-paper" href="/register">
@@ -329,12 +329,12 @@ export default async function Home() {
                     <Link href={`/notices/${n.id}`} className="nt-row">
                       <span className="nt-top">
                         <span className="nt-id">{n.id}</span>
-                        <span className={`nt-kind k-${n.kind}`}>{noticeKindWord(n)}</span>
+                        <span className={`nt-kind k-${n.underReview ? "review" : n.kind}`}>{noticeKindWord(n)}</span>
                       </span>
                       <span className="nt-who">
                         {n.issuer}, §{n.section}
                       </span>
-                      <span className="small soft">{n.finding ?? n.shows}</span>
+                      <span className="small soft">{n.underReview ? "Under review: published after a hand check and 48 hours' notice to the issuer." : n.finding ?? n.shows}</span>
                     </Link>
                   </li>
                 ))}

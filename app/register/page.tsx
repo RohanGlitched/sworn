@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "The register", description: "Every S
 export default async function RegisterPage() {
   const [reg, disc, facts] = await Promise.all([getRegister(), getDiscovered(), siteFacts()]);
   const live = facts.openNotices;
-  const explain = facts.counts.differs + facts.counts.breached + facts.counts.doesnt_add_up;
+  const explain = facts.openNotices.length;
   const rows: RegRow[] = reg.rows
     .filter((r) => !r.meta.demo)
     .sort((a, b) => (a.meta.filedDate < b.meta.filedDate ? -1 : 1))

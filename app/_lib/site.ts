@@ -65,7 +65,7 @@ export async function siteFacts() {
   }
   const claims = Object.values(counts).reduce((a, b) => a + b, 0);
   const real = notices.filter((n) => !n.demo);
-  const open = real.filter((n) => n.status !== "withdrawn");
+  const open = real.filter((n) => (n.status ?? "open") === "open");
   const withdrawn = real.filter((n) => n.status === "withdrawn");
   const findings = counts.differs + counts.breached + counts.doesnt_add_up + counts.changed;
   strip.sort((a, b) => SEVERITY[a] - SEVERITY[b]);
@@ -339,7 +339,9 @@ export async function verdictExamples() {
 }
 
 export function noticeKindWord(n: Notice): string {
+  if (n.underReview) return "Under review";
   if (n.status === "withdrawn") return "Withdrawn";
+  if (n.status === "cured") return "Cured";
   return { differs: "Differs", breached: "Breached", doesnt_add_up: "Doesn't add up", changed: "Changed since filing" }[n.kind];
 }
 

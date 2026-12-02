@@ -19,7 +19,7 @@ const ACTORS: { a: LogEntry["actor"]; who: string; what: string }[] = [
   { a: "guard", who: "Guard", what: "strikes claims not in the filing" },
   { a: "examiner", who: "Examiner", what: "rules each claim" },
   { a: "crier", who: "Crier", what: "files notices" },
-  { a: "notary", who: "Notary", what: "seals on Solana" },
+  { a: "notary", who: "Notary", what: "seals on Solana devnet" },
   { a: "watcher", who: "Watcher", what: "follows the demonstration lock" },
   { a: "scheduler", who: "Scheduler", what: "runs the timetable" },
 ];

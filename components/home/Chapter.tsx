@@ -268,8 +268,8 @@ function captions(d: ChapterData) {
       p: `The filing says this wallet holds the ${owner(d)}'s ${d.ticker}; the chain shows none since ${fmtDate(d.last?.at)}. That is an unexplained discrepancy, not an accusation: there may be a good reason, such as a new wallet the filing doesn't name. Sworn files a public notice and asks ${d.issuer} to explain.`,
     },
     {
-      h: "Sealed on Solana.",
-      p: d.seal ? `This ruling's hash is one of ${fmtInt(d.seal.count)} leaves under one Merkle root, written to Solana ${d.seal.cluster} in a memo. Your browser can recompute the root and find the memo.` : "The notary seals every ruling under one Merkle root in a Solana memo.",
+      h: "Sealed on Solana devnet.",
+      p: d.seal ? `This ruling's hash is one of ${fmtInt(d.seal.count)} leaves under one Merkle root, written to Solana ${d.seal.cluster} in a memo. Your browser can recompute the root and find the memo.` : "The notary seals every ruling under one Merkle root in a Solana devnet memo.",
     },
   ];
 }

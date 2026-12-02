@@ -114,7 +114,7 @@ export default async function DemoPage() {
               </li>
               <li>
                 <div className="st-who">Cure</div>
-                <div className="small">Two minutes later the tokens go back. The ruling returns to Holds as cured, the notice is withdrawn with the reason, the withdrawal is sealed, and the history keeps both transactions.</div>
+                <div className="small">Two minutes later the tokens go back. The ruling returns to Holds as cured, the notice is marked cured with the reason, the cure is sealed, and the history keeps both transactions.</div>
               </li>
             </ol>
           </div>
