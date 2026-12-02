@@ -842,3 +842,15 @@ select {
 .agent-awake .awake {
   font-size: 15.5px;
 }
+.run-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 6px;
+}
+.run-pages-links {
+  display: flex;
+  gap: 10px;
+}

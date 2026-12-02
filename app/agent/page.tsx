@@ -46,8 +46,8 @@ const starter = (reason: string, actor: string) => {
   return `the ${(WHO[actor] ?? actor).toLowerCase()}`;
 };
 
-export default async function AgentPage({ searchParams }: { searchParams: Promise<{ actor?: string; day?: string; f?: string }> }) {
-  const { actor, day, f } = await searchParams;
+export default async function AgentPage({ searchParams }: { searchParams: Promise<{ actor?: string; day?: string; f?: string; p?: string }> }) {
+  const { actor, day, f, p: pageParam } = await searchParams;
   const slug = f && /^[a-z0-9-]{1,40}$/.test(f) ? f : "jito";
   const [days, health, hb, stats, bench, reg] = await Promise.all([getLogDays(), getHealth(), getHeartbeat(), callStats(), benchFiling(slug).then((b) => b ?? benchFiling("jito")), getRegister()]);
   // log subjects are filing slugs; show the issuer's name
@@ -64,6 +64,13 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
     g.items.push(x);
   }
   runs.sort((a, b) => (a.at < b.at ? 1 : -1));
+  // a page of runs at a time; a linked entry (#e-N) opens on the page that holds it
+  const PER = 8;
+  const pages = Math.max(1, Math.ceil(runs.length / PER));
+  const want = Number(pageParam);
+  const pg = Number.isInteger(want) && want >= 1 && want <= pages ? want : 1;
+  const shown = runs.slice((pg - 1) * PER, pg * PER);
+  const pageHref = (n: number) => `/agent?${new URLSearchParams({ ...(actor ? { actor } : {}), ...(day ? { day } : {}), ...(f ? { f } : {}), ...(n > 1 ? { p: String(n) } : {}) }).toString()}#log`;
   const dayCost = all.reduce(
     (s, e) => ({ credits: s.credits + (e.cost?.credits ?? 0), inT: s.inT + (e.cost?.inputTokens ?? 0), outT: s.outT + (e.cost?.outputTokens ?? 0), lamports: s.lamports + (e.cost?.lamports ?? 0), calls: s.calls + (e.calls?.filter((c) => !c.cached).length ?? 0) }),
     { credits: 0, inT: 0, outT: 0, lamports: 0, calls: 0 },
@@ -136,11 +143,11 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
 
           <div className="runs">
             {runs.length === 0 && <p className="soft">No entries for this part of the agent on {fmtDate(d)}. Every entry carries its trigger: a schedule, the watcher, a request from the site, or a run started by hand.</p>}
-            {runs.slice(0, 30).map((r, k) => {
+            {shown.map((r, k) => {
               const calls = r.items.reduce((s, x) => s + (x.e.calls?.filter((c) => !c.cached).length ?? 0), 0);
               const first = r.items[0].e;
               return (
-                <details key={r.id} className="run" open={k < 2}>
+                <details key={r.id} className="run" open={pg === 1 && k < 2}>
                   <summary>
                     <span className="run-t">
                       Run started {fmtTimeUtc(r.at)} ({starter(first.reason, first.actor)})
@@ -172,7 +179,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
                                   {e.cost?.lamports ? `, ${fmtInt(e.cost.lamports)} lamports` : ""}
                                 </summary>
                                 <ul>
-                                  {(e.calls ?? []).map((c, j) => (
+                                  {(e.calls ?? []).slice(0, 40).map((c, j) => (
                                     <li key={j}>
                                       <code className="code">
                                         {c.kind === "coingecko" ? "Coingecko " : c.kind === "solana-rpc" ? "RPC " : c.kind === "vertex" ? "Model " : ""}
@@ -183,6 +190,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
                                       </span>
                                     </li>
                                   ))}
+                                  {(e.calls?.length ?? 0) > 40 ? <li className="tiny soft">and {fmtInt(e.calls!.length - 40)} more in the raw log</li> : null}
                                 </ul>
                               </details>
                             )}
@@ -193,7 +201,25 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
                 </details>
               );
             })}
-            {runs.length > 30 && <p className="small soft">The {runs.length - 30} earlier runs of this day are in the raw log.</p>}
+            {pages > 1 && (
+              <nav className="run-pages" aria-label="Pages of runs">
+                <span className="small soft">
+                  Runs {(pg - 1) * PER + 1} to {Math.min(runs.length, pg * PER)} of {runs.length} on {fmtDate(d)}
+                </span>
+                <span className="run-pages-links">
+                  {pg > 1 ? (
+                    <Link className="btn btn-sm" href={pageHref(pg - 1)}>
+                      Newer runs
+                    </Link>
+                  ) : null}
+                  {pg < pages ? (
+                    <Link className="btn btn-sm" href={pageHref(pg + 1)}>
+                      Older runs
+                    </Link>
+                  ) : null}
+                </span>
+              </nav>
+            )}
           </div>
         </div>
       </section>
