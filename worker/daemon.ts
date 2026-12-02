@@ -10,7 +10,7 @@ import os from "node:os";
 import { spawn } from "node:child_process";
 import { flushAccounting, log, runId, store, totals } from "./context";
 import type { FilingMeta } from "../lib/core/types";
-import { demoKeysPresent, demoToken, reExamineLock, slot, stageAndCure, runs } from "./demo";
+import { demoKeysPresent, demoToken, reExamineLock, slot, stageAndCure, runs, warmLock } from "./demo";
 import { AccountWatcher } from "./watcher";
 import type { DemoRequest } from "../lib/core/demo";
 
@@ -183,6 +183,7 @@ async function main() {
       watcher = null;
       await log({ actor: "watcher", action: "could not start", reason: "watcher", outputs: (e as Error).message.slice(0, 200) });
     });
+    job("warm", warmLock).catch(() => {});
   } else await log({ actor: "watcher", action: "not started", reason: "the demonstration token or its keys are not on this machine" });
 
   await heartbeat().catch(() => {});

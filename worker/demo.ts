@@ -122,6 +122,20 @@ export const reExamineLock: Examine = async (trigger) => {
   return { verdict: r?.verdict ?? "cant_check", notice, withdrawn: res.withdrawn };
 };
 
+/**
+ * Re-rule the lock once at service start, so the lock wallet's transaction history is in the RPC
+ * cache before the first staged breach (a cold cache cost 43 s of devnet RPC reads on the first
+ * live run). Files no notice.
+ */
+export async function warmLock() {
+  const meta = await store.readJSON<FilingMeta>("public", "filings/sworn-demo/meta.json");
+  const claims = meta ? await store.readJSON<{ kept: { id: string; type: string }[] }>("public", `claims/${meta.filingId}.json`) : null;
+  const lock = claims?.kept.find((c) => c.type === "wallet_lock");
+  if (!lock) return;
+  const { examineFiling } = await import("./examiner");
+  await examineFiling("sworn-demo", { fresh: true, only: [lock.id], trigger: "trigger: service start (warm the lock wallet's history cache)" });
+}
+
 /** Seal a new notice or withdrawal and write it back to notices.json. */
 async function sealAndSave(n: Notice, kind: "notice" | "withdraw") {
   const seal = await sealNotice(n, kind);
