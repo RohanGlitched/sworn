@@ -240,3 +240,14 @@ function compactMap(text: string): number[] {
   }
   return out;
 }
+
+const MONTH_NO: Record<string, string> = { january: "01", february: "02", march: "03", april: "04", may: "05", june: "06", july: "07", august: "08", september: "09", october: "10", november: "11", december: "12" };
+
+/** A launch date written in the filing, e.g. "TGE (December 7, 2023)". Deterministic. */
+export function tgeDateFrom(blocks: Block[]): string | null {
+  const text = blocks.filter((b) => !b.template).map((b) => b.text).join(" ");
+  const m = text.match(/\b(?:TGE|token generation event|launch(?:ed)?)\b[^.]{0,40}?\(?\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})/i);
+  if (m) return `${m[3]}-${MONTH_NO[m[1].toLowerCase()]}-${m[2].padStart(2, "0")}`;
+  const iso = text.match(/\bTGE\b[^.]{0,30}?(\d{4}-\d{2}-\d{2})/);
+  return iso ? iso[1] : null;
+}

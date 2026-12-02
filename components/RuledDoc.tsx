@@ -1,0 +1,273 @@
+"use client";
+import { Fragment, useCallback, useState, type ReactNode } from "react";
+import type { Ruling } from "@/lib/core/types";
+import type { Chunk, DocBlock, DocModel, Seg } from "@/lib/view/doc";
+import { ExhibitPanel, type ClaimLite } from "./ExhibitPanel";
+import { Stamp } from "./Stamp";
+
+export type SlotState = "pending" | "landing" | "landed";
+
+export interface RuledDocProps {
+  doc: DocModel;
+  claims: Record<string, ClaimLite>;
+  rulings: Record<string, Ruling | undefined>;
+  stored?: Record<string, Ruling | undefined>;
+  letters: Record<string, string>;
+  states?: Record<string, SlotState>;
+  notNow?: Record<string, string | undefined>;
+  slug: string;
+  allowRerun?: boolean;
+  caption: ReactNode;
+  closing?: ReactNode;
+  mobileLimit?: number; // hide claim chunks after this many on small screens
+  mobileMore?: (hidden: number) => ReactNode;
+  compact?: boolean; // margin shows stamp + headline only
+  onRuling?: (r: Ruling) => void;
+}
+
+const sectLabel = (c?: ClaimLite) => (c ? `§${c.section}${c.sub ? (c.sub.startsWith("(") ? c.sub : `(${c.sub})`) : ""}` : "");
+
+function Segs({ segs, rulings, hot, setHot, open, states, noInsert }: { segs: Seg[]; rulings: RuledDocProps["rulings"]; hot: string | null; setHot: (id: string | null) => void; open: (id: string) => void; states?: RuledDocProps["states"]; noInsert?: boolean }) {
+  return (
+    <>
+      {segs.map((s, i) => {
+        if (!s.claimId) return <Fragment key={i}>{s.text}</Fragment>;
+        const r = rulings[s.claimId];
+        const st = states?.[s.claimId] ?? "landed";
+        const v = r && st !== "pending" ? r.verdict : null;
+        return (
+          <Fragment key={i}>
+            <span
+              className={`claim${v ? " r-" + v : ""}${hot === s.claimId ? " is-hot" : ""}`}
+              onMouseEnter={() => setHot(s.claimId!)}
+              onMouseLeave={() => setHot(null)}
+              onClick={() => r && open(s.claimId!)}
+            >
+              {s.text}
+            </span>
+            {!noInsert && v === "differs" && r && i === segs.findLastIndex((x) => x.claimId === s.claimId) && <span className="insert">{r.headline}</span>}
+          </Fragment>
+        );
+      })}
+    </>
+  );
+}
+
+function BlockView(props: { b: DocBlock; rulings: RuledDocProps["rulings"]; hot: string | null; setHot: (id: string | null) => void; open: (id: string) => void; states?: RuledDocProps["states"] }) {
+  const { b } = props;
+  const cls = `block ${b.kind}${b.template ? " template" : ""}`;
+  if ((b.kind === "row" || b.kind === "thead") && b.cells) {
+    const cid = b.cells.flat().find((s) => s.claimId)?.claimId;
+    const r = cid ? props.rulings[cid] : undefined;
+    const landed = !!(cid && r && (props.states?.[cid] ?? "landed") !== "pending");
+    return (
+      <div className={`${cls} rec`}>
+        {b.cells.map((c, i) =>
+          c.every((s) => !s.text.trim()) ? null : (
+            <div key={i} className="kv">
+              <span className="k">{b.heads?.[i] ?? ""}</span>
+              <span className="v">
+                <Segs {...props} segs={c} noInsert />
+              </span>
+            </div>
+          ),
+        )}
+        {landed && r!.verdict === "differs" && (
+          <div className="kv">
+            <span className="k" />
+            <span className="v insert">{r!.headline}</span>
+          </div>
+        )}
+      </div>
+    );
+  }
+  const Tag = b.kind === "h2" || b.kind === "h3" || b.kind === "h4" ? (b.kind === "h2" ? "h2" : b.kind === "h3" ? "h3" : "h4") : "p";
+  return (
+    <Tag className={cls}>
+      <Segs {...props} segs={b.segs} />
+    </Tag>
+  );
+}
+
+function MarginRuling({ id, claim, ruling, letter, state, notNow, hot, setHot, open, compact }: { id: string; claim?: ClaimLite; ruling?: Ruling; letter?: string; state: SlotState; notNow?: string; hot: boolean; setHot: (id: string | null) => void; open: (id: string) => void; compact?: boolean }) {
+  if (!ruling || state === "pending") {
+    return (
+      <div className="ruling pending" aria-busy="true">
+        <div className="head">
+          <span className="sect">{sectLabel(claim)}</span>
+          <span className="stamp-slot" />
+        </div>
+        <span className="skel" style={{ width: "88%" }} />
+        <span className="skel" style={{ width: "62%" }} />
+        <span className="sr-only">Checking this claim now</span>
+      </div>
+    );
+  }
+  const detail = ruling.shows.length > 190 ? ruling.shows.slice(0, 187).replace(/\s+\S*$/, "") + "…" : ruling.shows;
+  return (
+    <div className={`ruling v-${ruling.verdict}${state === "landed" ? " landed" : " landing"}${hot ? " is-hot" : ""}`} onMouseEnter={() => setHot(id)} onMouseLeave={() => setHot(null)}>
+      <span className="leader" aria-hidden="true" />
+      <div className="head">
+        <span className="sect">{sectLabel(claim)}</span>
+        <Stamp verdict={ruling.verdict} id={id} notNow={!!notNow} />
+      </div>
+      <div className="headline">{ruling.headline}</div>
+      {!compact && detail !== ruling.headline && <div className="detail">{detail}</div>}
+      {notNow && <div className="detail tiny">{notNow}</div>}
+      <button type="button" className="open" onFocus={() => setHot(id)} onBlur={() => setHot(null)} onClick={() => open(id)}>
+        {letter ? `Exhibit ${letter}, ${ruling.exhibits.length} call${ruling.exhibits.length === 1 ? "" : "s"}` : "Why it can't be checked"}
+      </button>
+    </div>
+  );
+}
+
+/** Consecutive template blocks (form instructions) fold into one group. */
+function groupTemplates(blocks: DocBlock[]): (DocBlock | DocBlock[])[] {
+  const out: (DocBlock | DocBlock[])[] = [];
+  for (const b of blocks) {
+    const last = out[out.length - 1];
+    if (b.template && !b.claimIds.length) {
+      if (Array.isArray(last)) last.push(b);
+      else out.push([b]);
+    } else out.push(b);
+  }
+  return out;
+}
+
+export function RuledDoc(p: RuledDocProps) {
+  const [hot, setHot] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const open = useCallback((id: string) => setOpenId(id), []);
+  const close = useCallback(() => setOpenId(null), []);
+  const chunks = p.doc.chunks;
+
+  // explicit grid rows so a claim's margin can also span the quiet chunk after it
+  let row = 2; // row 1 is the caption
+  // on small screens, everything after the Nth claim chunk folds into "more claims"
+  let cutAfter = Infinity;
+  if (p.mobileLimit) {
+    let n = 0;
+    chunks.forEach((c, i) => {
+      if (c.claimIds.length && ++n === p.mobileLimit) cutAfter = i;
+    });
+  }
+  const placed = chunks.map((c, i) => {
+    const r = row++;
+    const span = c.claimIds.length && chunks[i + 1] && !chunks[i + 1].claimIds.length ? 2 : 1;
+    return { c, r, span, hideMobile: i > cutAfter };
+  });
+  const lastRow = row;
+  const hiddenClaims = placed.filter((x) => x.hideMobile).reduce((s, x) => s + x.c.claimIds.length, 0);
+
+  const openClaim = openId ? p.claims[openId] : null;
+  const openRuling = openId ? p.rulings[openId] : undefined;
+
+  return (
+    <div className="ruled typed-doc">
+      <div className="bg-carbon" aria-hidden="true" />
+      <div className="bg" aria-hidden="true" />
+      <div className="text first" style={{ ["--r" as any]: 1 }}>
+        {p.caption}
+      </div>
+      {placed.map(({ c, r, span, hideMobile }) => (
+        <ChunkView key={c.key} c={c} r={r} span={span} hideMobile={hideMobile} p={p} hot={hot} setHot={setHot} open={open} />
+      ))}
+      {p.mobileMore && (
+        <div className="text mobile-only" style={{ ["--r" as any]: lastRow }}>
+          {p.mobileMore(hiddenClaims)}
+        </div>
+      )}
+      <div className="text last" style={{ ["--r" as any]: lastRow + 1 }}>
+        {p.closing}
+      </div>
+      {openClaim && openRuling && (
+        <ExhibitPanel
+          claim={openClaim}
+          ruling={openRuling}
+          letter={p.letters[openId!]}
+          slug={p.slug}
+          allowRerun={p.allowRerun}
+          onClose={close}
+          onRuling={p.onRuling}
+          stored={p.stored?.[openId!]}
+        />
+      )}
+    </div>
+  );
+}
+
+function ChunkView({ c, r, span, hideMobile, p, hot, setHot, open }: { c: Chunk; r: number; span: number; hideMobile: boolean; p: RuledDocProps; hot: string | null; setHot: (id: string | null) => void; open: (id: string) => void }) {
+  const body = (
+    <>
+      {c.elided && (
+        <p className="block template elision" aria-label="Text omitted">
+          [ … ]
+        </p>
+      )}
+      {groupTemplates(c.blocks).map((g) =>
+        Array.isArray(g) ? (
+          <details key={g[0].id} className="tmpl">
+            <summary>Instructions from the filing form</summary>
+            {g.map((b) => (
+              <BlockView key={b.id} b={b} rulings={p.rulings} hot={hot} setHot={setHot} open={open} states={p.states} />
+            ))}
+          </details>
+        ) : (
+          <BlockView key={g.id} b={g} rulings={p.rulings} hot={hot} setHot={setHot} open={open} states={p.states} />
+        ),
+      )}
+    </>
+  );
+  const tabs = c.claimIds.map((id, i) => {
+    const ru = p.rulings[id];
+    const st = p.states?.[id] ?? "landed";
+    const landed = ru && st !== "pending";
+    return (
+      <button
+        key={id}
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`extab${landed ? " out t-" + ru!.verdict : ""}${hot === id ? " is-hot" : ""}`}
+        style={{ top: i * 50 }}
+        onMouseEnter={() => setHot(id)}
+        onMouseLeave={() => setHot(null)}
+        onClick={() => landed && open(id)}
+      >
+        {landed ? p.letters[id] ?? "" : ""}
+      </button>
+    );
+  });
+  return (
+    <>
+      <div className={`text${hideMobile ? " mobile-hide" : ""}`} style={{ ["--r" as any]: r }}>
+        {c.claimIds.map((id) => (
+          <span key={id} id={id} className="anchor" />
+        ))}
+        {c.collapsed ? (
+          <details className="collapsed">
+            <summary>
+              <span className="block h3" style={{ display: "inline" }}>
+                {c.collapsed.title}
+              </span>
+              <span className="tiny soft"> No checkable claim. Show the text</span>
+            </summary>
+            {body}
+          </details>
+        ) : (
+          <>
+            {tabs}
+            {body}
+          </>
+        )}
+      </div>
+      {c.claimIds.length > 0 && (
+        <div className={`marg${hideMobile ? " mobile-hide" : ""}`} style={{ ["--r" as any]: r, ["--span" as any]: span }}>
+          {c.claimIds.map((id) => (
+            <MarginRuling key={id} id={id} claim={p.claims[id]} ruling={p.rulings[id]} letter={p.letters[id]} state={p.states?.[id] ?? "landed"} notNow={p.notNow?.[id]} hot={hot === id} setHot={setHot} open={open} compact={p.compact} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}

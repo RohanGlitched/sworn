@@ -1,0 +1,20 @@
+import { getFiling, getSeal } from "@/lib/server/data";
+import { merkleProof } from "@/lib/core/hash";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }> }) {
+  const { slug } = await ctx.params;
+  const f = await getFiling(slug);
+  if (!f || !f.rulings) return Response.json({ error: "No ruling for that filing. List filings at /api/rulings." }, { status: 404 });
+  const seal = await getSeal();
+  const leaves = seal?.leaves.map((l) => l.rulingHash) ?? [];
+  const rulings = f.rulings.rulings.map((r) => {
+    const i = r.rulingHash ? leaves.indexOf(r.rulingHash) : -1;
+    return { ...r, proof: i >= 0 ? { sealId: seal!.id, index: i, steps: merkleProof(leaves, i) } : null };
+  });
+  return Response.json(
+    { filing: f.meta, ruledAt: f.rulings.ruledAt, counts: f.rulings.counts, seal: seal ? { id: seal.id, root: seal.root, tx: seal.tx, cluster: seal.cluster, memo: seal.memo } : null, rulings, struck: f.rulings.struck },
+    { headers: { "cache-control": "public, max-age=60" } },
+  );
+}

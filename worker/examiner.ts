@@ -1,11 +1,11 @@
 // examiner: rules every kept claim of a filing with the verifier schedule.
-import { canonical, sha256Hex } from "../lib/core/hash";
+import { hashRulingObject } from "../lib/core/hash";
 import { cg, cgPaths } from "../lib/core/cg";
 import { Fetchers } from "../lib/core/fetchers";
 import { REGISTRY } from "../lib/core/registry";
 import { routeClaim, type VerifyCtx } from "../lib/core/verifiers";
 import { VERDICT_WORD, type Claim, type FilingMeta, type Ruling, type RulingSet, type Verdict } from "../lib/core/types";
-import type { Block } from "../lib/core/filing";
+import { tgeDateFrom, type Block } from "../lib/core/filing";
 import type { ClaimsFile } from "./reader";
 import { log, runId, store } from "./context";
 
@@ -20,16 +20,7 @@ async function priceOf(id: string): Promise<number | null> {
   return prices[id] ?? null;
 }
 
-const MONTHS: Record<string, string> = { january: "01", february: "02", march: "03", april: "04", may: "05", june: "06", july: "07", august: "08", september: "09", october: "10", november: "11", december: "12" };
-
-/** A launch date written in the filing, e.g. "TGE (December 7, 2023)". Deterministic. */
-export function tgeDateFrom(blocks: Block[]): string | null {
-  const text = blocks.filter((b) => !b.template).map((b) => b.text).join(" ");
-  const m = text.match(/\b(?:TGE|token generation event|launch(?:ed)?)\b[^.]{0,40}?\(?\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})/i);
-  if (m) return `${m[3]}-${MONTHS[m[1].toLowerCase()]}-${m[2].padStart(2, "0")}`;
-  const iso = text.match(/\bTGE\b[^.]{0,30}?(\d{4}-\d{2}-\d{2})/);
-  return iso ? iso[1] : null;
-}
+export { tgeDateFrom };
 
 function letters(i: number): string {
   let s = "";
@@ -43,8 +34,7 @@ function letters(i: number): string {
 }
 
 export function hashRuling(r: Ruling): string {
-  const { rulingHash, ...rest } = r;
-  return sha256Hex(canonical(rest));
+  return hashRulingObject(r as any);
 }
 
 export async function examineFiling(slug: string, opts: { fresh?: boolean; only?: string[] } = {}) {

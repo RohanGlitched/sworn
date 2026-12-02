@@ -66,3 +66,9 @@ export function verifyProof(leaf: string, proof: ProofStep[], root: string): boo
   for (const step of proof) h = step.side === "left" ? sha256Hex("node:" + step.hash + h) : sha256Hex("node:" + h + step.hash);
   return h === root;
 }
+
+/** A ruling's hash: sha256 of its canonical JSON without the hash field. */
+export function hashRulingObject(r: { rulingHash?: string } & Record<string, unknown>): string {
+  const { rulingHash, ...rest } = r;
+  return sha256Hex(canonical(rest));
+}

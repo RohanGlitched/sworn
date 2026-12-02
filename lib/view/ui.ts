@@ -1,0 +1,54 @@
+// Client-safe helpers for the UI (no node imports).
+import type { Verdict } from "../core/types";
+
+export const STAMP_WORD: Record<Verdict, string> = {
+  holds: "Holds",
+  differs: "Differs",
+  breached: "Breached",
+  changed: "Changed",
+  doesnt_add_up: "Doesn't add up",
+  cant_check: "Can't check",
+};
+
+export const VERDICT_LONG: Record<Verdict, string> = {
+  holds: "Holds",
+  differs: "Differs",
+  breached: "Breached",
+  changed: "Changed since filing",
+  doesnt_add_up: "Doesn't add up",
+  cant_check: "Can't check",
+};
+
+/** Fixed rotation per claim (-2deg to +2deg) so a stamp sits the same way on every load. */
+export function rotFor(id: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.round((((h >>> 0) % 4001) / 1000 - 2) * 10) / 10;
+}
+
+export function short(a: string | null | undefined, n = 4): string {
+  if (!a) return "";
+  return a.length <= n * 2 + 1 ? a : `${a.slice(0, n)}…${a.slice(-n)}`;
+}
+
+export const explorerTx = (sig: string, cluster?: string) => `https://explorer.solana.com/tx/${sig}${cluster && cluster !== "mainnet-beta" ? "?cluster=" + cluster : ""}`;
+export const explorerAccount = (a: string, cluster?: string) => `https://explorer.solana.com/address/${a}${cluster && cluster !== "mainnet-beta" ? "?cluster=" + cluster : ""}`;
+
+export const CG_API = "https://www.coingecko.com/en/api";
+export const GT_SITE = "https://www.geckoterminal.com";
+
+export function ago(iso: string | null | undefined, now = Date.now()): string {
+  if (!iso) return "";
+  const s = Math.max(0, Math.round((now - Date.parse(iso)) / 1000));
+  if (s < 60) return `${s} s ago`;
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 48) return `${h} h ago`;
+  return `${Math.round(h / 24)} days ago`;
+}
+
+export const sourceName = (s: string) => (s === "coingecko" ? "Coingecko API" : s === "solana-rpc" ? "Solana RPC (mainnet)" : s === "arithmetic" ? "Arithmetic on the filing" : "The filing");

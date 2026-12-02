@@ -82,7 +82,7 @@ export async function sealChanged() {
   const root = merkleRoot(leaves.map((l) => l.rulingHash));
   const last = await store.readJSON<Seal>("public", "seals/latest.json");
   if (last && last.root === root && last.tx) {
-    await log({ actor: "notary", action: "nothing to seal", reason: "notary.batch: no ruling changed since the last seal", outputs: `root ${root.slice(0, 16)}â€¦ already sealed in ${last.tx}` });
+    await log({ actor: "notary", action: "nothing to seal", reason: "notary.batch: no ruling changed since the last seal", outputs: `root ${root.slice(0, 16)}… already sealed in ${last.tx}` });
     return last;
   }
   const epochHour = Math.floor(Date.now() / 3600_000);
@@ -93,7 +93,7 @@ export async function sealChanged() {
     seal.tx = r.tx;
     seal.slot = r.slot;
     seal.signer = r.signer;
-    await log({ actor: "notary", action: "sealed the register on Solana devnet", reason: "notary.batch: rulings changed since the last seal", outputs: `${leaves.length} rulings, root ${root.slice(0, 16)}â€¦, memo tx ${r.tx}`, cost: { lamports: r.fee } });
+    await log({ actor: "notary", action: "sealed the register on Solana devnet", reason: "notary.batch: rulings changed since the last seal", outputs: `${leaves.length} rulings, root ${root.slice(0, 16)}…, memo tx ${r.tx}`, cost: { lamports: r.fee } });
   } catch (e) {
     seal.error = (e as Error).message;
     await log({ actor: "notary", action: "seal failed; will retry next hour", reason: "notary.batch", outputs: seal.error.slice(0, 200) });

@@ -1,0 +1,161 @@
+import "server-only";
+// Live checks from the web app: the landing sheet's six claims and "Re-run this check".
+// Same verifiers and fetchers as the worker. Coingecko spend is capped per UTC day.
+import path from "node:path";
+import { onCgCall } from "../core/cg";
+import { Fetchers } from "../core/fetchers";
+import { routeClaim, type VerifyCtx } from "../core/verifiers";
+import { hashRulingObject } from "../core/hash";
+import { cg, cgPaths } from "../core/cg";
+import { getStore, dataRoot } from "../core/store";
+import { tgeDateFrom } from "../core/filing";
+import type { Claim, FilingMeta, Ruling, RulingSet } from "../core/types";
+import { getFiling } from "./data";
+
+export const HERO_SLUG = "jito";
+/** The six claims the landing sheet checks live (SPEC §6.7): a truthful mix. */
+export const HERO_CLAIMS = ["jito-c02", "withheld-claim", "withheld-claim", "jito-c08", "jito-c09", "jito-c12"];
+
+const DAILY_CAP = () => Number(process.env.RERUN_DAILY_CAP || 600); // Coingecko credits per UTC day for web checks
+const PER_IP_CAP = () => Number(process.env.RERUN_PER_IP_CAP || 20); // re-runs per IP per UTC day
+
+const g = globalThis as any;
+const acct: { day: string; credits: number; calls: number; perIp: Record<string, number>; loaded: boolean } =
+  g.__swornAcct ?? (g.__swornAcct = { day: "", credits: 0, calls: 0, perIp: {}, loaded: false });
+
+const today = () => new Date().toISOString().slice(0, 10);
+const ACCT_KEY = "web-credits.json";
+
+async function loadAcct() {
+  if (acct.loaded && acct.day === today()) return;
+  acct.loaded = true;
+  const s = await getStore().readJSON<Record<string, { credits: number; calls: number }>>("state", ACCT_KEY);
+  acct.day = today();
+  acct.credits = s?.[acct.day]?.credits ?? 0;
+  acct.calls = s?.[acct.day]?.calls ?? 0;
+  acct.perIp = {};
+}
+async function saveAcct() {
+  try {
+    const st = getStore();
+    const s = (await st.readJSON<Record<string, { credits: number; calls: number }>>("state", ACCT_KEY)) ?? {};
+    s[acct.day] = { credits: acct.credits, calls: acct.calls };
+    await st.writeJSON("state", ACCT_KEY, s);
+  } catch {
+    // read-only file systems: the in-memory count still enforces the cap
+  }
+}
+
+// One listener per bundled copy of the Coingecko client; the tally itself is shared.
+{
+  onCgCall((r) => {
+    if (r.cached) return;
+    if (acct.day !== today()) {
+      acct.day = today();
+      acct.credits = 0;
+      acct.calls = 0;
+      acct.perIp = {};
+    }
+    acct.credits += r.credits;
+    acct.calls++;
+  });
+}
+
+export async function webBudget() {
+  await loadAcct();
+  return { day: acct.day, credits: acct.credits, calls: acct.calls, cap: DAILY_CAP(), left: Math.max(0, DAILY_CAP() - acct.credits) };
+}
+
+export async function ipAllowed(ip: string): Promise<boolean> {
+  await loadAcct();
+  const n = acct.perIp[ip] ?? 0;
+  if (n >= PER_IP_CAP()) return false;
+  acct.perIp[ip] = n + 1;
+  return true;
+}
+
+async function priceOf(id: string): Promise<number | null> {
+  const r = await cg<any>(cgPaths.simplePrice([id]), "Price (USD)");
+  return r.ok ? r.data?.[id]?.usd ?? null : null;
+}
+
+export const hashRuling = (r: Ruling) => hashRulingObject(r as any);
+
+export interface LiveResult {
+  claimId: string;
+  ruling: Ruling;
+  live: boolean; // false when the stored ruling was served (cap reached or a source failed)
+  reason?: string;
+}
+
+/**
+ * Run claims of one filing now. Yields each result as it lands, in the order given.
+ * When the day's Coingecko cap is spent, yields the stored rulings with live=false.
+ */
+export async function* runClaims(slug: string, claimIds: string[]): AsyncGenerator<LiveResult> {
+  const f = await getFiling(slug);
+  if (!f || !f.claims) throw new Error("No such filing: " + slug);
+  const stored = f.rulings;
+  const budget = await webBudget();
+  const storedOf = (id: string) => stored?.rulings.find((r) => r.claimId === id) ?? null;
+  if (budget.left <= 0) {
+    for (const id of claimIds) {
+      const r = storedOf(id);
+      if (r) yield { claimId: id, ruling: r, live: false, reason: "Today's live-check budget is spent. Showing the stored ruling." };
+    }
+    return;
+  }
+  const fx = new Fetchers({ fresh: false });
+  const meta = f.meta as FilingMeta;
+  const ctx: VerifyCtx = { meta, claims: f.claims.kept, fx, priceUsd: await priceOf(meta.coingeckoId), tgeDate: tgeDateFrom(f.blocks), now: new Date() };
+  for (const id of claimIds) {
+    const c = f.claims.kept.find((x: Claim) => x.id === id);
+    if (!c) continue;
+    const v = routeClaim(c);
+    try {
+      const d = await v.run(c, ctx);
+      const r: Ruling = { claimId: c.id, filingId: meta.filingId, slug, rule: v.code, ruleVersion: v.version, checkedAt: new Date().toISOString(), ...d };
+      r.rulingHash = hashRuling(r);
+      yield { claimId: id, ruling: r, live: true };
+    } catch (e) {
+      const last = storedOf(id);
+      if (last) yield { claimId: id, ruling: { ...last, error: (e as Error).message }, live: false, reason: "A source did not answer. Showing the stored ruling of " + last.checkedAt + "." };
+    }
+  }
+  void saveAcct();
+}
+
+// ---- hero cache: one live run per 60 s, shared by everyone who opens the page ----
+interface HeroRun {
+  at: number;
+  results: LiveResult[];
+  done: boolean;
+  waiters: (() => void)[];
+}
+export function heroRun(): HeroRun {
+  const cur: HeroRun | undefined = g.__swornHero;
+  if (cur && (!cur.done || Date.now() - cur.at < 60_000)) return cur;
+  const run: HeroRun = { at: Date.now(), results: [], done: false, waiters: [] };
+  g.__swornHero = run;
+  (async () => {
+    try {
+      for await (const r of runClaims(HERO_SLUG, HERO_CLAIMS)) {
+        run.results.push(r);
+        run.waiters.splice(0).forEach((w) => w());
+      }
+    } catch (e) {
+      console.error("[hero]", (e as Error).message);
+    } finally {
+      run.done = true;
+      run.at = Date.now();
+      run.waiters.splice(0).forEach((w) => w());
+    }
+  })();
+  return run;
+}
+
+export function storedFallback(set: RulingSet | null, id: string) {
+  return set?.rulings.find((r) => r.claimId === id) ?? null;
+}
+
+export const dataDir = () => path.join(dataRoot(), "public");
