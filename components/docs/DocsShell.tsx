@@ -13,7 +13,7 @@ interface Hit {
   id: string;
   title: string;
   label?: string;
-  snip: string;
+  snip: [string, string, string]; // before, the match, after
 }
 
 /** Three panes: sections and search on the left, the text, and what is on this page on the right. */
@@ -33,7 +33,16 @@ export function DocsShell({ sections, children }: { sections: DocSection[]; chil
     setIndex(
       [...el.querySelectorAll<HTMLElement>("[data-doc]")].map((s) => {
         const c = s.cloneNode(true) as HTMLElement;
-        c.querySelectorAll("button, .api-out").forEach((x) => x.remove());
+        // a space after anything laid out as its own box (blocks, grid and flex items, stamps),
+        // so "Differs" and "The data shows" in two boxes never run together
+        const live = [...s.querySelectorAll<HTMLElement>("*")];
+        const copy = [...c.querySelectorAll<HTMLElement>("*")];
+        live.forEach((x, i) => {
+          const d = getComputedStyle(x).display;
+          if (d !== "inline" && copy[i]) copy[i].append(" ");
+          else if (x.parentElement && /flex|grid/.test(getComputedStyle(x.parentElement).display) && copy[i]) copy[i].append(" ");
+        });
+        c.querySelectorAll("button, .api-out, .narrow").forEach((x) => x.remove());
         return { id: s.id, text: (c.textContent ?? "").replace(/\s+/g, " ").trim() };
       }),
     );
@@ -92,8 +101,13 @@ export function DocsShell({ sections, children }: { sections: DocSection[]; chil
       const low = s.text.toLowerCase();
       if (!words.every((w) => low.includes(w))) continue;
       const at = low.indexOf(words[0]);
-      const from = Math.max(0, at - 50);
-      const snip = (from ? "… " : "") + s.text.slice(from, at + 110).trim() + " …";
+      const end = at + words[0].length;
+      // start and end the snippet on word boundaries
+      let from = Math.max(0, at - 56);
+      if (from > 0) from = s.text.indexOf(" ", from) + 1 || from;
+      let to = Math.min(s.text.length, end + 100);
+      if (to < s.text.length) to = s.text.lastIndexOf(" ", to) > end ? s.text.lastIndexOf(" ", to) : to;
+      const snip: Hit["snip"] = [(from ? "… " : "") + s.text.slice(from, at), s.text.slice(at, end), s.text.slice(end, to) + (to < s.text.length ? " …" : "")];
       const score = (meta?.title.toLowerCase().includes(t) ? 10 : 0) + words.reduce((n, w) => n + low.split(w).length - 1, 0);
       out.push({ id: s.id, title: meta?.title ?? s.id, label: meta?.label, snip, score });
     }
@@ -127,7 +141,11 @@ export function DocsShell({ sections, children }: { sections: DocSection[]; chil
                       }}
                     >
                       <b>{h.label ? `${h.label}. ${h.title}` : h.title}</b>
-                      <span>{h.snip}</span>
+                      <span>
+                        {h.snip[0]}
+                        <mark>{h.snip[1]}</mark>
+                        {h.snip[2]}
+                      </span>
                     </a>
                   </li>
                 ))}

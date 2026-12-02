@@ -7,6 +7,7 @@ import { getEval, getHealth, getIndex, getRulings, getSeal } from "@/lib/server/
 import { callStats } from "@/lib/server/stats";
 import { Stamp } from "@/components/Stamp";
 import { Attribution } from "@/components/Attribution";
+import { FoldOnPhone } from "@/components/docs/FoldOnPhone";
 import { DocsShell, type DocSection } from "@/components/docs/DocsShell";
 import { ApiCall } from "@/components/docs/ApiCall";
 import { siteOrigin } from "@/app/_lib/site";
@@ -81,11 +82,12 @@ export default async function DocsPage() {
 
   return (
     <section className="page-top docs-page" id="top">
-      <div className="wrap wrap-wide">
+      <div className="wrap">
         <div className="docs-head">
           <h1>Docs</h1>
           <p className="lede">How Sworn reads a filing, rules each claim, keeps its evidence and seals it, and where it stops. Every ruling names the rule and verifier version that made it, so any verdict can be checked against the text below.</p>
         </div>
+        <FoldOnPhone />
         <DocsShell sections={sections}>
           <div className="docs-paper paper">
             <section id="start" data-doc className="doc-s">
@@ -177,32 +179,65 @@ export default async function DocsPage() {
                     const counts: Partial<Record<Verdict, number>> = {};
                     for (const r of applied) counts[r.verdict] = (counts[r.verdict] ?? 0) + 1;
                     return (
-                      <div key={v.code} id={v.code} className="vf">
-                        <div className="vf-h">
-                          <b className="vf-code">{v.code}</b>
+                      <details key={v.code} id={v.code} className="vf fold-phone" open>
+                        <summary className="vf-cap">
+                          <span className="vf-form">Form {v.code}</span>
                           <span className="vf-t">{v.title}</span>
-                          <span className="pill">v{v.version}</span>
-                        </div>
-                        <p className="small">{v.rule}</p>
-                        <dl className="vf-dl small">
-                          <dt>Tolerance</dt>
-                          <dd>{v.tolerance}</dd>
-                          <dt>Calls</dt>
-                          <dd>
-                            {v.sources.map((s) => (
-                              <code key={s} className="code vf-src">
-                                {s}
-                              </code>
-                            ))}
-                          </dd>
-                          <dt>Applied</dt>
-                          <dd>
-                            {applied.length
-                              ? `${applied.length} live ruling${applied.length === 1 ? "" : "s"}: ${(Object.entries(counts) as [Verdict, number][]).map(([k, n]) => `${n} ${VERDICT_LONG[k].toLowerCase()}`).join(", ")}. ${Array.from(new Set(applied.map((r) => r.issuer))).slice(0, 8).join(", ")}.`
-                              : "Not applied in the current register: no filing makes this kind of claim yet."}
-                          </dd>
+                          <span className="vf-v">Version {v.version}</span>
+                        </summary>
+                        <p className="vf-rule">{v.rule}</p>
+                        <dl className="vf-dl">
+                          <div>
+                            <dt>Tolerance</dt>
+                            <dd>{v.tolerance}</dd>
+                          </div>
+                          <div>
+                            <dt>Calls</dt>
+                            <dd>
+                              <ul className="vf-srcs wide">
+                                {v.sources.map((s) => (
+                                  <li key={s}>
+                                    <code className="code vf-src">{s}</code>
+                                  </li>
+                                ))}
+                              </ul>
+                              <details className="vf-calls narrow">
+                                <summary>
+                                  {v.sources.length} call{v.sources.length === 1 ? "" : "s"}
+                                </summary>
+                                <ul className="vf-srcs">
+                                  {v.sources.map((s) => (
+                                    <li key={s}>
+                                      <code className="code vf-src">{s}</code>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </details>
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>Applied</dt>
+                            <dd>
+                              {applied.length ? (
+                                <>
+                                  {applied.length} live ruling{applied.length === 1 ? "" : "s"}: {(Object.entries(counts) as [Verdict, number][]).map(([k, n]) => `${n} ${VERDICT_LONG[k].toLowerCase()}`).join(", ")}.{" "}
+                                  {applied.slice(0, 8).map((r, i) => (
+                                    <span key={r.claimId}>
+                                      {i ? ", " : ""}
+                                      <a href={`/filings/${r.slug}#${r.claimId}`}>
+                                        {r.issuer} claim {Number(r.claimId.replace(/^.*-c/, "")) || r.claimId}
+                                      </a>
+                                    </span>
+                                  ))}
+                                  {applied.length > 8 ? `, and ${applied.length - 8} more` : ""}.
+                                </>
+                              ) : (
+                                "Not applied in the current register: no filing makes this kind of claim yet."
+                              )}
+                            </dd>
+                          </div>
                         </dl>
-                      </div>
+                      </details>
                     );
                   })}
                 </div>
@@ -353,6 +388,10 @@ export default async function DocsPage() {
                 ))}
               </div>
               <h3 id="eval-rows">Every labelled claim</h3>
+              <details className="fold-phone ev-fold" open>
+                <summary>
+                  All {(ev?.filings ?? []).reduce((n: number, f: any) => n + f.rows.length, 0)} labelled claims
+                </summary>
               <div className="table-scroll">
                 <table className="table stack doc-table">
                   <thead>
@@ -370,7 +409,7 @@ export default async function DocsPage() {
                           <td className="num" data-k="Label">
                             {r.id}
                           </td>
-                          <td data-k="Filing">{f.slug}</td>
+                          <td data-k="Filing">{index.find((m) => m.slug === f.slug)?.issuer ?? f.slug}</td>
                           <td className="small" data-k="What">
                             {r.what}
                           </td>
@@ -383,6 +422,7 @@ export default async function DocsPage() {
                   </tbody>
                 </table>
               </div>
+              </details>
             </section>
 
             <section id="api" data-doc className="doc-s">

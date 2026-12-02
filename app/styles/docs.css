@@ -239,43 +239,86 @@
   margin-top: 40px;
 }
 .vf {
-  padding: 16px 18px 6px;
-  margin-top: 12px;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  background: rgba(255, 255, 255, 0.28);
-  scroll-margin-top: calc(var(--nav-h) + 20px);
+  margin-top: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.32);
 }
-.vf-h {
-  display: flex;
-  flex-wrap: wrap;
+/* the boxed caption of a printed form */
+.vf-cap {
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 6px 12px;
-  margin-bottom: 8px;
+  gap: 4px 14px;
+  margin: 0 !important;
+  padding: 9px 14px 8px;
+  border-bottom: 1.5px solid var(--ink);
   font-family: var(--f-sans);
 }
-.vf-code {
-  font-size: 16px;
-  font-weight: 700;
-  font-stretch: 90%;
+.vf-form {
+  font-size: 15px;
+  font-weight: 750;
+  font-stretch: 86%;
+  white-space: nowrap;
 }
 .vf-t {
-  flex: 1 1 200px;
   font-size: 16px;
   font-weight: 560;
 }
+.vf-v {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.vf-rule {
+  margin: 0 !important;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ink-line);
+  font-size: 16px;
+}
 .vf-dl {
+  margin: 0;
+  font-size: 15px;
+}
+.vf-dl > div {
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 6px 16px;
-  margin: 10px 0 10px;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 9px 14px;
+}
+.vf-dl > div + div {
+  border-top: 1px solid var(--ink-line);
 }
 .vf-dl dt {
-  font-weight: 640;
-  color: var(--fg-2);
+  font: 600 14px/1.5 var(--f-sans);
+  color: var(--ink-2);
 }
 .vf-dl dd {
   margin: 0;
+}
+.vf-srcs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.vf-srcs li {
+  display: inline;
+}
+.vf-calls.narrow {
+  display: none;
+}
+.vf-calls summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -10px 0;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+}
+.vf-calls[open] summary {
+  margin-bottom: 0;
 }
 .vf-src {
   display: inline-block;
@@ -491,13 +534,25 @@
     padding-top: 36px;
   }
   .doc-dl,
-  .vf-dl {
+  .vf-dl > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
-  .doc-dl dd,
-  .vf-dl dd {
+  .doc-dl dd {
     margin-bottom: 10px;
+  }
+  .vf-cap {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .vf-t {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .vf-srcs.wide {
+    display: none;
+  }
+  .vf-calls.narrow {
+    display: block;
   }
   .doc-verdicts {
     grid-template-columns: minmax(0, 1fr);
@@ -508,5 +563,57 @@
   }
   .vf {
     padding: 14px 14px 4px;
+  }
+}
+
+.dn-hits mark {
+  background: color-mix(in srgb, var(--focus) 34%, transparent);
+  color: var(--fg);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* folded on phones only; on wide screens the summary is just the caption */
+.vf-cap::-webkit-details-marker,
+.ev-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.vf > summary {
+  cursor: default;
+}
+.ev-fold > summary {
+  display: none;
+}
+@media (max-width: 600px) {
+  .vf > summary {
+    cursor: pointer;
+    min-height: 44px;
+    position: relative;
+    padding-right: 34px;
+  }
+  .vf > summary::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--ink-2);
+    border-bottom: 2px solid var(--ink-2);
+    transform: translateY(-70%) rotate(45deg);
+  }
+  .vf[open] > summary::after {
+    transform: translateY(-30%) rotate(-135deg);
+  }
+  .vf:not([open]) > summary {
+    border-bottom: 0;
+  }
+  .ev-fold > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--blue);
   }
 }
