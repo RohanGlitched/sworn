@@ -643,7 +643,8 @@ kbd {
   font-family: var(--f-serif);
   transform-origin: 50% 0;
   transform: perspective(1500px) rotateX(calc(var(--tilt) * 30deg)) rotateZ(calc(var(--tilt) * -7deg)) translateY(calc(var(--tilt) * 40px));
-  opacity: calc((1 - var(--zero)) * (1 - 0.72 * var(--tape)));
+  /* the sheet steps back quickly, so the receipt never sits half-seen over legible text */
+  opacity: calc((1 - var(--zero)) * (1 - 0.8 * min(1, var(--tape) * 2.5)));
   will-change: transform;
 }
 .ch-sec {
@@ -840,8 +841,8 @@ kbd {
   font: 500 13.5px/1.45 var(--f-sans);
   font-stretch: 84%;
   box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.75);
-  opacity: var(--tape);
-  transform: translateY(calc((1 - var(--tape)) * 50px)) rotate(1.2deg);
+  opacity: min(1, calc(var(--tape) * 4));
+  transform: translateY(calc((1 - var(--tape)) * 90px)) rotate(1.2deg);
   -webkit-mask: linear-gradient(#000 calc(100% - 10px), transparent calc(100% - 10px)), conic-gradient(from -45deg at 50% calc(100% - 10px), #000 90deg, transparent 0) 0 100% / 14px 10px repeat-x;
   mask: linear-gradient(#000 calc(100% - 10px), transparent calc(100% - 10px)), conic-gradient(from -45deg at 50% calc(100% - 10px), #000 90deg, transparent 0) 0 100% / 14px 10px repeat-x;
 }

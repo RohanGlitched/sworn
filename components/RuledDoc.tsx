@@ -284,7 +284,8 @@ function ChunkView({ c, r, span, hideMobile, p, hot, setHot, open }: { c: Chunk;
       )}
     </>
   );
-  const tabs = c.claimIds.map((id, i) => {
+  // a tab only for a ruling with exhibits to open: a blank tab reads as a missing letter
+  const tabs = c.claimIds.filter((id) => p.letters[id]).map((id, i) => {
     const ru = p.rulings[id];
     const st = p.states?.[id] ?? "landed";
     const landed = ru && st !== "pending";
