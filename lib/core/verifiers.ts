@@ -944,7 +944,8 @@ const W201: VerifierDef = {
           note: [historyNote, "A move between two wallets the same filing declares is internal, and the receiving wallet still holds the tokens."].filter(Boolean).join(" "),
         });
       // the destination no longer holds them: follow
-      const fateRows = f.fates.map((x) => x.row);
+      // the destination's own events, marked as such: they are not this wallet's balance changes
+      const fateRows = f.fates.map((x) => ({ ...x.row, via: `at declared ${x.role} ${short(x.dest, 4)}` }));
       const fateAfter = fateRows.length ? fateRows.every((r) => isAfter(r)) : isAfter(first);
       const fateShort = f.fates.length
         ? f.fates
