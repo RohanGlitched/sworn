@@ -1282,13 +1282,6 @@ kbd {
   color: var(--ink-2);
   flex: 1;
 }
-.slip-box.is-model .slip-plain::after {
-  content: " The only model in the line.";
-  font-style: normal;
-  font-family: var(--f-sans);
-  font-size: 13px;
-  color: var(--ink-3);
-}
 .slip-init {
   display: flex;
   align-items: center;

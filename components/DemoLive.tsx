@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { DemoRun } from "@/lib/core/demo";
 import { explorerTx } from "@/lib/view/ui";
+import { Docket } from "./Docket";
 
 interface Stat {
   n: number;
@@ -12,7 +13,7 @@ interface Stat {
   min: number;
 }
 interface Status {
-  worker: { at: string; ageSeconds: number | null; online: boolean; current: string | null; watcher: any } | null;
+  worker: { at: string; ageSeconds: number | null; online: boolean; current: string | null; watcher: any; hourly?: string | null } | null;
   slot: { ok: boolean; why: string; nextAt?: string };
   pending: { id: string; at: string; status: string; runId?: string; why?: string }[];
   runs: DemoRun[];
@@ -53,7 +54,7 @@ export function DemoLive({ initialLatency = null }: { initialLatency?: Status["l
     try {
       const r = await fetch("/api/demo/stage", { method: "POST" });
       const j = await r.json();
-      if (j.queued) setMsg("Queued. The worker picks it up within a few seconds; the steps below fill in as they happen.");
+      if (j.queued) setMsg(`Queued. ${j.note ? j.note + " " : ""}The slip below fills in as each step happens.`);
       else setMsg(j.error ?? j.why ?? "Not queued.");
       await load();
     } catch {
@@ -153,12 +154,13 @@ export function DemoLive({ initialLatency = null }: { initialLatency?: Status["l
                 : online
                   ? `Worker online, last heartbeat ${st.worker!.ageSeconds} s ago. Watcher: ${st.worker!.watcher?.mode ?? "off"}.`
                   : "The worker is not answering right now, so a staging can't start."}{" "}
+              {online && st?.worker?.hourly ? `${st.worker.hourly} ` : ""}
               {st && !st.slot.ok && !live ? `${st.slot.why}${st.slot.nextAt ? ` Next free slot at ${t(st.slot.nextAt)}.` : ""}` : ""}
             </p>
           </div>
         </div>
         <button type="button" className="btn dl-go" disabled={busy || !online || !st?.slot.ok || active} onClick={stage}>
-          {busy ? "Queuing" : active ? "Running" : "Stage the breach"}
+          {busy ? "Queuing" : active ? (st?.pending.length && !run?.stageTx ? "Busy: a staging is queued" : "Busy: a staged breach is running") : !st ? "Stage the breach" : !online ? "Worker not answering" : !st.slot.ok ? `Next slot at ${t(st.slot.nextAt) || "later"}` : "Stage the breach"}
         </button>
       </div>
       {msg && <p className="dl-msg">{msg}</p>}
@@ -169,16 +171,39 @@ export function DemoLive({ initialLatency = null }: { initialLatency?: Status["l
             {live ? "This run" : "The latest run"}, {run.id}, {run.sentAt ? `sent ${t(run.sentAt)} on ${run.sentAt.slice(0, 10)}` : "queued"}
             {run.host ? ` from ${run.host}` : ""}.
           </p>
-          <ol className="dl-steps">
-            {steps.map((x, i) => (
-              <li key={x.k} className={x.done ? "done" : i === next && live ? "now" : "wait"}>
-                <i className="dl-dot" aria-hidden="true" />
-                <p className="dl-k">{x.k}</p>
-                {x.time ? <p className="dl-t">{x.time}</p> : null}
-                <p className="dl-b">{x.body}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="slip paper dl-slip" role="list" aria-label="Routing slip for this run">
+            <p className="slip-head">
+              <b>Run {run.id}</b>
+              <span className="small">Each box is initialled with its time when the step is done.</span>
+            </p>
+            <div className="slip-boxes">
+              {steps.map((x, i) => {
+                const now = !x.done && i === next && live;
+                return (
+                  <div key={x.k} role="listitem" className={`slip-box${x.done ? " is-done" : now ? " is-now" : " is-wait"}`}>
+                    <p className="slip-to">
+                      <span className="slip-n">{i + 1}</span> {x.k}
+                    </p>
+                    <p className="slip-does small">{x.body}</p>
+                    <p className={`slip-init${x.done ? "" : " is-empty"} small`}>
+                      {x.done ? (
+                        <>
+                          <span className="slip-mark" aria-hidden="true">
+                            ✓
+                          </span>
+                          {x.time || "Done"}
+                        </>
+                      ) : now ? (
+                        "Happening now"
+                      ) : (
+                        "Not yet"
+                      )}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
           {run.error && <p className="dl-msg">This run stopped: {run.error}</p>}
         </>
       ) : st ? (
@@ -189,25 +214,19 @@ export function DemoLive({ initialLatency = null }: { initialLatency?: Status["l
         <p className="dl-lh">Measured{lat?.runs ? ` over ${lat.runs} run${lat.runs === 1 ? "" : "s"}${lat.host ? ` on ${lat.host}` : ""}` : ""}, from the breach&apos;s confirmation</p>
         {lat?.seal ? (
           <>
-            <dl className="dl-nums">
-              {(
+            <Docket
+              className="dl-docket"
+              head="The median of each step"
+              items={(
                 [
                   ["Watcher sees it", lat.detect],
                   ["Notice filed", lat.notice],
                   ["Seal confirmed", lat.seal],
                 ] as const
-              ).map(([k, v]) =>
-                v ? (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>
-                      <b>{s1(v.median)}</b>
-                      <span>median; 90% within {s1(v.p90)}, slowest {s1(v.max)}</span>
-                    </dd>
-                  </div>
-                ) : null,
-              )}
-            </dl>
+              )
+                .filter(([, v]) => v)
+                .map(([k, v]) => ({ n: s1(v!.median), label: `${k}. 90% within ${s1(v!.p90)}; slowest ${s1(v!.max)}.` }))}
+            />
             {lat.definition && (
               <details className="dl-def">
                 <summary>How these are measured</summary>
