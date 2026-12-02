@@ -160,16 +160,22 @@ export function ExhibitPanel({
   return (
     <>
       <div className="exhibit-backdrop" onClick={onClose} />
-      <aside className="exhibit" role="dialog" aria-modal="true" aria-label={letter ? `Exhibit ${letter}` : "Ruling detail"}>
+      <aside className={`exhibit v-${ruling.verdict}`} role="dialog" aria-modal="true" aria-label={letter ? `Exhibit ${letter}` : "Ruling detail"}>
+        <span className="xp-staple" aria-hidden="true" />
+        {letter ? (
+          <span className="xp-tab" aria-hidden="true">
+            Exhibit {letter}
+          </span>
+        ) : null}
+        <div className="xp-scroll">
         <div className="tabhead">
-          {letter ? <span className="letter">{letter}</span> : null}
-          <div>
-            <div style={{ fontWeight: 700 }}>{letter ? `Exhibit ${letter}` : "Ruling without exhibits"}</div>
-            <div className="tiny soft">
+          <div className="xp-cap">
+            <p className="xp-title">{letter ? `Exhibit ${letter}` : "Ruling without exhibits"}</p>
+            <p className="tiny soft">
               {sect}, claim {claim.id}, ruled under {ruling.rule} v{ruling.ruleVersion}
-            </div>
+            </p>
           </div>
-          <button ref={closeRef} type="button" className="btn btn-sm close" onClick={onClose}>
+          <button ref={closeRef} type="button" className="btn btn-sm xp-close" onClick={onClose}>
             Close
           </button>
         </div>
@@ -271,7 +277,7 @@ export function ExhibitPanel({
           </p>
         )}
         <h3 style={{ fontSize: 17, marginTop: 20 }}>{ruling.exhibits.length ? `The calls (${ruling.exhibits.length})` : "No call was made"}</h3>
-        {ruling.exhibits.length === 0 && <p className="small soft">{ruling.shows} Nothing on chain or in Coingecko can settle this claim, so the register says so instead of guessing.</p>}
+        {ruling.exhibits.length === 0 && <p className="small soft">Nothing on chain or in Coingecko can settle this claim as written, so the register says so instead of guessing.</p>}
         {ruling.exhibits.map((e, i) => (
           <Call key={i} e={e} n={i + 1} letter={letter ?? "X"} />
         ))}
@@ -290,6 +296,7 @@ export function ExhibitPanel({
         <p className="tiny soft" style={{ marginTop: 18 }}>
           {STANDING_DISCLAIMER}
         </p>
+        </div>
       </aside>
     </>
   );

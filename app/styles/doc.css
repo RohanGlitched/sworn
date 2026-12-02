@@ -574,15 +574,62 @@ details.collapsed > summary .soft {
   top: 0;
   right: 0;
   height: 100dvh;
-  width: min(600px, 100vw);
+  width: min(600px, calc(100vw - 40px));
   background: var(--paper);
   color: var(--ink);
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 24px 30px 44px;
-  box-shadow: -30px 0 60px -20px rgba(0, 0, 0, 0.6);
+  /* a stapled exhibit: the sheet, a carbon copy 6 px behind it, and its shadow on the room */
+  box-shadow: -6px 6px 0 0 #cdc8bb, -6px 6px 0 1px rgba(27, 33, 48, 0.12), -30px 0 60px -20px rgba(0, 0, 0, 0.6);
   animation: unfold 0.22s var(--ease) both;
   font-size: 15px;
+}
+.xp-scroll {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 30px 30px 44px 34px;
+}
+.xp-staple {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 26px;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #a3a8ad, #5c6268);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 2px rgba(0, 0, 0, 0.3);
+  transform: rotate(-32deg);
+  z-index: 2;
+}
+.xp-tab {
+  position: absolute;
+  left: -40px;
+  top: 96px;
+  width: 40px;
+  padding: 14px 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  font: 800 14px/40px var(--f-sans);
+  font-stretch: 78%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--sticker);
+  color: var(--sticker-ink);
+  border-radius: 0 6px 6px 0;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+}
+.exhibit.v-differs .xp-tab,
+.exhibit.v-breached .xp-tab {
+  background: #e7b7b3;
+}
+.exhibit.v-holds .xp-tab {
+  background: #b9c6e4;
+}
+.exhibit.v-doesnt_add_up .xp-tab {
+  background: #cdbde6;
+}
+.exhibit.v-changed .xp-tab {
+  background: #cfcdc4;
 }
 @keyframes unfold {
   from {
@@ -597,8 +644,14 @@ details.collapsed > summary .soft {
     height: 88dvh;
     width: 100vw;
     border-radius: 10px 10px 0 0;
-    padding: 20px 16px 36px;
+    box-shadow: 0 -6px 0 0 #cdc8bb, 0 -30px 60px -20px rgba(0, 0, 0, 0.6);
     animation-name: rise;
+  }
+  .xp-scroll {
+    padding: 22px 16px 36px;
+  }
+  .xp-tab {
+    display: none;
   }
   @keyframes rise {
     from {
@@ -609,19 +662,25 @@ details.collapsed > summary .soft {
 }
 .exhibit .tabhead {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
 }
-.exhibit .letter {
-  font: 800 26px/1 var(--f-sans);
-  font-stretch: 75%;
-  background: var(--paper-2);
-  padding: 8px 12px;
-  border-radius: 0 6px 6px 0;
+.xp-cap p {
+  margin: 0;
 }
-.exhibit .close {
+.xp-title {
+  font: 700 24px/1.15 var(--f-serif);
+}
+.exhibit .xp-close {
   margin-left: auto;
+  flex: none;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  align-self: center;
 }
 .exhibit h3 {
   margin: 6px 0 10px;
