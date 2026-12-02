@@ -2,7 +2,7 @@ import Link from "next/link";
 import { TIERS } from "@/app/_lib/tiers";
 
 /** The plans as one printed fee schedule: a row per plan, not a row of cards. */
-export function FeeSchedule({ detail }: { detail?: Record<string, string> }) {
+export function FeeSchedule({ detail, agents }: { detail?: Record<string, string>; agents?: boolean }) {
   return (
     <div className="fees paper">
       <div className="fees-head">
@@ -46,6 +46,29 @@ export function FeeSchedule({ detail }: { detail?: Record<string, string> }) {
               </td>
             </tr>
           ))}
+          {agents ? (
+            <tr id="agents">
+              <th scope="row">
+                <span className="fees-plan">Agents</span>
+                <span className="small fees-who">Other software agents</span>
+                <span className="fees-state small">Planned, not on sale</span>
+              </th>
+              <td>
+                <ul className="small">
+                  <li>A signed ruling bundle with its Merkle proof</li>
+                  <li>Paid per call over x402 in USDC on Solana</li>
+                  <li>No key and no account</li>
+                </ul>
+                <p className="small fees-why">
+                  Until then the same rulings are free as JSON. <Link href="/docs#api">Read the free API</Link>.
+                </p>
+              </td>
+              <td className="r fees-price">
+                <b>$0.01</b>
+                <span className="small">a bundle</span>
+              </td>
+            </tr>
+          ) : null}
         </tbody>
       </table>
     </div>
