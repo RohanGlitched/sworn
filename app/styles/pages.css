@@ -11,6 +11,14 @@
 .pg-head h1 {
   margin-bottom: 14px;
 }
+.pg-head.solo {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 860px;
+  margin-bottom: 0;
+}
+.pg-docket {
+  margin: 22px 0 clamp(24px, 3vw, 36px);
+}
 .pg-head .lede {
   margin: 0;
 }
@@ -166,6 +174,40 @@ select {
   color: var(--room);
   box-shadow: none;
 }
+/* the six stamps are the filters: pressed, the stamp is inked solid */
+.stamp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 0 10px 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-2);
+  cursor: pointer;
+  font: 600 13px/1 var(--f-sans);
+}
+.stamp-chip .stamp {
+  transition: background-color 0.15s, color 0.15s;
+}
+.stamp-chip:hover .stamp {
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.stamp-chip[aria-pressed="true"] .stamp {
+  background: var(--c);
+  color: var(--room);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.stamp-chip[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.sc-n {
+  min-width: 1.4em;
+  font-variant-numeric: tabular-nums;
+}
 .chip-clear {
   box-shadow: none;
   text-decoration: underline;
@@ -184,7 +226,8 @@ select {
 }
 .rg-row {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1.2fr) 112px minmax(0, 1.7fr) 96px auto;
+  text-decoration: none;
+  grid-template-columns: 52px minmax(0, 1.2fr) 112px minmax(0, 1.7fr) 104px;
   gap: 8px 18px;
   align-items: center;
   padding: 14px 0;
@@ -211,7 +254,7 @@ select {
   font-size: 17px;
   text-decoration: none;
 }
-.rg-name:hover {
+.rg-row:hover .rg-name {
   text-decoration: underline;
 }
 .rg-row:hover {
@@ -241,7 +284,7 @@ select {
   .rg-who {
     grid-column: 1;
   }
-  .rg-open {
+  .rg-notices {
     grid-column: 2;
     grid-row: 1;
   }
@@ -249,11 +292,8 @@ select {
     grid-column: 1 / -1;
   }
   .rg-notices {
-    grid-column: 1 / -1;
     color: var(--ink-2);
-  }
-  .rg-notices:has(.faint) {
-    display: none;
+    text-align: right;
   }
 }
 
@@ -336,9 +376,165 @@ select {
 }
 .nt-more {
   margin-top: 36px;
+  align-items: start;
 }
 .notice .stamp {
   flex: none;
+}
+/* the notice is the paper itself: a caption block, the stamps, then the finding */
+.nt-cap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 24px;
+  align-items: start;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+.nt-cap p {
+  margin: 0;
+}
+.nt-no {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font: italic 400 15px/1.4 var(--f-serif);
+  color: var(--ink-2);
+}
+.nt-title {
+  margin: 4px 0 6px;
+  font: 600 clamp(22px, 2.2vw, 30px) / 1.15 var(--f-serif);
+  font-variation-settings: "opsz" 40;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.notice.is-full .nt-title {
+  font-size: clamp(26px, 3vw, 40px);
+}
+.nt-hit {
+  text-decoration: none;
+}
+.nt-hit:hover {
+  text-decoration: underline;
+}
+.nt-stamps {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+.nt-filed span {
+  display: grid;
+  gap: 3px;
+  text-align: center;
+}
+.nt-filed small {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+.nt-said {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.nt-said p {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+.nt-said .typed {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.nt-k {
+  margin: 0;
+  font: 600 13.5px/1.4 var(--f-sans);
+  color: var(--ink-3);
+}
+.notice .actions {
+  margin-top: 14px;
+}
+.nt-post {
+  margin-top: 14px;
+}
+.nt-post pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nt-hash {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.notice > p.tiny:last-child {
+  margin-bottom: 0;
+}
+.notice.is-withdrawn {
+  opacity: 0.86;
+}
+/* in a list, the whole sheet opens the notice; its buttons stay on top */
+.notice.is-list > * {
+  position: static;
+}
+.notice.is-list .nt-hit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.notice.is-list .actions,
+.notice.is-list a:not(.nt-hit),
+.notice.is-list button,
+.notice.is-list pre {
+  position: relative;
+  z-index: 2;
+}
+.notice.is-list:hover .nt-hit {
+  text-decoration: underline;
+}
+.nt-lede {
+  margin: 14px 0 0;
+  max-width: 52em;
+}
+.cert {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-left: 2px solid var(--line-2);
+}
+.cert li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 14px 18px;
+}
+.cert li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--room);
+  box-shadow: inset 0 0 0 2px var(--fg-2);
+}
+.cert li.is-now::before {
+  background: var(--v-cant);
+  box-shadow: none;
+}
+.cert-t {
+  font-weight: 650;
+  color: var(--fg);
+}
+@media (max-width: 720px) {
+  .nt-cap,
+  .nt-said {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nt-stamps {
+    justify-items: start;
+    grid-auto-flow: column;
+    justify-content: start;
+  }
 }
 
 /* ---------- about ---------- */

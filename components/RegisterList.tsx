@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Verdict } from "@/lib/core/types";
 import { fmtDate, fmtDateTimeUtc } from "@/lib/core/numbers";
-import { VERDICT_LONG } from "@/lib/view/ui";
+import { STAMP_WORD, VERDICT_LONG } from "@/lib/view/ui";
 import { Strip, Legend } from "./Strip";
 
 export interface RegRow {
@@ -36,10 +36,10 @@ const holdWords = (r: RegRow) => {
   return s;
 };
 
-const FILTERS: Verdict[] = ["differs", "doesnt_add_up", "changed", "holds", "cant_check"];
+const FILTERS: Verdict[] = ["differs", "breached", "doesnt_add_up", "changed", "holds", "cant_check"];
 type Sort = "findings" | "no" | "filed" | "issues" | "name";
 const findings = (r: RegRow) => (r.counts ? r.counts.differs + r.counts.breached + r.counts.doesnt_add_up + r.counts.changed : 0);
-const has = (r: RegRow, v: Verdict) => (r.counts?.[v] ?? 0) + (v === "differs" ? r.counts?.breached ?? 0 : 0) > 0;
+const has = (r: RegRow, v: Verdict) => (r.counts?.[v] ?? 0) > 0;
 
 export function RegisterList({ rows }: { rows: RegRow[] }) {
   const [q, setQ] = useState("");
@@ -92,12 +92,17 @@ export function RegisterList({ rows }: { rows: RegRow[] }) {
       </div>
       <div className="reg-chips" role="group" aria-label="Show filings with a ruling of this kind">
         <span className="small soft">Show filings with</span>
-        {FILTERS.map((v) => (
-          <button key={v} type="button" className={`chip c-${v}`} aria-pressed={on.includes(v)} onClick={() => toggle(v)}>
-            <span className={`mark m-${v}`} aria-hidden="true" />
-            {VERDICT_LONG[v]}
-          </button>
-        ))}
+        {FILTERS.map((v) => {
+          const n = rows.filter((r) => has(r, v)).length;
+          return (
+            <button key={v} type="button" className={`stamp-chip v-${v}`} aria-pressed={on.includes(v)} disabled={!n && !on.includes(v)} onClick={() => toggle(v)} aria-label={`${VERDICT_LONG[v]}: ${n} filing${n === 1 ? "" : "s"}`}>
+              <span className={`stamp small v-${v}`} style={{ ["--rot" as any]: `${(FILTERS.indexOf(v) % 2 ? 1 : -1) * 1.2}deg` }}>
+                {STAMP_WORD[v]}
+              </span>
+              <span className="sc-n">{n}</span>
+            </button>
+          );
+        })}
         <button type="button" className="chip" aria-pressed={wallets} onClick={() => setWallets((w) => !w)}>
           Declared wallets
         </button>
@@ -118,7 +123,6 @@ export function RegisterList({ rows }: { rows: RegRow[] }) {
           <span>Filed</span>
           <span>Claims, one mark each</span>
           <span>Open notices</span>
-          <span />
         </div>
         {list.length === 0 ? (
           <div className="reg-empty">
@@ -132,29 +136,27 @@ export function RegisterList({ rows }: { rows: RegRow[] }) {
             {list.map((r) => {
               const f = findings(r);
               return (
-                <li key={r.slug} className="rg-row">
-                  <span className="rg-no tiny">{String(r.no).padStart(4, "0")}</span>
-                  <span className="rg-who">
-                    <Link href={`/filings/${r.slug}`} className="rg-name">
-                      {r.issuer} <span className="faint">{r.ticker}</span>
-                    </Link>
-                    <span className="tiny soft">
-                      TTF {r.framework} v{r.ttfVersion}
-                      {r.authoredBy === "Blockworks" ? ", prepared by Blockworks" : ", filed by the issuer"}
+                <li key={r.slug}>
+                  <Link href={`/filings/${r.slug}`} className="rg-row">
+                    <span className="rg-no tiny">{String(r.no).padStart(4, "0")}</span>
+                    <span className="rg-who">
+                      <span className="rg-name">
+                        {r.issuer} <span className="faint">{r.ticker}</span>
+                      </span>
+                      <span className="tiny soft">
+                        TTF {r.framework} v{r.ttfVersion}
+                        {r.authoredBy === "Blockworks" ? ", prepared by Blockworks" : ", written by the issuer"}
+                      </span>
                     </span>
-                  </span>
-                  <span className="rg-filed small">{fmtDate(r.filedDate)}</span>
-                  <span className="rg-strip">
-                    <Strip marks={r.strip} />
-                    <span className="tiny soft">
-                      {r.counts ? `${r.strip.length} claims: ${f ? `${f} to explain, ` : ""}${holdWords(r)}` : "Not ruled yet"}
-                      {r.ruledAt ? `. Checked ${fmtDateTimeUtc(r.ruledAt)}` : ""}
-                      {r.undeclaredHolders ? `. ${r.undeclaredHolders} large holders are plain wallets the filing does not name (context, not ruled)` : ""}
+                    <span className="rg-filed small">{fmtDate(r.filedDate)}</span>
+                    <span className="rg-strip">
+                      <Strip marks={r.strip} />
+                      <span className="tiny soft">
+                        {r.counts ? `${r.strip.length} claims: ${f ? `${f} to explain, ` : ""}${holdWords(r)}` : "Not ruled yet"}
+                        {r.ruledAt ? `. Checked ${fmtDateTimeUtc(r.ruledAt)}` : ""}
+                      </span>
                     </span>
-                  </span>
-                  <span className="rg-notices small">{r.openNotices ? `${r.openNotices} open` : <span className="faint">None</span>}</span>
-                  <Link className="btn btn-sm rg-open" href={`/filings/${r.slug}`} aria-label={`Open the ${r.issuer} ruling`}>
-                    Open
+                    <span className="rg-notices small">{r.openNotices ? `${r.openNotices} open` : <span className="faint">No notices</span>}</span>
                   </Link>
                 </li>
               );

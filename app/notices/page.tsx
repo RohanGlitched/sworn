@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { NoticeCard } from "@/components/NoticeCard";
+import { Docket } from "@/components/Docket";
 import { Attribution } from "@/components/Attribution";
 import { STANDING_DISCLAIMER } from "@/lib/core/types";
 import { getNotices } from "@/lib/server/data";
@@ -37,32 +38,24 @@ export default async function NoticesPage({ searchParams }: { searchParams: Prom
     <>
       <section className="page-top">
         <div className="wrap">
-          <div className="pg-head">
+          <div className="pg-head solo">
             <div>
               <h1>Notices</h1>
               <p className="lede">
                 A notice is filed for every claim that differs from the chain, doesn&apos;t add up by the filing&apos;s own numbers, or has changed since it was filed. Each one asks the issuer to explain; none is an accusation. The wording comes from a fixed template, never from the model.
               </p>
             </div>
-            <dl className="pg-facts">
-              <div>
-                <dt>Open</dt>
-                <dd>{real.filter((n) => n.status !== "withdrawn").length}</dd>
-              </div>
-              <div>
-                <dt>Withdrawn, with the reason</dt>
-                <dd>{real.filter((n) => n.status === "withdrawn").length}</dd>
-              </div>
-              <div>
-                <dt>Demonstration runs</dt>
-                <dd>{every.filter((n) => n.demo).length}</dd>
-              </div>
-              <div>
-                <dt>Ever deleted</dt>
-                <dd>0</dd>
-              </div>
-            </dl>
           </div>
+          <Docket
+            className="pg-docket"
+            head="Notices on the register"
+            items={[
+              { n: real.filter((n) => n.status !== "withdrawn").length, label: "open", tone: "find" },
+              { n: real.filter((n) => n.status === "withdrawn").length, label: "withdrawn, with the reason" },
+              { n: every.filter((n) => n.demo).length, label: "demonstration runs on devnet", href: "/demo" },
+              { n: 0, label: "ever deleted" },
+            ]}
+          />
           <nav className="reg-chips" aria-label="Filter notices">
             {KINDS.map((x) => (
               <Link key={x.k} href={x.k ? `/notices?kind=${x.k}` : "/notices"} className="chip" aria-current={(kind ?? "") === x.k ? "page" : undefined} aria-pressed={(kind ?? "") === x.k}>

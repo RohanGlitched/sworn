@@ -4,7 +4,8 @@ import { RegisterList, type RegRow } from "@/components/RegisterList";
 import { Attribution } from "@/components/Attribution";
 import { getDiscovered, getRegister } from "@/lib/server/data";
 import { siteFacts } from "@/app/_lib/site";
-import { fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
+import { fmtDateTimeUtc, fmtInt, fmtTimeUtc } from "@/lib/core/numbers";
+import { Docket } from "@/components/Docket";
 import { ago } from "@/lib/view/ui";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export const metadata: Metadata = { title: "The register", description: "Every S
 export default async function RegisterPage() {
   const [reg, disc, facts] = await Promise.all([getRegister(), getDiscovered(), siteFacts()]);
   const live = facts.openNotices;
+  const explain = facts.counts.differs + facts.counts.breached + facts.counts.doesnt_add_up;
   const rows: RegRow[] = reg.rows
     .filter((r) => !r.meta.demo)
     .sort((a, b) => (a.meta.filedDate < b.meta.filedDate ? -1 : 1))
@@ -38,32 +40,25 @@ export default async function RegisterPage() {
     <>
       <section className="page-top">
         <div className="wrap">
-          <div className="pg-head">
+          <div className="pg-head solo">
             <div>
               <h1>The register</h1>
               <p className="lede">
-                Every Solana Token Transparency filing, with each of its claims ruled against Coingecko and Solana mainnet. One mark per claim: red differs, violet doesn&apos;t add up, grey changed, blue holds, yellow can&apos;t check.
+                Every Solana Token Transparency filing, with each of its claims ruled against Coingecko and Solana mainnet. One mark per claim. Large holders a filing doesn&apos;t name are listed on its own page, as context.
               </p>
             </div>
-            <dl className="pg-facts">
-              <div>
-                <dt>Filings</dt>
-                <dd>{fmtInt(rows.length)}</dd>
-              </div>
-              <div>
-                <dt>Claims ruled</dt>
-                <dd>{fmtInt(facts.claims)}</dd>
-              </div>
-              <div>
-                <dt>To explain</dt>
-                <dd>{fmtInt(facts.findings)}</dd>
-              </div>
-              <div>
-                <dt>Last full run</dt>
-                <dd className="pg-when">{ago(reg.at)}</dd>
-              </div>
-            </dl>
           </div>
+          <Docket
+            className="pg-docket"
+            head={<>Last full run {fmtTimeUtc(reg.at).replace(/:\d\d UTC$/, " UTC")}, {ago(reg.at)}</>}
+            items={[
+              { n: fmtInt(rows.length), label: "filings" },
+              { n: fmtInt(facts.claims), label: "claims ruled" },
+              { n: fmtInt(explain), label: "need an explanation", tone: "find" },
+              { n: fmtInt(facts.counts.changed), label: "changed since filing" },
+              { n: fmtInt(live.length), label: live.length === 1 ? "open notice" : "open notices", href: "/notices", tone: "find" },
+            ]}
+          />
           <RegisterList rows={rows} />
           <div className="pg-attrib">
             <Attribution />

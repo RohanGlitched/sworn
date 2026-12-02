@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { authorLine, postable, STANDING_DISCLAIMER, type Notice } from "@/lib/core/types";
+import { postable, STANDING_DISCLAIMER, type Notice } from "@/lib/core/types";
 import { fmtDateTimeUtc } from "@/lib/core/numbers";
-import { explorerTx } from "@/lib/view/ui";
+import { explorerTx, rotFor, writtenBy } from "@/lib/view/ui";
 import { Stamp } from "./Stamp";
 
 const KIND_LINE: Record<Notice["kind"], string> = {
@@ -12,31 +12,61 @@ const KIND_LINE: Record<Notice["kind"], string> = {
   doesnt_add_up: "The filing's own numbers don't add up. Explanation requested.",
   changed: "The chain changed after the filing. Explanation requested.",
 };
+const TITLE: Record<Notice["kind"], string> = {
+  differs: "Notice of discrepancy",
+  breached: "Notice of breach",
+  doesnt_add_up: "Notice of discrepancy in the filing's own numbers",
+  changed: "Notice of change since filing",
+};
 
 const since = (a?: string, b?: string) => (a && b ? new Date(a).getTime() - new Date(b).getTime() : 0);
 const secs = (ms?: number) => (typeof ms === "number" ? `${(ms / 1000).toFixed(1)} s` : "");
 
-export function NoticeCard({ n, full }: { n: Notice; full?: boolean }) {
+/** A notice as the paper itself. In a list the whole sheet opens the notice; on its own page it carries the heading. */
+export function NoticeCard({ n, full, slot }: { n: Notice; full?: boolean; slot?: number | null }) {
   const [copied, setCopied] = useState(false);
   const withdrawn = n.status === "withdrawn";
   const post = postable(n);
+  const H = full ? "h1" : "h2";
   return (
-    <article className="paper paper-pad notice" id={n.id} style={withdrawn ? { opacity: 0.82 } : undefined}>
-      <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
-        {withdrawn ? <span className="pill">Withdrawn</span> : <Stamp verdict={n.kind} id={n.claimId} />}
-        <div>
-          <div style={{ fontWeight: 700 }}>
-            {full ? `Notice ${n.id}` : <Link href={`/notices/${n.id}`}>Notice {n.id}</Link>}: {n.issuer} ({n.ticker}), §{n.section}
-            {n.demo ? <span className="ribbon-demo" style={{ marginLeft: 10 }}>Demonstration</span> : null}
-          </div>
-          <div className="tiny soft">
-            Filed {fmtDateTimeUtc(n.createdAt)} under {n.rule}. {withdrawn ? `Withdrawn ${n.withdrawnAt ? fmtDateTimeUtc(n.withdrawnAt) : ""}.` : KIND_LINE[n.kind]}
-          </div>
-          <div className="tiny soft">{authorLine({ authoredBy: n.authoredBy, issuer: n.issuer, demo: n.demo })}.</div>
+    <article className={`paper paper-pad notice${full ? " is-full" : " is-list"}${withdrawn ? " is-withdrawn" : ""}`} id={full ? undefined : n.id}>
+      <header className="nt-cap">
+        <div className="nt-cap-text">
+          <p className="nt-no">
+            {TITLE[n.kind]}, No. {n.id}
+            {n.demo ? <span className="ribbon-demo">Demonstration</span> : null}
+          </p>
+          <H className="nt-title">
+            {full ? (
+              <>In the matter of the {n.issuer} token ({n.ticker}), §{n.section}</>
+            ) : (
+              <Link href={`/notices/${n.id}`} className="nt-hit">
+                {n.issuer} ({n.ticker}), §{n.section}
+              </Link>
+            )}
+          </H>
+          <p className="tiny soft">
+            {withdrawn ? `Withdrawn ${n.withdrawnAt ? fmtDateTimeUtc(n.withdrawnAt) : ""}.` : KIND_LINE[n.kind]} {writtenBy({ authoredBy: n.authoredBy, issuer: n.issuer, demo: n.demo })}.
+          </p>
         </div>
-      </div>
+        <div className="nt-stamps">
+          {withdrawn ? (
+            <span className="stamp v-changed nt-filed" style={{ ["--rot" as any]: `${rotFor(n.id)}deg` }}>
+              Withdrawn
+            </span>
+          ) : (
+            <Stamp verdict={n.kind} id={n.claimId} />
+          )}
+          <span className="stamp small v-holds nt-filed" style={{ ["--rot" as any]: `${-rotFor(n.id + "f") - 2}deg` }}>
+            <span>
+              Filed {fmtDateTimeUtc(n.createdAt).replace(/^(\d+ \w+) \d{4}, /, "$1, ")}
+              {slot ? <small>Slot {slot.toLocaleString("en-US")}</small> : null}
+            </span>
+          </span>
+        </div>
+      </header>
       {withdrawn ? (
-        <div className="note-box" style={{ marginTop: 16 }}>
+        <div className="note-box">
           <strong>Why it was withdrawn.</strong> {n.withdrawnReason}
           {n.withdrawalSeal?.tx ? (
             <>
@@ -46,48 +76,36 @@ export function NoticeCard({ n, full }: { n: Notice; full?: boolean }) {
           ) : null}
         </div>
       ) : null}
-      <div className="grid-2" style={{ marginTop: 16, gap: 20 }}>
+      <div className="nt-said">
         <div>
-          <div className="small soft" style={{ fontWeight: 600 }}>
-            The filing says
-          </div>
-          <p className="typed" style={{ fontSize: 14.5, lineHeight: "22px", margin: "4px 0 0", overflowWrap: "anywhere" }}>
-            {n.said}
-          </p>
+          <p className="nt-k">The filing says</p>
+          <p className="typed">{n.said}</p>
         </div>
         <div>
-          <div className="small soft" style={{ fontWeight: 600 }}>
-            {withdrawn ? "What the notice said the chain showed" : "The chain and the numbers show"}
-          </div>
-          <p className="small" style={{ margin: "4px 0 0", overflowWrap: "anywhere" }}>
-            {n.shows}
-          </p>
+          <p className="nt-k">{withdrawn ? "What the notice said the chain showed" : "The chain and the numbers show"}</p>
+          <p className="small">{n.shows}</p>
         </div>
       </div>
       {!withdrawn ? (
-        <div className="note-box" style={{ marginTop: 16 }}>
+        <p className="note-box">
           {n.demo
             ? "Demonstration notice about Sworn's own devnet token, so it is published at once."
             : n.review === "checked"
               ? "Checked by hand."
               : "Awaiting a hand check. A notice about a real issuer leaves this register only after a hand check and 48 hours' notice to the issuer."}
-        </div>
+        </p>
       ) : null}
-      {(n as { revision?: string }).revision ? <p className="tiny soft" style={{ marginTop: 10 }}>Revised: {(n as { revision?: string }).revision}</p> : null}
+      {(n as { revision?: string }).revision ? <p className="tiny soft">Revised: {(n as { revision?: string }).revision}</p> : null}
       {n.latency?.ms && n.latency.txAt ? (
-        <p className="small" style={{ marginTop: 12 }}>
+        <p className="small">
           Measured on the worker from the transaction&apos;s confirmation: watcher saw it in {secs(Math.max(0, since(n.latency.detectedAt, n.latency.txAt)))}, notice filed in {secs(since(n.latency.noticeAt, n.latency.txAt))}, seal confirmed in {secs(n.latency.ms)}.
         </p>
       ) : null}
       {post.ok && !withdrawn ? (
-        <div style={{ marginTop: 14 }}>
-          <div className="small soft" style={{ fontWeight: 600 }}>
-            Post text ({n.xText.length} characters)
-          </div>
-          <pre className="code" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-            {n.xText}
-          </pre>
-          <div className="actions" style={{ marginTop: 8 }}>
+        <div className="nt-post">
+          <p className="nt-k">Post text ({n.xText.length} characters)</p>
+          <pre className="code">{n.xText}</pre>
+          <div className="actions">
             <button
               type="button"
               className="btn btn-sm"
@@ -107,27 +125,24 @@ export function NoticeCard({ n, full }: { n: Notice; full?: boolean }) {
           </div>
         </div>
       ) : (
-        <div className="actions" style={{ marginTop: 14 }}>
+        <div className="actions">
           {!withdrawn ? <span className="small soft">{post.why}</span> : null}
           <Link className="btn btn-sm" href={`/filings/${n.slug}#${n.claimId}`}>
             Open the ruling and exhibits
           </Link>
         </div>
       )}
-      <p className="tiny soft" style={{ marginTop: 12, marginBottom: 0, overflowWrap: "anywhere" }}>
-        Ruling hash <code className="code">{n.rulingHash}</code>
+      <p className="tiny soft nt-hash">
+        Ruling hash <code className="code">{n.rulingHash}</code>.{" "}
         {n.seal?.tx ? (
           <>
-            {" "}
-            · notice sealed on Solana devnet in <a href={explorerTx(n.seal.tx, "devnet")}>{n.seal.tx.slice(0, 8)}…</a>
+            Notice sealed on Solana devnet in <a href={explorerTx(n.seal.tx, "devnet")}>{n.seal.tx.slice(0, 8)}…</a>.
           </>
         ) : (
-          " · covered by the register's hourly root on devnet"
+          "Covered by the register's hourly root on devnet."
         )}
       </p>
-      <p className="tiny soft" style={{ marginTop: 6, marginBottom: 0 }}>
-        {STANDING_DISCLAIMER}
-      </p>
+      <p className="tiny soft">{STANDING_DISCLAIMER}</p>
     </article>
   );
 }

@@ -23,19 +23,26 @@ export default async function NoticePage({ params }: { params: Promise<{ id: str
   const n = { ...found, xText: found.xText.replace("https://sworn.example", origin) };
   const f = await getFiling(n.slug);
   const r = f?.rulings?.rulings.find((x) => x.claimId === n.claimId);
+  // the certificate of record: every dated event, sorted, then where it stands now
+  const events: { at: string | null; text: React.ReactNode; now?: boolean }[] = [];
+  if (f?.meta.filedDate) events.push({ at: f.meta.filedDate + "T00:00:00Z", text: `${n.issuer}'s filing is dated.` });
+  if (n.latency?.txAt) events.push({ at: n.latency.txAt, text: "The transaction confirmed on devnet." });
+  events.push({ at: n.createdAt, text: `Notice ${n.id} filed under ${n.rule}.` });
+  if (n.seal?.tx) events.push({ at: n.seal.at ?? n.createdAt, text: <>Notice sealed on Solana devnet: <a href={explorerTx(n.seal.tx, "devnet")}>memo transaction</a>.</> });
+  if (r) events.push({ at: r.checkedAt, text: `Latest ruling under ${r.rule}: ${r.headline}.` });
+  if (n.status === "withdrawn" && n.withdrawnAt) events.push({ at: n.withdrawnAt, text: `Withdrawn: ${n.withdrawnReason}` });
+  events.sort((a, b) => (a.at! < b.at! ? -1 : 1));
+  if (n.status !== "withdrawn") events.push({ at: null, now: true, text: n.demo ? "Demonstration: published at once." : n.review === "checked" ? "Checked by hand." : "Awaiting the hand check, then 48 hours' notice to the issuer, before anyone posts it." });
   return (
     <section className="page-top">
       <div className="wrap">
         <p className="crumb">
           <Link href="/notices">Notices</Link> / {n.id}
         </p>
-        <h1 style={{ marginBottom: 12 }}>
-          Notice {n.id}: {n.issuer}, §{n.section}
-        </h1>
-        <p className="lede" style={{ marginBottom: 28 }}>
+        <NoticeCard n={n} full slot={r?.slot ?? null} />
+        <p className="small soft nt-lede">
           {n.status === "withdrawn" ? "This notice was withdrawn when its ruling stopped standing. It stays listed, with the reason." : `An explanation is requested from ${n.issuer}. This is a comparison of the filing with public data, not an accusation.`}
         </p>
-        <NoticeCard n={n} full />
         <div className="grid-2 nt-more">
           <div>
             <h2>Exhibits</h2>
@@ -67,18 +74,15 @@ export default async function NoticePage({ params }: { params: Promise<{ id: str
             </p>
           </div>
           <div>
-            <h2>Timeline</h2>
-            <ol className="small" style={{ paddingLeft: 18, marginTop: 8 }}>
-              {n.latency?.txAt && <li>Transaction confirmed on devnet at {fmtDateTimeUtc(n.latency.txAt)}.</li>}
-              {r && <li>Latest ruling under {r.rule} at {fmtDateTimeUtc(r.checkedAt)}: {r.headline}.</li>}
-              <li>Notice filed at {fmtDateTimeUtc(n.createdAt)}.</li>
-              {n.seal?.tx && (
-                <li>
-                  Sealed on Solana devnet{n.seal.at ? ` at ${fmtDateTimeUtc(n.seal.at)}` : ""}: <a href={explorerTx(n.seal.tx, "devnet")}>memo transaction</a>.
+            <h2>Certificate of record</h2>
+            <p className="small soft">Everything that has happened to this notice, in time order.</p>
+            <ol className="cert">
+              {events.map((ev, i) => (
+                <li key={i} className={ev.now ? "is-now" : undefined}>
+                  <span className="cert-t small">{ev.at ? fmtDateTimeUtc(ev.at) : "Now"}</span>
+                  <span className="small">{ev.text}</span>
                 </li>
-              )}
-              <li>{n.demo ? "Demonstration: published at once." : n.review === "checked" ? "Checked by hand." : "Waiting for the hand check, then 48 hours' notice to the issuer, before anyone posts it."}</li>
-              {n.status === "withdrawn" && <li>Withdrawn{n.withdrawnAt ? ` at ${fmtDateTimeUtc(n.withdrawnAt)}` : ""}: {n.withdrawnReason}</li>}
+              ))}
             </ol>
             <h2 style={{ marginTop: 28 }}>Reply from {n.issuer}</h2>
             <p className="small soft" style={{ marginTop: 8 }}>

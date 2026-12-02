@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { Bench } from "@/components/bench/Bench";
 import { Attribution } from "@/components/Attribution";
 import { Awake } from "@/components/Awake";
+import { Docket } from "@/components/Docket";
 import { benchFiling } from "@/app/_lib/site";
-import { getHealth, getHeartbeat, getLog, getLogDays } from "@/lib/server/data";
+import { getHealth, getHeartbeat, getLog, getLogDays, getRegister } from "@/lib/server/data";
 import { callStats } from "@/lib/server/stats";
 import { fmtDate, fmtDateTimeUtc, fmtInt, fmtTimeUtc } from "@/lib/core/numbers";
 import type { LogEntry } from "@/lib/core/types";
@@ -27,6 +28,7 @@ const WHO = Object.fromEntries(ACTORS.map((x) => [x.a, x.who]));
 const why = (r: string) =>
   r
     .replace(/^trigger: /, "")
+    .replace(/^[a-z]+\.[a-z_-]+:\s*/i, "")
     .replace(/ · /g, "; ")
     .replace(/^schedule \(hourly\)/, "the hourly schedule")
     .replace(/^schedule \(daily\)/, "the daily sweep");
@@ -36,7 +38,7 @@ const starter = (reason: string, actor: string) => {
   const r = reason.replace(/^trigger: /, "");
   if (/^schedule \(hourly\)/.test(r)) return "the hourly schedule";
   if (/^schedule \(daily\)|daily 03/.test(r)) return "the daily sweep";
-  if (/^service start/.test(r)) return "the service starting";
+  if (/^service start/.test(r)) return "worker restart";
   if (/^watcher \(/.test(r)) return "the watcher, when the demonstration lock moved";
   if (/^watcher/.test(r)) return "the watcher";
   if (/^manual/.test(r)) return "hand, from the command line";
@@ -47,7 +49,9 @@ const starter = (reason: string, actor: string) => {
 export default async function AgentPage({ searchParams }: { searchParams: Promise<{ actor?: string; day?: string; f?: string }> }) {
   const { actor, day, f } = await searchParams;
   const slug = f && /^[a-z0-9-]{1,40}$/.test(f) ? f : "jito";
-  const [days, health, hb, stats, bench] = await Promise.all([getLogDays(), getHealth(), getHeartbeat(), callStats(), benchFiling(slug).then((b) => b ?? benchFiling("jito"))]);
+  const [days, health, hb, stats, bench, reg] = await Promise.all([getLogDays(), getHealth(), getHeartbeat(), callStats(), benchFiling(slug).then((b) => b ?? benchFiling("jito")), getRegister()]);
+  // log subjects are filing slugs; show the issuer's name
+  const names: Record<string, string> = Object.fromEntries(reg.rows.map((r) => [r.meta.slug, r.meta.demo ? `${r.meta.issuer} (demonstration)` : r.meta.issuer]));
   const d = day && days.includes(day) ? day : days[0];
   const all = d ? await getLog(d) : [];
   const indexed = all.map((e, i) => ({ e, i }));
@@ -70,32 +74,23 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
     <>
       <section className="page-top">
         <div className="wrap">
-          <div className="pg-head">
+          <div className="pg-head solo">
             <div>
               <h1>The agent at work</h1>
               <p className="lede">
                 Below is the worker&apos;s last recorded run on one filing, replayed call by call. Under it is the log of everything the agent did, with the reason it acted. Reasons are rule text, never model output.
               </p>
             </div>
-            <dl className="pg-facts">
-              <div>
-                <dt>Next hourly run</dt>
-                <dd className="pg-when">{hb?.nextHourly ? fmtTimeUtc(hb.nextHourly) : "not scheduled"}</dd>
-              </div>
-              <div>
-                <dt>Next daily sweep</dt>
-                <dd className="pg-when">{hb?.nextDaily ? fmtTimeUtc(hb.nextDaily) : "not scheduled"}</dd>
-              </div>
-              <div>
-                <dt>Coingecko credits this month</dt>
-                <dd>{fmtInt(health.creditsMonth ?? 0)}</dd>
-              </div>
-              <div>
-                <dt>Monthly share</dt>
-                <dd>{fmtInt(health.creditsMonthlyShare ?? 60000)}</dd>
-              </div>
-            </dl>
           </div>
+          <Docket
+            className="pg-docket"
+            head="The timetable"
+            items={[
+              { n: hb?.nextHourly ? fmtTimeUtc(hb.nextHourly).replace(/:\d\d UTC$/, "") : "none", label: hb?.nextHourly ? "UTC, next hourly run" : "hourly run scheduled" },
+              { n: hb?.nextDaily ? fmtTimeUtc(hb.nextDaily).replace(/:\d\d UTC$/, "") : "none", label: hb?.nextDaily ? "UTC, next daily sweep" : "daily sweep scheduled" },
+              { n: fmtInt(health.creditsMonth ?? 0), label: `of ${fmtInt(health.creditsMonthlyShare ?? 60000)} Coingecko credits used this month` },
+            ]}
+          />
           <div className="agent-awake">
             <Awake initial={hb ? { at: hb.at ?? null, host: hb.host ?? null, current: hb.current ?? null, nextHourly: hb.nextHourly ?? null } : null} />
           </div>
@@ -148,7 +143,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
                 <details key={r.id} className="run" open={k < 2}>
                   <summary>
                     <span className="run-t">
-                      {fmtTimeUtc(r.at)}, started by {starter(first.reason, first.actor)}
+                      Run started {fmtTimeUtc(r.at)} ({starter(first.reason, first.actor)})
                     </span>
                     <span className="small soft">
                       {r.items.length} entr{r.items.length === 1 ? "y" : "ies"}, {fmtInt(calls)} call{calls === 1 ? "" : "s"}
@@ -164,7 +159,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
                           <div className="le-body">
                             <p>
                               <b>{WHO[e.actor] ?? e.actor}</b> {e.action}
-                              {e.subject ? <span className="soft">, {e.subject}</span> : null}.
+                              {e.subject ? <span className="soft">, {names[e.subject] ?? e.subject}</span> : null}.
                             </p>
                             <p className="small soft">Why: {why(e.reason)}.</p>
                             {e.outputs && <p className="small">Result: {e.outputs}</p>}
@@ -172,7 +167,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
                               <details className="le-calls">
                                 <summary className="small">
                                   {e.calls?.length ?? 0} call{e.calls?.length === 1 ? "" : "s"}
-                                  {e.cost?.credits ? `, ${e.cost.credits} credits` : ""}
+                                  {e.cost?.credits ? `, ${e.cost.credits} credit${e.cost.credits === 1 ? "" : "s"}` : ""}
                                   {e.cost?.inputTokens ? `, ${fmtInt(e.cost.inputTokens)} + ${fmtInt(e.cost.outputTokens ?? 0)} tokens` : ""}
                                   {e.cost?.lamports ? `, ${fmtInt(e.cost.lamports)} lamports` : ""}
                                 </summary>
