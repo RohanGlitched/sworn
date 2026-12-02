@@ -67,8 +67,37 @@ export function verifyProof(leaf: string, proof: ProofStep[], root: string): boo
   return h === root;
 }
 
-/** A ruling's hash: sha256 of its canonical JSON without the hash field. */
+/**
+ * What a ruling's hash commits to: its content, not when it was read. The run time, slot numbers,
+ * call timings and prices at today's rate are left out, so a ruling whose finding hasn't changed
+ * keeps its leaf from one hourly run to the next. Exhibits keep their source, call and link, and
+ * the sha256 of responses that never change (transactions, the filing's own text).
+ * The same rules run in the browser (lib/view/verify.ts).
+ */
+export function rulingContent(r: Record<string, any>): Record<string, unknown> {
+  const txt = (s: unknown) => (typeof s === "string" ? s.replace(/\bslot [\d,]+/g, "slot").replace(/\$[\d.,]+[KMBT]?/g, "$") : s);
+  const fixed = new Set(["filing", "arithmetic", "issuer-docs"]);
+  return {
+    v: 2,
+    claimId: r.claimId,
+    filingId: r.filingId,
+    rule: r.rule,
+    ruleVersion: r.ruleVersion,
+    verdict: r.verdict,
+    headline: txt(r.headline),
+    said: txt(r.said),
+    shows: txt(r.shows),
+    note: txt(r.note),
+    tolerance: r.tolerance,
+    class: r.class,
+    explanationRequested: r.explanationRequested,
+    delta: r.delta ? { tokens: r.delta.tokens, percent: r.delta.percent } : undefined,
+    timeline: (r.timeline ?? []).map((t: any) => ({ tx: t.tx, change: t.change, kind: t.kind })),
+    exhibits: (r.exhibits ?? []).map((e: any) => ({ source: e.source, label: txt(e.label), method: e.method, url: e.url, explorer: e.explorer, sha256: e.method === "getTransaction" || fixed.has(e.source) ? e.sha256 : undefined })),
+  };
+}
+
+/** A ruling's hash: sha256 of the canonical JSON of its content (rulingContent). */
 export function hashRulingObject(r: { rulingHash?: string } & Record<string, unknown>): string {
-  const { rulingHash, ...rest } = r;
-  return sha256Hex(canonical(rest));
+  return sha256Hex(canonical(rulingContent(r)));
 }

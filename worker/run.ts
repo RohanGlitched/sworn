@@ -63,16 +63,28 @@ async function main() {
         break;
       }
       case "examine": {
+        // Staged, then sealed and published together (pass --no-seal to leave them staged).
         const { examineFiling, writeRegister } = await import("./examiner");
         for (const slug of await slugsFor(target)) {
           try {
-            await examineFiling(slug);
+            await examineFiling(slug, { stage: true });
           } catch (e) {
             console.error(slug, "examine failed:", (e as Error).message);
             await log({ actor: "examiner", action: "run failed; last good ruling kept", reason: "job isolation (one token's failure never stops the fleet)", subject: slug, outputs: (e as Error).message });
           }
         }
+        if (!rest.includes("--no-seal") && arg !== "--no-seal") {
+          const { sealChanged } = await import("./notary");
+          await sealChanged();
+        }
         await writeRegister();
+        break;
+      }
+      case "hourly": {
+        // The daemon runs this in a child process so the demonstration and the watcher never wait on it.
+        const { hourlyRun } = await import("./hourly");
+        const r = await hourlyRun(target ? target.split(",") : undefined);
+        await store.writeJSON("state", "daemon/last-hourly.json", { at: new Date().toISOString(), ms: Date.now() - started, filings: r.filings, credits: totals.cgCredits });
         break;
       }
       case "notices": {
@@ -82,8 +94,10 @@ async function main() {
       }
       case "seal": {
         const { sealChanged, sealNotices } = await import("./notary");
-        await sealNotices();
         await sealChanged();
+        const { writeRegister } = await import("./examiner");
+        await writeRegister();
+        await sealNotices();
         break;
       }
       case "eval": {

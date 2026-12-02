@@ -10,6 +10,8 @@ import { short, SYSTEM_PROGRAM, SQUADS_V4_PROGRAM } from "../lib/core/rpc";
 import { squadsVault } from "../lib/core/fetchers";
 import { VERDICT_WORD, type Claim, type FilingMeta, type Findings, type Ruling, type RulingSet, type Verdict } from "../lib/core/types";
 import { filingAnswerText, tgeDateFrom, type Block } from "../lib/core/filing";
+import { postGuard } from "../lib/extract/guard";
+import { consistencyPass } from "../lib/core/consistency";
 import type { ClaimsFile } from "./reader";
 import { log, runId, store } from "./context";
 
@@ -52,13 +54,40 @@ export async function contextFor(slug: string): Promise<FilingContext | null> {
   return store.readJSON<FilingContext>("public", `context/${slug}.json`);
 }
 
-export async function examineFiling(slug: string, opts: { fresh?: boolean; only?: string[]; trigger?: string } = {}) {
+/** Which sources a verdict rested on, where the verifier didn't say. */
+export function decidedByOf(r: Ruling): NonNullable<Ruling["decidedBy"]> {
+  if (r.decidedBy?.length) return r.decidedBy;
+  if (r.verdict === "cant_check") return [];
+  const cgOk = r.exhibits.some((e) => e.source === "coingecko" && (!e.status || e.status < 300));
+  const cgRules = new Set(["S-102", "S-104", "S-105", "W-202", "W-203", "B-601"]);
+  if (cgRules.has(r.rule) && cgOk) return r.rule === "W-203" ? ["chain", "coingecko"] : ["coingecko"];
+  if (r.rule === "S-101" && /^Coingecko lists/.test(r.headline)) return ["coingecko"];
+  if (["A-301", "A-302", "A-303", "V-401", "M-501"].includes(r.rule)) return ["filing"];
+  return ["chain"];
+}
+
+/** Rulings of the run that are staged until the seal confirms (state area, never public). */
+const STAGED = "staged/index.json";
+export async function stagedIds(): Promise<string[]> {
+  return (await store.readJSON<string[]>("state", STAGED)) ?? [];
+}
+
+export async function examineFiling(slug: string, opts: { fresh?: boolean; only?: string[]; trigger?: string; stage?: boolean } = {}) {
   const meta = await store.readJSON<FilingMeta>("public", `filings/${slug}/meta.json`);
   const blocks = await store.readJSON<Block[]>("public", `filings/${slug}/blocks.json`);
   if (!meta || !blocks) throw new Error("Filing not ingested: " + slug);
   const claimsFile = await store.readJSON<ClaimsFile>("public", `claims/${meta.filingId}.json`);
   if (!claimsFile) throw new Error("No claims for " + slug);
-  const prev = await store.readJSON<RulingSet>("public", `rulings/${meta.filingId}.json`);
+  // G8: empty schedules and repeated statements are struck with the reason
+  const g8 = postGuard(claimsFile.kept);
+  if (g8.struck.length) {
+    claimsFile.kept = g8.kept;
+    claimsFile.struck = [...claimsFile.struck, ...g8.struck];
+    claimsFile.stats = { ...claimsFile.stats, kept: g8.kept.length, struck: claimsFile.struck.length };
+    await store.writeJSON("public", `claims/${meta.filingId}.json`, claimsFile);
+    await log({ actor: "guard", action: `struck ${g8.struck.length} claim${g8.struck.length === 1 ? "" : "s"} under G8`, reason: "G8: a schedule must state an amount, cliff or length; one statement is ruled once", subject: slug, outputs: g8.struck.map((c) => c.id).join(", ") });
+  }
+  const prev = (opts.stage ? await store.readJSON<RulingSet>("state", `staged/rulings/${meta.filingId}.json`) : null) ?? (await store.readJSON<RulingSet>("public", `rulings/${meta.filingId}.json`));
   const fx = fetchersFor(meta, opts.fresh);
   const ctx: VerifyCtx = {
     meta,
@@ -71,12 +100,14 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
     text: filingAnswerText(blocks),
   };
 
-  const rulings: Ruling[] = [];
+  const byId = new Map<string, Ruling>();
   const changes: string[] = [];
-  for (const c of claimsFile.kept) {
+  // Wallet claims first: their histories find the burns the supply rules then use.
+  const order = [...claimsFile.kept].sort((a, b) => Number(b.type === "declared_wallet") - Number(a.type === "declared_wallet"));
+  for (const c of order) {
     if (opts.only && !opts.only.includes(c.id)) {
       const kept = prev?.rulings.find((x) => x.claimId === c.id);
-      if (kept) rulings.push(kept);
+      if (kept) byId.set(c.id, kept);
       continue;
     }
     const v = routeClaim(c);
@@ -92,8 +123,13 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
     }
     const before = prev?.rulings.find((x) => x.claimId === c.id);
     if (before && before.verdict !== r.verdict) changes.push(`${c.id}: ${VERDICT_WORD[before.verdict]} → ${VERDICT_WORD[r.verdict]} (${v.code})`);
-    rulings.push(r);
+    byId.set(c.id, r);
   }
+  const rulings: Ruling[] = claimsFile.kept.map((c) => byId.get(c.id)).filter(Boolean) as Ruling[];
+  // Rulings on one filing may not contradict each other about the same tokens.
+  const cons = consistencyPass(rulings);
+  if (cons.issues.length) await log({ actor: "examiner", action: `consistency pass: ${cons.issues.length} issue${cons.issues.length === 1 ? "" : "s"} fixed`, reason: "rule: rulings on the same filing may not contradict each other", subject: slug, outputs: cons.issues.join(" · ").slice(0, 900) });
+  for (const r of rulings) if (!r.decidedBy) r.decidedBy = decidedByOf(r);
   // exhibit letters: one real sequence per ruling page
   let n = 0;
   for (const r of rulings) for (const e of r.exhibits) e.letter = letters(n++);
@@ -117,8 +153,15 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
     seal: prev?.seal ?? null,
     findings,
   };
-  if (prev) await store.writeJSON("public", `rulings/history/${meta.filingId}/${prev.ruledAt.replace(/[:.]/g, "-")}.json`, { ruledAt: prev.ruledAt, verdicts: prev.rulings.map((r) => [r.claimId, r.verdict, r.rulingHash]) });
-  await store.writeJSON("public", `rulings/${meta.filingId}.json`, set);
+  if (opts.stage) {
+    // Held back until the seal over the whole register confirms (notary.sealAndPublish).
+    await store.writeJSON("state", `staged/rulings/${meta.filingId}.json`, set);
+    const ids = await stagedIds();
+    if (!ids.includes(meta.filingId)) await store.writeJSON("state", STAGED, [...ids, meta.filingId]);
+  } else {
+    if (prev) await store.writeJSON("public", `rulings/history/${meta.filingId}/${prev.ruledAt.replace(/[:.]/g, "-")}.json`, { ruledAt: prev.ruledAt, verdicts: prev.rulings.map((r) => [r.claimId, r.verdict, r.rulingHash]) });
+    await store.writeJSON("public", `rulings/${meta.filingId}.json`, set);
+  }
   if (mint.info) await store.writeJSON("public", `snapshots/${meta.mint}/${new Date().toISOString().slice(0, 10)}.json`, { at: new Date().toISOString(), slot: mint.info.slot, supply: mint.info.supply, mintAuthority: mint.info.mintAuthority, freezeAuthority: mint.info.freezeAuthority, label: "Sworn's own daily snapshot" });
 
   const summary = (Object.entries(counts) as [Verdict, number][]).filter(([, k]) => k).map(([v, k]) => `${k} ${VERDICT_WORD[v]}`).join(", ");
@@ -133,8 +176,9 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
 }
 
 export function classCounts(rulings: Ruling[]) {
-  const c = { substantiveHolds: 0, identity: 0, existence: 0 };
+  const c = { substantiveHolds: 0, identity: 0, existence: 0, coingecko: 0 };
   for (const r of rulings) {
+    if ((r.decidedBy ?? decidedByOf(r)).includes("coingecko")) c.coingecko++;
     if (r.class === "existence") c.existence++;
     else if (r.verdict === "holds" && r.class === "identity") c.identity++;
     else if (r.verdict === "holds") c.substantiveHolds++;
@@ -209,7 +253,7 @@ export async function writeRegister() {
       claims: claims?.kept.length ?? 0,
       struck: claims?.struck.length ?? 0,
       hasWallets: !!claims?.kept.some((c) => c.type === "declared_wallet"),
-      openNotices: notices.filter((x) => x.slug === m.slug && x.status !== "withdrawn").length,
+      openNotices: notices.filter((x) => x.slug === m.slug && !x.demo && (x.status ?? "open") === "open").length,
       undeclaredHolders: set?.findings?.topHolders?.undeclared.filter((u: any) => u.ask).length ?? 0,
       priceUsd: set?.priceUsd ?? null,
       supplyNow: set?.supplyNow ?? null,

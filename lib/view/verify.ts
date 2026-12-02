@@ -14,6 +14,30 @@ export function canonical(value: unknown): string {
   return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonical(obj[k])).join(",") + "}";
 }
 
+/** Same as rulingContent in lib/core/hash.ts: what a ruling's hash commits to. */
+export function rulingContent(r: Record<string, any>): Record<string, unknown> {
+  const txt = (s: unknown) => (typeof s === "string" ? s.replace(/\bslot [\d,]+/g, "slot").replace(/\$[\d.,]+[KMBT]?/g, "$") : s);
+  const fixed = new Set(["filing", "arithmetic", "issuer-docs"]);
+  return {
+    v: 2,
+    claimId: r.claimId,
+    filingId: r.filingId,
+    rule: r.rule,
+    ruleVersion: r.ruleVersion,
+    verdict: r.verdict,
+    headline: txt(r.headline),
+    said: txt(r.said),
+    shows: txt(r.shows),
+    note: txt(r.note),
+    tolerance: r.tolerance,
+    class: r.class,
+    explanationRequested: r.explanationRequested,
+    delta: r.delta ? { tokens: r.delta.tokens, percent: r.delta.percent } : undefined,
+    timeline: (r.timeline ?? []).map((t: any) => ({ tx: t.tx, change: t.change, kind: t.kind })),
+    exhibits: (r.exhibits ?? []).map((e: any) => ({ source: e.source, label: txt(e.label), method: e.method, url: e.url, explorer: e.explorer, sha256: e.method === "getTransaction" || fixed.has(e.source) ? e.sha256 : undefined })),
+  };
+}
+
 export async function sha256Hex(s: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return Array.from(new Uint8Array(buf))
@@ -49,8 +73,8 @@ export async function verifySeal(rulings: { claimId: string; ruling: Record<stri
 
   let matched = 0;
   for (const { ruling } of rulings) {
-    const { rulingHash, ...rest } = ruling as any;
-    const h = await sha256Hex(canonical(rest));
+    const { rulingHash } = ruling as any;
+    const h = await sha256Hex(canonical(rulingContent(ruling as any)));
     if (h === rulingHash && leafSet.has(h)) matched++;
   }
   if (rulings.length) lines.push({ ok: matched === rulings.length, text: `${matched} of ${rulings.length} rulings on this page hash to a leaf of the seal.` });

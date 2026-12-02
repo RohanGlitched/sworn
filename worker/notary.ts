@@ -67,45 +67,59 @@ export async function sendMemo(memo: string): Promise<{ tx: string; slot: number
   return { tx: sig, slot: st?.slot ?? 0, signer: kp.publicKey.toBase58(), fee };
 }
 
-/** Seal every current ruling: one Merkle root over all ruling hashes, one memo. */
+/**
+ * Seal the register and publish it in one step. The run's rulings wait in the state area
+ * (staged) while the memo is sent; once it confirms, each staged set goes live with the seal,
+ * so a published ruling is always a leaf of the published seal. If the memo fails, the sets are
+ * published unsealed and say so, and the next run seals them.
+ */
 export async function sealChanged() {
   const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
+  const staged = new Set((await store.readJSON<string[]>("state", "staged/index.json")) ?? []);
   const leaves: { claimId: string; rulingHash: string; filingId: string }[] = [];
-  const sets: RulingSet[] = [];
+  const sets: { set: RulingSet; staged: boolean }[] = [];
   for (const m of index) {
-    const s = await store.readJSON<RulingSet>("public", `rulings/${m.filingId}.json`);
+    const st = staged.has(m.filingId) ? await store.readJSON<RulingSet>("state", `staged/rulings/${m.filingId}.json`) : null;
+    const s = st ?? (await store.readJSON<RulingSet>("public", `rulings/${m.filingId}.json`));
     if (!s) continue;
-    sets.push(s);
+    sets.push({ set: s, staged: !!st });
     for (const r of s.rulings) if (r.rulingHash) leaves.push({ claimId: r.claimId, rulingHash: r.rulingHash, filingId: m.filingId });
   }
   leaves.sort((a, b) => (a.claimId < b.claimId ? -1 : 1));
   const root = merkleRoot(leaves.map((l) => l.rulingHash));
   const last = await store.readJSON<Seal>("public", "seals/latest.json");
+  let seal: Seal;
   if (last && last.root === root && last.tx) {
-    await log({ actor: "notary", action: "nothing to seal", reason: "notary.batch: no ruling changed since the last seal", outputs: `root ${root.slice(0, 16)}… already sealed in ${last.tx}` });
-    return last;
-  }
-  const epochHour = Math.floor(Date.now() / 3600_000);
-  const memo = `sworn:v1:root:${root}:${leaves.length}:${epochHour}`;
-  const seal: Seal = { id: `S-${epochHour}`, root, count: leaves.length, leaves: leaves.map(({ claimId, rulingHash }) => ({ claimId, rulingHash })), memo, cluster: "devnet", at: new Date().toISOString() };
-  try {
-    const r = await sendMemo(memo);
-    seal.tx = r.tx;
-    seal.slot = r.slot;
-    seal.signer = r.signer;
-    await log({ actor: "notary", action: "sealed the register on Solana devnet", reason: "notary.batch: rulings changed since the last seal", outputs: `${leaves.length} rulings, root ${root.slice(0, 16)}…, memo tx ${r.tx}`, cost: { lamports: r.fee } });
-  } catch (e) {
-    seal.error = (e as Error).message;
-    await log({ actor: "notary", action: "seal failed; will retry next hour", reason: "notary.batch", outputs: seal.error.slice(0, 200) });
-  }
-  await store.writeJSON("public", `seals/${seal.id}.json`, seal);
-  await store.writeJSON("public", "seals/latest.json", seal);
-  if (seal.tx) {
-    for (const s of sets) {
-      s.seal = { sealId: seal.id, tx: seal.tx, cluster: "devnet", root };
-      await store.writeJSON("public", `rulings/${s.filingId}.json`, s);
+    seal = last;
+    await log({ actor: "notary", action: "nothing to seal", reason: "notary.batch: no ruling's content changed since the last seal", outputs: `root ${root.slice(0, 16)}… already sealed in ${last.tx}` });
+  } else {
+    const epochHour = Math.floor(Date.now() / 3600_000);
+    const memo = `sworn:v1:root:${root}:${leaves.length}:${epochHour}`;
+    seal = { id: `S-${epochHour}`, root, count: leaves.length, leaves: leaves.map(({ claimId, rulingHash }) => ({ claimId, rulingHash })), memo, cluster: "devnet", at: new Date().toISOString() };
+    try {
+      const r = await sendMemo(memo);
+      seal.tx = r.tx;
+      seal.slot = r.slot;
+      seal.signer = r.signer;
+      await log({ actor: "notary", action: "sealed the register on Solana devnet", reason: "notary.batch: rulings changed since the last seal", outputs: `${leaves.length} rulings, root ${root.slice(0, 16)}…, memo tx ${r.tx}`, cost: { lamports: r.fee } });
+    } catch (e) {
+      seal.error = (e as Error).message;
+      await log({ actor: "notary", action: "seal failed; publishing unsealed, will retry next hour", reason: "notary.batch", outputs: seal.error.slice(0, 200) });
     }
+    await store.writeJSON("public", `seals/${seal.id}.json`, seal);
   }
+  // publish: staged sets go live with the seal; live sets get the new seal reference
+  for (const { set: s, staged: wasStaged } of sets) {
+    if (wasStaged) {
+      const prev = await store.readJSON<RulingSet>("public", `rulings/${s.filingId}.json`);
+      if (prev) await store.writeJSON("public", `rulings/history/${s.filingId}/${prev.ruledAt.replace(/[:.]/g, "-")}.json`, { ruledAt: prev.ruledAt, verdicts: prev.rulings.map((r) => [r.claimId, r.verdict, r.rulingHash]) });
+    }
+    if (!wasStaged && !seal.tx) continue;
+    s.seal = seal.tx ? { sealId: seal.id, tx: seal.tx, cluster: "devnet", root } : null;
+    await store.writeJSON("public", `rulings/${s.filingId}.json`, s);
+  }
+  if (seal.tx || !last?.tx) await store.writeJSON("public", "seals/latest.json", seal);
+  if (staged.size) await store.writeJSON("state", "staged/index.json", []);
   return seal;
 }
 
@@ -129,15 +143,17 @@ export async function sealNotice(n: Notice, kind: "notice" | "withdraw" = "notic
   }
 }
 
-/** Seal every notice and withdrawal that has no seal yet; writes notices.json back. */
-export async function sealNotices(opts: { only?: string[] } = {}) {
-  const all = (await store.readJSON<Notice[]>("public", "notices.json")) ?? [];
+/** Seal every notice, withdrawal and cure that has no seal yet, in one partition (real by default). */
+export async function sealNotices(opts: { only?: string[]; demo?: boolean } = {}) {
+  const { readNotices, writeNotices } = await import("./crier");
+  const demo = !!opts.demo;
+  const all = await readNotices(demo);
   let n = 0;
   for (const x of all) {
     if (opts.only && !opts.only.includes(x.slug)) continue;
     if (!x.seal?.tx && x.rulingHash && (await sealNotice(x, "notice"))) n++;
-    if (x.status === "withdrawn" && !x.withdrawalSeal?.tx && (await sealNotice(x, "withdraw"))) n++;
+    if ((x.status === "withdrawn" || x.status === "cured") && !x.withdrawalSeal?.tx && (await sealNotice(x, "withdraw"))) n++;
   }
-  if (n) await store.writeJSON("public", "notices.json", all);
+  if (n) await writeNotices(demo, all);
   return { sealed: n, all };
 }
