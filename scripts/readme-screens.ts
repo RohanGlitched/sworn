@@ -6,7 +6,7 @@ async function main() {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: "light", reducedMotion: "reduce" });
   const pg = await ctx.newPage();
   const shots: [string, string, ((p: typeof pg) => Promise<void>)?][] = [
-    ["home", "/"],
+    ["home", "/", async (p) => { await p.getByText("All 6 claims checked").first().waitFor({ timeout: 90_000 }).catch(() => {}); }],
     ["register", "/register"],
     ["ruling-jito", "/filings/jito#withheld-claim", async (p) => { await p.locator("#withheld-claim").scrollIntoViewIfNeeded(); await p.mouse.wheel(0, -120); }],
     ["notices", "/notices"],

@@ -20,6 +20,17 @@ function walk(dir: string, rel = ""): string[] {
   return out;
 }
 
+async function retry<T>(f: () => Promise<T>, n = 4): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await f();
+    } catch (e) {
+      if (i >= n) throw e;
+      await new Promise((r) => setTimeout(r, 1000 * i));
+    }
+  }
+}
+
 async function main() {
   const bucket = process.env.GCS_BUCKET;
   if (!bucket) throw new Error("GCS_BUCKET is not set");
@@ -40,16 +51,16 @@ async function main() {
     const worker = async () => {
       for (let f = queue.shift(); f; f = queue.shift()) {
         const local = readFileSync(path.join(root, f), "utf8");
-        const remote = await gcs.readText(area, f);
+        const remote = await retry(() => gcs.readText(area, f));
         if (remote === local) {
           same++;
           continue;
         }
-        if (!dry) await gcs.writeText(area, f, local);
+        if (!dry) await retry(() => gcs.writeText(area, f, local));
         wrote++;
       }
     };
-    await Promise.all(Array.from({ length: 8 }, worker));
+    await Promise.all(Array.from({ length: 4 }, worker));
     console.log(`${area}: ${files.length} files (${(files.reduce((s, f) => s + statSync(path.join(root, f)).size, 0) / 1e6).toFixed(1)} MB)`);
   }
   console.log(`${dry ? "would write" : "wrote"} ${wrote}, unchanged ${same}, bucket gs://${bucket}`);

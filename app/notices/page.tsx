@@ -22,7 +22,11 @@ const KINDS: { k: Notice["kind"] | "" | "withdrawn"; label: string }[] = [
 export default async function NoticesPage({ searchParams }: { searchParams: Promise<{ kind?: string }> }) {
   const { kind } = await searchParams;
   const origin = await siteOrigin();
-  const all = (await getNotices()).map((n) => ({ ...n, xText: n.xText.replace("https://sworn.example", origin) }));
+  const every = (await getNotices()).map((n) => ({ ...n, xText: n.xText.replace("https://sworn.example", origin) }));
+  // Demonstration notices: only the latest is listed here; every run is on /demo and in /api/notices.
+  const latestDemo = every.find((n) => n.demo);
+  const all = every.filter((n) => !n.demo || n === latestDemo);
+  const olderDemo = every.filter((n) => n.demo).length - (latestDemo ? 1 : 0);
   const match = (n: Notice, k: string) => (k === "withdrawn" ? n.status === "withdrawn" : n.kind === k && n.status !== "withdrawn");
   const list = kind ? all.filter((n) => match(n, kind)) : all;
   const count = (k: string) => (k ? all.filter((n) => match(n, k)).length : all.length);
@@ -40,6 +44,11 @@ export default async function NoticesPage({ searchParams }: { searchParams: Prom
             </Link>
           ))}
         </nav>
+        {olderDemo > 0 && (
+          <p className="small soft" style={{ marginBottom: 12 }}>
+            Only the latest demonstration notice is listed. The {olderDemo} earlier one{olderDemo === 1 ? "" : "s"}, one per staged breach on devnet, {olderDemo === 1 ? "is" : "are"} on <Link href="/demo">the demonstration page</Link> and in <a href="/api/notices">/api/notices</a>.
+          </p>
+        )}
         <div style={{ display: "grid", gap: 24 }}>
           {list.length ? list.map((n) => <NoticeCard key={n.id} n={n} />) : <div className="paper paper-pad">No notice of this kind. <Link href="/notices">Show all notices</Link>.</div>}
         </div>
