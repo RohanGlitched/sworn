@@ -1,0 +1,314 @@
+{
+ "note": "Hand-labelled ground truth, written on 2026-12-02 before the first model run. A model claim matches a label when the type matches and the key matches (address exactly; numbers to 0.01%; null key = type + section). Labels cover the claims we identified by hand; they are not exhaustive, so this measures recall on the labelled set.",
+ "labels": {
+  "jito": [
+   {
+    "id": "J1",
+    "section": "11",
+    "type": "declared_wallet",
+    "key": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
+    "what": "Foundation Wallet, multisig (address split by spaces in the table)"
+   },
+   {
+    "id": "J2",
+    "section": "11",
+    "type": "declared_wallet",
+    "key": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+    "what": "DAO Treasury Wallet"
+   },
+   {
+    "id": "J3",
+    "section": "7",
+    "type": "total_supply",
+    "key": 1000000000,
+    "what": "launched with 1 billion tokens"
+   },
+   {
+    "id": "J4a",
+    "section": "7",
+    "type": "supply_at_launch",
+    "key": 532857143,
+    "what": "initial float"
+   },
+   {
+    "id": "J4b",
+    "section": "7",
+    "type": "supply_at_launch",
+    "key": 115000000,
+    "what": "initial circulating"
+   },
+   {
+    "id": "J5",
+    "section": "7",
+    "type": "allocation_table",
+    "key": 250000000,
+    "what": "airdrop 100M, Foundation 250M, DAO 232,857,143, core contributors 245M"
+   },
+   {
+    "id": "J6",
+    "section": "8",
+    "type": "vesting_progress",
+    "key": 136000000,
+    "what": "136M of 245M Labs tokens vested as of Q1 2026"
+   },
+   {
+    "id": "J7a",
+    "section": "12",
+    "type": "market_maker_loan",
+    "key": 0.2,
+    "what": "Ampersan .20%"
+   },
+   {
+    "id": "J7b",
+    "section": "12",
+    "type": "market_maker_loan",
+    "key": 0.24,
+    "what": "GSR .24%"
+   },
+   {
+    "id": "J7c",
+    "section": "12",
+    "type": "market_maker_loan",
+    "key": 0.15,
+    "what": "IMC .15%"
+   },
+   {
+    "id": "J8",
+    "section": "3",
+    "type": "buyback",
+    "key": 100,
+    "what": "100% of protocol revenue to buybacks over 6 months"
+   },
+   {
+    "id": "J9",
+    "section": "19",
+    "type": "mint_address",
+    "key": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+    "what": "mint, direct issuance"
+   },
+   {
+    "id": "J10",
+    "section": "3",
+    "type": "multisig_threshold",
+    "key": 7,
+    "what": "Security Council 4 of 7"
+   },
+   {
+    "id": "J11",
+    "section": "7",
+    "type": "unlock_schedule",
+    "key": null,
+    "what": "one year vest, three year linear unlock"
+   }
+  ],
+  "raydium": [
+   {
+    "id": "R1",
+    "section": "7",
+    "type": "total_supply",
+    "key": 555000000,
+    "what": "555,000,000 hard cap"
+   },
+   {
+    "id": "R2",
+    "section": "7",
+    "type": "allocation_table",
+    "key": 188700000,
+    "what": "six buckets"
+   },
+   {
+    "id": "R3",
+    "section": "8",
+    "type": "declared_wallet",
+    "key": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+    "what": "Treasury = non-circulating supply"
+   },
+   {
+    "id": "R4",
+    "section": "18",
+    "type": "declared_wallet",
+    "key": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+    "what": "Buybacks wallet"
+   },
+   {
+    "id": "R5",
+    "section": "2",
+    "type": "buyback",
+    "key": 12,
+    "what": "12% of trading fees to RAY buybacks"
+   },
+   {
+    "id": "R6",
+    "section": "19",
+    "type": "mint_address",
+    "key": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+    "what": "mint"
+   },
+   {
+    "id": "R7",
+    "section": "7",
+    "type": "unlock_schedule",
+    "key": null,
+    "what": "12-month lock then linear over months 13-36, concluded 21 Feb 2024"
+   },
+   {
+    "id": "R8",
+    "section": "15",
+    "type": "unlock_schedule",
+    "key": null,
+    "what": "seed vested 3 years after TGE on 21 Feb 2023"
+   }
+  ],
+  "jupiter": [
+   {
+    "id": "U1",
+    "section": "9",
+    "type": "declared_wallet",
+    "key": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+    "what": "Team Cold (glued to the word Jupiter)"
+   },
+   {
+    "id": "U2",
+    "section": "9",
+    "type": "declared_wallet",
+    "key": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+    "what": "Team Hot"
+   },
+   {
+    "id": "U3",
+    "section": "9",
+    "type": "declared_wallet",
+    "key": "8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
+    "what": "Burn Multisig"
+   },
+   {
+    "id": "U4",
+    "section": "9",
+    "type": "declared_wallet",
+    "key": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+    "what": "Community Cold"
+   },
+   {
+    "id": "U5",
+    "section": "9",
+    "type": "declared_wallet",
+    "key": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+    "what": "Community Hot"
+   },
+   {
+    "id": "U6",
+    "section": "9",
+    "type": "declared_wallet",
+    "key": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+    "what": "Litterbox"
+   },
+   {
+    "id": "U7",
+    "section": "19",
+    "type": "mint_address",
+    "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "what": "mint"
+   },
+   {
+    "id": "U8",
+    "section": "8",
+    "type": "arithmetic",
+    "key": 1400000000,
+    "what": "2B team, 30% burnt, 1.4B left"
+   },
+   {
+    "id": "U9",
+    "section": "8",
+    "type": "arithmetic",
+    "key": 466666667.37,
+    "what": "12/36 of 1.4B cliffed 31 Jan 2025"
+   },
+   {
+    "id": "U10",
+    "section": "8",
+    "type": "arithmetic",
+    "key": 194444444.75,
+    "what": "5 x 38,888,888.95"
+   },
+   {
+    "id": "U11",
+    "section": "16",
+    "type": "market_maker_loan",
+    "key": 6000000,
+    "what": "Kbit 6M"
+   },
+   {
+    "id": "U12",
+    "section": "16",
+    "type": "market_maker_loan",
+    "key": 15000000,
+    "what": "Wintermute 15M"
+   },
+   {
+    "id": "U13",
+    "section": "16",
+    "type": "market_maker_loan",
+    "key": 20000000,
+    "what": "DWF 20M"
+   },
+   {
+    "id": "U14",
+    "section": "3",
+    "type": "buyback",
+    "key": 50,
+    "what": "50% of onchain revenues to Litterbox to acquire JUP"
+   }
+  ],
+  "meteora": [
+   {
+    "id": "M1",
+    "section": "6",
+    "type": "total_supply",
+    "key": 1000000000,
+    "what": "1,000,000,000 fixed supply"
+   },
+   {
+    "id": "M2",
+    "section": "6",
+    "type": "supply_at_launch",
+    "key": 480000000,
+    "what": "480M circulating at TGE"
+   },
+   {
+    "id": "M3",
+    "section": "6",
+    "type": "allocation_table",
+    "key": null,
+    "what": "ten buckets"
+   },
+   {
+    "id": "M4",
+    "section": "6",
+    "type": "unlock_schedule",
+    "key": null,
+    "what": "team 18% and reserve 34%: cliff then 72-month vest"
+   },
+   {
+    "id": "M5",
+    "section": "8",
+    "type": "market_maker_loan",
+    "key": 0.6,
+    "what": "Tophash 0.6%"
+   },
+   {
+    "id": "M6",
+    "section": "8",
+    "type": "market_maker_loan",
+    "key": 0.4,
+    "what": "Selini 0.4%"
+   },
+   {
+    "id": "M7",
+    "section": "19",
+    "type": "mint_address",
+    "key": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+    "what": "mint"
+   }
+  ]
+ }
+}

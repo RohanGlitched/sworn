@@ -1,0 +1,110 @@
+﻿// notary: seals rulings on Solana with the Memo program. DEVNET ONLY for now
+// (the user approved devnet only; mainnet is a config switch that is blocked in code).
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, Transaction, TransactionInstruction, sendAndConfirmTransaction, ComputeBudgetProgram } from "@solana/web3.js";
+import { merkleRoot } from "../lib/core/hash";
+import type { FilingMeta, RulingSet, Seal } from "../lib/core/types";
+import { log, store, totals } from "./context";
+
+export const MEMO_PROGRAM = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
+
+export function notaryCluster(): "devnet" {
+  const c = process.env.NOTARY_CLUSTER || "devnet";
+  if (c !== "devnet") throw new Error("Only devnet attestations are allowed in this phase (NOTARY_CLUSTER=" + c + ").");
+  return "devnet";
+}
+
+export function notaryKeyPath(): string {
+  return process.env.NOTARY_KEYPAIR_PATH || path.join(os.homedir(), ".long-tail", "sworn", "notary-devnet.json");
+}
+
+export function loadNotary(): Keypair {
+  const p = notaryKeyPath();
+  if (!existsSync(p)) {
+    mkdirSync(path.dirname(p), { recursive: true });
+    const kp = Keypair.generate();
+    writeFileSync(p, JSON.stringify(Array.from(kp.secretKey)), { mode: 0o600 });
+    console.log("generated devnet notary key at", p, "pubkey", kp.publicKey.toBase58());
+    return kp;
+  }
+  return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(p, "utf8"))));
+}
+
+function connection() {
+  notaryCluster();
+  return new Connection(process.env.NOTARY_RPC_URL || "https://api.devnet.solana.com", "confirmed");
+}
+
+export async function ensureFunded(kp: Keypair, conn = connection()) {
+  const bal = await conn.getBalance(kp.publicKey);
+  if (bal >= 0.01 * LAMPORTS_PER_SOL) return bal;
+  try {
+    const sig = await conn.requestAirdrop(kp.publicKey, 1 * LAMPORTS_PER_SOL);
+    await conn.confirmTransaction(sig, "confirmed");
+    await log({ actor: "notary", action: "funded the devnet notary by airdrop", reason: "notary balance below 0.01 SOL", outputs: `1 SOL to ${kp.publicKey.toBase58()} (devnet), tx ${sig}` });
+  } catch (e) {
+    await log({ actor: "notary", action: "devnet airdrop failed", reason: "notary balance below 0.01 SOL", outputs: (e as Error).message.slice(0, 200) });
+  }
+  return conn.getBalance(kp.publicKey);
+}
+
+export async function sendMemo(memo: string): Promise<{ tx: string; slot: number; signer: string; fee: number }> {
+  const conn = connection();
+  const kp = loadNotary();
+  const bal = await ensureFunded(kp, conn);
+  if (bal < 10_000) throw new Error(`Devnet notary ${kp.publicKey.toBase58()} has no SOL (airdrop failed). Fund it at faucet.solana.com.`);
+  const tx = new Transaction().add(
+    ComputeBudgetProgram.setComputeUnitLimit({ units: 60_000 }),
+    ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 1_000 }),
+    new TransactionInstruction({ programId: MEMO_PROGRAM, keys: [{ pubkey: kp.publicKey, isSigner: true, isWritable: false }], data: Buffer.from(memo, "utf8") }),
+  );
+  const sig = await sendAndConfirmTransaction(conn, tx, [kp], { commitment: "confirmed" });
+  const st = await conn.getTransaction(sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
+  const fee = st?.meta?.fee ?? 0;
+  totals.lamports += fee;
+  return { tx: sig, slot: st?.slot ?? 0, signer: kp.publicKey.toBase58(), fee };
+}
+
+/** Seal every current ruling: one Merkle root over all ruling hashes, one memo. */
+export async function sealChanged() {
+  const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
+  const leaves: { claimId: string; rulingHash: string; filingId: string }[] = [];
+  const sets: RulingSet[] = [];
+  for (const m of index) {
+    const s = await store.readJSON<RulingSet>("public", `rulings/${m.filingId}.json`);
+    if (!s) continue;
+    sets.push(s);
+    for (const r of s.rulings) if (r.rulingHash) leaves.push({ claimId: r.claimId, rulingHash: r.rulingHash, filingId: m.filingId });
+  }
+  leaves.sort((a, b) => (a.claimId < b.claimId ? -1 : 1));
+  const root = merkleRoot(leaves.map((l) => l.rulingHash));
+  const last = await store.readJSON<Seal>("public", "seals/latest.json");
+  if (last && last.root === root && last.tx) {
+    await log({ actor: "notary", action: "nothing to seal", reason: "notary.batch: no ruling changed since the last seal", outputs: `root ${root.slice(0, 16)}â€¦ already sealed in ${last.tx}` });
+    return last;
+  }
+  const epochHour = Math.floor(Date.now() / 3600_000);
+  const memo = `sworn:v1:root:${root}:${leaves.length}:${epochHour}`;
+  const seal: Seal = { id: `S-${epochHour}`, root, count: leaves.length, leaves: leaves.map(({ claimId, rulingHash }) => ({ claimId, rulingHash })), memo, cluster: "devnet", at: new Date().toISOString() };
+  try {
+    const r = await sendMemo(memo);
+    seal.tx = r.tx;
+    seal.slot = r.slot;
+    seal.signer = r.signer;
+    await log({ actor: "notary", action: "sealed the register on Solana devnet", reason: "notary.batch: rulings changed since the last seal", outputs: `${leaves.length} rulings, root ${root.slice(0, 16)}â€¦, memo tx ${r.tx}`, cost: { lamports: r.fee } });
+  } catch (e) {
+    seal.error = (e as Error).message;
+    await log({ actor: "notary", action: "seal failed; will retry next hour", reason: "notary.batch", outputs: seal.error.slice(0, 200) });
+  }
+  await store.writeJSON("public", `seals/${seal.id}.json`, seal);
+  await store.writeJSON("public", "seals/latest.json", seal);
+  if (seal.tx) {
+    for (const s of sets) {
+      s.seal = { sealId: seal.id, tx: seal.tx, cluster: "devnet", root };
+      await store.writeJSON("public", `rulings/${s.filingId}.json`, s);
+    }
+  }
+  return seal;
+}

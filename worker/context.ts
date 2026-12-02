@@ -1,0 +1,81 @@
+// Run context for worker jobs: run id, agent log, call accounting, Coingecko file cache.
+import path from "node:path";
+import { loadEnv } from "../lib/core/env";
+import { onCgCall, setPersistentCache, type CgCallRecord } from "../lib/core/cg";
+import { onRpcCall, type RpcCallRecord } from "../lib/core/rpc";
+import { fileCache, getStore, dataRoot } from "../lib/core/store";
+import type { LogCall, LogEntry } from "../lib/core/types";
+
+loadEnv();
+
+export const store = getStore();
+export const runId = "run-" + new Date().toISOString().replace(/[-:]/g, "").replace(/\..*/, "") + "Z";
+
+// Persistent Coingecko cache in data/state (gitignored) so re-runs inside the TTL spend nothing.
+const cgFile = fileCache(path.join(dataRoot(), "state", "cache", "coingecko.json"));
+setPersistentCache({ get: (k) => cgFile.get(k), set: (k, v) => cgFile.set(k, v) });
+
+let pending: LogCall[] = [];
+export const totals = { cgCredits: 0, cgCalls: 0, cgCached: 0, rpcCalls: 0, rpcCached: 0, inputTokens: 0, outputTokens: 0, lamports: 0 };
+
+onCgCall((r: CgCallRecord) => {
+  if (r.cached) totals.cgCached++;
+  else {
+    totals.cgCalls++;
+    totals.cgCredits += r.credits;
+  }
+  pending.push({ kind: "coingecko", what: r.path, status: r.status, ms: r.ms, credits: r.credits, cached: r.cached, sha256: r.sha256 });
+});
+onRpcCall((r: RpcCallRecord) => {
+  if (r.cached) totals.rpcCached++;
+  else totals.rpcCalls++;
+  pending.push({ kind: "solana-rpc", what: r.method, ms: r.ms, cached: r.cached, sha256: r.sha256, status: r.ok ? 200 : 0 });
+});
+
+/** Take the calls made since the last log entry. */
+export function takeCalls(): LogCall[] {
+  const c = pending;
+  pending = [];
+  return c;
+}
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+export async function log(e: Omit<LogEntry, "at" | "runId" | "calls"> & { calls?: LogCall[] }) {
+  const calls = e.calls ?? takeCalls();
+  const credits = calls.reduce((s, c) => s + (c.kind === "coingecko" ? c.credits ?? 0 : 0), 0);
+  const entry: LogEntry = {
+    at: new Date().toISOString(),
+    runId,
+    ...e,
+    calls: calls.length ? calls : undefined,
+    cost: { ...(e.cost ?? {}), credits: (e.cost?.credits ?? 0) + credits || undefined },
+  };
+  await store.appendLine("public", `log/${today()}.jsonl`, JSON.stringify(entry));
+  const short = `${entry.actor.padEnd(8)} ${entry.action}${entry.subject ? " [" + entry.subject + "]" : ""}`;
+  console.log(new Date().toISOString().slice(11, 19), short, calls.length ? `(${calls.length} calls, ${credits} credits)` : "");
+}
+
+/** Persist credit usage per UTC day and month (state) and the heartbeat (public). */
+export async function flushAccounting(extra: Record<string, unknown> = {}) {
+  cgFile.flush();
+  const credits = (await store.readJSON<Record<string, number>>("state", "credits.json")) ?? {};
+  const d = today();
+  const m = d.slice(0, 7);
+  credits[d] = (credits[d] ?? 0) + totals.cgCredits;
+  credits[m] = (credits[m] ?? 0) + totals.cgCredits;
+  await store.writeJSON("state", "credits.json", credits);
+  const health = (await store.readJSON<Record<string, any>>("public", "health.json")) ?? {};
+  await store.writeJSON("public", "health.json", {
+    ...health,
+    at: new Date().toISOString(),
+    lastRun: runId,
+    creditsToday: credits[d],
+    creditsMonth: credits[m],
+    creditsMonthlyShare: Number(process.env.CG_MONTHLY_SHARE || 60000),
+    ...extra,
+  });
+  const used = totals.cgCredits;
+  totals.cgCredits = 0;
+  return { creditsThisRun: used, creditsToday: credits[d], creditsMonth: credits[m] };
+}

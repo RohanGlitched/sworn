@@ -1,0 +1,15 @@
+# Sworn — research notes (Dec 2)
+
+**Gap.** Blockworks Token Transparency Framework (TTF) became the disclosure standard in 2026: the Transparency Alliance (Coinbase, Kraken, Binance.US…) launched May 27 2026 (businesswire.com/news/home/20260527100414/en/Blockworks-Launches-the-Transparency-Alliance-Uniting-Leading-Crypto-Exchanges-and-Organizations-Behind-Industry-Wide-Market-Disclosures). 213+ filings by mid-Oct (blockworks.com/insights/our-comment-letter-on-sec-s-proposed-regulation-crypto-assets); "every token will have a filing". Every filing states Blockworks "reviews completeness only and does not verify or warrant the accuracy of individual answers" (e.g. blockworks.com/token-transparency/filing/ordr-trade); RapidFile AI checks completeness "not quality" (blockworks.com/insights/blockworks-introduces-rapidfile). Solana issuers that filed: Jupiter, Jito, Raydium, Meteora (blockworks.com/token-transparency/filing/jito). Blockworks pages rate-limit automated fetches (429): cache 10–20 Solana filings by hand.
+
+**Jito filing example** of checkable claims: two Solana wallets (Foundation multisig HLks…, DAO treasury 5eos…); "136M of 245M Labs tokens vested as of Q1 2026"; market-maker loans to Ampersan/GSR/IMC totalling 0.59% of supply; 100% protocol revenue to buybacks for 6 months; possible inconsistency (allocations sum ~827.9M vs stated float 532.9M) — UNVERIFIED, re-check by hand before any public use.
+
+**Claim types → data.** Declared wallets' balances and movements (wallet balances/transfers/trades); supply/float (`/coins/{id}/supply_breakdown`, `/coins/{id}`); mint/freeze authority (token info); holder concentration (top_holders, holders_chart); protocol-owned liquidity (liquidity_events); buybacks (pool trades by sender); market-maker loan behaviour (top_traders, transfers) = "Loan Book" module.
+
+**Business.** Issuers $500–1,500/mo for a "Continuously verified" badge (proof-of-reserves psychology); exchange listing teams and funds per-filing review or seat; other agents pay per query via x402 (~$0.02).
+
+**Grounding.** The LLM only extracts claims, each citing its filing section; verdicts are computed by deterministic code; every verdict links to the exact API call and explorer tx. Attestation hash on Solana (memo or a tiny program). Material-event demo: our own demo token with a TTF-style filing; a wallet we control breaks the vesting claim; Sworn posts the notice plus on-chain attestation in < 60 s.
+
+**Risks.** Defamation (wording "unexplained discrepancy, explanation requested", right-of-reply link, hand-verify every public flag). Confirm Analyst covers top_holders + wallet endpoints on day 1 (fallback Solana RPC). "The chain shows movements, not reasons" → verify only verifiable claims, ask issuers to explain the rest.
+
+**Landscape.** aixbt accuracy unverifiable (48% win rate per beincrypto.com/ai-agent-aixbt-crypto-shilling-performance); Lobstar Wilde agent sent 52.4M instead of 52k tokens (Feb 2026, oecd.ai/en/incidents/2026-02-23-5c52). Tokenomist (unlocks), Arkham (labels), RapidFile (completeness) — nobody verifies disclosures. No rival among ~107 Long Tail repos.
