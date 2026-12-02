@@ -62,9 +62,13 @@ export async function flushAccounting(extra: Record<string, unknown> = {}) {
   const credits = (await store.readJSON<Record<string, number>>("state", "credits.json")) ?? {};
   const d = today();
   const m = d.slice(0, 7);
-  credits[d] = (credits[d] ?? 0) + totals.cgCredits;
-  credits[m] = (credits[m] ?? 0) + totals.cgCredits;
-  await store.writeJSON("state", "credits.json", credits);
+  // Two processes share this file (the daemon and its hourly child): only a process that spent
+  // credits writes it, so a zero never overwrites another process's count.
+  if (totals.cgCredits > 0) {
+    credits[d] = (credits[d] ?? 0) + totals.cgCredits;
+    credits[m] = (credits[m] ?? 0) + totals.cgCredits;
+    await store.writeJSON("state", "credits.json", credits);
+  }
   const health = (await store.readJSON<Record<string, any>>("public", "health.json")) ?? {};
   await store.writeJSON("public", "health.json", {
     ...health,

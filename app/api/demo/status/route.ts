@@ -14,7 +14,7 @@ export async function GET() {
   const ageS = hb?.at ? Math.round((Date.now() - Date.parse(hb.at)) / 1000) : null;
   const pending = (q ?? []).filter((r) => r.status === "queued" || r.status === "running");
   return Response.json({
-    worker: hb ? { at: hb.at, ageSeconds: ageS, online: ageS !== null && ageS < 180, current: hb.current, watcher: hb.watcher } : null,
+    worker: hb ? { at: hb.at, ageSeconds: ageS, online: ageS !== null && ageS < 180, current: hb.current, watcher: hb.watcher, hourly: hb.hourlyRunning ? `Hourly run in progress, about ${hb.hourlyRunning.minutesLeft ?? "?"} min left (its own process; stagings do not wait for it).` : null } : null,
     slot: slotFor(runs ?? []),
     pending,
     runs: (runs ?? []).slice(0, 10),
