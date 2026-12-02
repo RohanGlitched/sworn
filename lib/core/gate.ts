@@ -48,6 +48,9 @@ export class TtlCache<V> {
   stale(k: string): V | undefined {
     return this.map.get(k)?.v;
   }
+  clear() {
+    this.map.clear();
+  }
   set(k: string, v: V, ttlMs: number) {
     this.map.set(k, { v, exp: Date.now() + ttlMs });
     while (this.map.size > this.max) this.map.delete(this.map.keys().next().value as string);

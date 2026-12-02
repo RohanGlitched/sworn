@@ -51,12 +51,12 @@ export function SealMark({ embossing }: { embossing?: boolean }) {
       </g>
       <text className="t-hi" transform="translate(-0.6,-0.6)">
         <textPath href="#sealRing" startOffset="0">
-          SWORN REGISTER  SEALED ON SOLANA
+          SWORN  SEALED ON SOLANA DEVNET
         </textPath>
       </text>
       <text className="t-lo" transform="translate(0.6,0.6)">
         <textPath href="#sealRing" startOffset="0">
-          SWORN REGISTER  SEALED ON SOLANA
+          SWORN  SEALED ON SOLANA DEVNET
         </textPath>
       </text>
       <g clipPath="url(#sealClip)">

@@ -2,7 +2,7 @@
 // with verbatim quotes. It never rules. Rulings are computed by code (lib/core/verifiers).
 import { CLAIM_TYPES } from "../core/types";
 
-export const PROMPT_VERSION = "reader-v1";
+export const PROMPT_VERSION = "reader-v2";
 
 export const SYSTEM = `You read token disclosure filings (Blockworks Token Transparency Framework) and list every statement that can be checked against the Solana blockchain or by arithmetic. You never judge whether a statement is true. You copy, you do not compute.
 
@@ -24,19 +24,22 @@ Types and their values:
 - burn: tokens burned or to be burned. values.amount and/or values.percent, values.date.
 - declared_wallet: a wallet address the filing says holds this token for a role (treasury, foundation, team, investors, reserve, buyback, DAO, liquidity, operations, vesting). values.address, values.role (the label as written), values.controller (who controls it, as written).
 - declared_address: any other Solana address the filing names (program id, upgrade or config authority, multisig account, vault, distributor). values.address, values.role.
-- wallet_holding: a statement of how many tokens a named wallet or group of wallets holds. values.addresses (if given), values.role, values.amount and/or values.percent, values.asOf, values.approximate.
+- wallet_holding: a statement of how many tokens a named wallet or group of wallets holds. values.addresses (if given), values.role, values.amount and/or values.percent (only a percent of supply), values.asOf, values.approximate. Skip it when the quote gives neither an amount nor a percent.
 - wallet_lock: tokens in a wallet that are locked / will not move before a date. values.address, values.until, values.amount.
-- allocation_table: a list of allocation buckets of the supply (one claim for the whole list or table). values.rows = [{label, amount, percent}] with only what is written for each row; values.total only if the total is written in the quote.
+- allocation_table: a list of allocation buckets of the supply: ONE claim for the whole list or table, never one claim per bucket. values.rows = [{label, amount, percent}] with only what is written for each row; values.total only if the token total is written in the quote (never put 100 for "100%" in values.total). The quote may be the list's lines joined; if the buckets are spread over many lines, quote the first bucket's line and still list every bucket in rows.
 - arithmetic: a stated calculation or relationship between written numbers (e.g. "30% of 2B burned leaving 1.4B", "12/36 of 1.4B = 466,666,667.37"). values.expression written with plain numbers and + - * / = only, using the quote's own numbers (e.g. "2000000000 * 0.7 = 1400000000").
 - vesting_progress: how much of a grant has vested or unlocked by a date. values.grant, values.amount (vested), values.asOf, values.startDate, values.cliffMonths, values.vestMonths.
 - unlock_schedule: a release schedule for supply (amount unlocked at launch, cliff, vesting length). values.total, values.tgeAmount, values.percent (unlocked at launch), values.startDate, values.cliffMonths, values.vestMonths.
-- market_maker_loan: tokens loaned or allocated to a market maker. values.counterparty, values.percent and/or values.amount, values.termMonths, values.role (structure, e.g. "loan + call option").
-- buyback: a buyback or revenue-to-token commitment. values.percent (of revenue or fees), values.address (buyback wallet if given), values.termMonths.
+- market_maker_loan: tokens loaned or allocated to a market maker. values.counterparty, values.percent and/or values.amount, values.termMonths, values.role (structure, e.g. "loan + call option"). Skip it if no counterparty, amount or percent is written.
+- buyback: a buyback or revenue-to-token commitment. values.percent ONLY for a share of revenue, fees or profits ("50% of protocol fees"); values.amount for tokens bought back to date ("140.5mm bought back"); never put a share of supply in values.percent of a buyback. values.address (buyback wallet if given), values.termMonths.
 - multisig_threshold: an m-of-n signer threshold. values.m, values.n, values.address if given.
 - holder_concentration: a statement about holder counts or the share held by top holders. values.percent, values.amount.
+- term_conflict: two passages of the filing that state the same vesting end date, unlock date or vesting length differently (e.g. "Vesting concluded on March 3, 2027" in one section and "all tokens were vested ... on March 3, 2026" in another). quote = the first passage; values.against = {section, quote} for the second passage (verbatim); values.date and values.otherDate for dates, or values.months and values.otherMonths for durations. Only when both passages are about the same group of tokens.
 
 Rules:
 - One claim per wallet or address row; one allocation_table per list; one market_maker_loan per counterparty.
+- Every percent you put in values must be written in the quote together with what it is a share of ("of total supply", "of revenue", "of fees"). If the quote doesn't say, leave percent out.
+- The token's own mint address is only ever a mint_address. A URL that contains the mint (lock.jup.ag/token/<mint>, explorer links) doesn't make the mint a wallet, lock or program.
 - Only Solana. Skip addresses on other chains (0x… and others).
 - Skip claims about people, legal entities, off-chain contracts and opinions.
 - Skip the filing's template instructions; only the issuer's answers count.
@@ -86,6 +89,15 @@ export const RESPONSE_SCHEMA = {
               tgeAmount: { type: "NUMBER", nullable: true },
               approximate: { type: "BOOLEAN", nullable: true },
               expression: { type: "STRING", nullable: true },
+              otherDate: { type: "STRING", nullable: true },
+              months: { type: "NUMBER", nullable: true },
+              otherMonths: { type: "NUMBER", nullable: true },
+              against: {
+                type: "OBJECT",
+                nullable: true,
+                properties: { section: { type: "STRING" }, quote: { type: "STRING" } },
+                required: ["section", "quote"],
+              },
               rows: {
                 type: "ARRAY",
                 nullable: true,

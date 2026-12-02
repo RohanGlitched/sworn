@@ -19,7 +19,8 @@ export type ClaimType =
   | "market_maker_loan"
   | "buyback"
   | "multisig_threshold"
-  | "holder_concentration";
+  | "holder_concentration"
+  | "term_conflict";
 
 export const CLAIM_TYPES: ClaimType[] = [
   "mint_address",
@@ -41,6 +42,7 @@ export const CLAIM_TYPES: ClaimType[] = [
   "buyback",
   "multisig_threshold",
   "holder_concentration",
+  "term_conflict",
 ];
 
 export interface AllocationRow {
@@ -74,6 +76,11 @@ export interface ClaimValues {
   rows?: AllocationRow[] | null;
   expression?: string | null;
   tgeAmount?: number | null;
+  // term_conflict: a second passage of the same filing that states the same term differently
+  against?: { section: string; quote: string } | null;
+  otherDate?: string | null;
+  otherMonths?: number | null;
+  months?: number | null;
 }
 
 export interface Claim {
@@ -91,6 +98,8 @@ export interface Claim {
   guard: GuardResult;
   // Address spellings as written in the filing, when the guard repaired them.
   writtenAs?: Record<string, string>;
+  // one allocation table the reader returned as several one-row claims: every row's quote
+  parts?: string[];
 }
 
 export interface GuardResult {
@@ -117,7 +126,8 @@ export const VERDICT_WORD: Record<Verdict, string> = {
 
 export interface Exhibit {
   letter?: string; // assigned per ruling page
-  source: "coingecko" | "solana-rpc" | "arithmetic" | "filing";
+  // issuer-docs: the issuer's own published documentation, read by a reviewer (context, never the ruling's basis)
+  source: "coingecko" | "solana-rpc" | "arithmetic" | "filing" | "issuer-docs";
   label: string; // plain sentence: what this call shows
   // For HTTP sources: key-free URL. For RPC: method + params.
   url?: string;
@@ -152,6 +162,22 @@ export interface Ruling {
   checkedAt: string;
   rulingHash?: string;
   error?: string; // if a source failed; last good ruling is kept by the examiner
+  // identity: mint identity or "this is a deployed program" (true, but not a substantive check).
+  // existence: the address exists but its stated role was not verified (ruled Can't check).
+  class?: "identity" | "existence";
+  // Token movements of a declared wallet, largest first (W-201 on empty or emptied wallets).
+  timeline?: TimelineRow[];
+  // Coingecko-decided extras on a declared wallet: outflows since the filing date, in USD.
+  moved?: { since: string; transfers: number; tokens: number; usd?: number; toDeclared: number; capped: boolean } | null;
+}
+
+export interface TimelineRow {
+  at: string; // ISO
+  tx: string;
+  change: number; // signed, tokens
+  balanceAfter: number;
+  counterparty?: string | null;
+  counterpartyDeclared?: string | null; // role of the counterparty when it is a declared wallet
 }
 
 export interface FilingMeta {
@@ -171,7 +197,19 @@ export interface FilingMeta {
   decimals?: number;
   tokenProgram?: string;
   demo?: boolean;
+  authoredBy?: string; // "Issuer" | "Blockworks"
+  cluster?: "mainnet-beta" | "devnet";
 }
+
+/** Who wrote the filing, in the words every page and notice uses. */
+export function authorLine(m: { authoredBy?: string; issuer: string; demo?: boolean }): string {
+  if (m.demo) return "Demonstration filing written by Sworn";
+  if (m.authoredBy && m.authoredBy !== "Issuer") return `Prepared by ${m.authoredBy} from public sources`;
+  return `Filed by ${m.issuer}`;
+}
+
+export const STANDING_DISCLAIMER =
+  "A Sworn ruling is an automated comparison of a published filing with public chain and market data. It is not a legal finding, an audit opinion or investment advice.";
 
 export interface FilingSection {
   number: string; // "7"
@@ -193,6 +231,26 @@ export interface RulingSet {
   priceUsd?: number | null;
   supplyNow?: number | null;
   seal?: { sealId: string; tx?: string; cluster: string; root: string } | null;
+  findings?: Findings;
+}
+
+/** Coingecko-decided findings that are not claims of the filing (shown apart from rulings). */
+export interface Findings {
+  topHolders?: {
+    at: string;
+    exhibit: Exhibit;
+    undeclared: { rank: number; address: string; label: string | null; amount: number; percent: number; usd?: number }[];
+    declaredInTop: number;
+    checked: number;
+  } | null;
+  supplyBreakdown?: {
+    at: string;
+    exhibit: Exhibit;
+    cgWallets: number; // non_circulating_wallets Coingecko lists
+    declared: { address: string; role: string; balance: number | null }[];
+    cgNonCirculating: number | null;
+    declaredSum: number;
+  } | null;
 }
 
 export interface Notice {
@@ -203,6 +261,8 @@ export interface Notice {
   issuer: string;
   ticker: string;
   claimId: string;
+  claimKey?: string; // slug|rule|sha256(quote): stable across re-extraction
+  quote?: string;
   section: string;
   said: string;
   shows: string;
@@ -212,7 +272,26 @@ export interface Notice {
   xText: string;
   review: "pending" | "checked";
   demo?: boolean;
-  seal?: { tx?: string; cluster: string } | null;
+  seal?: { tx?: string; cluster: string; memo?: string; at?: string } | null;
+  finding?: string; // the ruling headline, e.g. "0 XYZ since 3 Mar 2026"
+  authoredBy?: string;
+  status?: "open" | "withdrawn";
+  withdrawnAt?: string;
+  withdrawnReason?: string;
+  withdrawalSeal?: { tx?: string; cluster: string; memo?: string } | null;
+  issuerNotifiedAt?: string | null; // posting needs review "checked" and 48 h after this
+  latency?: { txAt?: string; detectedAt?: string; ruledAt?: string; noticeAt?: string; sealedAt?: string; ms?: number } | null;
+}
+
+/** May this notice leave the register (X text shown)? Hand-checked and 48 h after the issuer was told. */
+export function postable(n: Notice, now = Date.now()): { ok: boolean; why: string } {
+  if (n.status === "withdrawn") return { ok: false, why: "Withdrawn. It must not be posted." };
+  if (n.demo) return { ok: true, why: "Demonstration notice about Sworn's own devnet token." };
+  if (n.review !== "checked") return { ok: false, why: "Not for posting yet: it needs a hand check first." };
+  if (!n.issuerNotifiedAt) return { ok: false, why: "Not for posting yet: the issuer has not been sent the notice." };
+  const t = new Date(n.issuerNotifiedAt).getTime() + 48 * 3600_000;
+  if (now < t) return { ok: false, why: `Not for posting yet: the issuer has until ${new Date(t).toISOString().slice(0, 16).replace("T", " ")} UTC to reply.` };
+  return { ok: true, why: "Checked by hand; the issuer was told 48 h or more ago." };
 }
 
 export interface LogCall {
@@ -228,7 +307,7 @@ export interface LogCall {
 export interface LogEntry {
   at: string;
   runId: string;
-  actor: "clerk" | "reader" | "guard" | "examiner" | "watcher" | "notary" | "crier";
+  actor: "clerk" | "reader" | "guard" | "examiner" | "watcher" | "notary" | "crier" | "scheduler";
   action: string;
   reason: string; // rule id or trigger, never model text
   subject?: string; // slug / claim id

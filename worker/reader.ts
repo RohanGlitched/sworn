@@ -1,6 +1,8 @@
 // reader + guard: extract claims with the model, then check every claim by rule.
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { filingAnswerText, type Block } from "../lib/core/filing";
-import { GeminiReader, HandReader, type Reader } from "../lib/extract/reader";
+import { GeminiReader, HandReader, type Reader, type RawClaim } from "../lib/extract/reader";
 import { guardClaims } from "../lib/extract/guard";
 import type { Claim, FilingMeta } from "../lib/core/types";
 import { log, store, totals } from "./context";
@@ -20,6 +22,13 @@ export interface ClaimsFile {
   stats: { returned: number; kept: number; struck: number; sweep: number };
 }
 
+/** Claims a reviewer added by hand (filings/hand/<slug>.json); the guard checks them like any other. */
+export function handClaims(slug: string): RawClaim[] {
+  const p = path.join(process.cwd(), "filings", "hand", slug + ".json");
+  if (!existsSync(p)) return [];
+  return (JSON.parse(readFileSync(p, "utf8")).claims ?? []).map((c: any) => ({ ...c, source: "hand" }));
+}
+
 export async function readFiling(slug: string, opts: { reader?: "gemini" | "hand"; force?: boolean; reguard?: boolean } = {}) {
   const meta = await store.readJSON<FilingMeta>("public", `filings/${slug}/meta.json`);
   const blocks = await store.readJSON<Block[]>("public", `filings/${slug}/blocks.json`);
@@ -30,11 +39,11 @@ export async function readFiling(slug: string, opts: { reader?: "gemini" | "hand
     const raws = (await store.list("state", "reader")).filter((k) => k.startsWith(`reader/${slug}-`)).sort();
     const last = raws.length ? await store.readJSON<any>("state", raws[raws.length - 1]) : null;
     if (last?.claims) {
-      const { kept, struck } = guardClaims(meta, blocks, last.claims, "model");
+      const { kept, struck } = guardClaims(meta, blocks, [...last.claims, ...handClaims(slug)], "model");
       const sweep = kept.filter((c) => c.source === "rules").length;
       const file: ClaimsFile = { ...existing, kept, struck, stats: { returned: last.claims.length, kept: kept.length - sweep, struck: struck.length, sweep } };
       await store.writeJSON("public", `claims/${meta.filingId}.json`, file);
-      await log({ actor: "guard", action: "re-checked stored claims with the current guard", reason: "guard v2: G2 reads month counts written in years; G5 type sanity; address sweep ignores joined words", subject: slug, outputs: `${kept.length - sweep} kept, ${struck.length} struck, ${sweep} found by rules` });
+      await log({ actor: "guard", action: "re-checked stored claims with the current guard", reason: "guard v3: G6 percent base and the mint's own role, G7 nothing to check and duplicates, one-row allocation claims merged", subject: slug, outputs: `${kept.length - sweep} kept, ${struck.length} struck, ${sweep} found by rules` });
       return file;
     }
   }
@@ -58,12 +67,12 @@ export async function readFiling(slug: string, opts: { reader?: "gemini" | "hand
   });
   if (res.error && res.claims.length === 0) throw new Error(res.error);
 
-  const { kept, struck } = guardClaims(meta, blocks, res.claims, reader.name === "hand" ? "hand" : "model");
+  const { kept, struck } = guardClaims(meta, blocks, [...res.claims, ...(reader.name === "hand" ? [] : handClaims(slug))], reader.name === "hand" ? "hand" : "model");
   const sweep = kept.filter((c) => c.source === "rules").length;
   await log({
     actor: "guard",
     action: "checked every claim",
-    reason: "G1 quote verbatim · G2 numbers and dates in the quote · G3 valid addresses · G4 omission sweep",
+    reason: "G1 quote verbatim · G2 numbers and dates in the quote · G3 valid addresses · G4 omission sweep · G5 type sanity · G6 percent base and the mint's own role · G7 something to check, no duplicates",
     subject: slug,
     outputs: `${kept.length - sweep} kept, ${struck.length} struck, ${sweep} addresses found by rules that the reader missed`,
   });

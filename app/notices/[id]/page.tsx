@@ -5,7 +5,8 @@ import { headers } from "next/headers";
 import { NoticeCard } from "@/components/NoticeCard";
 import { getFiling, getNotices } from "@/lib/server/data";
 import { fmtDateTimeUtc } from "@/lib/core/numbers";
-import { sourceName } from "@/lib/view/ui";
+import { explorerTx, sourceName } from "@/lib/view/ui";
+import { Attribution } from "@/components/Attribution";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,7 @@ export default async function NoticePage({ params }: { params: Promise<{ id: str
                       {i + 1}. {e.label}
                     </div>
                     <div className="tiny soft">
-                      {sourceName(e.source)}
+                      {sourceName(e.source, n.demo ? "devnet" : undefined)}
                       {e.at ? `, ${fmtDateTimeUtc(e.at)}` : ""}
                       {e.sha256 ? `, sha256 ${e.sha256.slice(0, 12)}…` : ""}
                     </div>
@@ -63,16 +64,24 @@ export default async function NoticePage({ params }: { params: Promise<{ id: str
           <div>
             <h2>Timeline</h2>
             <ol className="small" style={{ paddingLeft: 18, marginTop: 8 }}>
-              {r && <li>Ruled under {r.rule} at {fmtDateTimeUtc(r.checkedAt)}.</li>}
+              {n.latency?.txAt && <li>Transaction confirmed on devnet at {fmtDateTimeUtc(n.latency.txAt)}.</li>}
+              {r && <li>Latest ruling under {r.rule} at {fmtDateTimeUtc(r.checkedAt)}: {r.headline}.</li>}
               <li>Notice filed at {fmtDateTimeUtc(n.createdAt)}.</li>
-              <li>{n.review === "checked" ? "Checked by hand." : "Waiting for the hand check before anyone posts it."}</li>
+              {n.seal?.tx && (
+                <li>
+                  Sealed on Solana devnet{n.seal.at ? ` at ${fmtDateTimeUtc(n.seal.at)}` : ""}: <a href={explorerTx(n.seal.tx, "devnet")}>memo transaction</a>.
+                </li>
+              )}
+              <li>{n.demo ? "Demonstration: published at once." : n.review === "checked" ? "Checked by hand." : "Waiting for the hand check, then 48 hours' notice to the issuer, before anyone posts it."}</li>
+              {n.status === "withdrawn" && <li>Withdrawn{n.withdrawnAt ? ` at ${fmtDateTimeUtc(n.withdrawnAt)}` : ""}: {n.withdrawnReason}</li>}
             </ol>
             <h2 style={{ marginTop: 28 }}>Reply</h2>
             <p className="small" style={{ marginTop: 8 }}>
-              No reply yet. {n.issuer} can reply by signing a memo from the wallet named in the notice. The reply action comes in the next build; until then, replies sent to the register are published here with how they were verified.
+              No reply yet. A reply from {n.issuer} is published here in full, with how Sworn confirmed it came from the issuer.
             </p>
           </div>
         </div>
+        {n.demo ? <p className="attrib">Read from Solana devnet RPC. Coingecko does not index devnet tokens.</p> : <Attribution />}
       </div>
     </section>
   );

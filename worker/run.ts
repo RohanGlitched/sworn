@@ -1,7 +1,7 @@
 // Worker entry: `npm run worker -- <command> [slug|all] [--force]`
 // Commands: ingest · discover · read · examine · notices · seal · eval · all
 import { flushAccounting, log, runId, store, totals } from "./context";
-import { discover, ingestSaved } from "./clerk";
+import { discover, ingestDemo, ingestSaved } from "./clerk";
 import { readFiling } from "./reader";
 import type { FilingMeta } from "../lib/core/types";
 
@@ -22,6 +22,32 @@ async function main() {
       case "ingest":
         await ingestSaved();
         break;
+      case "demo-ingest": {
+        await ingestDemo();
+        const { readFiling } = await import("./reader");
+        const f = await readFiling("sworn-demo", { force: true, reader: "hand" });
+        console.log("sworn-demo", f.stats);
+        const { examineFiling } = await import("./examiner");
+        await examineFiling("sworn-demo", { fresh: true });
+        break;
+      }
+      case "demo-stage": {
+        // Measure: N staged breaches with cures, on the watcher, on this machine's clock.
+        const n = Number(target ?? 1);
+        const cure = Number((rest.find((x) => x.startsWith("--cure-ms=")) ?? "--cure-ms=20000").split("=")[1]);
+        const { demoToken, stageAndCure } = await import("./demo");
+        const { AccountWatcher } = await import("./watcher");
+        const tok = await demoToken();
+        if (!tok) throw new Error("no demo token");
+        const w = new AccountWatcher(tok.wallets.team.tokenAccount, () => {});
+        await w.start();
+        for (let i = 0; i < n; i++) {
+          const r = await stageAndCure({ trigger: `trigger: manual (CLI latency bench ${i + 1}/${n})`, waitForChange: (ms) => w.waitForChange(ms), bench: { cureAfterMs: cure } });
+          console.log(r.id, r.verdict, r.noticeId, r.ms, r.cureVerdict, r.error ?? "");
+        }
+        await w.stop();
+        break;
+      }
       case "discover":
         console.log(await discover());
         break;
@@ -55,7 +81,8 @@ async function main() {
         break;
       }
       case "seal": {
-        const { sealChanged } = await import("./notary");
+        const { sealChanged, sealNotices } = await import("./notary");
+        await sealNotices();
         await sealChanged();
         break;
       }

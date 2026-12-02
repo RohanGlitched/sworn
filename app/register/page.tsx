@@ -55,7 +55,7 @@ export default async function RegisterPage() {
             <h2>Filings not yet in the register</h2>
             {disc ? (
               <p style={{ marginTop: 10 }}>
-                The clerk found {fmtInt(disc.total)} filings on the Blockworks register. {fmtInt(disc.pending.length)} are waiting to be read.
+                The clerk&apos;s last sweep read {fmtInt(disc.total)} filings from the Blockworks sitemaps. {fmtInt(rows.length)} are Solana-native tokens and are in the register; the others are on other chains, are bridged copies of tokens native elsewhere, or carry no Coingecko id. The sweep runs every day.
               </p>
             ) : (
               <p style={{ marginTop: 10 }}>

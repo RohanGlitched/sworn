@@ -1,0 +1,23 @@
+import { freshStore } from "@/lib/core/store";
+import { slotFor, type DemoRequest, type DemoRun } from "@/lib/core/demo";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const st = freshStore();
+  const [hb, runs, latency, q] = await Promise.all([
+    st.readJSON<any>("public", "heartbeat.json"),
+    st.readJSON<DemoRun[]>("public", "demo/runs.json"),
+    st.readJSON<any>("public", "demo/latency.json"),
+    st.readJSON<DemoRequest[]>("state", "demo/requests.json").catch(() => null),
+  ]);
+  const ageS = hb?.at ? Math.round((Date.now() - Date.parse(hb.at)) / 1000) : null;
+  const pending = (q ?? []).filter((r) => r.status === "queued" || r.status === "running");
+  return Response.json({
+    worker: hb ? { at: hb.at, ageSeconds: ageS, online: ageS !== null && ageS < 180, current: hb.current, watcher: hb.watcher } : null,
+    slot: slotFor(runs ?? []),
+    pending,
+    runs: (runs ?? []).slice(0, 10),
+    latency,
+  });
+}

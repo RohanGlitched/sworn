@@ -1,13 +1,28 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getSeal } from "@/lib/server/data";
+import { getStore } from "@/lib/core/store";
 import { explorerAccount, explorerTx, short } from "@/lib/view/ui";
+import { DemoLive } from "@/components/DemoLive";
+import { STANDING_DISCLAIMER } from "@/lib/core/types";
+
+interface DemoToken {
+  mint: string;
+  supply: number;
+  mintAuthority: string | null;
+  freezeAuthority: string | null;
+  feePayer: string;
+  wallets: Record<string, { owner: string; tokenAccount: string; initial: number }>;
+  setupTxs: Record<string, string>;
+}
+const WALLET_NAME: Record<string, string> = { treasury: "Treasury", team: "Team vesting (locked to 30 June 2027)", mm: "Market-maker loan", reserve: "Reserve", exchange: "Exchange (receives the staged transfer)" };
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Demonstration filing", description: "How Sworn stages and catches a breach on its own labelled devnet token." };
 
 export default async function DemoPage() {
   const seal = await getSeal();
+  const tok = await getStore().readJSON<DemoToken>("public", "demo/token.json");
   return (
     <section className="section" style={{ paddingTop: 40 }}>
       <div className="wrap">
@@ -16,9 +31,7 @@ export default async function DemoPage() {
         <p className="lede" style={{ marginTop: 8 }}>
           Real breaches can&apos;t be summoned on demand. So Sworn writes its own filing for its own token on Solana devnet, then breaks a promise in it, and you watch the agent notice. Nothing here is a real issuer, and it never enters the register&apos;s counts.
         </p>
-        <div className="note-box" style={{ marginTop: 20, maxWidth: 760 }}>
-          Status: designed, not live yet. The devnet notary that will seal each step is running{seal?.tx ? <> (last seal <a href={explorerTx(seal.tx, "devnet")}>{short(seal.tx, 6)}</a>)</> : null}. The token, its wallets and the Stage the breach button arrive in the next build. No timing is shown until it is measured.
-        </div>
+        <DemoLive />
 
         <div className="paper paper-pad" style={{ marginTop: 28 }}>
           <div className="caption">
@@ -33,11 +46,50 @@ export default async function DemoPage() {
               <span className="claim">Team vesting wallet: 250,000,000 EXHBT, locked, no transfers before 30 June 2027.</span>
             </p>
             <p className="block h3">11. Wallets</p>
-            <p className="block">Treasury, team vesting, market-maker loan and exchange wallets, each with its address, all held by Sworn&apos;s own keys.</p>
+            <p className="block">Treasury, team vesting, market-maker loan and reserve wallets, each with its address, all held by Sworn&apos;s own keys, and an exchange wallet that receives the staged transfer.</p>
             <p className="block h3">19. Token</p>
             <p className="block">Token-2022 mint with metadata. Mint authority revoked and freeze authority unset after the single mint.</p>
           </div>
         </div>
+
+        <p className="small" style={{ marginTop: 12 }}>
+          <Link href="/filings/sworn-demo">The demonstration filing, ruled claim by claim</Link> · <a href="/api/demo/status">/api/demo/status</a> (JSON)
+        </p>
+
+        {tok && (
+          <div style={{ marginTop: 32 }}>
+            <h2>The token and its wallets on devnet</h2>
+            <p className="small" style={{ marginTop: 8 }}>
+              Mint <a href={explorerAccount(tok.mint, "devnet")}>{short(tok.mint, 6)}</a>, {tok.supply.toLocaleString("en-US")} EXHBT, mint authority {tok.mintAuthority ? short(tok.mintAuthority, 4) : "revoked"}, freeze authority {tok.freezeAuthority ? short(tok.freezeAuthority, 4) : "none"}. Fees and rent are paid by the devnet notary <a href={explorerAccount(tok.feePayer, "devnet")}>{short(tok.feePayer, 4)}</a>.
+              {tok.setupTxs.revokeMint ? (
+                <>
+                  {" "}
+                  Mint authority revoked in <a href={explorerTx(tok.setupTxs.revokeMint, "devnet")}>this transaction</a>.
+                </>
+              ) : null}
+            </p>
+            <table className="table small" style={{ marginTop: 10 }}>
+              <thead>
+                <tr>
+                  <th>Wallet</th>
+                  <th>Owner</th>
+                  <th>At setup</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(tok.wallets).map(([k, w]) => (
+                  <tr key={k}>
+                    <td>{WALLET_NAME[k] ?? k}</td>
+                    <td>
+                      <a href={explorerAccount(w.owner, "devnet")}>{short(w.owner, 4)}</a>
+                    </td>
+                    <td className="num">{w.initial.toLocaleString("en-US")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
 
         <div className="grid-2" style={{ marginTop: 40 }}>
           <div>
@@ -49,7 +101,7 @@ export default async function DemoPage() {
               </li>
               <li>
                 <div className="who">The watcher sees it</div>
-                <div className="small">A subscription to the team wallet&apos;s token account fires on the transfer.</div>
+                <div className="small">A subscription to the team wallet&apos;s token account fires on the transfer; a poll every 20 seconds backs it up.</div>
               </li>
               <li>
                 <div className="who">The examiner rules</div>
@@ -61,7 +113,7 @@ export default async function DemoPage() {
               </li>
               <li>
                 <div className="who">Cure</div>
-                <div className="small">Two minutes later the tokens go back. The ruling returns to Holds and the history keeps both.</div>
+                <div className="small">Two minutes later the tokens go back. The ruling returns to Holds as cured, the notice is withdrawn with the reason, the withdrawal is sealed, and the history keeps both transactions.</div>
               </li>
             </ol>
           </div>
@@ -74,12 +126,15 @@ export default async function DemoPage() {
               <li>One staging every 10 minutes, at most 40 a day. A queue shows the next slot.</li>
             </ul>
             <h3 style={{ marginTop: 20 }}>Devnet budget</h3>
-            <p className="small">Mint with metadata, four token accounts, setup and revocations, and 40 breach-and-cure pairs a day for two weeks come to about 0.015 SOL in fees and rent on devnet, before reserves.</p>
+            <p className="small">The mint with metadata, five token accounts, the single mint and the revocation cost 0.0054 devnet SOL (measured). Each breach-and-cure run is four transactions: two transfers and two memos.</p>
             <p className="small">
               Notary: {seal?.signer ? <a href={explorerAccount(seal.signer, "devnet")}>{short(seal.signer, 6)}</a> : "not set"}. <Link href="/docs#rule-6">How seals work</Link>
             </p>
           </div>
         </div>
+        <p className="tiny soft" style={{ marginTop: 32 }}>
+          {STANDING_DISCLAIMER}
+        </p>
       </div>
     </section>
   );

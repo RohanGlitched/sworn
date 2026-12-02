@@ -1,0 +1,23 @@
+# Sworn's agent on the worker VM: schedule, watcher, demonstration queue, heartbeat.
+# Installed by deploy/vm/remote-setup.sh as /etc/systemd/system/sworn-worker.service.
+[Unit]
+Description=Sworn worker (hourly examiner, devnet watcher, demo queue)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__DIR__
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=900
+ExecStart=/usr/bin/node __DIR__/node_modules/tsx/dist/cli.mjs worker/daemon.ts
+Restart=always
+RestartSec=10
+# a stuck job never blocks the schedule for long: systemd restarts a process that exits
+TimeoutStopSec=20
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

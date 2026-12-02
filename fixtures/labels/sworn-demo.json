@@ -1,0 +1,18 @@
+{
+ "note": "Claims of Sworn's own demonstration filing (filings/sworn-demo.md), written by hand and checked by the same guard as every other filing.",
+ "claims": [
+  { "section": "7", "quote": "Treasury | 600,000,000 | 60%", "type": "allocation_table", "commitment": "state", "values": { "rows": [{ "label": "Treasury", "amount": 600000000, "percent": 60 }] } },
+  { "section": "7", "quote": "Team vesting | 250,000,000 | 25%", "type": "allocation_table", "commitment": "state", "values": { "rows": [{ "label": "Team vesting", "amount": 250000000, "percent": 25 }] } },
+  { "section": "7", "quote": "Market-maker loan | 10,000,000 | 1%", "type": "allocation_table", "commitment": "state", "values": { "rows": [{ "label": "Market-maker loan", "amount": 10000000, "percent": 1 }] } },
+  { "section": "7", "quote": "Reserve | 140,000,000 | 14%", "type": "allocation_table", "commitment": "state", "values": { "rows": [{ "label": "Reserve", "amount": 140000000, "percent": 14 }] } },
+  { "section": "7", "quote": "The total supply is 1,000,000,000 EXHBT, minted once on December 2, 2026.", "type": "total_supply", "commitment": "state", "values": { "amount": 1000000000 } },
+  { "section": "8", "quote": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.", "type": "wallet_lock", "commitment": "forward", "values": { "address": "B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC", "role": "Team vesting wallet", "amount": 250000000, "until": "2027-06-30" } },
+  { "section": "11", "quote": "Treasury | 5ffsJFtv81oiLauBPeexVjnNToMGfFHDrQ3TskJXt2ef", "type": "declared_wallet", "commitment": "state", "values": { "address": "5ffsJFtv81oiLauBPeexVjnNToMGfFHDrQ3TskJXt2ef", "role": "Treasury" } },
+  { "section": "11", "quote": "Team vesting wallet | B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC", "type": "declared_wallet", "commitment": "state", "values": { "address": "B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC", "role": "Team vesting wallet" } },
+  { "section": "11", "quote": "Market-maker loan wallet | EYeokE9zpB8ERUadvCDnCm6HZShyuy9CukeTYzYnk7gP", "type": "declared_wallet", "commitment": "state", "values": { "address": "EYeokE9zpB8ERUadvCDnCm6HZShyuy9CukeTYzYnk7gP", "role": "Market-maker loan wallet" } },
+  { "section": "11", "quote": "Reserve | CAhtU7g2gwx5ctUzuheoEBQRwNg9tgezHqSer7rW7JgA", "type": "declared_wallet", "commitment": "state", "values": { "address": "CAhtU7g2gwx5ctUzuheoEBQRwNg9tgezHqSer7rW7JgA", "role": "Reserve" } },
+  { "section": "19", "quote": "The EXHBT mint is DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy, a Token-2022 mint with on-mint metadata.", "type": "mint_address", "commitment": "state", "values": { "address": "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy" } },
+  { "section": "19", "quote": "The mint authority has been revoked and there is no freeze authority.", "type": "mint_authority", "commitment": "state", "values": { "stated": "none" } },
+  { "section": "19", "quote": "The mint authority has been revoked and there is no freeze authority.", "type": "freeze_authority", "commitment": "state", "values": { "stated": "none" } }
+ ]
+}

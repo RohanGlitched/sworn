@@ -12,7 +12,9 @@ const leaves = new Set(seal.leaves.map((l) => l.rulingHash));
 
 let ok = 0;
 let bad = 0;
-for (const f of readdirSync(path.join(pub, "rulings")).filter((x) => x.endsWith(".json"))) {
+// The register is what filings/index.json lists; the demonstration filing sits outside it.
+const inRegister = new Set((JSON.parse(readFileSync(path.join(pub, "filings", "index.json"), "utf8")) as { filingId: string }[]).map((m) => m.filingId + ".json"));
+for (const f of readdirSync(path.join(pub, "rulings")).filter((x) => inRegister.has(x))) {
   const set: RulingSet = JSON.parse(readFileSync(path.join(pub, "rulings", f), "utf8"));
   for (const r of set.rulings) {
     const h = hashRulingObject(r as any);

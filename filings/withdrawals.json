@@ -1,0 +1,18 @@
+{
+ "note": "Reviewer decisions to withdraw a notice. A real notice that was never checked by hand keeps its text private: its public view is a stub. An entry without a reason records a withdrawal whose reason is kept in the private state area; an entry with a reason sets or corrects it.",
+ "withdrawals": [
+  {
+   "id": "N-0001"
+  },
+  {
+   "id": "N-0004"
+  },
+  {
+   "id": "N-0003",
+   "reason": "Withdrawn: this was not a reviewer decision. A degraded hourly run could not read the wallet's history (the public RPC refused the request), the notice's ruling was dropped on that run, and the notice was withdrawn automatically. Real notices are no longer withdrawn automatically."
+  },
+  {
+   "id": "N-0008"
+  }
+ ]
+}

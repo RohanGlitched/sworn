@@ -1,20 +1,59 @@
 // The guard: deterministic checks on every claim the reader returns (SPEC §3.2).
 // 1 quote is verbatim in the filing · 2 every number/date in values is in the quote ·
-// 3 addresses are valid 32-byte base58 and appear in the quote · 4 omission sweep.
+// 3 addresses are valid 32-byte base58 and appear in the quote · 4 omission sweep ·
+// 5 type sanity · 6 a percent carries its base in the quote (of supply / of revenue) and the
+// token's own mint carries no other role · 7 nothing to check, or a duplicate of a kept claim.
 import { compact, normalize, sectionText, type Block } from "../core/filing";
 import { findAddresses, isPubkey } from "../core/address";
 import { dateInText, numberInText } from "../core/numbers";
 import type { Claim, ClaimValues, FilingMeta, GuardResult } from "../core/types";
 import type { RawClaim } from "./reader";
 
-const NUM_FIELDS: (keyof ClaimValues)[] = ["amount", "percent", "total", "grant", "tgeAmount", "cliffMonths", "vestMonths", "termMonths", "m", "n"];
-const DATE_FIELDS: (keyof ClaimValues)[] = ["date", "asOf", "until", "startDate"];
+const NUM_FIELDS: (keyof ClaimValues)[] = ["amount", "percent", "total", "grant", "tgeAmount", "cliffMonths", "vestMonths", "termMonths", "m", "n", "months", "otherMonths"];
+const DATE_FIELDS: (keyof ClaimValues)[] = ["date", "asOf", "until", "startDate", "otherDate"];
 
-export function guardClaims(meta: FilingMeta, blocks: Block[], raw: RawClaim[], source: "model" | "hand"): { kept: Claim[]; struck: Claim[] } {
+/** Percent base written next to a percent in the quote: "supply", "revenue" or null. */
+export function percentBase(quote: string, percent: number): "supply" | "revenue" | null {
+  const q = normalize(quote);
+  const re = /(\d[\d,]*(?:\.\d+)?|\.\d+)\s*(%|percent)/gi;
+  let m: RegExpExecArray | null;
+  let found: "supply" | "revenue" | null = null;
+  while ((m = re.exec(q))) {
+    const v = Number(m[1].replace(/,/g, ""));
+    if (Math.abs(v - percent) > Math.max(1e-9, Math.abs(percent) * 1e-4) && Math.abs(v / 100 - percent) > 1e-9) continue;
+    const after = q.slice(m.index + m[0].length, m.index + m[0].length + 60).toLowerCase();
+    const before = q.slice(Math.max(0, m.index - 50), m.index).toLowerCase();
+    if (/^\s*(of\s+)?(the\s+)?(\$?[a-z]+\s+)?(total|circulating|initial|max(imum)?|genesis|token|fully diluted)?\s*(token\s+)?supply/.test(after) || /^\s*of\s+(the\s+)?(total|all)\b/.test(after)) return "supply";
+    if (/^\s*(of\s+)?(the\s+)?(\w+\s+){0,2}(revenue|fees?|profits?|income|earnings|cash ?flow)/.test(after) || /(revenue|fees?|profits?|income|earnings)\s+(\w+\s+){0,3}$/.test(before)) found = "revenue";
+  }
+  return found;
+}
+
+const PERCENT_OF_SUPPLY_TYPES = new Set(["wallet_holding", "burn", "market_maker_loan", "holder_concentration", "unlock_schedule", "total_supply", "circulating_supply", "supply_at_launch"]);
+const MINT_ROLE_TYPES = new Set(["mint_address", "mint_authority", "freeze_authority", "total_supply", "circulating_supply", "supply_at_launch", "burn", "allocation_table", "arithmetic", "unlock_schedule", "vesting_progress", "holder_concentration", "market_maker_loan", "buyback", "term_conflict"]);
+
+/** Consecutive one-row allocation claims from the same section are one table. */
+export function mergeAllocationRows(raw: RawClaim[]): RawClaim[] {
+  const out: RawClaim[] = [];
+  for (const r of raw) {
+    const prev = out[out.length - 1];
+    if (r.type === "allocation_table" && prev?.type === "allocation_table" && String(prev.section) === String(r.section) && (r.values?.rows?.length ?? 0) === 1 && ((prev.values?.rows?.length ?? 0) === 1 || (prev as any).parts)) {
+      prev.values = { ...prev.values, rows: [...(prev.values.rows ?? []), ...(r.values.rows ?? [])] };
+      (prev as any).parts = [...((prev as any).parts ?? [prev.quote]), r.quote];
+      continue;
+    }
+    out.push({ ...r, values: { ...(r.values ?? {}) } });
+  }
+  return out;
+}
+
+export function guardClaims(meta: FilingMeta, blocks: Block[], rawIn: RawClaim[], source: "model" | "hand"): { kept: Claim[]; struck: Claim[] } {
   const kept: Claim[] = [];
   const struck: Claim[] = [];
   const answers = blocks.filter((b) => !b.template && b.section && b.section !== "attribution");
   const allCompact = answers.map((b) => compact(b.text)).join("");
+  const raw = mergeAllocationRows(rawIn);
+  const seen = new Map<string, string>();
   let n = 0;
   for (const r of raw) {
     const checks: GuardResult["checks"] = [];
@@ -31,22 +70,32 @@ export function guardClaims(meta: FilingMeta, blocks: Block[], raw: RawClaim[], 
       checks.push({ rule: "G1 quote is verbatim in the cited section", ok: true, note: `found in §${fixed}, cited as §${section}; section corrected` });
       section = fixed;
     } else checks.push({ rule: "G1 quote is verbatim in the cited section", ok: false, note: "not found in the filing text" });
+    const parts: string[] | undefined = (r as any).parts;
+    for (const part of parts?.slice(1) ?? []) {
+      const pq = compact(normalize(part));
+      if (!(pq.length >= 6 && allCompact.includes(pq))) checks.push({ rule: "G1 quote is verbatim in the cited section", ok: false, note: "a merged row's quote is not in the filing text" });
+    }
+    if (r.values?.against?.quote) {
+      const aq = compact(normalize(r.values.against.quote));
+      checks.push({ rule: "G1 quote is verbatim in the cited section", ok: aq.length >= 6 && allCompact.includes(aq), note: aq.length >= 6 && allCompact.includes(aq) ? "second passage verbatim too" : "the second passage is not in the filing text" });
+    }
 
-    // 2. numbers and dates in values must be written in the quote
+    // 2. numbers and dates in values must be written in the quote (or a merged part / second passage)
     const v = r.values ?? {};
+    const numText = [quote, ...(parts ?? []), v.against?.quote ?? ""].join(" ");
     for (const f of NUM_FIELDS) {
       const val = v[f] as number | null | undefined;
       if (val === null || val === undefined) continue;
-      let ok = numberInText(Number(val), quote);
+      let ok = numberInText(Number(val), numText);
       // month counts may be written in years ("three year linear unlock" = 36 months)
-      if (!ok && /Months$/.test(String(f)) && Number(val) % 12 === 0) ok = numberInText(Number(val) / 12, quote) && /\byears?\b/i.test(quote);
+      if (!ok && /Months$/.test(String(f)) && Number(val) % 12 === 0) ok = numberInText(Number(val) / 12, numText) && /\byears?\b/i.test(numText);
       checks.push({ rule: "G2 every number is written in the quote", ok, note: ok ? undefined : `${String(f)} = ${val} is not in the quote` });
     }
     for (const row of v.rows ?? []) {
       for (const f of ["amount", "percent"] as const) {
         const val = row[f];
         if (val === null || val === undefined) continue;
-        const ok = numberInText(Number(val), quote);
+        const ok = numberInText(Number(val), numText);
         if (!ok) checks.push({ rule: "G2 every number is written in the quote", ok, note: `row "${row.label}" ${f} = ${val} is not in the quote` });
       }
     }
@@ -58,7 +107,7 @@ export function guardClaims(meta: FilingMeta, blocks: Block[], raw: RawClaim[], 
     for (const f of DATE_FIELDS) {
       const val = v[f] as string | null | undefined;
       if (!val) continue;
-      const ok = dateInText(String(val), quote);
+      const ok = dateInText(String(val), f === "otherDate" ? v.against?.quote ?? "" : quote);
       checks.push({ rule: "G2 every date is written in the quote", ok, note: ok ? undefined : `${String(f)} = ${val} is not in the quote` });
     }
 
@@ -88,8 +137,36 @@ export function guardClaims(meta: FilingMeta, blocks: Block[], raw: RawClaim[], 
     if ((r.type === "total_supply" || r.type === "circulating_supply") && typeof v.amount === "number" && /\(\s*\d+(\.\d+)?%\s+of\s+(the\s+)?total supply\)/i.test(quote) && !/\(\s*100%/.test(quote))
       checks.push({ rule: "G5 the quote says what the claim type says", ok: false, note: "the figure is a share of the total supply, not the supply itself" });
 
+    // 6. a percent must carry its base in the quote, matching the claim type
+    if (typeof v.percent === "number") {
+      const b = percentBase(numText, v.percent);
+      if (r.type === "buyback" && b !== "revenue")
+        checks.push({ rule: "G6 a percent carries its base in the quote", ok: false, note: b === "supply" ? `${v.percent}% is a share of supply in the quote, not a share of revenue or fees` : `the quote doesn't say what ${v.percent}% is a share of` });
+      else if (PERCENT_OF_SUPPLY_TYPES.has(r.type) && b === "revenue")
+        checks.push({ rule: "G6 a percent carries its base in the quote", ok: false, note: `${v.percent}% is a share of revenue or fees in the quote, not of supply` });
+    }
+    // 6b. the token's own mint can't be a wallet, program or lock
+    if (addrs.includes(meta.mint) && !MINT_ROLE_TYPES.has(r.type))
+      checks.push({ rule: "G6 the token's own mint carries no other role", ok: false, note: `${meta.mint.slice(0, 6)}… is this token's mint, so it can't be "${v.role ?? r.type.replace(/_/g, " ")}"` });
+    // 7. nothing to check
+    if (r.type === "wallet_holding" && typeof v.amount !== "number" && typeof v.percent !== "number")
+      checks.push({ rule: "G7 the claim has something to check", ok: false, note: "a holding with no amount and no percent" });
+    if (r.type === "market_maker_loan" && typeof v.amount !== "number" && typeof v.percent !== "number" && !v.counterparty)
+      checks.push({ rule: "G7 the claim has something to check", ok: false, note: "a loan with no counterparty, amount or percent" });
+    if (r.type === "allocation_table" && !(v.rows ?? []).some((x) => typeof x.amount === "number" || typeof x.percent === "number"))
+      checks.push({ rule: "G7 the claim has something to check", ok: false, note: "an allocation with no amounts or percentages" });
+    // 7b. duplicates of a kept claim (same type and values)
+    // a term conflict is the same finding whichever passage comes first
+    const dupKey =
+      r.type === "term_conflict"
+        ? r.type + "|" + [v.date, v.otherDate].filter(Boolean).sort().join(",") + "|" + [v.months, v.otherMonths].filter((x) => x !== undefined && x !== null).sort().join(",")
+        : r.type + "|" + JSON.stringify(sortKeys(cleanValues(v)));
+    const dupOf = seen.get(dupKey);
+    if (dupOf) checks.push({ rule: "G7 not a duplicate", ok: false, note: `same type and values as ${dupOf}` });
+
     const ok = checks.every((c) => c.ok);
     const id = `${meta.slug}-c${String(++n).padStart(2, "0")}`;
+    if (ok) seen.set(dupKey, id);
     const claim: Claim = {
       id,
       filingId: meta.filingId,
@@ -101,9 +178,10 @@ export function guardClaims(meta: FilingMeta, blocks: Block[], raw: RawClaim[], 
       subject: v.role ?? v.counterparty ?? null,
       values: cleanValues(v),
       commitment: r.commitment === "forward" ? "forward" : "state",
-      source,
+      source: (r as any).source === "hand" ? "hand" : source,
       guard: { status: ok ? "kept" : "struck", checks },
       writtenAs: Object.keys(writtenAs).length ? writtenAs : undefined,
+      parts: parts && parts.length > 1 ? parts.map((x) => normalize(x)) : undefined,
     };
     (ok ? kept : struck).push(claim);
   }
@@ -149,6 +227,7 @@ const TYPE_WORDS: Partial<Record<string, RegExp>> = {
   multisig_threshold: /multisig|\d+\s*-?\s*of\s*-?\s*\d+|signer|approval|council|threshold|supermajority/i,
   circulating_supply: /circulat|float|outstanding/i,
   holder_concentration: /holder/i,
+  term_conflict: /vest|unlock|cliff|year|month|20\d\d/i,
 };
 const TOKEN_AMOUNT_TYPES = new Set(["total_supply", "circulating_supply", "supply_at_launch", "burn", "wallet_holding", "vesting_progress"]);
 
@@ -187,6 +266,12 @@ function windowAround(text: string, needle: string): string {
   if (i < 0) return text.slice(0, 300);
   const start = Math.max(0, i - 120);
   return text.slice(start, start + 300);
+}
+
+function sortKeys(o: any): any {
+  if (Array.isArray(o)) return o.map(sortKeys);
+  if (o && typeof o === "object") return Object.fromEntries(Object.keys(o).sort().map((k) => [k, sortKeys(o[k])]));
+  return o;
 }
 
 function cleanValues(v: ClaimValues): ClaimValues {

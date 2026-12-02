@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { VERIFIERS } from "@/lib/core/verifiers";
+import { STANDING_DISCLAIMER } from "@/lib/core/types";
 import { PROMPT_VERSION } from "@/lib/extract/prompt";
 import { getEval, getHealth, getIndex, getRulings } from "@/lib/server/data";
 import { callStats } from "@/lib/server/stats";
@@ -87,8 +88,11 @@ export default async function DocsPage() {
                 <li>G3: every address is a valid 32-byte Solana address written in the quote.</li>
                 <li>G4: an omission sweep finds addresses the reader skipped and adds them as rules-only claims.</li>
                 <li>G5: the claim type fits its words: a dollar figure is never a token amount, and a share of supply is never a total.</li>
+                <li>G6: a percent carries its base in the quote (&ldquo;of total supply&rdquo;, &ldquo;of fees&rdquo;): a buyback percent must be a share of revenue or fees, a supply figure can&apos;t be a share of revenue, and the token&apos;s own mint can&apos;t be named as a wallet, lock or program.</li>
+                <li>G7: the claim has something to check (a holding with an amount or percent, an allocation with numbers), and it is not a duplicate of a claim already kept. One-row allocation claims from the same table are merged into one table first.</li>
               </ul>
-              <p>2.3 Struck claims are listed on each ruling page with the check that failed. They are never ruled.</p>
+              <p>2.3 A reviewer can add a claim by hand (for example two passages that state the same date differently). Hand claims pass the same guard, and both passages must be verbatim.</p>
+              <p>2.4 Struck claims are listed on each ruling page with the check that failed. They are never ruled.</p>
             </article>
 
             <article className="paper paper-pad rule-sheet" id="rule-3">
@@ -109,6 +113,9 @@ export default async function DocsPage() {
               </table>
               <p style={{ marginTop: 12 }}>3.3 A source that fails during a run never turns a ruling into a blank. The last good ruling stays, marked &ldquo;not checked now&rdquo; with its age.</p>
               <p>3.4 Every ruling names the slot or the time of the data it read. Rulings never say &ldquo;today&rdquo;.</p>
+              <p>3.5 Holds is counted three ways. A substantive Holds checks something the issuer could get wrong. An identity check (the mint address is the token) is counted apart. An address whose stated role nothing on chain records (&ldquo;Address exists, role not checked&rdquo;) is counted with Can&apos;t check, never with Holds.</p>
+              <p>3.6 A balance under 0.01% of supply and under $1,000 is dust: it does not count as holding a role. A move between two wallets the same filing declares is internal: the role still holds, and the ruling notes the move.</p>
+              <p>3.7 An &ldquo;as of&rdquo; figure that can&apos;t be re-read at its date is never ruled Changed or Differs: the ruling says what moved since, and why it can&apos;t say more.</p>
             </article>
 
             <article className="paper paper-pad rule-sheet" id="verifiers">
@@ -165,15 +172,19 @@ export default async function DocsPage() {
               <p>6.1 A ruling&apos;s hash is the sha256 of its canonical JSON (keys sorted, no whitespace) without the hash field.</p>
               <p>6.2 When rulings change (hourly, once the worker runs on its schedule), the notary builds a Merkle tree over all ruling hashes (leaf = sha256(&ldquo;leaf:&rdquo; + hash), node = sha256(&ldquo;node:&rdquo; + left + right), an odd node carried up) and writes one memo with the Solana Memo program:</p>
               <pre className="code">sworn:v1:root:&lt;merkle root&gt;:&lt;count&gt;:&lt;epoch hour&gt;</pre>
-              <p style={{ marginTop: 10 }}>6.3 In this first phase, seals are written to Solana devnet. Mainnet seals need the operator&apos;s approval and a funded notary.</p>
-              <p>6.4 &ldquo;Verify in your browser&rdquo; recomputes the hashes and the root with your browser&apos;s own crypto and reads the memo from devnet RPC directly.</p>
+              <p style={{ marginTop: 10 }}>6.3 Every notice is sealed when it is filed, not at the next hour, and so is every withdrawal:</p>
+              <pre className="code">sworn:v1:notice:&lt;notice id&gt;:&lt;ruling hash&gt;{"\n"}sworn:v1:withdraw:&lt;notice id&gt;:&lt;sha256 of the reason&gt;</pre>
+              <p style={{ marginTop: 10 }}>6.4 All seals are written to Solana devnet. Mainnet seals need the operator&apos;s approval and a funded notary.</p>
+              <p>6.5 &ldquo;Verify in your browser&rdquo; recomputes the hashes and the root with your browser&apos;s own crypto and reads the memo from devnet RPC directly.</p>
             </article>
 
             <article className="paper paper-pad rule-sheet" id="rule-7">
               <h2>Rule 7. Notices</h2>
               <p>7.1 A notice is filed for every ruling of Differs, Breached, Doesn&apos;t add up, or Changed since filing. Holds and Can&apos;t check rulings make no notice.</p>
-              <p>7.2 Notice text comes from a fixed template, in plain ASCII, at most 270 characters for X.</p>
-              <p>7.3 A notice about a real issuer is checked by hand before it is posted anywhere outside the register.</p>
+              <p>7.2 Notice text is built from the notice&apos;s fields, in plain ASCII, at most 270 characters: the issuer and who wrote the filing (the issuer, or Blockworks from public sources), the section, the finding, what is asked, and the link. It carries no tags.</p>
+              <p>7.3 A notice about a real issuer is checked by hand and sent to the issuer. Its post text is shown only 48 hours after that.</p>
+              <p>7.4 A notice is never deleted. When its ruling no longer stands, or a reviewer finds it wrong, it is withdrawn with the reason, and the withdrawal is sealed.</p>
+              <p>7.5 Every ruling and notice carries this line: &ldquo;{STANDING_DISCLAIMER}&rdquo;</p>
             </article>
 
             <article className="paper paper-pad rule-sheet" id="sources">
@@ -217,7 +228,7 @@ export default async function DocsPage() {
                       <td className="code" style={{ fontSize: 12.5 }}>{r.endpoint}</td>
                       <td className="r num">{fmtInt(r.calls)}</td>
                       <td className="small">
-                        {{ getAccountInfo: "mint supply and authorities, account owners, Squads multisigs", getTokenAccountsByOwner: "what a declared wallet holds", getSignaturesForAddress: "when a token account last moved", getTransaction: "how much moved, and to whom" }[r.endpoint] ?? ""}
+                        {{ getAccountInfo: "mint supply and authorities, account owners, Squads multisigs", getTokenAccountsByOwner: "what a declared wallet holds", getSignaturesForAddress: "when a token account last moved", getTransaction: "how much moved, and to whom", getProgramAccounts: "" }[r.endpoint] ?? ""}
                       </td>
                     </tr>
                   ))}
@@ -230,9 +241,12 @@ export default async function DocsPage() {
 
             <article className="paper paper-pad rule-sheet" id="reply">
               <h2>Rule 9. Right of reply</h2>
-              <p>9.1 An issuer named in a notice may reply. The reply is a memo transaction signed by the very wallet the notice is about (or executed by its Squads vault), carrying the hash of the reply text. No email can prove that.</p>
-              <p>9.2 A reply is published next to the notice. It never changes the ruling; only the chain can.</p>
-              <p className="small soft">The signing action ships with the next build. <Link href="/about#reply">How to reply until then</Link>.</p>
+              <p>9.1 An issuer named in a notice may reply. Sworn confirms the reply came from the issuer through its official site, domain or published channels, and says how.</p>
+              <p>9.2 A reply is published next to the notice in full. It never changes the ruling; only the chain can.</p>
+              <p>9.3 A notice about a real issuer is checked by hand and sent to the issuer before its post text is shown, and the post text stays hidden for 48 hours after that.</p>
+              <p className="small soft">
+                <Link href="/about#reply">How to reply</Link>.
+              </p>
             </article>
 
             <article className="paper paper-pad rule-sheet" id="limits">

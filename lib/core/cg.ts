@@ -53,10 +53,14 @@ export function ttlFor(path: string): number {
   let t = 5 * 60_000;
   if (path.startsWith("/coins/markets") || path.startsWith("/simple/price")) t = 60_000;
   else if (/\/coins\/[^/]+\/history/.test(path)) t = 365 * 24 * 3600_000;
-  else if (path.includes("/supply_breakdown")) t = 30 * 60_000;
-  else if (path.includes("/top_holders")) t = 15 * 60_000;
+  else if (path.includes("/supply_breakdown")) t = 6 * 3600_000;
+  else if (path.includes("/top_holders")) t = 6 * 3600_000;
+  else if (path.startsWith("/coins/list")) t = 24 * 3600_000;
   else if (path.includes("/holders_chart")) t = 60 * 60_000;
-  else if (path.includes("/transfers")) t = 2 * 60_000;
+  else if (path.includes("/transfers")) {
+    const to = path.match(/[?&]to=(\d{4}-\d{2}-\d{2})/)?.[1];
+    t = to && to < new Date(Date.now() - 2 * 86400_000).toISOString().slice(0, 10) ? 365 * 24 * 3600_000 : 10 * 60_000;
+  }
   else if (path.includes("/trades")) t = 2 * 60_000;
   else if (/\/tokens\/[^/]+\/info/.test(path)) t = 10 * 60_000;
   else if (path.includes("/onchain/wallets/")) t = 2 * 60_000;
@@ -137,7 +141,7 @@ export async function cg<T = any>(path: string, label: string, opts: { fresh?: b
     try {
       const res = await gate.run(() =>
         fetch(url, {
-          headers: { "x-cg-pro-api-key": key, accept: "application/json" },
+          headers: { [keyHeader(base)]: key, accept: "application/json" },
           signal: AbortSignal.timeout(8000),
           cache: "no-store",
         }),
@@ -187,6 +191,12 @@ export async function cg<T = any>(path: string, label: string, opts: { fresh?: b
   };
 }
 
+/** Pro keys go to pro-api.coingecko.com; Demo keys to api.coingecko.com with their own header. */
+export function keyHeader(base: string): string {
+  return /\/\/api\.coingecko\.com/.test(base) || env("COINGECKO_PLAN") === "demo" ? "x-cg-demo-api-key" : "x-cg-pro-api-key";
+}
+export const isDemoPlan = () => keyHeader(CG_BASE()) === "x-cg-demo-api-key";
+
 function emit(r: CgCallRecord) {
   for (const l of listeners) {
     try {
@@ -199,12 +209,39 @@ function errorSentence(status: number): string {
   if (status === 0) return "Coingecko didn't answer in 8 s.";
   if (status === 429) return "Coingecko asked us to slow down (429).";
   if (status === 404) return "Coingecko has no record for this request (404).";
-  if (status === 401 || status === 403) return "Coingecko refused the key for this endpoint (" + status + ").";
+  if (status === 401 || status === 403) return isDemoPlan() ? "This check needs a paid Coingecko plan (Analyst or above); a Demo key can't call this endpoint (" + status + ")." : "Coingecko refused the key for this endpoint (" + status + ").";
   if (status >= 500) return "Coingecko had a server error (" + status + ").";
-  return "Coingecko returned status " + status + ".";
+  return "Coingecko did not accept this request (" + status + ").";
 }
 
 // ---------- typed helpers for the endpoints Sworn uses (SPEC Appendix A) ----------
+
+export interface TransferQuery {
+  token?: string;
+  direction?: "in" | "out";
+  from?: string; // YYYY-MM-DD
+  to?: string; // YYYY-MM-DD, never after today (UTC)
+  cursor?: string;
+}
+
+/**
+ * Split [from, to] into windows of at most 30 days, with `to` clamped to today (UTC).
+ * Coingecko rejects ranges in the future and caps one request's range.
+ */
+export function transferWindows(from: string, to: string, now = new Date()): { from: string; to: string }[] {
+  const today = now.toISOString().slice(0, 10);
+  const end = to > today ? today : to;
+  if (from > end) return [];
+  const out: { from: string; to: string }[] = [];
+  let a = new Date(from + "T00:00:00Z").getTime();
+  const z = new Date(end + "T00:00:00Z").getTime();
+  while (a <= z) {
+    const b = Math.min(z, a + 29 * 86400_000);
+    out.push({ from: new Date(a).toISOString().slice(0, 10), to: new Date(b).toISOString().slice(0, 10) });
+    a = b + 86400_000;
+  }
+  return out;
+}
 
 export const cgPaths = {
   coin: (id: string) => `/coins/${id}?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false`,
@@ -216,16 +253,18 @@ export const cgPaths = {
   topHolders: (mint: string) => `/onchain/networks/solana/tokens/${mint}/top_holders`,
   holdersChart: (mint: string, days = 30) => `/onchain/networks/solana/tokens/${mint}/holders_chart?days=${days}`,
   walletBalances: (addr: string) => `/onchain/wallets/${addr}/balances?networks=solana`,
-  walletTransfers: (addr: string, q: { token?: string; direction?: "in" | "out"; from?: string; to?: string } = {}) => {
+  walletTransfers: (addr: string, q: TransferQuery = {}) => {
     const p = new URLSearchParams();
     if (q.token) p.set("token", q.token);
     if (q.direction) p.set("direction", q.direction);
     if (q.from) p.set("from", q.from);
     if (q.to) p.set("to", q.to);
+    if (q.cursor) p.set("cursor", q.cursor);
     const s = p.toString();
     return `/onchain/networks/solana/wallets/${addr}/transfers${s ? "?" + s : ""}`;
   },
-  tokenTrades: (mint: string) => `/onchain/networks/solana/tokens/${mint}/trades`,
+  tokenTrades: (mint: string, minUsd?: number) => `/onchain/networks/solana/tokens/${mint}/trades${minUsd ? "?trade_volume_in_usd_greater_than=" + minUsd : ""}`,
+  coinsListPlatforms: () => `/coins/list?include_platform=true`,
 };
 
 /** Public links for exhibits (never the API URL with a key; the API URL has none). */

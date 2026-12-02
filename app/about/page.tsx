@@ -13,7 +13,7 @@ export default async function AboutPage() {
       <div className="wrap">
         <h1>Why Sworn exists</h1>
         <p className="lede" style={{ marginTop: 8 }}>
-          Token issuers now publish standard disclosures. The publisher checks that every question has an answer; nobody checks that the answers are true. Sworn is an independent register that does, claim by claim, with the evidence attached.
+          Token issuers now publish standard disclosures. The publisher checks that every question has an answer. Sworn adds an independent, automated comparison of the answers with public chain and market data, claim by claim, with the evidence attached.
         </p>
         <div className="grid-2" style={{ marginTop: 32 }}>
           <div className="paper paper-pad" id="independence">
@@ -28,9 +28,9 @@ export default async function AboutPage() {
           <div className="paper paper-pad" id="reply">
             <h2>Right of reply</h2>
             <p style={{ marginTop: 10 }}>
-              An issuer named in a notice can reply. The reply is authenticated by signing a Solana memo from the wallet the notice is about, so readers know it comes from whoever controls that wallet. A Squads multisig replies through its vault.
+              An issuer named in a notice can reply, and the reply is published next to the notice in full, with a note on how Sworn confirmed it came from the issuer (its official site, domain or published channels).
             </p>
-            <p className="small soft">The signing action ships with the next build. Until then, a reply sent to the register is published next to its notice, with a note on how it was verified.</p>
+            <p className="small soft">A notice about a real issuer is checked by hand and sent to the issuer first. Its post text is shown only 48 hours later, and a reply that arrives before then is published with it.</p>
           </div>
         </div>
         <div className="grid-2" style={{ marginTop: 32 }}>

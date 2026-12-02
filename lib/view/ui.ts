@@ -51,4 +51,4 @@ export function ago(iso: string | null | undefined, now = Date.now()): string {
   return `${Math.round(h / 24)} days ago`;
 }
 
-export const sourceName = (s: string) => (s === "coingecko" ? "Coingecko API" : s === "solana-rpc" ? "Solana RPC (mainnet)" : s === "arithmetic" ? "Arithmetic on the filing" : "The filing");
+export const sourceName = (s: string, cluster?: string) => (s === "coingecko" ? "Coingecko API" : s === "solana-rpc" ? `Solana RPC (${cluster === "devnet" ? "devnet" : "mainnet"})` : s === "arithmetic" ? "Arithmetic on the filing" : s === "issuer-docs" ? "The issuer's docs" : "The filing");

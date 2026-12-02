@@ -8,8 +8,9 @@ import { routeClaim, type VerifyCtx } from "../core/verifiers";
 import { hashRulingObject } from "../core/hash";
 import { cg, cgPaths } from "../core/cg";
 import { getStore, dataRoot } from "../core/store";
-import { tgeDateFrom } from "../core/filing";
+import { filingAnswerText, tgeDateFrom } from "../core/filing";
 import type { Claim, FilingMeta, Ruling, RulingSet } from "../core/types";
+import type { FilingContext } from "../core/verifiers";
 import { getFiling } from "./data";
 
 export const HERO_SLUG = "jito";
@@ -105,9 +106,11 @@ export async function* runClaims(slug: string, claimIds: string[]): AsyncGenerat
     }
     return;
   }
-  const fx = new Fetchers({ fresh: false });
   const meta = f.meta as FilingMeta;
-  const ctx: VerifyCtx = { meta, claims: f.claims.kept, fx, priceUsd: await priceOf(meta.coingeckoId), tgeDate: tgeDateFrom(f.blocks), now: new Date() };
+  const devnet = meta.cluster === "devnet";
+  const fx = devnet ? new Fetchers({ fresh: true, rpcUrl: process.env.NOTARY_RPC_URL || "https://api.devnet.solana.com", noCg: true }) : new Fetchers({ fresh: false });
+  const context = await getStore().readJSON<FilingContext>("public", `context/${slug}.json`);
+  const ctx: VerifyCtx = { meta, claims: f.claims.kept, fx, priceUsd: devnet ? null : await priceOf(meta.coingeckoId), tgeDate: tgeDateFrom(f.blocks), now: new Date(), context, text: filingAnswerText(f.blocks) };
   for (const id of claimIds) {
     const c = f.claims.kept.find((x: Claim) => x.id === id);
     if (!c) continue;

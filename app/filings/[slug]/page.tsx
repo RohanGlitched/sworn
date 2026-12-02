@@ -10,7 +10,7 @@ import { filingView, sealLite } from "@/lib/server/view";
 import { getHistory, getNotices, getRegister } from "@/lib/server/data";
 import { fmtDateLong, fmtDateTimeUtc, fmtInt, fmtUsd } from "@/lib/core/numbers";
 import { VERDICT_LONG, explorerAccount, short } from "@/lib/view/ui";
-import type { Verdict } from "@/lib/core/types";
+import { STANDING_DISCLAIMER, authorLine, type Verdict } from "@/lib/core/types";
 
 export const dynamic = "force-dynamic";
 
@@ -29,10 +29,19 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
   const [seal, notices, history, reg] = await Promise.all([sealLite(), getNotices(), getHistory(v.meta.filingId), getRegister()]);
   const set = v.rulings ? Object.values(v.rulings).filter(Boolean) : [];
   const counts = (v.claims && set.reduce((m, r) => ((m[r!.verdict] = (m[r!.verdict] ?? 0) + 1), m), {} as Record<Verdict, number>)) || {};
-  const summary = (Object.entries(counts) as [Verdict, number][])
+  const identity = set.filter((r) => r!.verdict === "holds" && r!.class === "identity").length;
+  const existence = set.filter((r) => r!.class === "existence").length;
+  const parts = (Object.entries(counts) as [Verdict, number][])
     .sort((a, b) => b[1] - a[1])
-    .map(([k, n]) => `${n} ${VERDICT_LONG[k]}`)
-    .join(", ");
+    .map(([k, n]) => {
+      if (k === "holds") return n - identity > 0 ? `${n - identity} ${VERDICT_LONG[k]}` : "";
+      if (k === "cant_check") return n - existence > 0 ? `${n - existence} ${VERDICT_LONG[k]}` : "";
+      return `${n} ${VERDICT_LONG[k]}`;
+    })
+    .filter(Boolean);
+  if (identity) parts.push(`${identity} identity check${identity === 1 ? "" : "s"} confirmed`);
+  if (existence) parts.push(`${existence} address${existence === 1 ? "" : "es"} exist (role not checked)`);
+  const summary = parts.join(", ");
   const no = reg.rows
     .slice()
     .sort((a, b) => (a.meta.filedDate < b.meta.filedDate ? -1 : 1))
@@ -43,7 +52,8 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
   const mine = notices.filter((n) => n.slug === slug);
   const ruledAt = row?.ruledAt;
   const m = v.meta;
-  const authored = (m as any).authoredBy as string | undefined;
+  const authored = m.authoredBy;
+  const findings = v.ruleSet?.findings;
 
   const caption = (
     <div className="caption">
@@ -51,10 +61,16 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
         In the matter of the {m.issuer} token ({m.ticker})
       </div>
       <div className="lines">
-        Register No. {String(no).padStart(4, "0")}. Token Transparency Filing ({m.framework} v{m.ttfVersion}), filed {fmtDateLong(m.filedDate)}
-        {authored === "Blockworks" ? ", prepared by Blockworks from public sources" : ", filed by the issuer"}.
+        {m.demo ? "Demonstration, outside the register" : `Register No. ${String(no).padStart(4, "0")}`}. Token Transparency Filing ({m.framework} v{m.ttfVersion}), filed {fmtDateLong(m.filedDate)}
+        . {authorLine({ authoredBy: authored, issuer: m.issuer, demo: m.demo })}{m.demo ? " on Solana devnet; not a real issuer and not in the register's counts" : ""}.
         <br />
-        Mint <a href={explorerAccount(m.mint)}>{short(m.mint, 6)}</a>, Coingecko id <a href={`https://www.coingecko.com/en/coins/${m.coingeckoId}`}>{m.coingeckoId}</a>. Publisher&apos;s completeness note: {m.gaps}.
+        Mint <a href={explorerAccount(m.mint, m.cluster)}>{short(m.mint, 6)}</a>
+        {m.coingeckoId ? (
+          <>
+            , Coingecko id <a href={`https://www.coingecko.com/en/coins/${m.coingeckoId}`}>{m.coingeckoId}</a>
+          </>
+        ) : null}
+        . Publisher&apos;s completeness note: {m.gaps}.
         <br />
         {v.doc.order.length} claims ruled{ruledAt ? ` at ${fmtDateTimeUtc(ruledAt)}` : ""}: {summary || "none yet"}. <a href={m.sourceUrl}>Read the filing as published</a>.
       </div>
@@ -101,11 +117,14 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
               })}
             </ul>
           </details>
-          <FilingDoc doc={v.doc} claims={v.claims} rulings={v.rulings} letters={v.letters} slug={slug} caption={caption} closing={closing} />
+          <FilingDoc doc={v.doc} claims={v.claims} rulings={v.rulings} letters={v.letters} slug={slug} caption={caption} closing={closing} cluster={m.cluster} />
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginTop: 16 }}>
             <Legend />
-            <Attribution />
+            {m.demo ? <p className="attrib">Read from Solana devnet RPC. Coingecko does not index devnet tokens.</p> : <Attribution />}
           </div>
+          <p className="tiny soft" style={{ marginTop: 10 }}>
+            {STANDING_DISCLAIMER}
+          </p>
         </div>
       </section>
 
@@ -151,6 +170,66 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
+      {(findings?.topHolders || findings?.supplyBreakdown) && (
+        <section className="section">
+          <div className="wrap grid-2">
+            {findings?.topHolders && (
+              <div>
+                <h2>Large holders the filing doesn&apos;t name</h2>
+                <p className="soft" style={{ marginTop: 8 }}>
+                  Coingecko&apos;s top {findings.topHolders.checked} holders of {m.ticker}, against every wallet this filing declares: {findings.topHolders.declaredInTop} of them are declared. Below, each holder of 1% or more that the filing doesn&apos;t name. This is not a finding of wrongdoing: most are exchanges, pools or custodians. A plain wallet with no Coingecko label is one the issuer may want to explain.
+                </p>
+                {findings.topHolders.undeclared.length ? (
+                  <table className="table small" style={{ marginTop: 10, width: "100%" }}>
+                    <thead>
+                      <tr>
+                        <th>Rank</th>
+                        <th>Holder</th>
+                        <th>Share</th>
+                        <th>Kind</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {findings.topHolders.undeclared.map((h: any) => (
+                        <tr key={h.address}>
+                          <td className="num">{h.rank}</td>
+                          <td style={{ overflowWrap: "anywhere" }}>
+                            <a href={explorerAccount(h.address)}>{short(h.address, 4)}</a>
+                            {h.label ? ` (${h.label})` : ""}
+                          </td>
+                          <td className="num">{h.percent.toFixed(2)}%</td>
+                          <td>{h.ask ? "Plain wallet, no label" : h.owner === "11111111111111111111111111111111" ? "Plain wallet" : "Program account (pool, vault or custody)"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <p className="small" style={{ marginTop: 8 }}>
+                    No undeclared holder of 1% or more.
+                  </p>
+                )}
+                <p className="tiny soft">Source: Coingecko top holders, {fmtDateTimeUtc(findings.topHolders.at)}.</p>
+              </div>
+            )}
+            {findings?.supplyBreakdown && (
+              <div>
+                <h2>Declared wallets and Coingecko&apos;s supply breakdown</h2>
+                <p className="soft" style={{ marginTop: 8 }}>
+                  The filing declares {findings.supplyBreakdown.declared.length} wallet{findings.supplyBreakdown.declared.length === 1 ? "" : "s"} holding {fmtInt(findings.supplyBreakdown.declaredSum)} {m.ticker} now. Coingecko&apos;s supply breakdown lists {findings.supplyBreakdown.cgWallets} non-circulating wallet{findings.supplyBreakdown.cgWallets === 1 ? "" : "s"}
+                  {findings.supplyBreakdown.cgNonCirculating !== null ? ` and ${fmtInt(findings.supplyBreakdown.cgNonCirculating)} ${m.ticker} non-circulating` : ""}.
+                </p>
+                {findings.supplyBreakdown.cgWallets === 0 && (
+                  <p className="small" style={{ marginTop: 8 }}>
+                    The declared wallets above are exactly what a data provider needs to compute non-circulating supply. Sworn publishes every filing&apos;s declared wallets as JSON at <a href="/api/declared-wallets">/api/declared-wallets</a>, so they can be supplied to data providers.
+                  </p>
+                )}
+                <p className="tiny soft">Source: Coingecko supply breakdown, {fmtDateTimeUtc(findings.supplyBreakdown.at)}.</p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {v.doc.unplaced.length > 0 && (
         <section className="section">
           <div className="wrap">
@@ -175,7 +254,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
               <ul className="docket" style={{ marginTop: 8 }}>
                 {mine.map((n) => (
                   <li key={n.id} style={{ padding: "12px 0", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-                    <Stamp verdict={n.kind} id={n.claimId} small />
+                    {n.status === "withdrawn" ? <span className="pill">Withdrawn</span> : <Stamp verdict={n.kind} id={n.claimId} small />}
                     <Link href={`/notices/${n.id}`}>
                       Notice {n.id}, §{n.section}
                     </Link>
@@ -190,7 +269,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
             )}
             <h3 style={{ marginTop: 28 }}>Replies</h3>
             <p className="small soft">
-              No reply yet. An issuer replies by signing a memo with the declared wallet named in a notice, so a reply is authenticated by the very wallet in question. <Link href="/about#reply">How the right of reply works</Link>.
+              No reply yet. A reply from the issuer is published next to its notice in full, with how Sworn confirmed it came from the issuer. <Link href="/about#reply">How the right of reply works</Link>.
             </p>
           </div>
           <div>

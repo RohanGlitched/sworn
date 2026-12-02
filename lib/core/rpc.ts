@@ -24,7 +24,13 @@ export interface RpcCallRecord {
 // Public RPC allows ~100 req / 10 s per IP. Stay well under: 3 in flight, 120 ms spacing.
 const gate = new Gate(3, 120);
 const cache = new TtlCache<{ body: string; at: string; ms: number }>(600);
+// Confirmed transactions never change: a separate, larger cache so the hourly run re-reads none.
+const txCache = new TtlCache<{ body: string; at: string; ms: number }>(4000);
 const listeners: ((r: RpcCallRecord) => void)[] = [];
+/** Drop cached RPC answers (the watcher re-reads the chain the moment an account changes). */
+export function clearRpcCache() {
+  cache.clear();
+}
 export function onRpcCall(fn: (r: RpcCallRecord) => void) {
   listeners.push(fn);
 }
@@ -68,8 +74,9 @@ export async function rpc<T = any>(
       },
     };
   };
+  const store = method === "getTransaction" ? txCache : cache;
   if (ttl > 0) {
-    const c = cache.get(key);
+    const c = store.get(key);
     if (c) {
       emit({ method, ms: 0, ok: true, cached: true, at: new Date().toISOString() });
       return mk(c.body, c.at, c.ms, true);
@@ -98,7 +105,7 @@ export async function rpc<T = any>(
         continue;
       }
       emit({ method, ms, ok: true, cached: false, at, sha256: sha256Hex(body) });
-      if (ttl > 0 && res.ok) cache.set(key, { body, at, ms }, ttl);
+      if (ttl > 0 && res.ok && !(method === "getTransaction" && body.includes('"result":null'))) store.set(key, { body, at, ms }, ttl);
       return mk(body, at, ms, false);
     } catch (e) {
       lastErr = "Solana RPC didn't answer in 10 s.";
@@ -151,11 +158,12 @@ export interface MintInfo {
   supply: number;
   mintAuthority: string | null;
   freezeAuthority: string | null;
+  extensions?: { extension: string; state: any }[];
   slot?: number;
 }
 
-export async function getMint(mint: string): Promise<{ info: MintInfo | null; r: RpcResult }> {
-  const r = await rpc<any>("getAccountInfo", [mint, { encoding: "jsonParsed" }], "Mint account of " + short(mint));
+export async function getMint(mint: string, url?: string): Promise<{ info: MintInfo | null; r: RpcResult }> {
+  const r = await rpc<any>("getAccountInfo", [mint, { encoding: "jsonParsed" }], "Mint account of " + short(mint), { url });
   const v = r.result?.value;
   if (!r.ok || !v) return { info: null, r };
   const p = v.data?.parsed?.info;
@@ -169,6 +177,7 @@ export async function getMint(mint: string): Promise<{ info: MintInfo | null; r:
       supply: Number(raw) / 10 ** p.decimals,
       mintAuthority: p.mintAuthority ?? null,
       freezeAuthority: p.freezeAuthority ?? null,
+      extensions: p.extensions ?? undefined,
       slot: r.slot,
     },
     r,
@@ -181,11 +190,12 @@ export interface TokenAccountsOf {
   slot?: number;
 }
 
-export async function getTokenBalance(owner: string, mint: string): Promise<{ bal: TokenAccountsOf | null; r: RpcResult }> {
+export async function getTokenBalance(owner: string, mint: string, url?: string): Promise<{ bal: TokenAccountsOf | null; r: RpcResult }> {
   const r = await rpc<any>(
     "getTokenAccountsByOwner",
     [owner, { mint }, { encoding: "jsonParsed" }],
     "Token accounts of " + short(owner) + " for mint " + short(mint),
+    { url },
   );
   if (!r.ok || !r.result) return { bal: null, r };
   const accs = (r.result.value ?? []).map((x: any) => {
@@ -195,27 +205,37 @@ export async function getTokenBalance(owner: string, mint: string): Promise<{ ba
   return { bal: { accounts: accs, total: accs.reduce((s: number, a: any) => s + a.amount, 0), slot: r.slot }, r };
 }
 
-export async function getAccountOwner(addr: string): Promise<{ owner: string | null; exists: boolean; lamports?: number; r: RpcResult }> {
+export async function getAccountOwner(addr: string, url?: string): Promise<{ owner: string | null; exists: boolean; executable?: boolean; lamports?: number; r: RpcResult }> {
   const r = await rpc<any>(
     "getAccountInfo",
     [addr, { encoding: "base64", dataSlice: { offset: 0, length: 0 } }],
     "Account " + short(addr),
+    { url },
   );
   const v = r.result?.value;
-  return { owner: v?.owner ?? null, exists: !!v, lamports: v?.lamports, r };
+  return { owner: v?.owner ?? null, exists: !!v, executable: v?.executable, lamports: v?.lamports, r };
 }
 
-export async function getSignatures(addr: string, limit = 20, before?: string) {
+export async function getSignatures(addr: string, limit = 20, before?: string, url?: string) {
   const cfg: any = { limit };
   if (before) cfg.before = before;
-  return rpc<any[]>("getSignaturesForAddress", [addr, cfg], "Recent signatures of " + short(addr));
+  return rpc<any[]>("getSignaturesForAddress", [addr, cfg], "Recent signatures of " + short(addr), { url });
 }
 
-export async function getTx(sig: string) {
-  return rpc<any>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }], "Transaction " + short(sig), {
-    ttlMs: 3600_000,
+export async function getTx(sig: string, url?: string) {
+  return rpc<any>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }], "Transaction " + short(sig), {
+    ttlMs: 7 * 86400_000,
+    url,
   });
 }
+
+/** Account parsed as JSON where the RPC can (programs, programData, mints), else base64 data. */
+export async function getParsed(addr: string, url?: string) {
+  return rpc<any>("getAccountInfo", [addr, { encoding: "jsonParsed" }], "Account data of " + short(addr), { url });
+}
+
+export const BPF_UPGRADEABLE = "BPFLoaderUpgradeab1e11111111111111111111111";
+export const SYSTEM_PROGRAM = "11111111111111111111111111111111";
 
 export function short(a: string, n = 4): string {
   if (!a || a.length <= n * 2 + 1) return a;

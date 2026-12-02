@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, Transaction, TransactionInstruction, sendAndConfirmTransaction, ComputeBudgetProgram } from "@solana/web3.js";
 import { merkleRoot } from "../lib/core/hash";
-import type { FilingMeta, RulingSet, Seal } from "../lib/core/types";
+import type { FilingMeta, Notice, RulingSet, Seal } from "../lib/core/types";
 import { log, store, totals } from "./context";
 
 export const MEMO_PROGRAM = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
@@ -107,4 +107,37 @@ export async function sealChanged() {
     }
   }
   return seal;
+}
+
+/**
+ * Seal one notice at once (not at the next hourly root): memo sworn:v1:notice:<id>:<rulingHash>.
+ * A withdrawal is sealed the same way: sworn:v1:withdraw:<id>:<sha256(reason)>.
+ */
+export async function sealNotice(n: Notice, kind: "notice" | "withdraw" = "notice") {
+  const { createHash } = await import("node:crypto");
+  const memo = kind === "notice" ? `sworn:v1:notice:${n.id}:${n.rulingHash}` : `sworn:v1:withdraw:${n.id}:${createHash("sha256").update(n.withdrawnReason ?? "").digest("hex").slice(0, 32)}`;
+  try {
+    const r = await sendMemo(memo);
+    const seal = { tx: r.tx, cluster: "devnet", memo, at: new Date().toISOString() };
+    if (kind === "notice") n.seal = seal;
+    else n.withdrawalSeal = seal;
+    await log({ actor: "notary", action: kind === "notice" ? `sealed notice ${n.id} on Solana devnet` : `sealed the withdrawal of ${n.id} on Solana devnet`, reason: "notary.notice: every notice and every withdrawal is sealed when it is filed", subject: n.claimId, outputs: `memo tx ${r.tx}`, cost: { lamports: r.fee } });
+    return seal;
+  } catch (e) {
+    await log({ actor: "notary", action: `seal of ${n.id} failed; the hourly root will cover it`, reason: "notary.notice", subject: n.claimId, outputs: (e as Error).message.slice(0, 200) });
+    return null;
+  }
+}
+
+/** Seal every notice and withdrawal that has no seal yet; writes notices.json back. */
+export async function sealNotices(opts: { only?: string[] } = {}) {
+  const all = (await store.readJSON<Notice[]>("public", "notices.json")) ?? [];
+  let n = 0;
+  for (const x of all) {
+    if (opts.only && !opts.only.includes(x.slug)) continue;
+    if (!x.seal?.tx && x.rulingHash && (await sealNotice(x, "notice"))) n++;
+    if (x.status === "withdrawn" && !x.withdrawalSeal?.tx && (await sealNotice(x, "withdraw"))) n++;
+  }
+  if (n) await store.writeJSON("public", "notices.json", all);
+  return { sealed: n, all };
 }

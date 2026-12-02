@@ -4,6 +4,7 @@ import { getHealth, getLog, getLogDays } from "@/lib/server/data";
 import { callStats } from "@/lib/server/stats";
 import { fmtDate, fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
 import type { LogEntry } from "@/lib/core/types";
+import { Attribution } from "@/components/Attribution";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Agent log", description: "What the agent did and why: every job, its reason, every call it made and what it cost." };
@@ -13,7 +14,8 @@ const ACTORS: { a: LogEntry["actor"]; what: string }[] = [
   { a: "reader", what: "lists claims (model)" },
   { a: "guard", what: "strikes bad claims (code)" },
   { a: "examiner", what: "rules claims (code)" },
-  { a: "watcher", what: "watches wallets" },
+  { a: "watcher", what: "watches the demo lock" },
+  { a: "scheduler", what: "runs the schedule" },
   { a: "notary", what: "seals on Solana" },
   { a: "crier", what: "files notices" },
 ];
@@ -78,7 +80,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
         </nav>
 
         <div className="paper paper-pad">
-          {list.length === 0 && <p>No entries for this part of the agent on {fmtDate(d)}. The watcher starts in the next build.</p>}
+          {list.length === 0 && <p>No entries for this part of the agent on {fmtDate(d)}. Every entry carries its trigger: a schedule, the watcher, a request from the site, or a run started by hand.</p>}
           {list.map(({ e, i }) => (
             <div className="log-entry" key={i} id={`e-${i}`}>
               <div className="num soft">{e.at.slice(11, 19)}</div>
@@ -160,6 +162,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
             </table>
           </div>
         </div>
+        <Attribution />
       </div>
     </section>
   );

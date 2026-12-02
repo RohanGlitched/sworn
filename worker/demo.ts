@@ -1,0 +1,214 @@
+// The demonstration breach on Solana DEVNET: Sworn's own key moves 5,000,000 EXHBT out of the
+// locked team wallet of its own demonstration filing, the watcher sees the token account
+// change, the examiner re-rules only that lock, the crier files a notice and the notary seals
+// it. Two minutes later the tokens go back (the cure). Every timestamp is taken on the worker's
+// clock and written to demo/runs.json; nothing is estimated.
+import { existsSync, readFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { Connection, Keypair, PublicKey, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";
+import { TOKEN_2022_PROGRAM_ID, createTransferCheckedInstruction } from "@solana/spl-token";
+import { clearRpcCache } from "../lib/core/rpc";
+import type { FilingMeta, Notice, RulingSet } from "../lib/core/types";
+import { CURE_AFTER_MS, STAGE_AMOUNT, slotFor, type DemoRun } from "../lib/core/demo";
+import { log, store } from "./context";
+import { loadNotary, notaryCluster, sealNotice } from "./notary";
+
+export { STAGE_AMOUNT, CURE_AFTER_MS, MIN_GAP_MS, MAX_PER_DAY, type DemoRun } from "../lib/core/demo";
+
+export interface DemoToken {
+  mint: string;
+  decimals: number;
+  program: string;
+  feePayer: string;
+  wallets: Record<string, { owner: string; tokenAccount: string; initial: number }>;
+}
+
+const DIR = () => path.join(os.homedir(), ".long-tail", "sworn", "demo");
+const keyOf = (name: string) => Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(path.join(DIR(), `${name}.json`), "utf8"))));
+export const demoKeysPresent = () => existsSync(path.join(DIR(), "team.json")) && existsSync(path.join(DIR(), "exchange.json"));
+
+export function devnetConnection() {
+  notaryCluster();
+  return new Connection(process.env.NOTARY_RPC_URL || "https://api.devnet.solana.com", { commitment: "confirmed", wsEndpoint: process.env.NOTARY_WS_URL || undefined });
+}
+
+export async function demoToken(): Promise<DemoToken | null> {
+  return store.readJSON<DemoToken>("public", "demo/token.json");
+}
+
+export async function runs(): Promise<DemoRun[]> {
+  return (await store.readJSON<DemoRun[]>("public", "demo/runs.json")) ?? [];
+}
+
+export async function saveRun(run: DemoRun) {
+  const all = await runs();
+  const i = all.findIndex((r) => r.id === run.id);
+  if (i >= 0) all[i] = run;
+  else all.unshift(run);
+  await store.writeJSON("public", "demo/runs.json", all.slice(0, 200));
+  await writeLatency(all);
+}
+
+/** Summary of measured runs only (median and max of each step). */
+export async function writeLatency(all?: DemoRun[]) {
+  const done = (all ?? (await runs())).filter((r) => r.ms?.seal !== undefined);
+  // Times from one host only: the host of the latest measured run (the VM once it is deployed).
+  const host = done[0]?.host;
+  const list = done.filter((r) => r.host === host);
+  const stat = (k: keyof NonNullable<DemoRun["ms"]>) => {
+    const v = list.map((r) => r.ms?.[k]).filter((x): x is number => typeof x === "number").sort((a, b) => a - b);
+    if (!v.length) return null;
+    return { n: v.length, median: v[Math.floor((v.length - 1) / 2)], p90: v[Math.min(v.length - 1, Math.floor(v.length * 0.9))], max: v[v.length - 1], min: v[0] };
+  };
+  await store.writeJSON("public", "demo/latency.json", {
+    at: new Date().toISOString(),
+    runs: list.length,
+    host: host ?? null,
+    definition: "Milliseconds on the worker's clock from the moment the staged breach transaction was confirmed on Solana devnet (commitment confirmed, as the sender saw it) to: detect = the watcher saw the token account change (0 when the subscription fired before the sender's own confirmation came back); notice = the ruling turned Breached and the notice was filed; seal = the notice's memo transaction confirmed on devnet. detectFromSend is measured from the moment the transaction was sent.",
+    detect: stat("detect"),
+    detectFromSend: stat("detectFromSend"),
+    notice: stat("notice"),
+    seal: stat("seal"),
+    cureDetect: stat("cureDetect"),
+  });
+}
+
+export async function slot(now = Date.now()) {
+  return slotFor(await runs(), now);
+}
+
+async function transfer(from: "team" | "exchange", to: "team" | "exchange", tok: DemoToken) {
+  const conn = devnetConnection();
+  const payer = loadNotary();
+  const owner = keyOf(from);
+  const ix = createTransferCheckedInstruction(
+    new PublicKey(tok.wallets[from].tokenAccount),
+    new PublicKey(tok.mint),
+    new PublicKey(tok.wallets[to].tokenAccount),
+    owner.publicKey,
+    BigInt(STAGE_AMOUNT) * 10n ** BigInt(tok.decimals),
+    tok.decimals,
+    [],
+    TOKEN_2022_PROGRAM_ID,
+  );
+  const tx = new Transaction().add(ix);
+  tx.feePayer = payer.publicKey;
+  const sentAt = new Date().toISOString();
+  const sig = await sendAndConfirmTransaction(conn, tx, [payer, owner], { commitment: "confirmed" });
+  return { sig, sentAt, confirmedAt: new Date().toISOString() };
+}
+
+type Examine = (trigger: string) => Promise<{ verdict: string; notice?: Notice; withdrawn?: Notice[] }>;
+
+/**
+ * Re-rule only the lock claim, file notices, seal: the work the watcher does on a change.
+ * Returns the lock ruling's verdict and the notice filed (if any).
+ */
+export const reExamineLock: Examine = async (trigger) => {
+  clearRpcCache();
+  const meta = await store.readJSON<FilingMeta>("public", "filings/sworn-demo/meta.json");
+  if (!meta) throw new Error("demo filing not ingested");
+  const claims = await store.readJSON<{ kept: { id: string; type: string }[] }>("public", `claims/${meta.filingId}.json`);
+  const lock = claims?.kept.find((c) => c.type === "wallet_lock");
+  if (!lock) throw new Error("demo lock claim missing");
+  const { examineFiling } = await import("./examiner");
+  await examineFiling("sworn-demo", { fresh: true, only: [lock.id], trigger });
+  const set = await store.readJSON<RulingSet>("public", `rulings/${meta.filingId}.json`);
+  const r = set?.rulings.find((x) => x.claimId === lock.id);
+  const { fileNotices } = await import("./crier");
+  const res = await fileNotices({ only: ["sworn-demo"], trigger });
+  const notice = res.added.find((n) => n.claimId === lock.id);
+  return { verdict: r?.verdict ?? "cant_check", notice, withdrawn: res.withdrawn };
+};
+
+/** Seal a new notice or withdrawal and write it back to notices.json. */
+async function sealAndSave(n: Notice, kind: "notice" | "withdraw") {
+  const seal = await sealNotice(n, kind);
+  await saveNotice(n);
+  return seal;
+}
+
+async function saveNotice(n: Notice) {
+  const all = (await store.readJSON<Notice[]>("public", "notices.json")) ?? [];
+  const i = all.findIndex((x) => x.id === n.id);
+  if (i >= 0) all[i] = n;
+  await store.writeJSON("public", "notices.json", all);
+}
+
+/**
+ * Stage one breach and wait for the watcher to rule it, then cure. `waitForChange` is the
+ * watcher's promise for the team token account's next change (subscription or poll).
+ */
+export async function stageAndCure(opts: {
+  trigger: string;
+  requestedAt?: string;
+  waitForChange: (timeoutMs: number) => Promise<"subscription" | "poll" | null>;
+  onStep?: (run: DemoRun) => Promise<void> | void;
+  /** Bench mode (CLI only): skip the public slot rule and cure sooner. */
+  bench?: { cureAfterMs: number };
+}) {
+  const tok = await demoToken();
+  if (!tok || !demoKeysPresent()) throw new Error("demo token or keys missing on this machine");
+  const free = opts.bench ? { ok: true, why: "" } : await slot();
+  if (!free.ok) throw new Error(free.why);
+  const run: DemoRun = { id: "D-" + Date.now().toString(36), trigger: opts.trigger, requestedAt: opts.requestedAt, host: process.env.SWORN_HOST_LABEL || os.hostname() };
+  const step = async () => {
+    await saveRun(run);
+    await opts.onStep?.(run);
+  };
+  try {
+    // 1. stage
+    const seen = opts.waitForChange(90_000);
+    const t = await transfer("team", "exchange", tok);
+    Object.assign(run, { stageTx: t.sig, sentAt: t.sentAt, confirmedAt: t.confirmedAt });
+    await log({ actor: "watcher", action: "staged a breach of the demonstration lock", reason: `${opts.trigger} · demonstration on Sworn's own devnet token`, subject: "sworn-demo", outputs: `${STAGE_AMOUNT.toLocaleString("en-US")} EXHBT team → exchange, tx ${t.sig}` });
+    await step();
+    const how = await seen;
+    run.detectedAt = new Date().toISOString();
+    run.detectedBy = how ?? "poll";
+    // 2. rule, file, seal
+    const ex = await reExamineLock("trigger: watcher (team token account changed)");
+    run.ruledAt = new Date().toISOString();
+    run.verdict = ex.verdict;
+    if (ex.notice) {
+      run.noticeId = ex.notice.id;
+      run.noticeAt = new Date().toISOString();
+      const seal = await sealAndSave(ex.notice, "notice");
+      run.sealTx = seal?.tx;
+      run.sealedAt = new Date().toISOString();
+      ex.notice.latency = { txAt: run.confirmedAt, detectedAt: run.detectedAt, ruledAt: run.ruledAt, noticeAt: run.noticeAt, sealedAt: run.sealedAt, ms: new Date(run.sealedAt).getTime() - new Date(run.confirmedAt!).getTime() };
+      await saveNotice(ex.notice);
+    }
+    const t0 = new Date(run.confirmedAt!).getTime();
+    run.ms = {
+      detect: Math.max(0, new Date(run.detectedAt).getTime() - t0),
+      detectFromSend: new Date(run.detectedAt).getTime() - new Date(run.sentAt!).getTime(),
+      notice: run.noticeAt ? new Date(run.noticeAt).getTime() - t0 : undefined,
+      seal: run.sealedAt && run.sealTx ? new Date(run.sealedAt).getTime() - t0 : undefined,
+    };
+    await step();
+    // 3. cure after two minutes
+    await new Promise((r) => setTimeout(r, opts.bench?.cureAfterMs ?? CURE_AFTER_MS));
+    const seen2 = opts.waitForChange(90_000);
+    const c = await transfer("exchange", "team", tok);
+    run.cureTx = c.sig;
+    run.curedAt = c.confirmedAt;
+    await log({ actor: "watcher", action: "cured the staged breach", reason: "demo: the tokens go back two minutes after staging", subject: "sworn-demo", outputs: `${STAGE_AMOUNT.toLocaleString("en-US")} EXHBT exchange → team, tx ${c.sig}` });
+    await seen2;
+    run.ms.cureDetect = Math.max(0, Date.now() - new Date(c.confirmedAt).getTime());
+    const ex2 = await reExamineLock("trigger: watcher (team token account changed)");
+    run.cureRuledAt = new Date().toISOString();
+    run.cureVerdict = ex2.verdict;
+    for (const w of ex2.withdrawn ?? []) {
+      const s = await sealAndSave(w, "withdraw");
+      if (w.id === run.noticeId) run.withdrawalSealTx = s?.tx;
+    }
+    await step();
+  } catch (e) {
+    run.error = (e as Error).message.slice(0, 300);
+    await saveRun(run);
+    await log({ actor: "watcher", action: "demonstration run failed", reason: opts.trigger, subject: "sworn-demo", outputs: run.error });
+  }
+  return run;
+}

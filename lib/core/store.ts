@@ -1,5 +1,5 @@
-// One storage interface for the worker and the site. Local JSON files now (data/),
-// a GCS implementation later (public bucket + state bucket, SPEC §8.3).
+// One storage interface for the worker and the site: local JSON files (data/), or Google
+// Cloud Storage (lib/core/gcs.ts, keyless) with the committed files as the read fallback.
 import { promises as fs, existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
@@ -76,15 +76,40 @@ export function dataRoot(): string {
 }
 
 let _store: Store | null = null;
+/** STORE_DRIVER=gcs with GCS_BUCKET: GCS first, committed files as the read fallback. Else local files. */
 export function getStore(): Store {
   if (_store) return _store;
   const driver = process.env.STORE_DRIVER || "local";
-  if (driver !== "local") {
-    // GCS adapter lands in phase 2; fall back loudly rather than silently.
-    console.warn("[store] STORE_DRIVER=" + driver + " not implemented yet; using local files.");
+  const bucket = process.env.GCS_BUCKET || process.env.GCS_PUBLIC_BUCKET;
+  if (driver === "gcs" && bucket) {
+    // required lazily so the web bundle doesn't pull child_process into client code paths
+    const { GcsStore, FallbackStore } = require("./gcs") as typeof import("./gcs");
+    _store = new FallbackStore(new GcsStore(bucket, { cacheMs: Number(process.env.STORE_CACHE_MS || (process.env.VERCEL ? 15000 : 0)) }), new LocalStore(dataRoot()));
+    return _store;
   }
+  if (driver !== "local") console.warn("[store] STORE_DRIVER=" + driver + " needs GCS_BUCKET; using local files.");
   _store = new LocalStore(dataRoot());
   return _store;
+}
+
+let _fresh: Store | null = null;
+/** Same store, no read cache (the demo's live status). */
+export function freshStore(): Store {
+  if (_fresh) return _fresh;
+  const bucket = process.env.GCS_BUCKET || process.env.GCS_PUBLIC_BUCKET;
+  if ((process.env.STORE_DRIVER || "local") === "gcs" && bucket) {
+    const { GcsStore, FallbackStore } = require("./gcs") as typeof import("./gcs");
+    _fresh = new FallbackStore(new GcsStore(bucket, { cacheMs: 0 }), new LocalStore(dataRoot()));
+  } else _fresh = getStore();
+  return _fresh;
+}
+
+/** Can this deployment write (GCS), or is it serving read-only committed files? */
+export const canWrite = () => (process.env.STORE_DRIVER || "local") === "gcs" || !process.env.VERCEL;
+
+/** Replace the store (tests, and the sync script that copies local files to GCS). */
+export function setStore(s: Store | null) {
+  _store = s;
 }
 
 /** A small synchronous JSON file cache for Coingecko responses (worker only). */

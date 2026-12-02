@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { Exhibit, Ruling } from "@/lib/core/types";
+import { STANDING_DISCLAIMER, type Exhibit, type Ruling } from "@/lib/core/types";
 import { fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
-import { VERDICT_LONG, sourceName, ago } from "@/lib/view/ui";
+import { VERDICT_LONG, sourceName, ago, explorerTx, short } from "@/lib/view/ui";
 import { Stamp } from "./Stamp";
 
 export interface ClaimLite {
@@ -45,7 +45,7 @@ function Call({ e, n, letter }: { e: Exhibit; n: number; letter: string }) {
         {letter}.{n} {e.label}
       </div>
       <div className="meta">
-        {sourceName(e.source)}
+        {sourceName(e.source, e.url?.includes("devnet") ? "devnet" : undefined)}
         {e.status ? `, HTTP ${e.status}` : ""}
         {typeof e.ms === "number" ? `, ${e.ms} ms` : ""}
         {e.slot ? `, slot ${fmtInt(e.slot)}` : ""}
@@ -101,7 +101,9 @@ export function ExhibitPanel({
   onClose,
   onRuling,
   stored,
+  cluster,
 }: {
+  cluster?: string;
   claim: ClaimLite;
   ruling: Ruling;
   letter?: string;
@@ -212,7 +214,7 @@ export function ExhibitPanel({
           {ruling.explanationRequested && (
             <>
               <dt>Issuer</dt>
-              <dd>Explanation requested. The issuer can reply from the declared wallet.</dd>
+              <dd>Explanation requested. The issuer&apos;s reply is published next to the notice.</dd>
             </>
           )}
           {ruling.rulingHash && (
@@ -224,6 +226,44 @@ export function ExhibitPanel({
             </>
           )}
         </dl>
+        {ruling.class === "existence" && <p className="note-box">Address exists; the stated role is not recorded anywhere Sworn can read on chain, so this is counted with Can&apos;t check, not with Holds.</p>}
+        {ruling.class === "identity" && <p className="tiny soft">Identity check: it confirms which token the filing is about. It is counted apart from the substantive Holds.</p>}
+        {ruling.moved && (
+          <p className="small">
+            Moved since the filing ({ruling.moved.since}): {ruling.moved.capped ? "at least " : ""}
+            {ruling.moved.transfers} outgoing transfer{ruling.moved.transfers === 1 ? "" : "s"}, {Math.round(ruling.moved.tokens).toLocaleString("en-US")} tokens
+            {typeof ruling.moved.usd === "number" ? `, about $${Math.abs(ruling.moved.usd).toLocaleString("en-US", { maximumFractionDigits: 0 })} at today's price` : ""}
+            {ruling.moved.toDeclared ? `; ${Math.round(ruling.moved.toDeclared).toLocaleString("en-US")} of it to other declared wallets` : ""}. Source: Coingecko transfers.
+          </p>
+        )}
+        {ruling.timeline && ruling.timeline.length > 0 && (
+          <>
+            <h3 style={{ fontSize: 17, marginTop: 20 }}>Timeline</h3>
+            <table className="table small" style={{ width: "100%" }}>
+              <thead>
+                <tr>
+                  <th>When (UTC)</th>
+                  <th>Change</th>
+                  <th>Counterparty</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ruling.timeline.map((t) => (
+                  <tr key={t.tx}>
+                    <td>
+                      <a href={explorerTx(t.tx, cluster)}>{t.at.slice(0, 16).replace("T", " ")}</a>
+                    </td>
+                    <td className="num">{(t.change > 0 ? "+" : "") + Math.round(t.change).toLocaleString("en-US")}</td>
+                    <td style={{ overflowWrap: "anywhere" }}>
+                      {t.counterparty ? short(t.counterparty, 4) : "?"}
+                      {t.counterpartyDeclared ? ` (declared: ${t.counterpartyDeclared})` : ""}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
         {ruling.error && <p className="note-box">{ruling.error}</p>}
         {stored && stored.rulingHash !== ruling.rulingHash && (
           <p className="tiny soft">
@@ -247,6 +287,9 @@ export function ExhibitPanel({
             </p>
           </div>
         )}
+        <p className="tiny soft" style={{ marginTop: 18 }}>
+          {STANDING_DISCLAIMER}
+        </p>
       </aside>
     </>
   );

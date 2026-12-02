@@ -1,0 +1,17 @@
+{
+ "note": "Claims added by a reviewer, checked by the same guard as the reader's claims (both passages must be verbatim).",
+ "claims": [
+  {
+   "section": "7",
+   "quote": "unlocked linearly each day over 13-36 months. Vesting concluded on February 21, 2024.",
+   "type": "term_conflict",
+   "commitment": "state",
+   "values": {
+    "date": "2024-02-21",
+    "otherDate": "2023-02-21",
+    "role": "seed vesting end date",
+    "against": { "section": "15", "quote": "vested linearly each day over months 13-36 so that all tokens were vested 3 years after TGE on February 21, 2023." }
+   }
+  }
+ ]
+}

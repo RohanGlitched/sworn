@@ -28,6 +28,8 @@ export interface RegisterRow {
   openNotices: number;
   priceUsd: number | null;
   supplyNow: number | null;
+  classes?: { substantiveHolds: number; identity: number; existence: number } | null;
+  undeclaredHolders?: number;
 }
 
 const store = () => getStore();
@@ -58,6 +60,9 @@ export async function getSeal(): Promise<Seal | null> {
 }
 export async function getHealth(): Promise<Record<string, any>> {
   return (await store().readJSON<Record<string, any>>("public", "health.json")) ?? {};
+}
+export async function getHeartbeat(): Promise<Record<string, any> | null> {
+  return store().readJSON<Record<string, any>>("public", "heartbeat.json");
 }
 export async function getEval(): Promise<any> {
   return store().readJSON<any>("public", "eval/extraction.json");
@@ -98,11 +103,14 @@ export async function getFiling(slug: string) {
 /** Totals across the register (for the landing numbers). */
 export async function getTotals() {
   const reg = await getRegister();
-  const t = { filings: 0, claims: 0, holds: 0, differs: 0, breached: 0, changed: 0, doesnt_add_up: 0, cant_check: 0, struck: 0 };
+  const t = { filings: 0, claims: 0, holds: 0, differs: 0, breached: 0, changed: 0, doesnt_add_up: 0, cant_check: 0, struck: 0, substantiveHolds: 0, identity: 0, existence: 0 };
   for (const r of reg.rows) {
     t.filings++;
     t.struck += r.struck;
     if (!r.counts) continue;
+    t.substantiveHolds += r.classes?.substantiveHolds ?? r.counts.holds;
+    t.identity += r.classes?.identity ?? 0;
+    t.existence += r.classes?.existence ?? 0;
     for (const [k, v] of Object.entries(r.counts)) (t as any)[k] += v;
     t.claims += Object.values(r.counts).reduce((s, x) => s + x, 0);
   }

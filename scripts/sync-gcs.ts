@@ -1,0 +1,61 @@
+// Copy the local data/ tree to the GCS bucket (keyless: gcloud login locally, metadata server
+// on the VM). Only files that differ are written. state/cache and state/bw (Coingecko and page
+// caches) stay local.
+//   npx tsx scripts/sync-gcs.ts [--dry]
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { loadEnv } from "../lib/core/env";
+import { GcsStore } from "../lib/core/gcs";
+import { dataRoot, type Area } from "../lib/core/store";
+
+loadEnv();
+
+function walk(dir: string, rel = ""): string[] {
+  const out: string[] = [];
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const r = rel ? `${rel}/${e.name}` : e.name;
+    if (e.isDirectory()) out.push(...walk(path.join(dir, e.name), r));
+    else if (!e.name.includes(".tmp-")) out.push(r);
+  }
+  return out;
+}
+
+async function main() {
+  const bucket = process.env.GCS_BUCKET;
+  if (!bucket) throw new Error("GCS_BUCKET is not set");
+  const dry = process.argv.includes("--dry");
+  const gcs = new GcsStore(bucket);
+  let wrote = 0;
+  let same = 0;
+  for (const area of ["public", "state"] as Area[]) {
+    const root = path.join(dataRoot(), area);
+    let files: string[] = [];
+    try {
+      files = walk(root);
+    } catch {
+      continue;
+    }
+    files = files.filter((f) => !(area === "state" && (f.startsWith("cache/") || f.startsWith("bw/"))));
+    const queue = [...files];
+    const worker = async () => {
+      for (let f = queue.shift(); f; f = queue.shift()) {
+        const local = readFileSync(path.join(root, f), "utf8");
+        const remote = await gcs.readText(area, f);
+        if (remote === local) {
+          same++;
+          continue;
+        }
+        if (!dry) await gcs.writeText(area, f, local);
+        wrote++;
+      }
+    };
+    await Promise.all(Array.from({ length: 8 }, worker));
+    console.log(`${area}: ${files.length} files (${(files.reduce((s, f) => s + statSync(path.join(root, f)).size, 0) / 1e6).toFixed(1)} MB)`);
+  }
+  console.log(`${dry ? "would write" : "wrote"} ${wrote}, unchanged ${same}, bucket gs://${bucket}`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

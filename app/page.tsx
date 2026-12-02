@@ -4,12 +4,12 @@ import { Stamp } from "@/components/Stamp";
 import { Strip, Legend } from "@/components/Strip";
 import { Attribution } from "@/components/Attribution";
 import { FeeRows } from "@/components/FeeRows";
-import { getEval, getNotices, getRegister, getTotals, getFiling } from "@/lib/server/data";
+import { getEval, getHeartbeat, getNotices, getRegister, getTotals, getFiling } from "@/lib/server/data";
 import { filingView, sealLite } from "@/lib/server/view";
 import { HERO_CLAIMS } from "@/lib/server/live";
 import { callStats, lastEntryOf } from "@/lib/server/stats";
 import { fmtDate, fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
-import { explorerTx, short } from "@/lib/view/ui";
+import { ago, explorerTx, short } from "@/lib/view/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +23,7 @@ const STEPS: { actor: "clerk" | "reader" | "guard" | "examiner" | "notary" | "cr
 ];
 
 export default async function Home() {
-  const [hero, seal, totals, reg, notices, ev, stats] = await Promise.all([
+  const [hero, seal, totals, reg, notices, ev, stats, hb] = await Promise.all([
     filingView("jito", { only: HERO_CLAIMS, mode: "excerpt" }),
     sealLite(),
     getTotals(),
@@ -31,6 +31,7 @@ export default async function Home() {
     getNotices(),
     getEval(),
     callStats(),
+    getHeartbeat(),
   ]);
   const steps = await Promise.all(STEPS.map(async (s) => ({ ...s, last: await lastEntryOf(s.actor) })));
   const jito = await getFiling("jito");
@@ -38,13 +39,15 @@ export default async function Home() {
   const find = (f: typeof jito, id: string) => ({ r: f?.rulings?.rulings.find((x) => x.claimId === id), c: f?.claims?.kept.find((x) => x.id === id), slug: f?.meta.slug ?? "" });
   const findings = [
     { ...find(jito, "withheld-claim"), who: "Jito, §11 Foundation wallet" },
-    { ...find(raydium, "raydium-c03"), who: "Raydium, §7 initial allocation" },
+    { ...find(raydium, "withheld-claim"), who: "Raydium, §15 seed investor vesting" },
     { ...find(jito, "jito-c08"), who: "Jito, §11 DAO treasury wallet" },
   ];
   const cg = stats.rows.filter((r) => r.kind === "coingecko");
   const rpc = stats.rows.filter((r) => r.kind === "solana-rpc");
   const ruled = reg.rows.filter((r) => r.counts);
-  const openNotices = notices.filter((n) => !n.demo).length;
+  const openNotices = notices.filter((n) => !n.demo && n.status !== "withdrawn").length;
+  const withdrawnNotices = notices.filter((n) => !n.demo && n.status === "withdrawn").length;
+  const hbFresh = hb?.at && Date.now() - Date.parse(hb.at) < 5 * 60_000;
 
   return (
     <>
@@ -53,7 +56,7 @@ export default async function Home() {
         <div className="wrap">
           <h1 id="h1">Sworn checks what token issuers swear to.</h1>
           <p className="lede" style={{ marginTop: 10, marginBottom: 28 }}>
-            Issuers publish Token Transparency Filings. Nobody checks them against the chain. Sworn does, claim by claim, with Coingecko and Solana mainnet, and keeps the evidence.
+            Issuers publish Token Transparency Filings, and the publisher checks that every question has an answer. Sworn adds a check of the answers against the chain, claim by claim, with Coingecko and Solana mainnet, and keeps the evidence.
           </p>
           {hero ? (
             <HeroSheet
@@ -117,7 +120,16 @@ export default async function Home() {
       <section className="section" aria-labelledby="s3">
         <div className="wrap">
           <h2 id="s3">The register in numbers</h2>
-          <p className="lede">From the last full run, {fmtDateTimeUtc(reg.at)}. The rulings behind every number are in the register.</p>
+          <p className="lede">
+            From the last full run, {fmtDateTimeUtc(reg.at)} ({ago(reg.at)}). The rulings behind every number are in the register.
+          </p>
+          <p className="small soft" style={{ marginTop: 6 }}>
+            {hbFresh
+              ? `The worker is running: heartbeat ${ago(hb!.at)}${hb!.lastHourly?.at ? `, last scheduled run ${ago(hb!.lastHourly.at)}` : ""}, next ${hb!.nextHourly ? fmtDateTimeUtc(hb!.nextHourly) : "at :05"}.`
+              : hb?.at
+                ? `The worker's last heartbeat was ${ago(hb.at)}; the numbers below are from its last run.`
+                : "The scheduled worker has not reported yet; the numbers below come from a run started by hand."}
+          </p>
           <div className="figures" style={{ marginTop: 20 }}>
             <div>
               <div className="n num">{fmtInt(ruled.length)}</div>
@@ -128,12 +140,12 @@ export default async function Home() {
               <div className="l">claims checked</div>
             </div>
             <div>
-              <div className="n num">{fmtInt(totals.holds)}</div>
+              <div className="n num">{fmtInt(totals.substantiveHolds)}</div>
               <div className="l">hold against the chain</div>
             </div>
             <div>
               <div className="n num">{fmtInt(openNotices)}</div>
-              <div className="l">notices filed</div>
+              <div className="l">open notices{withdrawnNotices ? ` (${withdrawnNotices} withdrawn)` : ""}</div>
             </div>
             <div>
               <div className="n num">{fmtInt(totals.differs + totals.breached)}</div>
@@ -148,8 +160,16 @@ export default async function Home() {
               <div className="l">changed since filing</div>
             </div>
             <div>
-              <div className="n num">{fmtInt(totals.cant_check)}</div>
+              <div className="n num">{fmtInt(totals.cant_check - totals.existence)}</div>
               <div className="l">can&apos;t be checked from public data</div>
+            </div>
+            <div>
+              <div className="n num">{fmtInt(totals.identity)}</div>
+              <div className="l">identity checks confirmed (mint address), counted apart</div>
+            </div>
+            <div>
+              <div className="n num">{fmtInt(totals.existence)}</div>
+              <div className="l">addresses exist, role not checked</div>
             </div>
           </div>
           <div className="paper paper-pad" style={{ marginTop: 28 }}>

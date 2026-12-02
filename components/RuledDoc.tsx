@@ -23,6 +23,7 @@ export interface RuledDocProps {
   mobileMore?: (hidden: number) => ReactNode;
   compact?: boolean; // margin shows stamp + headline only
   onRuling?: (r: Ruling) => void;
+  cluster?: string;
 }
 
 const sectLabel = (c?: ClaimLite) => (c ? `§${c.section}${c.sub ? (c.sub.startsWith("(") ? c.sub : `(${c.sub})`) : ""}` : "");
@@ -190,6 +191,7 @@ export function RuledDoc(p: RuledDocProps) {
           onClose={close}
           onRuling={p.onRuling}
           stored={p.stored?.[openId!]}
+          cluster={p.cluster}
         />
       )}
     </div>

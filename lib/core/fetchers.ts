@@ -1,59 +1,164 @@
 // Fetchers: the only place verifiers get evidence from. Each returns the parsed value
 // plus the exhibit(s) that prove it. Memoised per examiner run by exact request.
 import { PublicKey } from "@solana/web3.js";
-import { cg, cgPaths, type CgResult } from "./cg";
-import { getAccountOwner, getMint, getSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
+import { cg, cgPaths, transferWindows, type CgResult, type TransferQuery } from "./cg";
+import { BPF_UPGRADEABLE, getAccountOwner, getMint, getParsed, getSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
 import type { Exhibit } from "./types";
+
+export interface FetcherOpts {
+  fresh?: boolean;
+  /** RPC endpoint for this filing's cluster (devnet for the demonstration token). */
+  rpcUrl?: string;
+  /** Coingecko does not index devnet tokens: skip every Coingecko call. */
+  noCg?: boolean;
+}
+
+export interface Movement {
+  at: string;
+  tx: string;
+  slot: number;
+  change: number; // signed change of the holder's balance of this mint
+  counterparty: string | null; // the other owner with the largest opposite change
+}
 
 export class Fetchers {
   private memo = new Map<string, Promise<any>>();
-  constructor(public opts: { fresh?: boolean } = {}) {}
+  constructor(public opts: FetcherOpts = {}) {}
 
   private once<T>(key: string, fn: () => Promise<T>): Promise<T> {
     if (!this.memo.has(key)) this.memo.set(key, fn());
     return this.memo.get(key)!;
   }
+  private get url() {
+    return this.opts.rpcUrl;
+  }
+  private cgOff(label: string, path: string): CgResult {
+    return { ok: false, status: 0, data: null, error: "Coingecko does not index devnet tokens; this demonstration uses chain reads only.", exhibit: { source: "coingecko", label, url: path, at: new Date().toISOString() } };
+  }
+  private cgCall(key: string, path: string, label: string, fresh = this.opts.fresh): Promise<CgResult> {
+    if (this.opts.noCg) return Promise.resolve(this.cgOff(label, path));
+    return this.once(key, () => cg(path, label, { fresh }));
+  }
 
   mint(mint: string): Promise<{ info: MintInfo | null; exhibit: Exhibit; error?: string }> {
     return this.once("mint:" + mint, async () => {
-      const { info, r } = await getMint(mint);
+      const { info, r } = await getMint(mint, this.url);
       return { info, exhibit: { ...r.exhibit, label: "Mint account (supply, mint and freeze authority)" }, error: r.error };
     });
   }
 
-  cgCoin(id: string): Promise<CgResult> {
-    return this.once("coin:" + id, () => cg(cgPaths.coin(id), "Coin record (supply, price)", { fresh: this.opts.fresh }));
+  cgCoin(id: string) {
+    return this.cgCall("coin:" + id, cgPaths.coin(id), "Coin record (supply, price)");
   }
-  cgSupply(id: string): Promise<CgResult> {
-    return this.once("supply:" + id, () => cg(cgPaths.supplyBreakdown(id), "Supply breakdown", { fresh: this.opts.fresh }));
+  cgSupply(id: string) {
+    return this.cgCall("supply:" + id, cgPaths.supplyBreakdown(id), "Supply breakdown (non-circulating wallets)");
   }
-  cgTokenInfo(mint: string): Promise<CgResult> {
-    return this.once("info:" + mint, () => cg(cgPaths.tokenInfo(mint), "Onchain token info (authorities, holders)", { fresh: this.opts.fresh }));
+  cgTokenInfo(mint: string) {
+    return this.cgCall("info:" + mint, cgPaths.tokenInfo(mint), "Onchain token info (authorities, holders)");
   }
-  cgHistory(id: string, isoDate: string): Promise<CgResult> {
+  cgHistory(id: string, isoDate: string) {
     const [y, m, d] = isoDate.split("-");
-    return this.once("hist:" + id + isoDate, () => cg(cgPaths.history(id, `${d}-${m}-${y}`), `Coin history on ${isoDate}`));
+    return this.cgCall("hist:" + id + isoDate, cgPaths.history(id, `${d}-${m}-${y}`), `Coin history on ${isoDate}`, false);
   }
-  cgBalances(addr: string): Promise<CgResult> {
-    return this.once("bal:" + addr, () => cg(cgPaths.walletBalances(addr), "Wallet token balances", { fresh: this.opts.fresh }));
+  cgBalances(addr: string) {
+    return this.cgCall("bal:" + addr, cgPaths.walletBalances(addr), "Wallet token balances");
   }
-  cgTransfers(addr: string, q: { token?: string; direction?: "in" | "out"; from?: string; to?: string }): Promise<CgResult> {
-    return this.once("xfer:" + addr + JSON.stringify(q), () => cg(cgPaths.walletTransfers(addr, q), "Wallet token transfers", { fresh: this.opts.fresh }));
+  cgTransfers(addr: string, q: TransferQuery) {
+    return this.cgCall("xfer:" + addr + JSON.stringify(q), cgPaths.walletTransfers(addr, q), "Wallet token transfers");
   }
-  cgTopHolders(mint: string): Promise<CgResult> {
-    return this.once("top:" + mint, () => cg(cgPaths.topHolders(mint), "Top holders", { fresh: this.opts.fresh }));
+  cgTopHolders(mint: string) {
+    return this.cgCall("top:" + mint, cgPaths.topHolders(mint), "Top holders");
+  }
+  cgTrades(mint: string) {
+    return this.cgCall("trades:" + mint, cgPaths.tokenTrades(mint), "Latest trades of the token (24 h)");
+  }
+
+  /**
+   * Every transfer of this token in [from, to], in 30-day windows (to clamped to today, UTC),
+   * following Coingecko's cursor until a page comes back without one. `capped` is true when
+   * the page limit stopped the walk, so sums are then lower bounds.
+   */
+  cgTransfersAll(addr: string, q: { token: string; direction?: "in" | "out"; from: string; to: string }, maxPages = 12) {
+    return this.once("xferAll:" + addr + JSON.stringify(q), async () => {
+      const rows: any[] = [];
+      const exhibits: Exhibit[] = [];
+      let pages = 0;
+      let capped = false;
+      let error: string | undefined;
+      const windows = transferWindows(q.from, q.to);
+      for (const w of windows) {
+        let cursor: string | undefined;
+        do {
+          if (pages >= maxPages) {
+            capped = true;
+            break;
+          }
+          const r = await this.cgTransfers(addr, { token: q.token, direction: q.direction, from: w.from, to: w.to, cursor });
+          pages++;
+          if (!r.ok) {
+            error = r.error;
+            exhibits.push(r.exhibit);
+            break;
+          }
+          const got = (r.data?.data ?? []).map((x: any) => x.attributes);
+          rows.push(...got);
+          if (got.length || exhibits.length < 2) exhibits.push(r.exhibit);
+          cursor = r.data?.meta?.next_cursor ?? undefined;
+        } while (cursor);
+        if (capped || error) break;
+      }
+      const seen = new Set<string>();
+      const uniq = rows.filter((x) => {
+        const k = x.tx_hash + "|" + x.direction + "|" + x.amount_raw + "|" + x.to_address;
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+      return { ok: !error, rows: uniq, exhibits, pages, windows: windows.length, capped, error };
+    });
   }
 
   account(addr: string) {
     return this.once("acct:" + addr, async () => {
-      const a = await getAccountOwner(addr);
+      const a = await getAccountOwner(addr, this.url);
       return { ...a, exhibit: { ...a.r.exhibit, label: "Account record (exists, owner program)" } };
+    });
+  }
+
+  /** Parsed account (programs, programData, mints) or raw base64 data. */
+  parsed(addr: string) {
+    return this.once("parsed:" + addr, async () => {
+      const r = await getParsed(addr, this.url);
+      return { value: r.result?.value ?? null, exhibit: { ...r.exhibit, label: "Account data" }, error: r.error };
+    });
+  }
+
+  /** Upgrade authority of an upgradeable program (null when immutable). */
+  programAuthority(program: string) {
+    return this.once("upg:" + program, async () => {
+      const p = await this.parsed(program);
+      const v = p.value;
+      if (!v || v.owner !== BPF_UPGRADEABLE || !v.executable) return { isProgram: false, programData: null as string | null, authority: null as string | null, exhibits: [p.exhibit] };
+      const pd = v.data?.parsed?.info?.programData as string | undefined;
+      if (!pd) return { isProgram: true, programData: null, authority: null, exhibits: [p.exhibit] };
+      const d = await this.parsed(pd);
+      const auth = (d.value?.data?.parsed?.info?.authority as string | null | undefined) ?? null;
+      return { isProgram: true, programData: pd, authority: auth, exhibits: [p.exhibit, { ...d.exhibit, label: "Program data account (upgrade authority)" }] };
+    });
+  }
+
+  /** Raw account bytes (for finding a pubkey recorded in a program's account). */
+  raw(addr: string) {
+    return this.once("raw:" + addr, async () => {
+      const r = await rpc<any>("getAccountInfo", [addr, { encoding: "base64" }], "Account bytes of " + addr.slice(0, 4), { url: this.url });
+      const b64 = r.result?.value?.data?.[0];
+      return { bytes: b64 ? Buffer.from(b64, "base64") : null, owner: (r.result?.value?.owner as string | undefined) ?? null, exhibit: { ...r.exhibit, label: "Account data (raw bytes)" }, slot: r.slot };
     });
   }
 
   tokenBalance(owner: string, mint: string) {
     return this.once("tb:" + owner + mint, async () => {
-      const { bal, r } = await getTokenBalance(owner, mint);
+      const { bal, r } = await getTokenBalance(owner, mint, this.url);
       return { bal, exhibit: { ...r.exhibit, label: "Token accounts held by the wallet for this mint" }, error: r.error };
     });
   }
@@ -61,7 +166,7 @@ export class Fetchers {
   /** Token account parsed directly (when a declared address is itself a token account). */
   tokenAccount(addr: string) {
     return this.once("ta:" + addr, async () => {
-      const r = await rpc<any>("getAccountInfo", [addr, { encoding: "jsonParsed" }], "Token account " + addr);
+      const r = await rpc<any>("getAccountInfo", [addr, { encoding: "jsonParsed" }], "Token account " + addr, { url: this.url });
       const p = r.result?.value?.data?.parsed;
       const info = p?.type === "account" ? p.info : null;
       return {
@@ -73,20 +178,75 @@ export class Fetchers {
 
   signatures(addr: string, limit = 25) {
     return this.once("sig:" + addr + limit, async () => {
-      const r = await getSignatures(addr, limit);
+      const r = await getSignatures(addr, limit, undefined, this.url);
       return { sigs: (r.result ?? []) as { signature: string; blockTime: number | null; slot: number; err: unknown }[], exhibit: { ...r.exhibit, label: "Recent transactions of the token account" } };
     });
   }
 
   tx(sig: string) {
     return this.once("tx:" + sig, async () => {
-      const r = await getTx(sig);
-      return { tx: r.result, exhibit: { ...r.exhibit, label: "Transaction", explorer: `https://explorer.solana.com/tx/${sig}` } };
+      const r = await getTx(sig, this.url);
+      return { tx: r.result, exhibit: { ...r.exhibit, label: "Transaction", explorer: `https://explorer.solana.com/tx/${sig}${this.url && /devnet/.test(this.url) ? "?cluster=devnet" : ""}` } };
+    });
+  }
+
+  /**
+   * Full movement history of `holder`'s balance of `mint`, oldest first: every signature on its
+   * token accounts (paged, newest first), each transaction's token-balance change for the holder.
+   * Capped at `maxTx` transactions (then `capped` is true and older history is missing).
+   */
+  history(holder: string, mint: string, accounts: string[], maxTx = 160) {
+    return this.once("hist:" + holder + mint, async () => {
+      const exhibits: Exhibit[] = [];
+      const sigs: { signature: string; blockTime: number | null; slot: number; err: unknown }[] = [];
+      let capped = false;
+      for (const acc of accounts) {
+        let before: string | undefined;
+        for (let page = 0; page < 3; page++) {
+          const r = await getSignatures(acc, 1000, before, this.url);
+          if (page === 0) exhibits.push({ ...r.exhibit, label: "Every signature on the wallet's token account" });
+          const got = (r.result ?? []) as typeof sigs;
+          sigs.push(...got);
+          if (got.length < 1000) break;
+          before = got[got.length - 1].signature;
+        }
+      }
+      const uniq = [...new Map(sigs.filter((s) => !s.err).map((s) => [s.signature, s])).values()].sort((a, b) => (a.blockTime ?? 0) - (b.blockTime ?? 0));
+      let use = uniq;
+      if (uniq.length > maxTx) {
+        capped = true;
+        use = uniq.slice(-maxTx);
+      }
+      const moves: Movement[] = [];
+      for (const s of use) {
+        const t = await this.tx(s.signature);
+        const meta = t.tx?.meta;
+        if (!meta) continue;
+        const pre = (meta.preTokenBalances ?? []).filter((b: any) => b.mint === mint);
+        const post = (meta.postTokenBalances ?? []).filter((b: any) => b.mint === mint);
+        const amt = (list: any[], owner: string) => list.filter((b) => b.owner === owner).reduce((x, b) => x + Number(b.uiTokenAmount.uiAmountString ?? 0), 0);
+        const change = amt(post, holder) - amt(pre, holder);
+        if (Math.abs(change) < 1e-12) continue;
+        const owners = new Set<string>([...pre, ...post].map((b: any) => b.owner));
+        owners.delete(holder);
+        let counterparty: string | null = null;
+        let best = 0;
+        for (const o of owners) {
+          const g = amt(post, o) - amt(pre, o);
+          if (Math.sign(g) === -Math.sign(change) && Math.abs(g) > best) {
+            best = Math.abs(g);
+            counterparty = o;
+          }
+        }
+        moves.push({ at: new Date((s.blockTime ?? 0) * 1000).toISOString(), tx: s.signature, slot: s.slot, change, counterparty });
+      }
+      exhibits.push({ source: "solana-rpc", label: `getTransaction × ${use.length}: token-balance change of the wallet in each`, method: "getTransaction", url: exhibits[0]?.url, at: new Date().toISOString(), excerpt: `${moves.length} transactions changed the balance${capped ? `; newest ${maxTx} of ${uniq.length} read` : ""}` });
+      return { moves, exhibits, capped, total: uniq.length };
     });
   }
 }
 
-/** Squads v4 vault PDA (index 0) of a multisig account. */
+/** Squads v4 vault PDA of a multisig account. */
 export function squadsVault(multisig: string, index = 0): string {
   const [pda] = PublicKey.findProgramAddressSync(
     [Buffer.from("multisig"), new PublicKey(multisig).toBuffer(), Buffer.from("vault"), Buffer.from([index])],
