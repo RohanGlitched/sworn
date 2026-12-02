@@ -1030,7 +1030,7 @@ const W204: VerifierDef = {
   title: "Wallet sum",
   rule: "The wallets the statement names, or the filing's declared wallets whose label shares a word with the holder, are read. One wallet or the sum must match the stated amount (or percent of supply). An allocation or as-of figure that no longer matches is not ruled a difference, because balances on the filing date are not re-read.",
   tolerance: "5% for about/~, else 2%",
-  sources: ["RPC getTokenAccountsByOwner(address, {mint}) × n", "GET /onchain/wallets/{address}/balances?networks=solana × n"],
+  sources: ["RPC getTokenAccountsByOwner(address, {mint}), once per wallet", "GET /onchain/wallets/{address}/balances?networks=solana, once per wallet"],
   async run(c, ctx) {
     let addrs = [c.values.address, ...(c.values.addresses ?? [])].filter(Boolean) as string[];
     const role = c.values.role ?? c.subject ?? "";

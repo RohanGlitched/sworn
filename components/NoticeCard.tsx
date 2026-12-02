@@ -38,6 +38,7 @@ export function NoticeCard({ n, full, slot }: { n: Notice; full?: boolean; slot?
         <div className="nt-cap-text">
           <p className="nt-no">
             {TITLE[n.kind]}, No. {n.id}
+            {n.formerId ? <span className="faint"> (filed as {n.formerId})</span> : null}
             {n.demo ? <span className="ribbon-demo">Demonstration</span> : null}
           </p>
           <H className="nt-title">

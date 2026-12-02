@@ -284,7 +284,7 @@ export class Fetchers {
       }
       exhibits.push({
         source: "solana-rpc",
-        label: `getTransaction × ${use.length}: token-balance change of the wallet in each`,
+        label: `getTransaction, ${use.length} calls: token-balance change of the wallet in each`,
         method: "getTransaction",
         url: exhibits[0]?.url,
         at: new Date().toISOString(),
