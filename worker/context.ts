@@ -2,7 +2,7 @@
 import path from "node:path";
 import { loadEnv } from "../lib/core/env";
 import { onCgCall, setPersistentCache, type CgCallRecord } from "../lib/core/cg";
-import { onRpcCall, type RpcCallRecord } from "../lib/core/rpc";
+import { onRpcCall, setPersistentTxCache, type RpcCallRecord } from "../lib/core/rpc";
 import { fileCache, getStore, dataRoot } from "../lib/core/store";
 import type { LogCall, LogEntry } from "../lib/core/types";
 
@@ -14,6 +14,15 @@ export const runId = "run-" + new Date().toISOString().replace(/[-:]/g, "").repl
 // Persistent Coingecko cache in data/state (gitignored) so re-runs inside the TTL spend nothing.
 const cgFile = fileCache(path.join(dataRoot(), "state", "cache", "coingecko.json"));
 setPersistentCache({ get: (k) => cgFile.get(k), set: (k, v) => cgFile.set(k, v) });
+// Confirmed transactions never change: kept on disk so each hourly process re-reads none of them.
+const txFile = fileCache(path.join(dataRoot(), "state", "cache", "tx.json"));
+setPersistentTxCache({ get: (k) => txFile.get(k), set: (k, v) => txFile.set(k, v) });
+// written every few minutes too, so a long run that is stopped keeps what it read
+setInterval(() => {
+  try {
+    txFile.flush();
+  } catch {}
+}, 180_000).unref();
 
 let pending: LogCall[] = [];
 export const totals = { cgCredits: 0, cgCalls: 0, cgCached: 0, rpcCalls: 0, rpcCached: 0, inputTokens: 0, outputTokens: 0, lamports: 0 };
@@ -59,6 +68,7 @@ export async function log(e: Omit<LogEntry, "at" | "runId" | "calls"> & { calls?
 /** Persist credit usage per UTC day and month (state) and the heartbeat (public). */
 export async function flushAccounting(extra: Record<string, unknown> = {}) {
   cgFile.flush();
+  txFile.flush();
   const credits = (await store.readJSON<Record<string, number>>("state", "credits.json")) ?? {};
   const d = today();
   const m = d.slice(0, 7);

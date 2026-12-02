@@ -90,6 +90,7 @@ async function main() {
       case "notices": {
         const { fileNotices } = await import("./crier");
         await fileNotices();
+        await fileNotices({ demo: true });
         break;
       }
       case "seal": {
@@ -98,6 +99,7 @@ async function main() {
         const { writeRegister } = await import("./examiner");
         await writeRegister();
         await sealNotices();
+        await sealNotices({ demo: true });
         break;
       }
       case "eval": {

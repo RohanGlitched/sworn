@@ -230,7 +230,7 @@ const S101: VerifierDef = {
           explanationRequested: false,
           ...base,
           exhibits: [...ex, ...after.flatMap((b) => b.exhibits)],
-          headline: `${fmtCompact(sum)} burned on ${fmtDate(after[0].at)}, after filing`,
+          headline: `${burnPhrase(after)}, after filing`,
           said,
           shows: `Chain supply is ${fmt(chain)} ${T(ctx)} at slot ${fmtInt(m.info.slot)}. ${after.map((b) => `${fmt(b.amount)} ${T(ctx)} were burned on ${fmtDate(b.at)} (tx ${short(b.tx, 6)})`).join("; ")}, after the filing date of ${fmtDate(ctx.meta.filedDate)}.${lagNote}`,
           note: "The statement matched the chain when it was filed; the burn since is recorded for the register. Nothing is asked of the issuer.",
@@ -565,7 +565,7 @@ function bucketsFor(role: string, ctx: VerifyCtx): (AllocationRow & { claimId: s
       const amt = c.type === "burn" || c.type === "unlock_schedule" || c.type === "vesting_progress" ? c.values.total ?? c.values.grant ?? null : null;
       if (!amt || out.some((o) => o.amount === amt)) continue;
       const hit = words(c.quote, ctx).find((w) => want.has(w));
-      if (hit) out.push({ label: `${hit[0].toUpperCase()}${hit.slice(1)} (as the filing sizes it in ${c.id})`, amount: amt, claimId: c.id });
+      if (hit) out.push({ label: `${hit[0].toUpperCase()}${hit.slice(1)}`, amount: amt, claimId: c.id });
     }
   return out;
 }
@@ -689,6 +689,27 @@ export function outWords(r: TimelineRow, ticker?: string): string {
   const to = r.counterparty ? short(r.counterparty, 4) : "an account the transaction doesn't attribute to an owner";
   return `${amt} to ${to}${r.counterpartyDeclared ? ` (declared: ${r.counterpartyDeclared})` : ""} on ${fmtDate(r.at)}${r.via && /Streamflow/.test(r.via) ? ` (${r.via})` : ""}`;
 }
+/** "699.99M burned on 23 Sep 2026", or for several burns the date of the last: "… by 23 Sep 2026 (2 burns)". */
+function burnPhrase(burns: { amount: number; at: string }[]): string {
+  const sum = burns.reduce((x, b) => x + b.amount, 0);
+  const last = [...burns].sort((a, b) => (a.at < b.at ? -1 : 1))[burns.length - 1];
+  return burns.length === 1 ? `${fmtCompact(sum)} burned on ${fmtDate(last.at)}` : `${fmtCompact(sum)} burned by ${fmtDate(last.at)} (${burns.length} burns)`;
+}
+
+/**
+ * At most three outflows for a headline, in date order: outflows to undeclared wallets first
+ * (largest), then the one that emptied the wallet, then the largest to declared wallets.
+ */
+function headlineRows(outs: TimelineRow[]): TimelineRow[] {
+  const byDate = [...outs].sort((a, b) => (a.at < b.at ? -1 : 1));
+  const pick: TimelineRow[] = [];
+  const add = (r?: TimelineRow) => r && !pick.includes(r) && pick.length < 3 && pick.push(r);
+  for (const r of [...outs].filter((r) => r.kind !== "burn" && !r.counterpartyDeclared).sort((a, b) => a.change - b.change).slice(0, 2)) add(r);
+  add(byDate[byDate.length - 1]);
+  for (const r of [...outs].sort((a, b) => a.change - b.change)) add(r);
+  return pick.sort((a, b) => (a.at < b.at ? -1 : 1));
+}
+
 /** The same, short, for a headline. */
 function outShort(r: TimelineRow): string {
   if (r.kind === "burn") return `${fmtCompact(-r.change)} burned on ${fmtDate(r.at)}`;
@@ -975,7 +996,7 @@ const W201: VerifierDef = {
 
     // Emptied after the filing: Changed since filing. Only events after the filing date are cited.
     const since = [...outs].sort((a, b) => a.change - b.change);
-    const parts = burnedSum >= outSum * 0.9 && burned.length ? [`${fmtCompact(burnedSum)} burned ${burned.length === 1 ? "on " + fmtDate(burned[0].at) : `in ${burned.length} burns to ${fmtDate(burned[burned.length - 1].at)}`}`] : since.slice(0, 3).map(outShort);
+    const parts = burnedSum >= outSum * 0.9 && burned.length ? [burnPhrase(burned.map((b) => ({ amount: -b.change, at: b.at })))] : headlineRows(since).map(outShort);
     const before = st.rows.filter((r) => !isAfter(r) && r.change < 0).sort((a, b) => a.change - b.change).slice(0, 2);
     const beforeText = before.length && !st.incomplete ? ` Before the filing ${st.capped ? "(within the history read) " : ""}its largest outflows were ${before.map((r) => outWords(r)).join("; ")}.` : "";
     const sinceText = since.length ? ` Since the filing: ${[...since].sort((a, b) => (a.at < b.at ? -1 : 1)).map((r) => outWords(r)).join("; ")}.` : "";

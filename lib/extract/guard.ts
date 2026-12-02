@@ -295,8 +295,9 @@ export function postGuard(kept: Claim[]): { kept: Claim[]; struck: Claim[] } {
   const seen = new Map<string, string>();
   for (const c of kept) {
     const v = c.values ?? {};
-    if (c.type === "unlock_schedule" && !v.tgeAmount && !v.cliffMonths && !v.vestMonths && !v.total && !v.amount) {
-      struck.push({ ...c, guard: { status: "struck", checks: [...(c.guard?.checks ?? []), { rule: "G8 a schedule must state an amount, cliff or length", ok: false, note: "Nothing in it can be computed." }] } });
+    // a total alone is not a schedule: with no launch amount, cliff or length nothing can be computed
+    if (c.type === "unlock_schedule" && !v.tgeAmount && !v.cliffMonths && !v.vestMonths) {
+      struck.push({ ...c, guard: { status: "struck", checks: [...(c.guard?.checks ?? []), { rule: "G8 a schedule must state a launch amount, a cliff or a length", ok: false, note: "The reader found no launch amount, cliff or length in it, so nothing can be computed." }] } });
       continue;
     }
     const key = `${c.type}|${c.section}|${JSON.stringify(v)}`;

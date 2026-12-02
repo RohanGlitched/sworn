@@ -31,6 +31,11 @@ const listeners: ((r: RpcCallRecord) => void)[] = [];
 export function clearRpcCache() {
   cache.clear();
 }
+/** A cache that outlives the process for confirmed transactions (the worker keeps it on disk). */
+let txDisk: { get: (k: string) => any; set: (k: string, v: any) => void } | null = null;
+export function setPersistentTxCache(c: typeof txDisk) {
+  txDisk = c;
+}
 export function onRpcCall(fn: (r: RpcCallRecord) => void) {
   listeners.push(fn);
 }
@@ -75,6 +80,11 @@ export async function rpc<T = any>(
     };
   };
   const store = method === "getTransaction" ? txCache : cache;
+  const diskKey = method === "getTransaction" ? String((params as unknown[])[0]) : null;
+  if (ttl > 0 && diskKey && txDisk && !store.get(key)) {
+    const d = txDisk.get(diskKey);
+    if (d) store.set(key, d, ttl);
+  }
   if (ttl > 0) {
     const c = store.get(key);
     if (c) {
@@ -105,7 +115,10 @@ export async function rpc<T = any>(
         continue;
       }
       emit({ method, ms, ok: true, cached: false, at, sha256: sha256Hex(body) });
-      if (ttl > 0 && res.ok && !(method === "getTransaction" && body.includes('"result":null'))) store.set(key, { body, at, ms }, ttl);
+      if (ttl > 0 && res.ok && !(method === "getTransaction" && body.includes('"result":null'))) {
+        store.set(key, { body, at, ms }, ttl);
+        if (diskKey && txDisk) txDisk.set(diskKey, { body, at, ms });
+      }
       return mk(body, at, ms, false);
     } catch (e) {
       lastErr = "Solana RPC didn't answer in 10 s.";

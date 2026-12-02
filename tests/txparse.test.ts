@@ -99,7 +99,7 @@ const C = (id: string, type: Claim["type"], values: Record<string, unknown>, sec
 
 describe("G8 post-guard", () => {
   it("strikes a schedule with nothing to compute and dedupes repeats", () => {
-    const { kept, struck } = postGuard([C("a", "unlock_schedule", { kind: "vesting" }), C("b", "total_supply", { amount: 5 }), C("c", "total_supply", { amount: 5 }), C("d", "unlock_schedule", { vestMonths: 24, total: 100 })]);
+    const { kept, struck } = postGuard([C("a", "unlock_schedule", { kind: "vesting", total: 10 }), C("b", "total_supply", { amount: 5 }), C("c", "total_supply", { amount: 5 }), C("d", "unlock_schedule", { vestMonths: 24, total: 100 })]);
     expect(kept.map((c) => c.id)).toEqual(["b", "d"]);
     expect(struck.map((c) => c.id)).toEqual(["a", "c"]);
   });
