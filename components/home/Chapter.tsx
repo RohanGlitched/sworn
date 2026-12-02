@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ChapterData, SheetBlock } from "@/app/_lib/site";
 
 type SheetTable = SheetBlock & { title?: string };
 import { fmtDate, fmtDateLong, fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
-import { explorerTx, short, sourceName } from "@/lib/view/ui";
+import { explorerTx, rowClause, short, sourceName } from "@/lib/view/ui";
 
 // "Watch one claim get checked": a pinned chapter of about three screens of scroll.
 // Every visual state is a function of scroll progress, so the stamp and the seal are
@@ -45,7 +45,8 @@ function Sheet({ d, sealed, table }: { d: ChapterData; sealed?: boolean; table: 
         <span>{d.section}.</span> {table?.title ?? "Declared wallets"}
       </p>
       {rows.map((r, j) => (
-        <div className={`ch-rec${j === mark ? " is-claim" : " dim"}`} key={j}>
+        <Fragment key={j}>
+        <div className={`ch-rec${j === mark ? " is-claim" : " dim"}`}>
           {r.map((c, k) => (
             <div key={k} className={k === ai && j === mark ? "ch-addr-cell" : undefined}>
               <span className="k">{heads[k]}</span>
@@ -56,9 +57,6 @@ function Sheet({ d, sealed, table }: { d: ChapterData; sealed?: boolean; table: 
                       <span key={i}>{x}</span>
                     ))}
                   </span>
-                  <span className="ch-insert">
-                    <b>‸</b> {d.headline.split(";")[0]}
-                  </span>
                 </>
               ) : (
                 <span className="v">{c}</span>
@@ -66,6 +64,18 @@ function Sheet({ d, sealed, table }: { d: ChapterData; sealed?: boolean; table: 
             </div>
           ))}
         </div>
+        {j === mark && (
+          <div className="ch-implied">
+            <span className="k">Sworn reads</span>
+            <span className="v">
+              <span className="ch-clause">{rowClause(d.said) ?? "holds the token for this role"}</span>
+              <span className="ch-insert">
+                <b>‸</b> {d.headline.split(";")[0]}
+              </span>
+            </span>
+          </div>
+        )}
+        </Fragment>
       ))}
       <div className="ch-stamp">
         <svg viewBox="0 0 460 190" role="img" aria-label={`Stamp: Differs. Explanation requested. Rule ${d.rule}.`}>

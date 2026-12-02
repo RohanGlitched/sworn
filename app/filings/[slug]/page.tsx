@@ -9,8 +9,8 @@ import { Attribution } from "@/components/Attribution";
 import { filingView, sealLite } from "@/lib/server/view";
 import { getHistory, getNotices, getRegister } from "@/lib/server/data";
 import { fmtDateLong, fmtDateTimeUtc, fmtInt, fmtUsd } from "@/lib/core/numbers";
-import { VERDICT_LONG, explorerAccount, short } from "@/lib/view/ui";
-import { STANDING_DISCLAIMER, authorLine, type Verdict } from "@/lib/core/types";
+import { VERDICT_LONG, explorerAccount, short, writtenBy } from "@/lib/view/ui";
+import { STANDING_DISCLAIMER, type Verdict } from "@/lib/core/types";
 import { SEVERITY } from "@/app/_lib/site";
 
 export const dynamic = "force-dynamic";
@@ -63,7 +63,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
       </div>
       <div className="lines">
         {m.demo ? "Demonstration, outside the register" : `Register No. ${String(no).padStart(4, "0")}`}. Token Transparency Filing ({m.framework} v{m.ttfVersion}), filed {fmtDateLong(m.filedDate)}
-        . {authorLine({ authoredBy: authored, issuer: m.issuer, demo: m.demo })}{m.demo ? " on Solana devnet; not a real issuer and not in the register's counts" : ""}.
+        . {writtenBy({ authoredBy: authored, issuer: m.issuer, demo: m.demo })}{m.demo ? " on Solana devnet; not a real issuer and not in the register's counts" : ""}.
         <br />
         Mint <a href={explorerAccount(m.mint, m.cluster)}>{short(m.mint, 6)}</a>
         {m.coingeckoId ? (

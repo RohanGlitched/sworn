@@ -28,6 +28,7 @@
   --graphite: #66665f;
   --sticker: #e6c552;
   --sticker-ink: #2b2410;
+  --ochre: #7a5c00;
   /* the same verdicts lit, for marks that sit on the room */
   --v-holds: #9db6ee;
   --v-differs: #f07f84;
@@ -56,32 +57,33 @@
   --nav-h: 64px;
 }
 
-/* light: the same desk by daylight */
+/* light: the same paper on a blue legal backer */
 :root[data-theme="light"] {
   color-scheme: light;
-  --room: #d6dad3;
-  --room-deep: #c7ccc4;
-  --room-lit: #eef0eb;
-  --room-raise: #e2e5df;
-  --fg: #1a2029;
-  --fg-2: #3f4651;
-  --fg-3: #4f5661;
-  --line: rgba(26, 32, 41, 0.14);
-  --line-2: rgba(26, 32, 41, 0.28);
+  --room: #c4d2e1;
+  --room-deep: #b0c1d5;
+  --room-lit: #dce6f0;
+  --room-raise: #d2dde9;
+  --fg: #111d2b;
+  --fg-2: #2c3b4e;
+  --fg-3: #3a4a5e;
+  --line: rgba(17, 29, 43, 0.16);
+  --line-2: rgba(17, 29, 43, 0.32);
   --paper: #fbfaf6;
   --paper-2: #efede6;
   --paper-edge: #d4d1c7;
-  --v-holds: #22417f;
-  --v-differs: #a91f2b;
-  --v-dau: #5b3a8c;
-  --v-changed: #55554f;
-  --v-cant: #7a5c00;
-  --panel: #e3e5e0;
-  --panel-2: #eceee9;
-  --panel-key: #f4f5f2;
-  --panel-edge: rgba(0, 0, 0, 0.08);
-  --panel-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 20px 40px -24px rgba(30, 40, 40, 0.45);
+  --v-holds: #1c3a78;
+  --v-differs: #981b26;
+  --v-dau: #50317f;
+  --v-changed: #45453f;
+  --v-cant: #5f4600;
+  --panel: #d6e0eb;
+  --panel-2: #e0e8f0;
+  --panel-key: #eef2f7;
+  --panel-edge: rgba(17, 29, 43, 0.1);
+  --panel-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 20px 40px -24px rgba(20, 40, 70, 0.45);
   --glass: #111816;
+  --glass-dim: #4f5d57;
   --focus: #1f4fd1;
   --btn-bg: var(--ink);
   --btn-fg: #f3f1ea;
@@ -276,7 +278,7 @@ pre.code {
   padding: 0 var(--gut);
 }
 .sec {
-  padding: clamp(72px, 9vw, 128px) 0 0;
+  padding: clamp(56px, 6.5vw, 96px) 0 0;
 }
 .sec-head {
   display: grid;
@@ -384,7 +386,7 @@ pre.code {
   --v-differs: var(--red);
   --v-dau: var(--violet);
   --v-changed: var(--graphite);
-  --v-cant: #7a5c00;
+  --v-cant: var(--ochre);
   --focus: #1f4fd1;
   --btn-bg: var(--ink);
   --btn-fg: #f3f1ea;
@@ -414,13 +416,14 @@ pre.code {
 }
 
 /* ---------- verdict stamps ---------- */
+/* One language for all six verdicts: a double-ruled rubber stamp in the verdict's ink, worn a little. */
 .stamp {
   --c: var(--v-holds);
   display: inline-flex;
   align-items: center;
   gap: 6px;
   color: var(--c);
-  font: 800 13.5px/1 var(--f-sans);
+  font: 800 15px/1 var(--f-sans);
   font-stretch: 72%;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -432,6 +435,13 @@ pre.code {
   white-space: nowrap;
   transform: rotate(var(--rot, -1.5deg));
   margin: 3px;
+  -webkit-mask-image: var(--ink-wear);
+  mask-image: var(--ink-wear);
+  -webkit-mask-size: 140px 140px;
+  mask-size: 140px 140px;
+}
+:root {
+  --ink-wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
 }
 .stamp.v-differs,
 .stamp.v-breached {
@@ -445,17 +455,29 @@ pre.code {
 .stamp.v-notnow {
   --c: var(--v-changed);
 }
+.stamp.v-cant_check {
+  --c: var(--v-cant);
+  border-style: double;
+  border-width: 4px;
+  outline-style: dotted;
+}
 .stamp.big {
   font-size: 20px;
   padding: 8px 12px 7px;
   border-width: 3px;
   outline-offset: 3px;
 }
+.stamp.big.v-cant_check {
+  border-width: 5px;
+}
 .stamp.small {
-  font-size: 11.5px;
-  padding: 4px 6px 3px;
+  font-size: 13px;
+  padding: 5px 7px 4px;
   border-width: 2px;
   outline-offset: 1.5px;
+}
+.stamp.small.v-cant_check {
+  border-width: 3.5px;
 }
 .tabword {
   display: inline-flex;
@@ -467,10 +489,6 @@ pre.code {
   padding: 6px 9px;
   border-radius: 0 6px 6px 0;
   white-space: nowrap;
-}
-.tabword.big {
-  font-size: 16px;
-  padding: 9px 12px;
 }
 
 /* the claim strip: one mark per ruling */

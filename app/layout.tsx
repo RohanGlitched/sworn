@@ -10,8 +10,8 @@ import "./styles/docs.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { StaleBar } from "@/components/StaleBar";
-import { ToTop } from "@/components/ToTop";
 import { RoomGrain } from "@/components/RoomGrain";
+import { headers } from "next/headers";
 import { paletteItems } from "./_lib/site";
 
 const archivo = localFont({
@@ -48,11 +48,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// The dark room is the default. A stored choice of daylight is applied before first paint.
-const themeScript = `try{document.documentElement.classList.add("js");var t=localStorage.getItem("sworn-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
+// A stored choice wins; with none, the system setting decides. Applied before first paint.
+const themeScript = `try{var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("sworn-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t)}catch(e){}`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const items = await paletteItems();
+  const ua = (await headers()).get("user-agent") ?? "";
+  const mac = /Mac|iPhone|iPad/i.test(ua);
   return (
     <html lang="en" className={`${archivo.variable} ${serif.variable} ${mono.variable}`} data-theme="dark" suppressHydrationWarning>
       <head>
@@ -63,11 +65,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Nav items={items} />
+        <Nav items={items} mac={mac} />
         <StaleBar />
         <main id="main">{children}</main>
         <Footer />
-        <ToTop />
       </body>
     </html>
   );

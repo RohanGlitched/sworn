@@ -50,12 +50,12 @@ export function ThemeToggle() {
   );
 }
 
-export function Nav({ items }: { items: PaletteItem[] }) {
+export function Nav({ items, mac: macFromServer = false }: { items: PaletteItem[]; mac?: boolean }) {
   const path = usePathname() || "/";
   const [menu, setMenu] = useState(false);
   const [pal, setPal] = useState(false);
   const [solid, setSolid] = useState(false);
-  const [mac, setMac] = useState(true);
+  const [mac, setMac] = useState(macFromServer);
   useEffect(() => setMenu(false), [path]);
   useEffect(() => {
     setMac(/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent));

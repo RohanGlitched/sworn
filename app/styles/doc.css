@@ -129,6 +129,17 @@
   grid-row: var(--r) / span var(--span, 1);
   padding-top: 4px;
 }
+@media (min-width: 1021px) {
+  /* the margin hangs from its row and never sets the row's height; RuledDoc stacks overlaps */
+  .ruled .marg {
+    align-self: start;
+    height: 0;
+    overflow: visible;
+  }
+  .ruled .marg > * {
+    position: relative;
+  }
+}
 .typed-doc .text:not(.first):not(.last):not(.mobile-only) {
   font-family: var(--f-serif);
   font-size: 16.5px;
@@ -282,8 +293,30 @@ details.collapsed > summary .soft {
   text-decoration-style: wavy;
 }
 .claim.r-cant_check {
-  text-decoration-color: #d4ad2b;
-  text-decoration-thickness: 3px;
+  text-decoration-color: var(--ochre);
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+}
+.claim.addr {
+  text-decoration-style: dotted;
+}
+.claim.addr.r-holds {
+  text-decoration-style: solid;
+  text-decoration-thickness: 1.5px;
+}
+.kv.implied {
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--ink-line);
+}
+.kv.implied .k {
+  font-style: italic;
+}
+.kv.implied .insert {
+  display: block;
+}
+.kv.implied .insert::before {
+  margin-left: 0;
 }
 .claim.is-hot.r-differs,
 .claim.is-hot.r-breached {
@@ -294,7 +327,7 @@ details.collapsed > summary .soft {
 }
 .insert {
   font: italic 500 15px/1.4 var(--f-serif);
-  color: var(--red);
+  color: var(--blue);
   white-space: normal;
 }
 .insert::before {
@@ -339,8 +372,7 @@ details.collapsed > summary .soft {
   background: color-mix(in srgb, var(--graphite) 30%, var(--paper));
 }
 .extab.t-cant_check {
-  background: var(--sticker);
-  color: var(--sticker-ink);
+  background: color-mix(in srgb, var(--ochre) 26%, var(--paper));
 }
 .extab.is-hot {
   outline: 2px solid var(--focus);

@@ -1,9 +1,10 @@
 "use client";
-import { Fragment, useCallback, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Ruling } from "@/lib/core/types";
 import type { Chunk, DocBlock, DocModel, Seg } from "@/lib/view/doc";
 import { ExhibitPanel, type ClaimLite } from "./ExhibitPanel";
 import { Stamp } from "./Stamp";
+import { dedupeLink, rowClause } from "@/lib/view/ui";
 
 export type SlotState = "pending" | "landing" | "landed";
 
@@ -58,22 +59,49 @@ function BlockView(props: { b: DocBlock; rulings: RuledDocProps["rulings"]; hot:
   const { b } = props;
   const cls = `block ${b.kind}${b.template ? " template" : ""}`;
   if ((b.kind === "row" || b.kind === "thead") && b.cells) {
+    // A table row is a form: the redline never strikes its fields. The ruling marks the fact the row
+    // implies ("holds JTO for this role"), and the address alone carries a light link mark.
     const cid = b.cells.flat().find((s) => s.claimId)?.claimId;
     const r = cid ? props.rulings[cid] : undefined;
-    const landed = !!(cid && r && (props.states?.[cid] ?? "landed") !== "pending");
+    const st = cid ? props.states?.[cid] ?? "landed" : "pending";
+    const landed = !!(cid && r && st !== "pending");
+    const v = landed ? r!.verdict : null;
+    const clause = r ? rowClause(r.said) : null;
+    const hover = cid ? { onMouseEnter: () => props.setHot(cid), onMouseLeave: () => props.setHot(null), onClick: () => r && props.open(cid) } : {};
     return (
       <div className={`${cls} rec`}>
-        {b.cells.map((c, i) =>
-          c.every((s) => !s.text.trim()) ? null : (
+        {b.cells.map((c, i) => {
+          if (c.every((s) => !s.text.trim())) return null;
+          const head = b.heads?.[i] ?? "";
+          const text = dedupeLink(c.map((s) => s.text).join("").trim());
+          const isAddr = !!cid && /address/i.test(head);
+          return (
             <div key={i} className="kv">
-              <span className="k">{b.heads?.[i] ?? ""}</span>
+              <span className="k">{head}</span>
               <span className="v">
-                <Segs {...props} segs={c} noInsert />
+                {isAddr ? (
+                  <span className={`claim addr${v === "holds" ? " r-holds" : ""}${props.hot === cid ? " is-hot" : ""}`} {...hover}>
+                    {text}
+                  </span>
+                ) : (
+                  text
+                )}
               </span>
             </div>
-          ),
+          );
+        })}
+        {cid && clause && (
+          <div className="kv implied">
+            <span className="k">Sworn reads</span>
+            <span className="v">
+              <span className={`claim${v ? " r-" + v : ""}${props.hot === cid ? " is-hot" : ""}`} {...hover}>
+                {clause}
+              </span>
+              {landed && (v === "differs" || v === "breached") && <span className="insert">{r!.headline}</span>}
+            </span>
+          </div>
         )}
-        {landed && r!.verdict === "differs" && (
+        {cid && !clause && landed && v === "differs" && (
           <div className="kv">
             <span className="k" />
             <span className="v insert">{r!.headline}</span>
@@ -163,8 +191,46 @@ export function RuledDoc(p: RuledDocProps) {
   const openClaim = openId ? p.claims[openId] : null;
   const openRuling = openId ? p.rulings[openId] : undefined;
 
+  // Desktop: margin rulings never push the text. Each margin box hangs from its claim's row
+  // (height 0 in the grid) and slides down only as far as it must to clear the one above it.
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = root.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let raf = 0;
+    const lay = () => {
+      raf = 0;
+      const wide = window.matchMedia("(min-width: 1021px)").matches;
+      const margs = Array.from(el.querySelectorAll<HTMLElement>(":scope > .marg"));
+      let bottom = -Infinity;
+      const top0 = el.getBoundingClientRect().top;
+      for (const m of margs) {
+        m.style.transform = "";
+        if (!wide || getComputedStyle(m).display === "none") continue;
+        const t = m.getBoundingClientRect().top - top0;
+        const h = m.scrollHeight;
+        const shift = Math.max(0, bottom + 14 - t);
+        if (shift) m.style.transform = `translateY(${Math.round(shift)}px)`;
+        bottom = t + shift + h;
+      }
+      const need = wide ? Math.max(0, bottom - el.offsetHeight + 24) : 0;
+      el.style.paddingBottom = need ? `${Math.round(need)}px` : "";
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(lay);
+    };
+    const ro = new ResizeObserver(kick);
+    ro.observe(el);
+    el.querySelectorAll(":scope > .marg").forEach((m) => ro.observe(m));
+    kick();
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [chunks]);
+
   return (
-    <div className="ruled typed-doc">
+    <div className="ruled typed-doc" ref={root}>
       <div className="bg-carbon" aria-hidden="true" />
       <div className="bg" aria-hidden="true" />
       <div className="text first" style={{ ["--r" as any]: 1 }}>

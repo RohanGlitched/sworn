@@ -40,11 +40,11 @@ const COLS: { title: string; links: [string, string][] }[] = [
   {
     title: "Machine-readable",
     links: [
-      ["/api/rulings", "/api/rulings"],
-      ["/api/notices", "/api/notices"],
-      ["/api/seal", "/api/seal"],
-      ["/api/declared-wallets", "/api/declared-wallets"],
-      ["/api/health", "/api/health"],
+      ["/api/rulings", "Every ruling, as JSON"],
+      ["/api/notices", "Notices, as JSON"],
+      ["/api/seal", "The latest seal and its leaves"],
+      ["/api/declared-wallets", "Declared wallets, as JSON"],
+      ["/api/health", "Worker health"],
     ],
   },
 ];
@@ -98,7 +98,7 @@ export async function Footer() {
               <ul>
                 {c.links.map(([href, label]) => (
                   <li key={href}>
-                    {href.startsWith("/api") ? <a href={href} className="code">{label}</a> : <Link href={href}>{label}</Link>}
+                    {href.startsWith("/api") ? <a href={href}>{label}</a> : <Link href={href}>{label}</Link>}
                   </li>
                 ))}
               </ul>

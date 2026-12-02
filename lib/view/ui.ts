@@ -52,3 +52,20 @@ export function ago(iso: string | null | undefined, now = Date.now()): string {
 }
 
 export const sourceName = (s: string, cluster?: string) => (s === "coingecko" ? "Coingecko API" : s === "solana-rpc" ? `Solana RPC (${cluster === "devnet" ? "devnet" : "mainnet"})` : s === "arithmetic" ? "Arithmetic on the filing" : s === "issuer-docs" ? "The issuer's docs" : "The filing");
+
+/** The fact a declared-wallet row implies, taken from the ruling's own "said", e.g. "holds JTO for this role". */
+export function rowClause(said: string | null | undefined): string | null {
+  if (!said) return null;
+  const m = said.match(/\b((?:holds|stays|is|has|remains|was)\b.*?)\.?$/);
+  return m ? m[1] : null;
+}
+
+/** A link written twice in a cell, "url (url)", is shown once. */
+export const dedupeLink = (s: string) => s.replace(/^(\S+)\s*\(\1\)$/, "$1");
+
+/** Who wrote the filing, worded so it can't be read as who filed a notice. */
+export function writtenBy(m: { authoredBy?: string; issuer: string; demo?: boolean }): string {
+  if (m.demo) return "Demonstration filing written by Sworn";
+  if (m.authoredBy && m.authoredBy !== "Issuer") return `Filing prepared by ${m.authoredBy} from public sources`;
+  return `Filing written by ${m.issuer}`;
+}

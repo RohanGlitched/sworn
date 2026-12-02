@@ -102,6 +102,10 @@
   color: var(--fg);
   cursor: pointer;
 }
+.icon-btn,
+:root[data-theme="light"] .icon-btn {
+  box-shadow: none;
+}
 .icon-btn:hover {
   background: color-mix(in srgb, var(--fg) 8%, transparent);
 }
@@ -427,6 +431,8 @@ kbd {
   padding-top: 28px;
   display: grid;
   gap: 10px;
+}
+.foot-fine > p {
   max-width: 900px;
 }
 .foot-end {
@@ -451,28 +457,3 @@ kbd {
   }
 }
 
-.to-top {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 45;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.7);
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s var(--ease);
-}
-.to-top.on {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}

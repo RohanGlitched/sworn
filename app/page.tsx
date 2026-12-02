@@ -1,20 +1,22 @@
 import Link from "next/link";
-import { LitSheet } from "@/components/home/LitSheet";
+import { HeroSheet } from "@/components/home/HeroSheet";
+import { Docket } from "@/components/Docket";
+import { heroData } from "@/app/_lib/hero";
 import { Chapter } from "@/components/home/Chapter";
 import { Bench } from "@/components/bench/Bench";
 import { Stamp } from "@/components/Stamp";
 import { Strip, Legend } from "@/components/Strip";
 import { Attribution } from "@/components/Attribution";
-import { Faq } from "@/components/home/Faq";
 import { DemoLive } from "@/components/DemoLive";
+import { Transcript } from "@/components/home/Transcript";
 import { Awake, type AwakeInfo } from "@/components/Awake";
 import { getStore } from "@/lib/core/store";
-import { TIERS } from "@/app/_lib/tiers";
-import { benchFiling, chapterData, noticeKindWord, sheetFrom, siteFacts, siteOrigin, verdictExamples, type SheetBlock } from "@/app/_lib/site";
+import { FeeSchedule } from "@/components/FeeSchedule";
+import { benchFiling, chapterData, noticeKindWord, sheetFrom, siteFacts, siteOrigin, verdictExamples } from "@/app/_lib/site";
 import { getEval, getFiling, getHeartbeat } from "@/lib/server/data";
 import { filingView } from "@/lib/server/view";
 import { callStats, lastEntryOf } from "@/lib/server/stats";
-import { fmtDate, fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
+import { fmtDate, fmtDateTimeUtc, fmtInt, fmtTimeUtc } from "@/lib/core/numbers";
 import { ago, explorerTx, short } from "@/lib/view/ui";
 import type { Verdict } from "@/lib/core/types";
 
@@ -69,19 +71,13 @@ const AUDIENCES = [
 ];
 
 export default async function Home() {
-  const [facts, jito, view, chapter, bench, examples, ev, hb, stats, origin] = await Promise.all([siteFacts(), getFiling("jito"), filingView("jito", { mode: "excerpt" }), chapterData(), benchFiling("jito"), verdictExamples(), getEval(), getHeartbeat(), callStats(), siteOrigin()]);
+  const [facts, jito, view, chapter, bench, examples, ev, hb, stats, origin, hero] = await Promise.all([siteFacts(), getFiling("jito"), filingView("jito", { mode: "excerpt" }), chapterData(), benchFiling("jito"), verdictExamples(), getEval(), getHeartbeat(), callStats(), siteOrigin(), heroData("jito")]);
   const latency = await getStore().readJSON<any>("public", "demo/latency.json").catch(() => null);
   const awake: AwakeInfo | null = hb ? { at: hb.at ?? null, host: hb.host ?? null, current: hb.current ?? null, nextHourly: hb.nextHourly ?? null } : null;
   const steps = await Promise.all(PIPE.map(async (s) => ({ ...s, last: await lastEntryOf(s.actor) })));
 
-  // the hero sheet: the issuer's own words, sections 7, 8, 11 and 12
   const blocks = jito?.blocks ?? [];
   const addr = chapter?.address;
-  const sheet: SheetBlock[] = [];
-  for (const s of ["7", "8", "11", "12"]) {
-    const part = sheetFrom(blocks, [s], addr);
-    sheet.push(...(s === "7" ? part.slice(0, 5) : part));
-  }
   const foot = blocks.find((b) => /reviews completeness only/i.test(b.text))?.text;
   const s11 = sheetFrom(blocks, ["11"], addr);
   const s11h = s11.find((b) => b.kind === "h");
@@ -98,10 +94,12 @@ export default async function Home() {
   const sample = jito?.rulings?.rulings.find((r) => r.claimId === "withheld-claim");
   const recall = Math.round((ev?.totals?.recall ?? 0) * 100);
   const cantReal = facts.counts.cant_check - facts.existence;
+  // differs, breached and doesn't add up ask the issuer to explain; changed since filing asks nothing
+  const explain = facts.counts.differs + facts.counts.breached + facts.counts.doesnt_add_up;
 
   return (
     <>
-      {/* 1. Hero */}
+      {/* 1. Hero: the Jito filing rules itself, then the register's docket line, all in the first screen */}
       <section className="hero" aria-labelledby="h1">
         <div className="wrap hero-grid">
           <div className="hero-copy">
@@ -117,54 +115,42 @@ export default async function Home() {
                 Watch one claim get checked
               </a>
             </div>
+            {hero ? (
+              <p className="hero-replay small soft">
+                The sheet replays {hero.passages.length} of the {hero.issuer} rulings from the {fmtTimeUtc(hero.ruledAt)} run on {fmtDate(hero.ruledAt)}. Each stamp opens its exhibits.
+              </p>
+            ) : null}
           </div>
-          <div className="hero-sheet" aria-hidden="true">
-            <div className="hs-camera">
-              {jito && <LitSheet blocks={sheet} issuer={jito.meta.issuer} ticker={jito.meta.ticker} filedDate={jito.meta.filedDate} framework={jito.meta.framework} ttfVersion={jito.meta.ttfVersion} gaps={jito.meta.gaps ?? ""} authoredBy={jito.meta.authoredBy} foot={foot} />}
-            </div>
-          </div>
+          <div className="hero-sheet">{hero ? <HeroSheet d={hero} /> : null}</div>
         </div>
-      </section>
-
-      {/* 2. Proof strip */}
-      <section className="proof" aria-label="The register today">
         <div className="wrap">
-          <dl className="proof-row">
-            <div>
-              <dt>Solana filings ruled</dt>
-              <dd>{fmtInt(facts.ruled)}</dd>
-            </div>
-            <div>
-              <dt>Claims checked</dt>
-              <dd>{fmtInt(facts.claims)}</dd>
-            </div>
-            <div>
-              <dt>Hold against the chain</dt>
-              <dd>{fmtInt(facts.substantive)}</dd>
-            </div>
-            <div>
-              <dt>Need an explanation</dt>
-              <dd>{fmtInt(facts.findings)}</dd>
-            </div>
-            <div>
-              <dt>Open notices</dt>
-              <dd>{fmtInt(facts.openNotices.length)}</dd>
-            </div>
-          </dl>
-          <div className="proof-foot">
-            <p className="tiny soft">
-              Last full run {fmtDateTimeUtc(facts.at)}, {ago(facts.at)}.{" "}
-              {facts.seal?.tx ? (
-                <>
-                  Latest seal {facts.seal.id}, {fmtInt(facts.seal.count)} rulings, <a href={explorerTx(facts.seal.tx, facts.seal.cluster)}>memo on Solana {facts.seal.cluster}</a>.
-                </>
-              ) : (
-                "No seal yet."
-              )}{" "}
-            </p>
-            <Awake initial={awake} />
-            <Attribution />
-          </div>
+          <Docket
+            className="hero-docket"
+            head={<>The register at {fmtTimeUtc(facts.at).replace(/:\d\d UTC$/, " UTC")}, {fmtDate(facts.at)}</>}
+            items={[
+              { n: fmtInt(facts.ruled), label: "Solana filings ruled", href: "/register" },
+              { n: fmtInt(facts.claims), label: "claims checked" },
+              { n: fmtInt(facts.substantive), label: "hold against the chain" },
+              { n: fmtInt(explain), label: explain === 1 ? "needs an explanation" : "need an explanation", tone: "find" },
+              ...(facts.counts.changed ? [{ n: fmtInt(facts.counts.changed), label: "changed since filing" }] : []),
+              { n: fmtInt(facts.openNotices.length), label: facts.openNotices.length === 1 ? "open notice" : "open notices", href: "/notices", tone: "find" as const },
+            ]}
+            foot={
+              <>
+                <p className="tiny soft">
+                  {facts.seal?.tx ? (
+                    <>
+                      Latest seal {facts.seal.id}, {fmtInt(facts.seal.count)} rulings, <a href={explorerTx(facts.seal.tx, facts.seal.cluster)}>memo on Solana {facts.seal.cluster}</a>.{" "}
+                    </>
+                  ) : (
+                    "Not sealed yet."
+                  )}
+                </p>
+                <Awake initial={awake} />
+                <Attribution />
+              </>
+            }
+          />
         </div>
       </section>
 
@@ -176,33 +162,35 @@ export default async function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2 id="how-h">How a ruling is made</h2>
-            <p className="lede">Six jobs run in order. A language model only reads; code decides every ruling. Each job writes what it did, and why, to a public log.</p>
+            <p className="lede">Six jobs handle every filing, in order. Each one writes what it did, and why, to a public log; the initials below open the latest entry.</p>
           </div>
-          <ol className="pipe">
-            {steps.map((s, i) => (
-              <li key={s.actor} className={`pipe-st${s.actor === "reader" ? " is-model" : ""}`}>
-                <div className="pipe-dot" aria-hidden="true">
-                  {i + 1}
-                </div>
-                <h3>
-                  {s.who}
-                  <span className="soft">{s.plain}</span>
-                </h3>
-                <p className="small soft">{s.does}</p>
-                <p className="tiny faint pipe-last">
+          <div className="slip paper" role="list" aria-label="Routing slip: the six jobs, in order">
+            <p className="slip-head">
+              <b>Routing slip</b>
+              <span className="small">Each job initials the filing when its part is done. The model only reads; code decides every ruling.</span>
+            </p>
+            <div className="slip-boxes">
+              {steps.map((s, i) => (
+                <div key={s.actor} role="listitem" className={`slip-box${s.actor === "reader" ? " is-model" : ""}`}>
+                  <p className="slip-to">
+                    <span className="slip-n">{i + 1}</span> {s.who}
+                  </p>
+                  <p className="slip-plain">{s.plain}</p>
+                  <p className="slip-does small">{s.does}</p>
                   {s.last ? (
-                    <>
-                      Last: {s.last.e.action}
-                      {s.last.e.subject ? `, ${s.last.e.subject}` : ""}, {ago(s.last.e.at)}.{" "}
-                      <Link href={`/agent?actor=${s.actor}&day=${s.last.day}#e-${s.last.idx}`}>See the entry</Link>
-                    </>
+                    <Link className="slip-init" href={`/agent?actor=${s.actor}&day=${s.last.day}#e-${s.last.idx}`} aria-label={`${s.who}: last entry ${ago(s.last.e.at)}, open it in the log`}>
+                      <span className="slip-mark" aria-hidden="true">
+                        {s.who.slice(0, 2)}
+                      </span>
+                      <span className="small">{ago(s.last.e.at)}</span>
+                    </Link>
                   ) : (
-                    "No log entry yet."
+                    <span className="slip-init is-empty small">Not yet run</span>
                   )}
-                </p>
-              </li>
-            ))}
-          </ol>
+                </div>
+              ))}
+            </div>
+          </div>
           <p className="small soft pipe-note">
             The reader is the only model in the line. On the first run it found {recall}% of the {ev?.totals?.labelled ?? 0} claims we labelled by hand before it ran; a claim it misses is never ruled, so it is a gap in coverage, not a wrong ruling. <Link href="/docs#eval">How we measured that</Link>.
           </p>
@@ -306,21 +294,20 @@ export default async function Home() {
                   const c = r.counts!;
                   const find = findingsByRow(r);
                   return (
-                    <li key={r.meta.slug} className="reg-row">
-                      <div className="reg-who">
-                        <p className="reg-name">
-                          {r.meta.issuer} <span className="faint">{r.meta.ticker}</span>
-                        </p>
-                        <p className="tiny soft">
-                          Filed {fmtDate(r.meta.filedDate)}, {r.claims} claims
-                        </p>
-                      </div>
-                      <div className="reg-strip">
-                        <Strip marks={r.strip} />
-                        <p className="tiny soft">{find ? `${find} to explain, ${c.holds} hold` : `${c.holds} hold, nothing to explain`}</p>
-                      </div>
-                      <Link className="btn btn-sm" href={`/filings/${r.meta.slug}`} aria-label={`Open the ${r.meta.issuer} ruling`}>
-                        Open
+                    <li key={r.meta.slug}>
+                      <Link className="reg-row" href={`/filings/${r.meta.slug}`}>
+                        <span className="reg-who">
+                          <span className="reg-name">
+                            {r.meta.issuer} <span className="faint">{r.meta.ticker}</span>
+                          </span>
+                          <span className="tiny soft">
+                            Filed {fmtDate(r.meta.filedDate)}, {r.claims} claims
+                          </span>
+                        </span>
+                        <span className="reg-strip">
+                          <Strip marks={r.strip} />
+                          <span className="tiny soft">{find ? `${find} to explain, ${c.holds} hold` : `${c.holds} hold, nothing to explain`}</span>
+                        </span>
                       </Link>
                     </li>
                   );
@@ -396,28 +383,9 @@ export default async function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2 id="price-h">Pricing</h2>
-            <p className="lede">The register is public and free. Paid plans will buy speed, volume and tools, never a ruling. They are not on sale yet.</p>
+            <p className="lede">The register is public and free. The paid plans are planned and not on sale yet. <Link href="/pricing">What each plan would include</Link>.</p>
           </div>
-          <div className="tiers">
-            {TIERS.map((t) => (
-              <article key={t.id} className={`tier${t.id === "public" ? " tier-live paper" : ""}`}>
-                <p className="tier-state tiny">{t.state === "Live" ? "Live now" : "Planned, not on sale"}</p>
-                <h3>{t.tier}</h3>
-                <p className="small soft">{t.who}</p>
-                <p className="tier-price">
-                  {t.price} <span className="small soft">{t.per}</span>
-                </p>
-                <ul className="small">
-                  {t.job.map((j) => (
-                    <li key={j}>{j}</li>
-                  ))}
-                </ul>
-                <Link className={`btn btn-sm${t.id === "public" ? " btn-paper" : ""}`} href={t.cta.href}>
-                  {t.cta.label}
-                </Link>
-              </article>
-            ))}
-          </div>
+          <FeeSchedule />
           <p className="small soft" style={{ marginTop: 18 }}>
             Agents will be able to pay $0.01 per signed ruling bundle over x402, with no key or account; that is planned too. No fee can hide, soften or delay a notice. <Link href="/about#independence">Independence policy</Link>.
           </p>
@@ -477,14 +445,14 @@ export default async function Home() {
 
       {/* 11. FAQ */}
       <section className="sec" id="faq" aria-labelledby="faq-h">
-        <div className="wrap faq-wrap">
-          <div className="faq-side">
-            <h2 id="faq-h">Questions</h2>
-            <p className="soft small">
-              Anything else is in the <Link href="/docs">docs</Link>, or on the <Link href="/about">about page</Link>.
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="faq-h">Questions put to Sworn</h2>
+            <p className="lede">
+              Answered on the record. Anything else is in the <Link href="/docs">docs</Link>, or on the <Link href="/about">about page</Link>.
             </p>
           </div>
-          <Faq
+          <Transcript
             items={[
               {
                 q: "What is a Token Transparency filing?",
@@ -520,27 +488,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 12. Closing */}
-      <section className="sec close-sec" aria-labelledby="close-h">
-        <div className="wrap">
-          <div className="close paper">
-            <div>
-              <h2 id="close-h">Read a filing the way an auditor would</h2>
-              <p className="soft">
-                Every claim, its ruling and the calls that prove it, for {fmtInt(facts.ruled)} Solana filings.
-              </p>
-            </div>
-            <div className="actions">
-              <Link className="btn btn-paper" href="/register">
-                Open the register
-              </Link>
-              <Link className="btn" href="/docs">
-                Read the docs
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
