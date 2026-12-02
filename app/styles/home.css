@@ -260,23 +260,23 @@
   .js .hs-play .hs-seal {
     opacity: 0;
   }
-  .js .hs-play.go .hs {
+  .js.hs-go .hs-play .hs {
     animation: hs-nudge 3s linear both;
   }
-  .js .hs-play.go .hs-claim {
+  .js.hs-go .hs-play .hs-claim {
     animation: hs-pen 0.5s cubic-bezier(0.5, 0, 0.3, 1) both;
     animation-delay: calc(0.7s + var(--i) * 0.75s);
   }
-  .js .hs-play.go .hs-stamp {
+  .js.hs-go .hs-play .hs-stamp {
     animation: hs-strike 0.3s cubic-bezier(0.3, 0, 0.2, 1) both;
     animation-delay: calc(1.25s + var(--i) * 0.75s);
   }
-  .js .hs-play.go .hs-note,
-  .js .hs-play.go .hs-ins {
+  .js.hs-go .hs-play .hs-note,
+  .js.hs-go .hs-play .hs-ins {
     animation: hs-fade 0.45s var(--ease) both;
     animation-delay: calc(1.45s + var(--i) * 0.75s);
   }
-  .js .hs-play.go .hs-seal {
+  .js.hs-go .hs-play .hs-seal {
     animation: hs-emboss 0.9s var(--ease) 3.55s both;
   }
 }
@@ -1793,4 +1793,9 @@ kbd {
   .live-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* the pinned chapter ends on a centred sheet, which already leaves room below it */
+.chapter.motion + .sec {
+  padding-top: 8px;
 }
