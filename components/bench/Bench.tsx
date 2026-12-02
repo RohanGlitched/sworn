@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Verdict } from "@/lib/core/types";
 import { fmtDate, fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
 import { short } from "@/lib/view/ui";
-import { Dots } from "./Dots";
 import type { BenchCall, BenchFiling } from "./types";
 
 // The bench: a filing goes in on the left, each claim is routed to the verifier module
@@ -118,7 +117,7 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
         setBusyCall("");
         setStampV(null);
         setLogs([]);
-        pushLog({ tag: "claim", text: `${r.sect} sent to ${r.rule}, ${r.ruleTitle.toLowerCase()}` });
+        pushLog({ tag: "claim", text: `${r.sect || "The claim"} goes to the ${r.ruleTitle.toLowerCase()} check (${r.rule}).` });
         if (!r.calls.length) pushLog({ tag: "none", text: "Nothing public can test this claim, so no call is made." });
         const li = tapeList.current?.querySelector<HTMLElement>(`[data-i="${seg.i}"]`);
         const box = tapeList.current;
@@ -314,7 +313,7 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
     const top = 20;
     const LH = Math.max(24, (H - top - 6) / 4);
     const X = (t: number) => ((t - S.offset) / S.span) * W;
-    ctx.font = '500 10px "Martian Mono", ui-monospace, monospace';
+    ctx.font = `500 11px ${cs.fontFamily || "system-ui, sans-serif"}`;
     ctx.textBaseline = "middle";
     // grid: one line per second of recorded time
     const pps = W / (S.span / 1000);
@@ -610,7 +609,7 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
               const done = ruled.includes(i);
               return (
                 <li key={x.claimId} data-i={i} className={`${i === cur && status !== "done" ? "active" : ""}${done ? " done v-" + x.verdict : ""}`}>
-                  <span className="b-n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="b-n">{i + 1}</span>
                   <span className="b-q">{x.quote}</span>
                   <span className="b-s">{x.sect}</span>
                 </li>
@@ -623,8 +622,8 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
         <section className="b-col b-mid" aria-label="Verifiers">
           <div className={`b-screen${stampV && stampV !== "holds" && stampV !== "cant_check" ? " flag" : ""}`} data-v={stampV ?? undefined}>
             <div className="b-scr-top">
-              <span>{r ? `claim ${String(cur + 1).padStart(2, "0")} of ${n}` : status === "loading" ? "loading" : `${n} claims to check`}</span>
-              <Dots text={`${(axisNow / 1000).toFixed(1)}S`} className="b-clock" />
+              <span>{r ? `Claim ${cur + 1} of ${n}` : status === "loading" ? "Loading the filing" : `${n} claims to check`}</span>
+              <span className="b-clock" aria-label="Recorded time of the calls so far">{(axisNow / 1000).toFixed(1)} s of calls</span>
             </div>
             {r ? (
               <>
@@ -632,7 +631,7 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
                   <span>{r.sect || "claim"}</span>
                   <i aria-hidden="true" />
                   <span>
-                    {r.rule} {r.ruleTitle.toLowerCase()}
+                    {r.ruleTitle.charAt(0).toUpperCase() + r.ruleTitle.slice(1)} check ({r.rule})
                   </span>
                   <i aria-hidden="true" />
                   <span className={ruled.includes(cur) ? `g-${r.verdict}` : "faint"}>{ruled.includes(cur) ? WORD[r.verdict] : "checking"}</span>
@@ -726,14 +725,15 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
               {ruled.length} of {n}
             </span>
           </p>
-          <div className="b-tally">
+          <ul className="b-tally" aria-label="Rulings so far">
             {TALLY.map((t) => (
-              <div key={t.v} className={`b-cell g-${t.v}${tally[t.v] ? " lit" : ""}`}>
-                <Dots text={String(tally[t.v] ?? 0)} pad={2} />
-                <span>{t.label}</span>
-              </div>
+              <li key={t.v} className={tally[t.v] ? "lit" : undefined}>
+                <span className={`stamp small v-${t.v}`} style={{ ["--rot" as any]: `${t.v === "holds" ? -2 : t.v === "differs" ? 1.5 : t.v === "changed" ? -1 : t.v === "doesnt_add_up" ? 2 : -2.5}deg` }}>
+                  {WORD[t.v]} <b>×{tally[t.v] ?? 0}</b>
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
           <ol className="b-slips" aria-live="polite">
             {slips.length === 0 && <li className="b-slip-empty">Rulings print here as each claim is checked.</li>}
             {slips.map((i) => {
@@ -753,9 +753,24 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
             })}
           </ol>
           <div className="b-seal">
-            <Dots text={`${ruled.length}/${n}`} />
+            <b className="b-seal-n">
+              {ruled.length}
+              <small> of {n}</small>
+            </b>
             <p>
-              {f.sealId ? (sealed === n ? `All ${n} ruling hashes are in seal ${f.sealId} on Solana ${f.sealCluster}.` : `${sealed} of ${n} hashes are in seal ${f.sealId}; ${n - sealed} wait for the next seal.`) : "Not sealed yet."}
+              {f.sealId ? (
+                sealed === n ? (
+                  <>
+                    All {n} ruling hashes are in seal <span className="nowrap">{f.sealId}</span> on Solana {f.sealCluster}.
+                  </>
+                ) : (
+                  <>
+                    {sealed} of {n} hashes are in seal <span className="nowrap">{f.sealId}</span>; {n - sealed} wait for the next seal.
+                  </>
+                )
+              ) : (
+                "Not sealed yet."
+              )}
             </p>
           </div>
         </section>
