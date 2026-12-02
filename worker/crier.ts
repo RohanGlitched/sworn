@@ -6,7 +6,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { short } from "../lib/core/rpc";
-import { authorLine, type Claim, type FilingMeta, type Notice, type Ruling, type RulingSet } from "../lib/core/types";
+import { NOTICE_FILES, publicView } from "../lib/core/notices";
+import { authorLine, postable, type Claim, type FilingMeta, type Notice, type Ruling, type RulingSet } from "../lib/core/types";
 import { log, store } from "./context";
 
 const KIND: Record<string, Notice["kind"] | undefined> = { differs: "differs", breached: "breached", doesnt_add_up: "doesnt_add_up", changed: "changed" };
@@ -44,7 +45,7 @@ export function subjectOf(claim: Pick<Claim, "type" | "values" | "subject"> | un
  */
 export function xText(n: Pick<Notice, "id" | "issuer" | "section" | "kind" | "finding" | "demo" | "authoredBy">, subject: string, siteUrl: string): string {
   const who = n.demo ? "demonstration filing" : n.authoredBy && n.authoredBy !== "Issuer" ? `filing prepared by ${n.authoredBy}` : "filing, written by the issuer";
-  const tail = n.kind === "changed" ? "Recorded for the register; explanation requested." : "Explanation requested; the issuer's reply will be published.";
+  const tail = "Explanation requested.";
   const link = ` ${siteUrl}/notices/${n.id}`;
   const finding = ascii(n.finding ?? "");
   const make = (subj: string) => ascii(`Sworn notice ${n.id} (${n.issuer} ${who}, s.${n.section}): ${subj ? subj + ": " : ""}`) + finding + ". " + tail + link;
@@ -72,17 +73,49 @@ export function needsNotice(r: Ruling): Notice["kind"] | null {
   return k;
 }
 
-export async function fileNotices(opts: { siteUrl?: string; trigger?: string; only?: string[] } = {}) {
+/** Read one partition of notices: the real ones (full record, state) or the demonstration ones. */
+export async function readNotices(demo: boolean): Promise<Notice[]> {
+  const f = demo ? NOTICE_FILES.demo : NOTICE_FILES.real;
+  const got = await store.readJSON<Notice[]>(f.area, f.key);
+  if (got) return got;
+  // before the split, every notice sat in public/notices.json
+  const legacy = (await store.readJSON<Notice[]>("public", "notices.json")) ?? [];
+  return legacy.filter((n) => !!n.demo === demo && !n.underReview);
+}
+
+/** Write one partition; for real notices also the public view (under review: existence only). */
+export async function writeNotices(demo: boolean, all: Notice[]) {
+  all.sort((a, b) => (a.id < b.id ? 1 : -1));
+  if (demo) return store.writeJSON(NOTICE_FILES.demo.area, NOTICE_FILES.demo.key, all);
+  await store.writeJSON(NOTICE_FILES.real.area, NOTICE_FILES.real.key, all);
+  await store.writeJSON(NOTICE_FILES.realPublic.area, NOTICE_FILES.realPublic.key, all.map(publicView));
+}
+
+const closed = (n: Notice) => n.status === "withdrawn" || n.status === "cured";
+
+/**
+ * File, sync and withdraw notices for one partition: real filings (the default) or the
+ * demonstration filing (`only: ["sworn-demo"]` or `demo: true`). An open notice is rebuilt from
+ * the current ruling on every run (finding, what the chain shows, ruling hash, author); when the
+ * ruling hash moves, the old seal is kept in priorSeals and the notice is sealed again.
+ */
+export async function fileNotices(opts: { siteUrl?: string; trigger?: string; only?: string[]; demo?: boolean } = {}) {
   const siteUrl = opts.siteUrl ?? (process.env.SITE_URL || "https://sworn-three.vercel.app");
+  const demo = opts.demo ?? (!!opts.only?.length && opts.only.every((s) => s === "sworn-demo"));
   const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
   const demoMeta = await store.readJSON<FilingMeta>("public", "filings/sworn-demo/meta.json");
-  const metas = demoMeta && !index.some((m) => m.slug === demoMeta.slug) ? [...index, demoMeta] : index;
-  const existing = (await store.readJSON<Notice[]>("public", "notices.json")) ?? [];
-  const byKey = new Map(existing.filter((n) => n.claimKey).map((n) => [n.claimKey! + "|" + n.kind, n]));
-  let seq = existing.reduce((m, n) => Math.max(m, Number(n.id.slice(2))), 0);
+  const metas = demo ? (demoMeta ? [demoMeta] : []) : index.filter((m) => !m.demo);
+  const existing = await readNotices(demo);
+  const prefix = demo ? "D-" : "N-";
+  const byKey = new Map<string, Notice>();
+  for (const n of [...existing].sort((a, b) => (a.id < b.id ? -1 : 1))) if (n.claimKey) byKey.set(n.claimKey + "|" + n.kind, n);
+  let seq = existing.reduce((m, n) => (n.id.startsWith(prefix) ? Math.max(m, Number(n.id.slice(2)) || 0) : m), 0);
   const out: Notice[] = [...existing];
   const added: Notice[] = [];
   const live = new Set<string>();
+  const now = new Date().toISOString();
+  const authorOf = new Map(metas.map((m) => [m.slug, m.authoredBy ?? "Issuer"]));
+  const subjects = new Map<string, string>();
   for (const meta of metas) {
     if (opts.only && !opts.only.includes(meta.slug)) continue;
     const set = await store.readJSON<RulingSet>("public", `rulings/${meta.filingId}.json`);
@@ -91,32 +124,31 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
     for (const r of set.rulings) {
       const kind = needsNotice(r);
       const claim = claims?.kept.find((c) => c.id === r.claimId);
-      if (!claim) continue;
+      if (!claim || !kind) continue;
       const key = claimKey(meta.slug, r.rule, claim.quote);
-      if (!kind) continue;
       live.add(key + "|" + kind);
       const subject = subjectOf(claim, r.rule);
       const prev = byKey.get(key + "|" + kind);
       // A demonstration breach staged again after the last one was cured is a new event: new notice.
-      const refile = prev && prev.status === "withdrawn" && meta.demo && prev.rulingHash !== r.rulingHash;
+      const refile = prev && closed(prev) && meta.demo && prev.rulingHash !== r.rulingHash;
       if (prev && !refile) {
-        // Same finding: keep the record, but rebuild the wording from fields (template v2).
-        if (prev.status === "withdrawn") continue;
-        const finding = r.headline;
-        const nextText = xText({ ...prev, finding, authoredBy: meta.authoredBy ?? prev.authoredBy }, subject, siteUrl);
-        if (prev.xText !== nextText || prev.claimId !== r.claimId || prev.finding !== finding) {
-          prev.claimId = r.claimId;
-          prev.finding = finding;
-          prev.shows = r.shows;
-          prev.authoredBy = meta.authoredBy ?? "Issuer";
-          prev.xText = nextText;
-          prev.status = prev.status ?? "open";
-          (prev as any).revisedAt = new Date().toISOString();
-          (prev as any).revision = "Wording rebuilt from fields under notice template v2 (author named, finding first, no tags). The finding is unchanged.";
+        if (closed(prev)) continue;
+        subjects.set(prev.id, subject);
+        const authoredBy = meta.authoredBy ?? "Issuer";
+        const hash = r.rulingHash ?? "";
+        const moved = prev.finding !== r.headline || prev.shows !== r.shows || prev.rulingHash !== hash || prev.claimId !== r.claimId || prev.authoredBy !== authoredBy;
+        if (!moved) continue;
+        if (prev.rulingHash !== hash && prev.seal?.tx) {
+          prev.priorSeals = [...(prev.priorSeals ?? []), { ...prev.seal, rulingHash: prev.rulingHash }];
+          prev.seal = null; // sealNotices seals it again with the current hash
         }
+        const was = prev.finding;
+        Object.assign(prev, { claimId: r.claimId, finding: r.headline, shows: r.shows, rulingHash: hash, authoredBy, revisedAt: now });
+        prev.revision = was !== r.headline ? `Rebuilt from the current ruling; the finding was "${was}".` : "Rebuilt from the current ruling (same finding; evidence or ruling hash updated).";
+        await log({ actor: "crier", action: `synced notice ${prev.id} to the current ruling`, reason: `${opts.trigger ?? "trigger: manual (CLI)"} · rule: an open notice always shows the ruling it rests on now`, subject: r.claimId, outputs: r.headline });
         continue;
       }
-      const id = "N-" + String(++seq).padStart(4, "0");
+      const id = prefix + String(++seq).padStart(4, "0");
       const n: Notice = {
         id,
         kind,
@@ -132,7 +164,7 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
         shows: r.shows,
         finding: r.headline,
         rule: r.rule,
-        createdAt: new Date().toISOString(),
+        createdAt: now,
         rulingHash: r.rulingHash ?? "",
         review: meta.demo ? "checked" : "pending",
         demo: !!meta.demo,
@@ -142,7 +174,7 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
         seal: null,
         xText: "",
       };
-      n.xText = xText(n, subject, siteUrl);
+      subjects.set(id, subject);
       out.push(n);
       byKey.set(key + "|" + kind, n);
       added.push(n);
@@ -151,11 +183,12 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
         action: `filed notice ${id}${meta.demo ? " (demonstration)" : ""}`,
         reason: `${opts.trigger ?? "trigger: manual (CLI)"} · ${r.rule} ruled ${WORD[kind]}; notices are filed for Differs, Breached, Doesn't add up, and Changed since filing when an explanation is requested`,
         subject: r.claimId,
-        outputs: meta.demo ? "demonstration notice: published at once" : "pending: a hand check and 48 h notice to the issuer come before anything is posted",
+        outputs: meta.demo ? "demonstration notice: published at once" : "under review: a hand check and 48 h notice to the issuer come before anything is published",
       });
     }
   }
   // Withdrawals: a reviewer's decision (filings/withdrawals.json), or the ruling no longer stands.
+  // A demonstration breach that was put back is "cured", not withdrawn.
   const explicit = new Map(withdrawals().map((w) => [w.id, w.reason]));
   const current = new Map<string, Ruling>();
   for (const meta of metas) {
@@ -164,27 +197,42 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
   }
   const withdrawn: Notice[] = [];
   for (const n of out) {
-    if (n.status === "withdrawn") continue;
+    if (closed(n)) continue;
     if (opts.only && !opts.only.includes(n.slug)) continue;
     // A newer notice on the same claim supersedes this one (demonstration re-stagings).
-    const newer = out.find((x) => x !== n && x.claimKey === n.claimKey && x.kind === n.kind && x.status !== "withdrawn" && x.id > n.id);
-    const now = current.get(n.filingId + "|" + n.claimId);
-    const cured = now && /^Cured/.test(now.headline) ? `Cured: ${now.shows}` : null;
+    const newer = out.find((x) => x !== n && x.claimKey === n.claimKey && x.kind === n.kind && !closed(x) && x.id > n.id);
+    const nowR = current.get(n.filingId + "|" + n.claimId);
+    const cured = nowR && /^Cured/.test(nowR.headline) ? `Cured: ${nowR.shows}` : null;
+    const gone = n.claimKey && !live.has(n.claimKey + "|" + n.kind);
     const reason =
       explicit.get(n.id) ??
       (newer ? `Superseded by ${newer.id} for the same claim.` : null) ??
-      (n.claimKey && !live.has(n.claimKey + "|" + n.kind) ? cured ?? "The ruling this notice rested on no longer stands after a re-run under the current rules; see the ruling page for what the chain shows now." : null);
+      (gone ? cured ?? "The ruling this notice rested on no longer stands after a re-run under the current rules; see the ruling page for what the chain shows now." : null);
     if (!reason) continue;
-    n.status = "withdrawn";
-    n.withdrawnAt = new Date().toISOString();
+    n.status = n.demo && cured && !explicit.has(n.id) && !newer ? "cured" : "withdrawn";
+    n.withdrawnAt = now;
     n.withdrawnReason = reason;
-    // a withdrawn notice is never posted, so it keeps no post text
-    if (!n.demo) n.xText = "";
     withdrawn.push(n);
-    await log({ actor: "crier", action: `withdrew notice ${n.id}`, reason: explicit.has(n.id) ? "reviewer decision (filings/withdrawals.json)" : "rule: a notice is withdrawn when its ruling no longer stands", subject: n.claimId, outputs: reason });
+    await log({
+      actor: "crier",
+      action: `${n.status === "cured" ? "marked cured" : "withdrew"} notice ${n.id}`,
+      reason: explicit.has(n.id) ? "reviewer decision (filings/withdrawals.json)" : n.status === "cured" ? "rule: a demonstration breach that was put back is cured" : "rule: a notice is withdrawn when its ruling no longer stands",
+      subject: n.claimId,
+      outputs: reason,
+    });
   }
-  out.sort((a, b) => (a.id < b.id ? 1 : -1));
-  await store.writeJSON("public", "notices.json", out);
+  // Every notice names the filing's author as the filing does, and keeps post text only while it
+  // may be posted (postable(): a demonstration, or hand-checked and 48 h after the issuer was told).
+  for (const n of out) {
+    const a = authorOf.get(n.slug);
+    if (a && n.authoredBy !== a) n.authoredBy = a;
+    if (closed(n)) {
+      if (!n.demo) n.xText = "";
+      continue;
+    }
+    n.xText = postable(n).ok ? xText(n, subjects.get(n.id) ?? "", siteUrl) : "";
+  }
+  await writeNotices(demo, out);
   if (!added.length) await log({ actor: "crier", action: "no new notices", reason: opts.trigger ?? "trigger: manual (CLI)" });
   return { all: out, added, withdrawn };
 }

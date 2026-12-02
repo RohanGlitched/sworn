@@ -136,7 +136,7 @@ export async function warmLock() {
   await examineFiling("sworn-demo", { fresh: true, only: [lock.id], trigger: "trigger: service start (warm the lock wallet's history cache)" });
 }
 
-/** Seal a new notice or withdrawal and write it back to notices.json. */
+/** Seal a new notice or cure and write it back to demo/notices.json. */
 async function sealAndSave(n: Notice, kind: "notice" | "withdraw") {
   const seal = await sealNotice(n, kind);
   await saveNotice(n);
@@ -144,10 +144,11 @@ async function sealAndSave(n: Notice, kind: "notice" | "withdraw") {
 }
 
 async function saveNotice(n: Notice) {
-  const all = (await store.readJSON<Notice[]>("public", "notices.json")) ?? [];
+  const { readNotices, writeNotices } = await import("./crier");
+  const all = await readNotices(true);
   const i = all.findIndex((x) => x.id === n.id);
   if (i >= 0) all[i] = n;
-  await store.writeJSON("public", "notices.json", all);
+  await writeNotices(true, all);
 }
 
 /**

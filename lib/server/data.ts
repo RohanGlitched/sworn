@@ -1,6 +1,7 @@
 import "server-only";
 import { getStore } from "../core/store";
 import type { Block } from "../core/filing";
+import { NOTICE_FILES, publicView } from "../core/notices";
 import type { Claim, FilingMeta, LogEntry, Notice, RulingSet, Seal } from "../core/types";
 
 export interface ClaimsFile {
@@ -52,8 +53,17 @@ export async function getClaims(filingId: string) {
 export async function getRulings(filingId: string) {
   return store().readJSON<RulingSet>("public", `rulings/${filingId}.json`);
 }
+/**
+ * Every notice, newest first: the real ones (a notice under review shows only that it exists)
+ * and the demonstration ones (D-series).
+ */
 export async function getNotices(): Promise<Notice[]> {
-  return (await store().readJSON<Notice[]>("public", "notices.json")) ?? [];
+  const [real, demo] = await Promise.all([
+    store().readJSON<Notice[]>(NOTICE_FILES.realPublic.area, NOTICE_FILES.realPublic.key),
+    store().readJSON<Notice[]>(NOTICE_FILES.demo.area, NOTICE_FILES.demo.key),
+  ]);
+  const all = [...(real ?? []).map(publicView), ...(demo ?? []).filter((n) => n.demo)];
+  return all.sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : a.id < b.id ? 1 : -1));
 }
 export async function getSeal(): Promise<Seal | null> {
   return store().readJSON<Seal>("public", "seals/latest.json");
