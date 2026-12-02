@@ -19,7 +19,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const v = await filingView(slug);
   if (!v) return { title: "Filing not found" };
-  return { title: `${v.meta.issuer} (${v.meta.ticker}) ruling`, description: `Every claim in the ${v.meta.issuer} Token Transparency Filing of ${fmtDateLong(v.meta.filedDate)}, ruled against Coingecko and Solana.` };
+  // a filing with a notice still under review is kept out of search results until the hand check
+  const review = (await getNotices()).some((n) => n.slug === slug && n.underReview);
+  return { title: `${v.meta.issuer} (${v.meta.ticker}) ruling`, description: `Every claim in the ${v.meta.issuer} Token Transparency Filing of ${fmtDateLong(v.meta.filedDate)}, ruled against Coingecko and Solana.`, robots: review ? { index: false, follow: true } : undefined };
 }
 
 

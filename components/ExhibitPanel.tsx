@@ -261,8 +261,9 @@ export function ExhibitPanel({
                     </td>
                     <td className="num">{(t.change > 0 ? "+" : "") + Math.round(t.change).toLocaleString("en-US")}</td>
                     <td style={{ overflowWrap: "anywhere" }}>
-                      {t.counterparty ? short(t.counterparty, 4) : "?"}
-                      {t.counterpartyDeclared ? ` (declared: ${t.counterpartyDeclared})` : ""}
+                      {t.kind === "burn" ? "Burned (no receiver)" : t.counterparty ? short(t.counterparty, 4) : "Not identified"}
+                      {t.kind !== "burn" && t.counterpartyDeclared ? ` (declared: ${t.counterpartyDeclared})` : ""}
+                      {t.via ? <span className="soft">, {t.via}</span> : null}
                     </td>
                   </tr>
                 ))}

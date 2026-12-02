@@ -31,7 +31,7 @@ export default async function AboutPage() {
               A notice never accuses. It says what the filing states, what the chain or the filing&apos;s own numbers show, and asks the issuer to explain the difference. Often there is a good reason, such as tokens moved to a wallet the filing doesn&apos;t name.
             </p>
             <p className="small soft">
-              A notice about a real issuer is checked by hand and sent to the issuer before its post text is shown, 48 hours later. A reply desk, with the issuer&apos;s reply published next to the notice, is planned and not built yet. Until then, any correction is logged on this page.
+              A notice about a real issuer stays under review until it is checked by hand and sent to the issuer; only its number and filing are shown, and what it says is published 48 hours later. A reply is free and is not part of any paid plan: an issuer writes on <a href="https://github.com/RohanGlitched/sworn/issues">the project&apos;s GitHub issues</a>, and the reply is published next to the notice. Any correction is logged on this page.
             </p>
           </div>
         </div>
@@ -39,6 +39,7 @@ export default async function AboutPage() {
           <div className="paper paper-pad" id="corrections">
             <h2>Corrections and changelog</h2>
             <ul className="small about-list">
+              <li>2 Dec 2026. Notice N-0008 (Streamflow) withdrawn before any hand check. Its text stays private, as for every notice that was never reviewed; the withdrawal is sealed on devnet.</li>
               <li>2 Dec 2026. Guard v2: a share of supply such as &ldquo;52% of total supply&rdquo; is no longer read as a total; dollar figures are never token amounts. This removed false Differs rulings on Meteora and Kamino before publication.</li>
               <li>2 Dec 2026. Multisig rule G-701 counts only members with the vote permission. Helium&apos;s council now reads correctly.</li>
               <li>2 Dec 2026. Supply rule S-101 treats a launch or cap figure as a ceiling, so burns since launch no longer read as Differs.</li>
@@ -48,7 +49,7 @@ export default async function AboutPage() {
           <div className="paper paper-pad" id="contact">
             <h2>Who runs it</h2>
             <p style={{ marginTop: 10 }}>
-              Sworn is run by an independent operator. It is entered in the Long Tail hackathon (AI Agents track). Contact details for issuers and teams are published with the public launch.
+              Sworn is run by an independent operator. It is entered in the Long Tail hackathon (AI Agents track). Issuers, teams and readers can write on <a href="https://github.com/RohanGlitched/sworn/issues">the project&apos;s GitHub issues</a>; there is no email address yet.
             </p>
             <p className="small">
               Notary key (devnet): {seal?.signer ? <a href={explorerAccount(seal.signer, "devnet")}>{seal.signer}</a> : "not set"}
