@@ -210,6 +210,11 @@ export function ExhibitPanel({
           <dt>Checked</dt>
           <dd>
             {fmtDateTimeUtc(ruling.checkedAt)} ({ago(ruling.checkedAt)})
+            {(() => {
+              // Coingecko replies served from cache carry their own time; say how old the oldest one is
+              const cg = ruling.exhibits.filter((e) => e.source === "coingecko" && e.cached && e.at).map((e) => e.at).sort()[0];
+              return cg && cg < ruling.checkedAt ? <span className="xp-fresh">Coingecko data from {fmtDateTimeUtc(cg)} (cached).</span> : null;
+            })()}
           </dd>
           <dt>Rule</dt>
           <dd>
