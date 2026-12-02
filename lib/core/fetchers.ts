@@ -4,6 +4,7 @@ import { PublicKey } from "@solana/web3.js";
 import { cg, cgPaths, transferWindows, type CgResult, type TransferQuery } from "./cg";
 import { BPF_UPGRADEABLE, getAccountOwner, getMint, getParsed, getSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
 import type { Exhibit } from "./types";
+import { movementOf, type TxMovement } from "./txparse";
 
 export interface FetcherOpts {
   fresh?: boolean;
@@ -13,12 +14,12 @@ export interface FetcherOpts {
   noCg?: boolean;
 }
 
-export interface Movement {
+export interface Movement extends Partial<Omit<TxMovement, "change" | "counterparty">> {
   at: string;
   tx: string;
   slot: number;
   change: number; // signed change of the holder's balance of this mint
-  counterparty: string | null; // the other owner with the largest opposite change
+  counterparty: string | null; // the other owner with the largest opposite change (null for a burn)
 }
 
 export class Fetchers {
@@ -75,29 +76,38 @@ export class Fetchers {
 
   /**
    * Every transfer of this token in [from, to], in 30-day windows (to clamped to today, UTC),
-   * following Coingecko's cursor until a page comes back without one. `capped` is true when
-   * the page limit stopped the walk, so sums are then lower bounds.
+   * following Coingecko's cursor until a page comes back without one. Each window has its own
+   * page budget (`perWindow`), under a global ceiling (`maxPages`), so one busy month can't
+   * starve the others. `capped` is true when a budget stopped the walk: sums are then lower
+   * bounds, and `windowsRead`/`windowsCapped` say how much was read.
    */
-  cgTransfersAll(addr: string, q: { token: string; direction?: "in" | "out"; from: string; to: string }, maxPages = 12) {
+  cgTransfersAll(addr: string, q: { token: string; direction?: "in" | "out"; from: string; to: string }, perWindow = 10, maxPages = 80) {
     return this.once("xferAll:" + addr + JSON.stringify(q), async () => {
       const rows: any[] = [];
       const exhibits: Exhibit[] = [];
       let pages = 0;
       let capped = false;
+      let windowsRead = 0;
+      let windowsCapped = 0;
       let error: string | undefined;
       const windows = transferWindows(q.from, q.to);
       for (const w of windows) {
         let cursor: string | undefined;
+        let wp = 0;
+        let full = true;
         do {
-          if (pages >= maxPages) {
+          if (pages >= maxPages || wp >= perWindow) {
             capped = true;
+            full = false;
             break;
           }
           const r = await this.cgTransfers(addr, { token: q.token, direction: q.direction, from: w.from, to: w.to, cursor });
           pages++;
+          wp++;
           if (!r.ok) {
             error = r.error;
             exhibits.push(r.exhibit);
+            full = false;
             break;
           }
           const got = (r.data?.data ?? []).map((x: any) => x.attributes);
@@ -105,7 +115,9 @@ export class Fetchers {
           if (got.length || exhibits.length < 2) exhibits.push(r.exhibit);
           cursor = r.data?.meta?.next_cursor ?? undefined;
         } while (cursor);
-        if (capped || error) break;
+        if (full) windowsRead++;
+        else if (!error) windowsCapped++;
+        if (error || pages >= maxPages) break;
       }
       const seen = new Set<string>();
       const uniq = rows.filter((x) => {
@@ -114,7 +126,33 @@ export class Fetchers {
         seen.add(k);
         return true;
       });
-      return { ok: !error, rows: uniq, exhibits, pages, windows: windows.length, capped, error };
+      return { ok: !error, rows: uniq, exhibits, pages, windows: windows.length, windowsRead, windowsCapped, capped: capped || (!!error && windowsRead < windows.length), error };
+    });
+  }
+
+  /** Trades sent by a wallet for this token over [from, to] (≤ 30 days), every page up to `maxPages`. */
+  cgWalletTrades(addr: string, q: { token: string; from: string; to: string }, maxPages = 5) {
+    return this.once("wtrades:" + addr + JSON.stringify(q), async () => {
+      if (this.opts.noCg) return { ok: false, rows: [] as any[], exhibits: [] as Exhibit[], capped: false, error: "Coingecko does not index devnet tokens." };
+      const rows: any[] = [];
+      const exhibits: Exhibit[] = [];
+      let cursor: string | undefined;
+      let pages = 0;
+      let error: string | undefined;
+      do {
+        if (pages >= maxPages) break;
+        const path = cgPaths.walletTrades(addr, { ...q, cursor });
+        const r = await this.cgCall("wtr:" + path, path, "Trades sent by the wallet (Coingecko)");
+        pages++;
+        exhibits.push(r.exhibit);
+        if (!r.ok) {
+          error = r.error;
+          break;
+        }
+        rows.push(...(r.data?.data ?? []).map((x: any) => x.attributes));
+        cursor = r.data?.meta?.next_cursor ?? undefined;
+      } while (cursor);
+      return { ok: !error, rows, exhibits, capped: !!cursor, error };
     });
   }
 
@@ -192,56 +230,105 @@ export class Fetchers {
 
   /**
    * Full movement history of `holder`'s balance of `mint`, oldest first: every signature on its
-   * token accounts (paged, newest first), each transaction's token-balance change for the holder.
-   * Capped at `maxTx` transactions (then `capped` is true and older history is missing).
+   * token accounts (paged to the end, newest first), each transaction's token-balance change for
+   * the holder, with burns told apart from transfers. A transaction the RPC doesn't return is
+   * asked for again; if it still can't be read it is listed in `missing`, and the history is not
+   * complete. Capped at `maxTx` transactions (then `capped` is true and older history is missing).
    */
-  history(holder: string, mint: string, accounts: string[], maxTx = 160) {
-    return this.once("hist:" + holder + mint, async () => {
+  history(holder: string, mint: string, accounts: string[], maxTx = 1200) {
+    return this.once("hist:" + holder + mint + ":" + maxTx, async () => {
       const exhibits: Exhibit[] = [];
       const sigs: { signature: string; blockTime: number | null; slot: number; err: unknown }[] = [];
       let capped = false;
       for (const acc of accounts) {
         let before: string | undefined;
-        for (let page = 0; page < 3; page++) {
+        for (let page = 0; ; page++) {
+          if (page >= 25) {
+            capped = true;
+            break;
+          }
           const r = await getSignatures(acc, 1000, before, this.url);
           if (page === 0) exhibits.push({ ...r.exhibit, label: "Every signature on the wallet's token account" });
+          if (!r.ok) {
+            capped = true; // a page we couldn't read: older history unknown
+            break;
+          }
           const got = (r.result ?? []) as typeof sigs;
           sigs.push(...got);
           if (got.length < 1000) break;
           before = got[got.length - 1].signature;
         }
       }
-      const uniq = [...new Map(sigs.filter((s) => !s.err).map((s) => [s.signature, s])).values()].sort((a, b) => (a.blockTime ?? 0) - (b.blockTime ?? 0));
+      const uniq = [...new Map(sigs.filter((s) => !s.err).map((s) => [s.signature, s])).values()].sort((a, b) => (a.blockTime ?? 0) - (b.blockTime ?? 0) || a.slot - b.slot);
       let use = uniq;
       if (uniq.length > maxTx) {
         capped = true;
         use = uniq.slice(-maxTx);
       }
+      const decimals = (await this.mint(mint)).info?.decimals ?? 9;
       const moves: Movement[] = [];
+      const missing: string[] = [];
       for (const s of use) {
-        const t = await this.tx(s.signature);
-        const meta = t.tx?.meta;
-        if (!meta) continue;
-        const pre = (meta.preTokenBalances ?? []).filter((b: any) => b.mint === mint);
-        const post = (meta.postTokenBalances ?? []).filter((b: any) => b.mint === mint);
-        const amt = (list: any[], owner: string) => list.filter((b) => b.owner === owner).reduce((x, b) => x + Number(b.uiTokenAmount.uiAmountString ?? 0), 0);
-        const change = amt(post, holder) - amt(pre, holder);
-        if (Math.abs(change) < 1e-12) continue;
-        const owners = new Set<string>([...pre, ...post].map((b: any) => b.owner));
-        owners.delete(holder);
-        let counterparty: string | null = null;
-        let best = 0;
-        for (const o of owners) {
-          const g = amt(post, o) - amt(pre, o);
-          if (Math.sign(g) === -Math.sign(change) && Math.abs(g) > best) {
-            best = Math.abs(g);
-            counterparty = o;
-          }
+        let t = await this.tx(s.signature);
+        for (let attempt = 1; !t.tx?.meta && attempt <= 3; attempt++) {
+          await new Promise((r) => setTimeout(r, 600 * attempt));
+          t = await this.txFresh(s.signature);
         }
-        moves.push({ at: new Date((s.blockTime ?? 0) * 1000).toISOString(), tx: s.signature, slot: s.slot, change, counterparty });
+        if (!t.tx?.meta) {
+          missing.push(s.signature);
+          continue;
+        }
+        const m = movementOf(t.tx, holder, mint, decimals);
+        if (!m) continue;
+        moves.push({ at: new Date((s.blockTime ?? 0) * 1000).toISOString(), tx: s.signature, slot: s.slot, ...m });
       }
-      exhibits.push({ source: "solana-rpc", label: `getTransaction × ${use.length}: token-balance change of the wallet in each`, method: "getTransaction", url: exhibits[0]?.url, at: new Date().toISOString(), excerpt: `${moves.length} transactions changed the balance${capped ? `; newest ${maxTx} of ${uniq.length} read` : ""}` });
-      return { moves, exhibits, capped, total: uniq.length };
+      exhibits.push({
+        source: "solana-rpc",
+        label: `getTransaction × ${use.length}: token-balance change of the wallet in each`,
+        method: "getTransaction",
+        url: exhibits[0]?.url,
+        at: new Date().toISOString(),
+        excerpt: `${moves.length} transactions changed the balance${moves.some((m) => m.kind === "burn") ? ` (${moves.filter((m) => m.kind === "burn").length} burn${moves.filter((m) => m.kind === "burn").length === 1 ? "" : "s"})` : ""}${capped ? `; newest ${use.length} of ${uniq.length} read` : ""}${missing.length ? `; ${missing.length} could not be read` : ""}`,
+      });
+      return { moves, exhibits, capped, total: uniq.length, missing };
+    });
+  }
+
+  /** A transaction read again, past the memo (after the RPC returned nothing). */
+  txFresh(sig: string) {
+    return (async () => {
+      const r = await getTx(sig, this.url);
+      const v = { tx: r.result, exhibit: { ...r.exhibit, label: "Transaction", explorer: `https://explorer.solana.com/tx/${sig}${this.url && /devnet/.test(this.url) ? "?cluster=devnet" : ""}` } };
+      if (r.result) this.memo.set("tx:" + sig, Promise.resolve(v));
+      return v;
+    })();
+  }
+
+  /** Every signature of an address, oldest first (paged to the end, at most `maxPages` pages). */
+  allSignatures(addr: string, maxPages = 10) {
+    return this.once("allsig:" + addr, async () => {
+      const out: { signature: string; blockTime: number | null; slot: number; err: unknown }[] = [];
+      let before: string | undefined;
+      let complete = true;
+      let exhibit: Exhibit | null = null;
+      for (let page = 0; ; page++) {
+        if (page >= maxPages) {
+          complete = false;
+          break;
+        }
+        const r = await getSignatures(addr, 1000, before, this.url);
+        if (!exhibit) exhibit = { ...r.exhibit, label: "Every signature of the address (its transaction history)" };
+        if (!r.ok) {
+          complete = false;
+          break;
+        }
+        const got = (r.result ?? []) as typeof out;
+        out.push(...got);
+        if (got.length < 1000) break;
+        before = got[got.length - 1].signature;
+      }
+      out.reverse();
+      return { sigs: out, complete, exhibit: { ...(exhibit as Exhibit), excerpt: `${out.length} signatures${complete ? "" : " (more not read)"}` } };
     });
   }
 }

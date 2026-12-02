@@ -57,7 +57,7 @@ export function ttlFor(path: string): number {
   else if (path.includes("/top_holders")) t = 6 * 3600_000;
   else if (path.startsWith("/coins/list")) t = 24 * 3600_000;
   else if (path.includes("/holders_chart")) t = 60 * 60_000;
-  else if (path.includes("/transfers")) {
+  else if (path.includes("/transfers") || /\/wallets\/[^/]+\/trades/.test(path)) {
     const to = path.match(/[?&]to=(\d{4}-\d{2}-\d{2})/)?.[1];
     t = to && to < new Date(Date.now() - 2 * 86400_000).toISOString().slice(0, 10) ? 365 * 24 * 3600_000 : 10 * 60_000;
   }
@@ -262,6 +262,16 @@ export const cgPaths = {
     if (q.cursor) p.set("cursor", q.cursor);
     const s = p.toString();
     return `/onchain/networks/solana/wallets/${addr}/transfers${s ? "?" + s : ""}`;
+  },
+  /** Trades sent by one wallet (Analyst plan): from/to required together, at most 30 days. */
+  walletTrades: (addr: string, q: { token?: string; from?: string; to?: string; cursor?: string } = {}) => {
+    const p = new URLSearchParams();
+    if (q.token) p.set("token", q.token);
+    if (q.from) p.set("from", q.from);
+    if (q.to) p.set("to", q.to);
+    p.set("per_page", "300");
+    if (q.cursor) p.set("cursor", q.cursor);
+    return `/onchain/networks/solana/wallets/${addr}/trades?${p.toString()}`;
   },
   tokenTrades: (mint: string, minUsd?: number) => `/onchain/networks/solana/tokens/${mint}/trades${minUsd ? "?trade_volume_in_usd_greater_than=" + minUsd : ""}`,
   coinsListPlatforms: () => `/coins/list?include_platform=true`,
