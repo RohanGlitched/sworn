@@ -1,481 +1,541 @@
 import Link from "next/link";
-import { HeroSheet } from "@/components/HeroSheet";
+import { LitSheet } from "@/components/home/LitSheet";
+import { Chapter } from "@/components/home/Chapter";
+import { Bench } from "@/components/bench/Bench";
 import { Stamp } from "@/components/Stamp";
 import { Strip, Legend } from "@/components/Strip";
 import { Attribution } from "@/components/Attribution";
-import { FeeRows } from "@/components/FeeRows";
-import { getEval, getHeartbeat, getNotices, getRegister, getTotals, getFiling } from "@/lib/server/data";
-import { filingView, sealLite } from "@/lib/server/view";
-import { HERO_CLAIMS } from "@/lib/server/live";
+import { Faq } from "@/components/home/Faq";
+import { DemoLive } from "@/components/DemoLive";
+import { Awake, type AwakeInfo } from "@/components/Awake";
+import { getStore } from "@/lib/core/store";
+import { TIERS } from "@/app/_lib/tiers";
+import { benchFiling, chapterData, noticeKindWord, sheetFrom, siteFacts, siteOrigin, verdictExamples, type SheetBlock } from "@/app/_lib/site";
+import { getEval, getFiling, getHeartbeat } from "@/lib/server/data";
+import { filingView } from "@/lib/server/view";
 import { callStats, lastEntryOf } from "@/lib/server/stats";
 import { fmtDate, fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
 import { ago, explorerTx, short } from "@/lib/view/ui";
+import type { Verdict } from "@/lib/core/types";
 
 export const dynamic = "force-dynamic";
 
-const STEPS: { actor: "clerk" | "reader" | "guard" | "examiner" | "notary" | "crier"; who: string; does: string }[] = [
-  { actor: "clerk", who: "Clerk", does: "Finds every Solana filing on the Blockworks Token Transparency register and stores each version as written." },
-  { actor: "reader", who: "Reader", does: "A language model reads the filing and lists its checkable claims, each with the exact words it came from." },
-  { actor: "guard", who: "Guard", does: "Code throws out any claim whose quote, number, date or address is not in the filing. The model can't add facts." },
-  { actor: "examiner", who: "Examiner", does: "Fixed rules check each claim against Coingecko and Solana mainnet and keep every call as an exhibit." },
-  { actor: "notary", who: "Notary", does: "Hashes every ruling, puts the Merkle root in a Solana memo, so no ruling can be changed quietly." },
-  { actor: "crier", who: "Crier", does: "Files a notice for every claim that differs, doesn't add up or changed, with text ready to post." },
+const PIPE: { actor: "clerk" | "reader" | "guard" | "examiner" | "crier" | "notary"; who: string; does: string; plain: string }[] = [
+  { actor: "clerk", who: "Clerk", plain: "Collects the filing", does: "Finds every Solana filing on the Blockworks Token Transparency register and stores each version exactly as written." },
+  { actor: "reader", who: "Reader", plain: "Lists what it claims", does: "A language model reads the filing and lists the claims that can be checked, each with the exact words it came from." },
+  { actor: "guard", who: "Guard", plain: "Throws out anything made up", does: "Code drops any claim whose quote, number, date or address is not in the filing. The model cannot add a fact." },
+  { actor: "examiner", who: "Examiner", plain: "Checks each claim", does: "Fixed rules test each claim against Coingecko and Solana mainnet. Every call is kept as an exhibit." },
+  { actor: "crier", who: "Crier", plain: "Asks for an explanation", does: "Files a public notice for each claim that differs, doesn't add up or has changed, worded as a request, not a charge." },
+  { actor: "notary", who: "Notary", plain: "Seals the rulings", does: "Hashes every ruling and writes the Merkle root to a Solana memo, so no ruling can be changed quietly." },
+];
+
+const MEANS: Record<string, { word: string; plain: string }> = {
+  holds: { word: "Holds", plain: "The chain or Coingecko shows what the filing says, within the tolerance the rule states." },
+  differs: { word: "Differs", plain: "The chain shows something else. Sworn files a notice and asks the issuer to explain." },
+  changed: { word: "Changed since filing", plain: "It was true on the day of filing. The chain has moved since." },
+  doesnt_add_up: { word: "Doesn't add up", plain: "The filing's own numbers disagree with each other. No chain needed." },
+  cant_check: { word: "Can't check", plain: "Nothing public can settle it, so the ruling says so and says why. It never guesses." },
+};
+
+const AUDIENCES = [
+  {
+    id: "listing",
+    who: "Exchange listing teams",
+    asks: "Is what this token swore at listing still true today?",
+    gets: "A ruling for every claim in the filing, rechecked by the worker, with a notice when a declared wallet empties or a number stops adding up.",
+    link: { href: "/register", label: "Browse the register" },
+  },
+  {
+    id: "funds",
+    who: "Funds and research desks",
+    asks: "Where does the filing disagree with the chain, and by how much?",
+    gets: "Every ruling as JSON with its exhibits: the call, the slot, the latency and a hash of the reply, so an analyst can rerun it.",
+    link: { href: "/docs#api", label: "Read the API" },
+  },
+  {
+    id: "issuers",
+    who: "Token issuers",
+    asks: "How do we show our filing is accurate?",
+    gets: "Today: a public, sealed record of every claim that holds. Planned, not built yet: countersigning a declared wallet on chain to earn a verified badge.",
+    link: { href: "/pricing#issuer", label: "See the issuer plan" },
+  },
+  {
+    id: "media",
+    who: "Reporters and researchers",
+    asks: "Can I cite this without repeating an accusation?",
+    gets: "Each finding has a permanent link, the evidence behind it and a seal. Notices say what differs and ask for an explanation; they never allege intent.",
+    link: { href: "/notices", label: "Read the notices" },
+  },
 ];
 
 export default async function Home() {
-  const [hero, seal, totals, reg, notices, ev, stats, hb] = await Promise.all([
-    filingView("jito", { only: HERO_CLAIMS, mode: "excerpt" }),
-    sealLite(),
-    getTotals(),
-    getRegister(),
-    getNotices(),
-    getEval(),
-    callStats(),
-    getHeartbeat(),
-  ]);
-  const steps = await Promise.all(STEPS.map(async (s) => ({ ...s, last: await lastEntryOf(s.actor) })));
-  const jito = await getFiling("jito");
-  const raydium = await getFiling("raydium");
-  const find = (f: typeof jito, id: string) => ({ r: f?.rulings?.rulings.find((x) => x.claimId === id), c: f?.claims?.kept.find((x) => x.id === id), slug: f?.meta.slug ?? "" });
-  const findings = [
-    { ...find(jito, "withheld-claim"), who: "Jito, §11 Foundation wallet" },
-    { ...find(raydium, "withheld-claim"), who: "Raydium, §15 seed investor vesting" },
-    { ...find(jito, "jito-c08"), who: "Jito, §11 DAO treasury wallet" },
-  ];
+  const [facts, jito, view, chapter, bench, examples, ev, hb, stats, origin] = await Promise.all([siteFacts(), getFiling("jito"), filingView("jito", { mode: "excerpt" }), chapterData(), benchFiling("jito"), verdictExamples(), getEval(), getHeartbeat(), callStats(), siteOrigin()]);
+  const latency = await getStore().readJSON<any>("public", "demo/latency.json").catch(() => null);
+  const awake: AwakeInfo | null = hb ? { at: hb.at ?? null, host: hb.host ?? null, current: hb.current ?? null, nextHourly: hb.nextHourly ?? null } : null;
+  const steps = await Promise.all(PIPE.map(async (s) => ({ ...s, last: await lastEntryOf(s.actor) })));
+
+  // the hero sheet: the issuer's own words, sections 7, 8, 11 and 12
+  const blocks = jito?.blocks ?? [];
+  const addr = chapter?.address;
+  const sheet: SheetBlock[] = [];
+  for (const s of ["7", "8", "11", "12"]) {
+    const part = sheetFrom(blocks, [s], addr);
+    sheet.push(...(s === "7" ? part.slice(0, 5) : part));
+  }
+  const foot = blocks.find((b) => /reviews completeness only/i.test(b.text))?.text;
+  const s11 = sheetFrom(blocks, ["11"], addr);
+  const s11h = s11.find((b) => b.kind === "h");
+  const s11t = s11.find((b) => b.kind === "table");
+  const table = s11t ? { ...s11t, title: s11h?.text } : null;
+  const letter = chapter && view ? view.letters[chapter.claimId] ?? "A" : "A";
+
+  const findingsByRow = (r: (typeof facts.rows)[number]) => (r.counts ? r.counts.differs + r.counts.breached + r.counts.doesnt_add_up + r.counts.changed : 0);
+  const topRows = [...facts.rows].filter((r) => r.counts).sort((a, b) => findingsByRow(b) - findingsByRow(a) || b.claims - a.claims).slice(0, 6);
   const cg = stats.rows.filter((r) => r.kind === "coingecko");
   const rpc = stats.rows.filter((r) => r.kind === "solana-rpc");
-  const ruled = reg.rows.filter((r) => r.counts);
-  const openNotices = notices.filter((n) => !n.demo && n.status !== "withdrawn").length;
-  const withdrawnNotices = notices.filter((n) => !n.demo && n.status === "withdrawn").length;
-  const hbFresh = hb?.at && Date.now() - Date.parse(hb.at) < 5 * 60_000;
+  const cgCalls = cg.reduce((s, r) => s + r.calls, 0);
+  const rpcCalls = rpc.reduce((s, r) => s + r.calls, 0);
+  const sample = jito?.rulings?.rulings.find((r) => r.claimId === "withheld-claim");
+  const recall = Math.round((ev?.totals?.recall ?? 0) * 100);
+  const cantReal = facts.counts.cant_check - facts.existence;
 
   return (
     <>
       {/* 1. Hero */}
-      <section className="section" style={{ paddingTop: 48 }} aria-labelledby="h1">
-        <div className="wrap">
-          <h1 id="h1">Sworn checks what token issuers swear to.</h1>
-          <p className="lede" style={{ marginTop: 10, marginBottom: 28 }}>
-            Issuers publish Token Transparency Filings, and the publisher checks that every question has an answer. Sworn adds a check of the answers against the chain, claim by claim, with Coingecko and Solana mainnet, and keeps the evidence.
-          </p>
-          {hero ? (
-            <HeroSheet
-              doc={hero.doc}
-              claims={hero.claims}
-              stored={hero.rulings}
-              letters={hero.letters}
-              seal={seal}
-              meta={{ issuer: hero.meta.issuer, ticker: hero.meta.ticker, filedDate: hero.meta.filedDate, framework: hero.meta.framework, ttfVersion: hero.meta.ttfVersion, slug: hero.meta.slug, totalClaims: hero.claims ? Object.keys(hero.claims).length : 0 }}
-            />
-          ) : (
-            <div className="paper paper-pad">The Jito filing has not been ruled yet. The register will show it after the first run.</div>
-          )}
-          <div className="actions" style={{ marginTop: 28 }}>
-            <Link href="/register" className="btn primary">
-              Open the register
-            </Link>
-            <Link href="/filings/jito" className="btn">
-              Read the full Jito ruling
-            </Link>
+      <section className="hero" aria-labelledby="h1">
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <h1 id="h1">Token issuers swear to their filings. Sworn checks them against the chain.</h1>
+            <p className="lede hero-sub">
+              Sworn reads each Token Transparency filing, checks every claim it can against Coingecko and Solana, and files a public ruling with the evidence attached. Where a claim differs, it asks the issuer to explain.
+            </p>
+            <div className="actions hero-actions">
+              <Link className="btn btn-paper" href="/register">
+                Open the register
+              </Link>
+              <a className="btn" href="#chapter">
+                Watch one claim get checked
+              </a>
+            </div>
           </div>
-          <div style={{ marginTop: 12 }}>
+          <div className="hero-sheet" aria-hidden="true">
+            <div className="hs-camera">
+              {jito && <LitSheet blocks={sheet} issuer={jito.meta.issuer} ticker={jito.meta.ticker} filedDate={jito.meta.filedDate} framework={jito.meta.framework} ttfVersion={jito.meta.ttfVersion} gaps={jito.meta.gaps ?? ""} authoredBy={jito.meta.authoredBy} foot={foot} />}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Proof strip */}
+      <section className="proof" aria-label="The register today">
+        <div className="wrap">
+          <dl className="proof-row">
+            <div>
+              <dt>Solana filings ruled</dt>
+              <dd>{fmtInt(facts.ruled)}</dd>
+            </div>
+            <div>
+              <dt>Claims checked</dt>
+              <dd>{fmtInt(facts.claims)}</dd>
+            </div>
+            <div>
+              <dt>Hold against the chain</dt>
+              <dd>{fmtInt(facts.substantive)}</dd>
+            </div>
+            <div>
+              <dt>Need an explanation</dt>
+              <dd>{fmtInt(facts.findings)}</dd>
+            </div>
+            <div>
+              <dt>Open notices</dt>
+              <dd>{fmtInt(facts.openNotices.length)}</dd>
+            </div>
+          </dl>
+          <div className="proof-foot">
+            <p className="tiny soft">
+              Last full run {fmtDateTimeUtc(facts.at)}, {ago(facts.at)}.{" "}
+              {facts.seal?.tx ? (
+                <>
+                  Latest seal {facts.seal.id}, {fmtInt(facts.seal.count)} rulings, <a href={explorerTx(facts.seal.tx, facts.seal.cluster)}>memo on Solana {facts.seal.cluster}</a>.
+                </>
+              ) : (
+                "No seal yet."
+              )}{" "}
+            </p>
+            <Awake initial={awake} />
             <Attribution />
           </div>
         </div>
       </section>
 
-      {/* 2. What Blockworks checks and what it doesn't */}
-      <section className="section" aria-labelledby="s2">
-        <div className="wrap">
-          <h2 id="s2">A filing is checked for completeness, not for truth</h2>
-          <p className="lede">Every filing on the register ends with the same disclaimer. The gap it names is the one Sworn fills.</p>
-          <div className="grid-2" style={{ marginTop: 24 }}>
-            <div className="paper paper-pad">
-              <h3>What the filing's publisher checks</h3>
-              <p className="quotecard" style={{ marginTop: 12 }}>
-                &ldquo;Blockworks reviews completeness only and does not verify or warrant the accuracy of individual answers.&rdquo;
-              </p>
-              <p className="quotecard src">
-                Footer of the Jito filing of {fmtDate(jito?.meta.filedDate)}, <a href={jito?.meta.sourceUrl}>blockworks.com</a>. The same line closes every filing in the register.
-              </p>
-            </div>
-            <div className="paper paper-pad">
-              <h3>What Sworn checks</h3>
-              <ul className="small" style={{ margin: "12px 0 0", paddingLeft: 18 }}>
-                <li>Mint address, mint and freeze authority, against the mint account on Solana.</li>
-                <li>Supply figures, against the chain and Coingecko.</li>
-                <li>Every declared wallet: does it exist, what does it hold, when did it last move.</li>
-                <li>Allocation tables and stated sums, by the filing's own numbers.</li>
-                <li>Multisig thresholds, market-maker loans, buybacks and vesting, where the chain can show them.</li>
-              </ul>
-              <p className="small soft" style={{ marginTop: 12 }}>
-                Where nothing public can settle a claim, the ruling says <strong>Can&apos;t check</strong> and why. It never guesses.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 3. The pinned chapter */}
+      {chapter ? <Chapter d={chapter} letter={letter} table={table} /> : null}
 
-      {/* 3. Today's register in numbers */}
-      <section className="section" aria-labelledby="s3">
+      {/* 4. How a ruling is made */}
+      <section className="sec" id="how" aria-labelledby="how-h">
         <div className="wrap">
-          <h2 id="s3">The register in numbers</h2>
-          <p className="lede">
-            From the last full run, {fmtDateTimeUtc(reg.at)} ({ago(reg.at)}). The rulings behind every number are in the register.
-          </p>
-          <p className="small soft" style={{ marginTop: 6 }}>
-            {hbFresh
-              ? `The worker is running: heartbeat ${ago(hb!.at)}${hb!.lastHourly?.at ? `, last scheduled run ${ago(hb!.lastHourly.at)}` : ""}, next ${hb!.nextHourly ? fmtDateTimeUtc(hb!.nextHourly) : "at :05"}.`
-              : hb?.at
-                ? `The worker's last heartbeat was ${ago(hb.at)}; the numbers below are from its last run.`
-                : "The scheduled worker has not reported yet; the numbers below come from a run started by hand."}
-          </p>
-          <div className="figures" style={{ marginTop: 20 }}>
-            <div>
-              <div className="n num">{fmtInt(ruled.length)}</div>
-              <div className="l">Solana filings ruled</div>
-            </div>
-            <div>
-              <div className="n num">{fmtInt(totals.claims)}</div>
-              <div className="l">claims checked</div>
-            </div>
-            <div>
-              <div className="n num">{fmtInt(totals.substantiveHolds)}</div>
-              <div className="l">hold against the chain</div>
-            </div>
-            <div>
-              <div className="n num">{fmtInt(openNotices)}</div>
-              <div className="l">open notices{withdrawnNotices ? ` (${withdrawnNotices} withdrawn)` : ""}</div>
-            </div>
-            <div>
-              <div className="n num">{fmtInt(totals.differs + totals.breached)}</div>
-              <div className="l">differ from the chain</div>
-            </div>
-            <div>
-              <div className="n num">{fmtInt(totals.doesnt_add_up)}</div>
-              <div className="l">don&apos;t add up by their own numbers</div>
-            </div>
-            <div>
-              <div className="n num">{fmtInt(totals.changed)}</div>
-              <div className="l">changed since filing</div>
-            </div>
-            <div>
-              <div className="n num">{fmtInt(totals.cant_check - totals.existence)}</div>
-              <div className="l">can&apos;t be checked from public data</div>
-            </div>
-            <div>
-              <div className="n num">{fmtInt(totals.identity)}</div>
-              <div className="l">identity checks confirmed (mint address), counted apart</div>
-            </div>
-            <div>
-              <div className="n num">{fmtInt(totals.existence)}</div>
-              <div className="l">addresses exist, role not checked</div>
-            </div>
+          <div className="sec-head">
+            <h2 id="how-h">How a ruling is made</h2>
+            <p className="lede">Six jobs run in order. A language model only reads; code decides every ruling. Each job writes what it did, and why, to a public log.</p>
           </div>
-          <div className="paper paper-pad" style={{ marginTop: 28 }}>
-            <ul className="docket">
-              {ruled.slice(0, 6).map((r) => (
-                <li key={r.meta.slug}>
-                  <Link className="docket-row" href={`/filings/${r.meta.slug}`} style={{ gridTemplateColumns: "minmax(0,1fr) minmax(0,1.4fr)" }}>
-                    <span>
-                      <span className="issuer">{r.meta.issuer}</span> <span className="soft small">{r.meta.ticker}</span>
-                      <div className="sub">Filed {fmtDate(r.meta.filedDate)}</div>
-                    </span>
-                    <span className="strip-cell">
-                      <Strip marks={r.strip} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 16, alignItems: "center" }}>
-              <Legend />
-              <Link href="/register">All {ruled.length} filings</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Watch a breach get caught */}
-      <section className="section" aria-labelledby="s4">
-        <div className="wrap">
-          <h2 id="s4">Watch a breach get caught</h2>
-          <p className="lede">Real breaches can&apos;t be summoned on demand, so Sworn runs its own labelled demonstration token on Solana devnet and breaks its own filing in front of you.</p>
-          <div className="grid-2" style={{ marginTop: 24 }}>
-            <div className="paper paper-pad">
-              <span className="ribbon-demo">Demonstration filing written by Sworn</span>
-              <p className="typed" style={{ marginTop: 16 }}>
-                §8 Team vesting wallet: 250,000,000 EXHBT, locked, no transfers before 30 June 2027.
-              </p>
-              <ol className="small" style={{ paddingLeft: 18, margin: "8px 0 0" }}>
-                <li>You press Stage the breach. Sworn&apos;s own key moves 5,000,000 EXHBT out of the team wallet.</li>
-                <li>The watcher sees the transfer on chain and the examiner rules the lock claim Breached.</li>
-                <li>A notice is filed and sealed in a memo. Cure sends the tokens back two minutes later.</li>
-              </ol>
-            </div>
-            <div className="paper paper-pad">
-              <h3>Status</h3>
-              <p className="small" style={{ marginTop: 8 }}>
-                The demonstration token is designed and the devnet notary is live, but the token is not minted yet, so there are no stagings to time. Latency figures will appear here only once they are measured.
-              </p>
-              <div className="actions" style={{ marginTop: 12 }}>
-                <Link href="/demo" className="btn">
-                  Read how the demonstration works
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. How the agent works */}
-      <section className="section" aria-labelledby="s5">
-        <div className="wrap">
-          <h2 id="s5">How the agent works</h2>
-          <p className="lede">Six jobs, run in order, each written to a public log with its reason and every call it made. The model reads; code rules.</p>
-          <ol className="steps" style={{ marginTop: 20 }}>
-            {steps.map((s) => (
-              <li key={s.actor}>
-                <div>
-                  <div className="who">{s.who}</div>
-                  <div className="small">{s.does}</div>
+          <ol className="pipe">
+            {steps.map((s, i) => (
+              <li key={s.actor} className={`pipe-st${s.actor === "reader" ? " is-model" : ""}`}>
+                <div className="pipe-dot" aria-hidden="true">
+                  {i + 1}
                 </div>
-                <div className="small soft">
+                <h3>
+                  {s.who}
+                  <span className="soft">{s.plain}</span>
+                </h3>
+                <p className="small soft">{s.does}</p>
+                <p className="tiny faint pipe-last">
                   {s.last ? (
                     <>
-                      Last entry, {fmtDateTimeUtc(s.last.e.at)}: {s.last.e.action}
-                      {s.last.e.subject ? ` (${s.last.e.subject})` : ""}. <Link href={`/agent?actor=${s.actor}#e-${s.last.idx}`}>Open in the agent log</Link>
+                      Last: {s.last.e.action}
+                      {s.last.e.subject ? `, ${s.last.e.subject}` : ""}, {ago(s.last.e.at)}.{" "}
+                      <Link href={`/agent?actor=${s.actor}&day=${s.last.day}#e-${s.last.idx}`}>See the entry</Link>
                     </>
                   ) : (
-                    "No entry yet."
+                    "No log entry yet."
                   )}
-                </div>
+                </p>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* 6. Three real findings */}
-      <section className="section" aria-labelledby="s6">
-        <div className="wrap">
-          <h2 id="s6">Three real rulings</h2>
-          <p className="lede">Two that need an answer and one that holds. All three come with their exhibits.</p>
-          <div className="grid-3" style={{ marginTop: 24 }}>
-            {findings.map((f) =>
-              f.r && f.c ? (
-                <div key={f.c.id} className="paper paper-pad" style={{ padding: 24 }}>
-                  <div className="small soft" style={{ fontWeight: 600 }}>
-                    {f.who}
-                  </div>
-                  <p className="typed" style={{ fontSize: 14, lineHeight: "22px", margin: "10px 0 14px" }}>
-                    {f.c.quote.length > 170 ? f.c.quote.slice(0, 167).replace(/\s+\S*$/, "") + " …" : f.c.quote}
-                  </p>
-                  <Stamp verdict={f.r.verdict} id={f.c.id} />
-                  <p style={{ fontWeight: 600, margin: "12px 0 6px" }}>{f.r.headline}</p>
-                  <p className="small soft">{f.r.shows.length > 260 ? f.r.shows.slice(0, 257).replace(/\s+\S*$/, "") + "…" : f.r.shows}</p>
-                  <p className="small">
-                    <Link href={`/filings/${f.slug}#${f.c.id}`}>
-                      See the {f.r.exhibits.length} call{f.r.exhibits.length === 1 ? "" : "s"} behind it
-                    </Link>
-                  </p>
-                </div>
-              ) : null,
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Model vs data */}
-      <section className="section" aria-labelledby="s7">
-        <div className="wrap">
-          <h2 id="s7">How well the reader reads</h2>
-          <p className="lede">
-            Before the model ever ran, we labelled {ev?.totals?.labelled ?? 0} claims by hand in four filings. The first run, unedited, found {ev?.totals?.found ?? 0} of them ({Math.round((ev?.totals?.recall ?? 0) * 100)}%). We publish the misses.
+          <p className="small soft pipe-note">
+            The reader is the only model in the line. On the first run it found {recall}% of the {ev?.totals?.labelled ?? 0} claims we labelled by hand before it ran; a claim it misses is never ruled, so it is a gap in coverage, not a wrong ruling. <Link href="/docs#eval">How we measured that</Link>.
           </p>
-          <div className="paper paper-pad" style={{ marginTop: 20 }}>
-            <table className="table stack">
-              <thead>
-                <tr>
-                  <th>Filing</th>
-                  <th className="r">Labelled by hand</th>
-                  <th className="r">Found by the reader</th>
-                  <th className="r">Recall</th>
-                  <th>Missed</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(ev?.filings ?? []).map((f: any) => (
-                  <tr key={f.slug}>
-                    <td data-k="Filing">
-                      <Link href={`/filings/${f.slug}`}>{f.slug[0].toUpperCase() + f.slug.slice(1)}</Link>
-                    </td>
-                    <td className="r num" data-k="Labelled">{f.labelled}</td>
-                    <td className="r num" data-k="Found">{f.found}</td>
-                    <td className="r num" data-k="Recall">{Math.round(f.recall * 100)}%</td>
-                    <td className="small soft" data-k="Missed">
-                      {f.rows
-                        .filter((r: any) => r.result !== "found" && r.result !== "found by rules")
-                        .map((r: any) => r.what)
-                        .slice(0, 3)
-                        .join("; ") || "none"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="tiny soft" style={{ marginTop: 12 }}>
-              A missed claim is never ruled, so it can&apos;t be ruled wrongly; it is a gap in coverage. Claims the guard struck are listed on each ruling page. <Link href="/docs#eval">How the evaluation works</Link>.
-            </p>
-          </div>
         </div>
       </section>
 
-      {/* 8. Coingecko and Solana at work */}
-      <section className="section" aria-labelledby="s8">
-        <div className="wrap">
-          <h2 id="s8">Coingecko and Solana at work</h2>
-          <p className="lede">Every call the agent made, counted from its own log. Calls served from cache are counted separately and cost nothing.</p>
-          <div className="grid-2" style={{ marginTop: 20 }}>
-            <div className="paper paper-pad">
-              <h3>Coingecko API</h3>
-              <table className="table" style={{ marginTop: 10 }}>
-                <thead>
-                  <tr>
-                    <th>Endpoint</th>
-                    <th className="r">Calls</th>
-                    <th className="r">Cached</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {cg.map((r) => (
-                    <tr key={r.endpoint}>
-                      <td className="code" style={{ fontSize: 12.5, overflowWrap: "anywhere" }}>{r.endpoint}</td>
-                      <td className="r num">{fmtInt(r.calls)}</td>
-                      <td className="r num">{fmtInt(r.cached)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="tiny soft" style={{ marginTop: 10 }}>
-                {fmtInt(stats.credits)} credits used by the worker so far. <Link href="/docs#sources">Exact paths and cadence</Link>.
+      {/* 5. See it work: the instrument */}
+      {bench ? (
+        <section className="sec" id="bench" aria-labelledby="bench-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id="bench-h">See it work</h2>
+              <p className="lede">
+                This is the worker&apos;s recorded run on {bench.issuer}&apos;s filing. Each claim goes to the verifier that can test it, every call lands on the bus at the time it really took, and each ruling prints out as it is made. Use Check a token, at the top of the page, to put any filing on the bench.
               </p>
             </div>
-            <div className="paper paper-pad">
-              <h3>Solana</h3>
-              <table className="table" style={{ marginTop: 10 }}>
-                <thead>
-                  <tr>
-                    <th>Mainnet RPC method</th>
-                    <th className="r">Calls</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rpc.map((r) => (
-                    <tr key={r.endpoint}>
-                      <td className="code" style={{ fontSize: 12.5 }}>{r.endpoint}</td>
-                      <td className="r num">{fmtInt(r.calls)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <h3 style={{ marginTop: 20, fontSize: 17 }}>Seals on devnet</h3>
-              {seal?.tx ? (
-                <p className="small" style={{ marginTop: 6 }}>
-                  {seal.id}: {fmtInt(seal.count)} rulings, root <code className="code">{seal.root.slice(0, 16)}…</code>, {fmtDateTimeUtc(seal.at)}. <a href={explorerTx(seal.tx, seal.cluster)}>Memo tx {short(seal.tx, 6)}</a>
-                </p>
-              ) : (
-                <p className="small soft">No seal yet.</p>
-              )}
+          </div>
+          <div className="wrap wrap-wide">
+            <Bench initial={bench} />
+          </div>
+          <div className="wrap">
+            <div className="bench-after">
+              <Attribution />
+              <Link className="textlink" href="/agent">
+                Open the bench full screen, with the agent log
+              </Link>
             </div>
           </div>
-          <div style={{ marginTop: 12 }}>
-            <Attribution />
+        </section>
+      ) : null}
+
+      {/* 5b. Live: stage a breach */}
+      <section className="sec" id="live" aria-labelledby="live-h">
+        <div className="wrap">
+          <div className="live-grid">
+            <div className="sec-head live-copy">
+              <h2 id="live-h">Break a promise and watch it get caught</h2>
+              <p className="lede">The bench above is a replay. This is live. Sworn keeps its own labelled token on Solana devnet with a filing that locks the team wallet. Press the button and the worker moves tokens out of that wallet, its watcher notices, a ruling turns to Breached, a notice is filed and sealed, and two minutes later the tokens go back.</p>
+              <p className="small soft">Devnet only, Sworn&apos;s own keys, you sign nothing. The token has no market, and nothing here counts on the register. One staging every 10 minutes.</p>
+              {latency?.detect && latency?.notice && latency?.seal ? (
+                <p className="small">
+                  Over {fmtInt(latency.runs)} measured runs the watcher saw the breach {(latency.detect.median / 1000).toFixed(2)} s after it confirmed (median), the notice was filed in {(latency.notice.median / 1000).toFixed(1)} s and the seal confirmed in {(latency.seal.median / 1000).toFixed(1)} s.
+                </p>
+              ) : null}
+              <Link className="textlink" href="/demo">
+                How the demonstration works
+              </Link>
+            </div>
+            <DemoLive initialLatency={latency} />
           </div>
+        </div>
+      </section>
+
+      {/* 6. The verdicts */}
+      <section className="sec" id="verdicts" aria-labelledby="ver-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="ver-h">The rulings a claim can get</h2>
+            <p className="lede">Every claim gets exactly one. Each example below is a real ruling from the register, with the issuer&apos;s own words. A sixth, Breached, is for a promise broken after filing, such as a lock that moved; the demonstration above stages one.</p>
+          </div>
+          <div className="verdicts paper">
+            {examples.map((x) => (
+              <article key={x.verdict} className={`vd v-${x.verdict}`}>
+                <div className="vd-mark">
+                  <Stamp verdict={x.verdict as Verdict} id={x.claimId} />
+                  <p className="small vd-plain">{MEANS[x.verdict].plain}</p>
+                  <p className="tiny faint">{fmtInt(facts.counts[x.verdict as Verdict] + (x.verdict === "differs" ? facts.counts.breached : 0))} on the register</p>
+                </div>
+                <div className="vd-ex">
+                  <p className="vd-who small">
+                    {x.issuer} {x.ticker}, {x.sect || "claim"}
+                  </p>
+                  <blockquote className="serif vd-q">&ldquo;{x.quote}&rdquo;</blockquote>
+                  <p className="vd-h">{x.headline}</p>
+                  <Link className="textlink small" href={`/filings/${x.slug}#${x.claimId}`}>
+                    Open the ruling and its {x.calls} exhibit{x.calls === 1 ? "" : "s"}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="tiny faint" style={{ marginTop: 14 }}>
+            Counted apart: {fmtInt(facts.identity)} mint-identity checks that hold and {fmtInt(facts.existence)} addresses that exist but whose role can&apos;t be checked. Real can&apos;t-check claims: {fmtInt(cantReal)}.
+          </p>
+        </div>
+      </section>
+
+      {/* 7. Register preview */}
+      <section className="sec" id="register" aria-labelledby="reg-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="reg-h">The register</h2>
+            <p className="lede">
+              {fmtInt(facts.ruled)} Solana filings, one mark per claim. {fmtInt(facts.ruled - facts.blockworks)} were written by the issuers themselves and {fmtInt(facts.blockworks)} by Blockworks from public sources; all are ruled the same way.
+            </p>
+          </div>
+          <div className="reg-grid">
+            <div className="reg-list paper">
+              <ul>
+                {topRows.map((r) => {
+                  const c = r.counts!;
+                  const find = findingsByRow(r);
+                  return (
+                    <li key={r.meta.slug} className="reg-row">
+                      <div className="reg-who">
+                        <p className="reg-name">
+                          {r.meta.issuer} <span className="faint">{r.meta.ticker}</span>
+                        </p>
+                        <p className="tiny soft">
+                          Filed {fmtDate(r.meta.filedDate)}, {r.claims} claims
+                        </p>
+                      </div>
+                      <div className="reg-strip">
+                        <Strip marks={r.strip} />
+                        <p className="tiny soft">{find ? `${find} to explain, ${c.holds} hold` : `${c.holds} hold, nothing to explain`}</p>
+                      </div>
+                      <Link className="btn btn-sm" href={`/filings/${r.meta.slug}`} aria-label={`Open the ${r.meta.issuer} ruling`}>
+                        Open
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="reg-foot">
+                <Legend />
+                <Link className="textlink" href="/register">
+                  All {fmtInt(facts.ruled)} filings
+                </Link>
+              </div>
+            </div>
+            <aside className="reg-notices" aria-labelledby="open-h">
+              <h3 id="open-h">Open notices</h3>
+              <p className="small soft">Each one asks an issuer to explain a claim. None is an accusation.</p>
+              <ol>
+                {facts.openNotices.slice(0, 5).map((n) => (
+                  <li key={n.id}>
+                    <Link href={`/notices/${n.id}`} className="nt-row">
+                      <span className="nt-top">
+                        <span className="nt-id">{n.id}</span>
+                        <span className={`nt-kind k-${n.kind}`}>{noticeKindWord(n)}</span>
+                      </span>
+                      <span className="nt-who">
+                        {n.issuer}, §{n.section}
+                      </span>
+                      <span className="small soft">{n.finding ?? n.shows}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+              <p className="tiny faint">
+                {facts.withdrawnNotices.length ? `${facts.withdrawnNotices.length} earlier notice${facts.withdrawnNotices.length === 1 ? " was" : "s were"} withdrawn, with the reason, and stay listed. ` : ""}
+                <Link href="/notices">Every notice</Link>
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Who it's for */}
+      <section className="sec" id="who" aria-labelledby="who-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="who-h">Who reads the register</h2>
+            <p className="lede">A filing is checked for completeness by its publisher, not for truth. These are the people who need the second check.</p>
+          </div>
+          <div className="who">
+            {AUDIENCES.map((a) => (
+              <article key={a.id} className={`who-row who-${a.id}`}>
+                <h3>{a.who}</h3>
+                <p className="serif who-q">&ldquo;{a.asks}&rdquo;</p>
+                <p className="small soft">{a.gets}</p>
+                <Link className="textlink small" href={a.link.href}>
+                  {a.link.label}
+                </Link>
+              </article>
+            ))}
+          </div>
+          {foot && (
+            <figure className="who-foot">
+              <blockquote className="serif">&ldquo;Blockworks reviews completeness only and does not verify or warrant the accuracy of individual answers.&rdquo;</blockquote>
+              <figcaption className="tiny soft">
+                From the footer of {jito?.meta.issuer}&apos;s filing of {fmtDate(jito?.meta.filedDate)}, <a href={jito?.meta.sourceUrl}>blockworks.com</a>. The same line closes every filing on the register.
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
       {/* 9. Pricing */}
-      <section className="section" aria-labelledby="s9">
+      <section className="sec" id="pricing" aria-labelledby="price-h">
         <div className="wrap">
-          <h2 id="s9">Fee schedule</h2>
-          <p className="lede">The register is public and free. Fees pay for speed, volume and tooling, never for a ruling.</p>
-          <div className="paper paper-pad" style={{ marginTop: 20 }}>
-            <FeeRows />
-            <p className="small soft" style={{ marginTop: 14 }}>
-              Fees never change a ruling, and no tier can hide or delay a notice. <Link href="/about#independence">Independence policy</Link>.
-            </p>
+          <div className="sec-head">
+            <h2 id="price-h">Pricing</h2>
+            <p className="lede">The register is public and free. Paid plans will buy speed, volume and tools, never a ruling. They are not on sale yet.</p>
           </div>
-        </div>
-      </section>
-
-      {/* 10. Limits */}
-      <section className="section" aria-labelledby="s10">
-        <div className="wrap">
-          <h2 id="s10">What Sworn cannot swear to</h2>
-          <div className="grid-3" style={{ marginTop: 16 }}>
-            {[
-              ["Movements, not reasons", "The chain shows that a wallet emptied, not why. A Differs ruling asks the issuer to explain; it does not accuse."],
-              ["Off-chain facts", "Market-maker terms, team vesting contracts and legal entities are not on chain. Those claims stay Can't check until a wallet is declared."],
-              ["What the reader misses", `The reader found ${Math.round((ev?.totals?.recall ?? 0) * 100)}% of hand-labelled claims on its first run. Missed claims are not ruled at all.`],
-              ["Multisig internals", "Sworn reads a Squads threshold and voters. It cannot see who holds each key."],
-              ["Indexing lag", "Coingecko's on-chain data can trail the chain by minutes. Rulings name the slot and time they read."],
-              ["Tolerances", "Every comparison has a stated tolerance. A different tolerance could change a ruling, so each one is published."],
-            ].map(([t, d]) => (
-              <div key={t}>
-                <h3 style={{ fontSize: 17 }}>{t}</h3>
-                <p className="small">{d}</p>
-              </div>
+          <div className="tiers">
+            {TIERS.map((t) => (
+              <article key={t.id} className={`tier${t.id === "public" ? " tier-live paper" : ""}`}>
+                <p className="tier-state tiny">{t.state === "Live" ? "Live now" : "Planned, not on sale"}</p>
+                <h3>{t.tier}</h3>
+                <p className="small soft">{t.who}</p>
+                <p className="tier-price">
+                  {t.price} <span className="small soft">{t.per}</span>
+                </p>
+                <ul className="small">
+                  {t.job.map((j) => (
+                    <li key={j}>{j}</li>
+                  ))}
+                </ul>
+                <Link className={`btn btn-sm${t.id === "public" ? " btn-paper" : ""}`} href={t.cta.href}>
+                  {t.cta.label}
+                </Link>
+              </article>
             ))}
           </div>
-          <p className="small" style={{ marginTop: 8 }}>
-            <Link href="/docs#limits">The full list of limits</Link>
+          <p className="small soft" style={{ marginTop: 18 }}>
+            Agents will be able to pay $0.01 per signed ruling bundle over x402, with no key or account; that is planned too. No fee can hide, soften or delay a notice. <Link href="/about#independence">Independence policy</Link>.
           </p>
         </div>
       </section>
 
-      {/* 11. For agents */}
-      <section className="section" aria-labelledby="s11">
-        <div className="wrap">
-          <h2 id="s11">For other agents</h2>
-          <p className="lede">The rulings are plain JSON with their hashes, so another agent can check a token&apos;s disclosure without trusting Sworn&apos;s word.</p>
-          <div className="grid-2" style={{ marginTop: 20 }}>
-            <div className="paper paper-pad">
-              <h3>Read a ruling now</h3>
-              <pre className="code" style={{ marginTop: 10 }}>curl /api/rulings/jito{"\n"}curl /api/notices{"\n"}curl /api/seal{"\n"}curl /api/health</pre>
-              <p className="small soft" style={{ marginTop: 10 }}>
-                Each ruling carries its rule, verdict, exhibits and sha256 hash. Recompute the hash, find it in the seal&apos;s leaves, and read the root from the devnet memo.
-              </p>
-            </div>
-            <div className="paper paper-pad">
-              <h3>Next: MCP tools and paid bundles</h3>
-              <p className="small" style={{ marginTop: 10 }}>
-                An MCP server with tools to list filings, get a ruling, explain a verdict and check a wallet, and a per-ruling paid endpoint over x402 in USDC on Solana. Both are planned for the next build and are not live yet.
-              </p>
-              <Link href="/docs#api" className="small">
-                The interface as planned
-              </Link>
-            </div>
+      {/* 10. Docs teaser */}
+      <section className="sec" id="docs" aria-labelledby="docs-h">
+        <div className="wrap split docs-tease">
+          <div>
+            <h2 id="docs-h">Every rule is written down</h2>
+            <p className="lede">The docs hold the twelve rules of the register, the schedule of twenty verifiers with their tolerances, every Coingecko endpoint the agent calls, and an API reference you can try from your terminal.</p>
+            <ul className="dt-links">
+              <li>
+                <Link href="/docs#rules">The rules of the register</Link>
+                <span className="small soft">How a ruling is worded, sealed and withdrawn</span>
+              </li>
+              <li>
+                <Link href="/docs#verifiers">The verifier schedule</Link>
+                <span className="small soft">What each check reads, and its tolerance</span>
+              </li>
+              <li>
+                <Link href="/docs#sources">Data sources</Link>
+                <span className="small soft">
+                  {fmtInt(cgCalls)} Coingecko calls and {fmtInt(rpcCalls)} Solana calls so far
+                </span>
+              </li>
+              <li>
+                <Link href="/docs#api">The API</Link>
+                <span className="small soft">Plain JSON, no key, with hashes you can check</span>
+              </li>
+            </ul>
+          </div>
+          <div className="dt-code">
+            <p className="tiny soft">One real ruling, as the API returns it</p>
+            <pre className="code">
+              <span className="c-cmd">curl {origin}/api/rulings/jito</span>
+              {"\n\n"}
+              {sample
+                ? JSON.stringify(
+                    {
+                      claimId: sample.claimId,
+                      rule: sample.rule,
+                      verdict: sample.verdict,
+                      headline: sample.headline,
+                      exhibits: `${sample.exhibits.length} calls, each with slot, ms and sha256`,
+                      rulingHash: short(sample.rulingHash ?? "", 10),
+                    },
+                    null,
+                    2,
+                  )
+                : "{}"}
+            </pre>
           </div>
         </div>
       </section>
 
+      {/* 11. FAQ */}
+      <section className="sec" id="faq" aria-labelledby="faq-h">
+        <div className="wrap faq-wrap">
+          <div className="faq-side">
+            <h2 id="faq-h">Questions</h2>
+            <p className="soft small">
+              Anything else is in the <Link href="/docs">docs</Link>, or on the <Link href="/about">about page</Link>.
+            </p>
+          </div>
+          <Faq
+            items={[
+              {
+                q: "What is a Token Transparency filing?",
+                a: "A standard set of questions about a token, answered in public: supply, allocations, vesting, the wallets that hold unissued tokens, market-maker deals. The Blockworks register publishes them and checks that every question has an answer. It does not check that the answers are true.",
+              },
+              {
+                q: "Does a Differs ruling mean the issuer lied?",
+                a: "No. It means the filing says one thing and the chain shows another, and nobody has explained why yet. There is often a good reason, such as tokens moved to a wallet the filing doesn't name. The notice asks for that explanation.",
+              },
+              {
+                q: "Where do the numbers come from?",
+                a: `From the Coingecko API (prices, supply, on-chain token and holder data through GeckoTerminal) and from Solana mainnet RPC (mint accounts, balances, transaction history). The agent has made ${fmtInt(cgCalls)} Coingecko calls and ${fmtInt(rpcCalls)} Solana calls so far, and every one that backs a ruling is kept as an exhibit.`,
+              },
+              {
+                q: "What does the language model decide?",
+                a: "Nothing. It reads the filing and lists claims with their exact quotes. Code then throws out any claim whose words or numbers are not in the filing, and fixed rules make every ruling. The model never sees Coingecko or the chain.",
+              },
+              {
+                q: "How do I know a ruling wasn't changed later?",
+                a: "Each ruling is hashed, and the hashes are sealed under one Merkle root written to a Solana memo. A filing's page can recompute the root in your browser and show you the memo. Sealing is on Solana devnet for now.",
+              },
+              {
+                q: "Can an issuer reply?",
+                a: "Not on the site yet. A reply desk, with the reply shown next to the notice, is planned. Until then an issuer can write to Sworn, and any correction is logged in public on the About page.",
+              },
+              {
+                q: "How often are filings checked?",
+                a: `Every hour, at five past, a worker re-rules every filing on the register against the chain and seals the result. Once a day it looks for new Solana filings on the Blockworks register.${hb?.nextHourly ? ` The next hourly run is at ${fmtDateTimeUtc(hb.nextHourly)}.` : ""}`,
+              },
+              { q: "Is it free?", a: "Yes. Every ruling, notice, seal and the API are free. The paid plans above are planned and not on sale." },
+            ]}
+          />
+        </div>
+      </section>
+
       {/* 12. Closing */}
-      <section className="section" aria-labelledby="s12">
+      <section className="sec close-sec" aria-labelledby="close-h">
         <div className="wrap">
-          <div className="paper paper-pad" style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
+          <div className="close paper">
             <div>
-              <h2 id="s12">Read a filing the way an auditor would</h2>
-              <p className="soft" style={{ marginTop: 8, marginBottom: 0 }}>
-                Every claim, its ruling, and the calls that prove it, for {ruled.length} Solana filings.
+              <h2 id="close-h">Read a filing the way an auditor would</h2>
+              <p className="soft">
+                Every claim, its ruling and the calls that prove it, for {fmtInt(facts.ruled)} Solana filings.
               </p>
             </div>
             <div className="actions">
-              <Link href="/register" className="btn primary">
+              <Link className="btn btn-paper" href="/register">
                 Open the register
               </Link>
-              <Link href="/docs" className="btn">
-                Read the rules
+              <Link className="btn" href="/docs">
+                Read the docs
               </Link>
             </div>
           </div>

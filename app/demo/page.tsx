@@ -23,17 +23,18 @@ export const metadata: Metadata = { title: "Demonstration filing", description: 
 export default async function DemoPage() {
   const seal = await getSeal();
   const tok = await getStore().readJSON<DemoToken>("public", "demo/token.json");
+  const latency = await getStore().readJSON<any>("public", "demo/latency.json").catch(() => null);
   return (
-    <section className="section" style={{ paddingTop: 40 }}>
+    <section className="page-top">
       <div className="wrap">
         <span className="ribbon-demo">Demonstration filing written by Sworn</span>
-        <h1 style={{ marginTop: 14 }}>Watch a breach get caught</h1>
-        <p className="lede" style={{ marginTop: 8 }}>
+        <h1 style={{ margin: "14px 0" }}>Watch a breach get caught</h1>
+        <p className="lede" style={{ marginBottom: 28 }}>
           Real breaches can&apos;t be summoned on demand. So Sworn writes its own filing for its own token on Solana devnet, then breaks a promise in it, and you watch the agent notice. Nothing here is a real issuer, and it never enters the register&apos;s counts.
         </p>
-        <DemoLive />
+        <DemoLive initialLatency={latency} />
 
-        <div className="paper paper-pad" style={{ marginTop: 28 }}>
+        <div className="paper paper-pad demo-sheet">
           <div className="caption">
             <div className="matter">In the matter of the Sworn Demonstration Exhibit token (EXHBT)</div>
             <div className="lines">Demonstration Token Transparency Filing in the B2 v2.0 shape, written by Sworn. Solana devnet only.</div>
@@ -53,11 +54,11 @@ export default async function DemoPage() {
         </div>
 
         <p className="small" style={{ marginTop: 12 }}>
-          <Link href="/filings/sworn-demo">The demonstration filing, ruled claim by claim</Link> · <a href="/api/demo/status">/api/demo/status</a> (JSON)
+          <Link href="/filings/sworn-demo">The demonstration filing, ruled claim by claim</Link>. Its live status as JSON: <a href="/api/demo/status">/api/demo/status</a>.
         </p>
 
         {tok && (
-          <div style={{ marginTop: 32 }}>
+          <div className="demo-tok">
             <h2>The token and its wallets on devnet</h2>
             <p className="small" style={{ marginTop: 8 }}>
               Mint <a href={explorerAccount(tok.mint, "devnet")}>{short(tok.mint, 6)}</a>, {tok.supply.toLocaleString("en-US")} EXHBT, mint authority {tok.mintAuthority ? short(tok.mintAuthority, 4) : "revoked"}, freeze authority {tok.freezeAuthority ? short(tok.freezeAuthority, 4) : "none"}. Fees and rent are paid by the devnet notary <a href={explorerAccount(tok.feePayer, "devnet")}>{short(tok.feePayer, 4)}</a>.
@@ -68,7 +69,7 @@ export default async function DemoPage() {
                 </>
               ) : null}
             </p>
-            <table className="table small" style={{ marginTop: 10 }}>
+            <div className="table-scroll"><table className="table small" style={{ marginTop: 10 }}>
               <thead>
                 <tr>
                   <th>Wallet</th>
@@ -87,39 +88,39 @@ export default async function DemoPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
         )}
 
-        <div className="grid-2" style={{ marginTop: 40 }}>
+        <div className="grid-2 demo-how">
           <div>
             <h2>What happens when you press the button</h2>
-            <ol className="steps" style={{ marginTop: 12 }}>
+            <ol className="dsteps">
               <li>
-                <div className="who">Stage the breach</div>
+                <div className="st-who">Stage the breach</div>
                 <div className="small">Sworn&apos;s own key moves 5,000,000 EXHBT from the team vesting wallet to the exchange wallet. You sign nothing.</div>
               </li>
               <li>
-                <div className="who">The watcher sees it</div>
+                <div className="st-who">The watcher sees it</div>
                 <div className="small">A subscription to the team wallet&apos;s token account fires on the transfer; a poll every 20 seconds backs it up.</div>
               </li>
               <li>
-                <div className="who">The examiner rules</div>
+                <div className="st-who">The examiner rules</div>
                 <div className="small">Rule W-202 (locked wallet hasn&apos;t moved) turns from Holds to Breached, with the transfer as its exhibit.</div>
               </li>
               <li>
-                <div className="who">Notice and seal</div>
+                <div className="st-who">Notice and seal</div>
                 <div className="small">The crier files a notice and the notary writes a memo with the ruling&apos;s hash at once, not at the next hour.</div>
               </li>
               <li>
-                <div className="who">Cure</div>
+                <div className="st-who">Cure</div>
                 <div className="small">Two minutes later the tokens go back. The ruling returns to Holds as cured, the notice is withdrawn with the reason, the withdrawal is sealed, and the history keeps both transactions.</div>
               </li>
             </ol>
           </div>
           <div>
             <h2>What is real and what is staged</h2>
-            <ul style={{ marginTop: 12 }}>
+            <ul className="about-list">
               <li>Real: the transactions, the watcher, the verifier, the notice and the seal, on Solana devnet.</li>
               <li>Staged: the filing and the breach. Sworn wrote both, and both are labelled wherever they appear.</li>
               <li>The token has no market and no value. No liquidity pool is created, so nobody can buy it.</li>

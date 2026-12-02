@@ -73,6 +73,7 @@ export function NoticeCard({ n, full }: { n: Notice; full?: boolean }) {
               : "Awaiting a hand check. A notice about a real issuer leaves this register only after a hand check and 48 hours' notice to the issuer."}
         </div>
       ) : null}
+      {(n as { revision?: string }).revision ? <p className="tiny soft" style={{ marginTop: 10 }}>Revised: {(n as { revision?: string }).revision}</p> : null}
       {n.latency?.ms && n.latency.txAt ? (
         <p className="small" style={{ marginTop: 12 }}>
           Measured on the worker from the transaction&apos;s confirmation: watcher saw it in {secs(Math.max(0, since(n.latency.detectedAt, n.latency.txAt)))}, notice filed in {secs(since(n.latency.noticeAt, n.latency.txAt))}, seal confirmed in {secs(n.latency.ms)}.
@@ -89,7 +90,7 @@ export function NoticeCard({ n, full }: { n: Notice; full?: boolean }) {
           <div className="actions" style={{ marginTop: 8 }}>
             <button
               type="button"
-              className="btn small"
+              className="btn btn-sm"
               onClick={async () => {
                 try {
                   await navigator.clipboard.writeText(n.xText);
@@ -100,7 +101,7 @@ export function NoticeCard({ n, full }: { n: Notice; full?: boolean }) {
             >
               {copied ? "Copied" : "Copy the post"}
             </button>
-            <Link className="btn small" href={`/filings/${n.slug}#${n.claimId}`}>
+            <Link className="btn btn-sm" href={`/filings/${n.slug}#${n.claimId}`}>
               Open the ruling and exhibits
             </Link>
           </div>
@@ -108,7 +109,7 @@ export function NoticeCard({ n, full }: { n: Notice; full?: boolean }) {
       ) : (
         <div className="actions" style={{ marginTop: 14 }}>
           {!withdrawn ? <span className="small soft">{post.why}</span> : null}
-          <Link className="btn small" href={`/filings/${n.slug}#${n.claimId}`}>
+          <Link className="btn btn-sm" href={`/filings/${n.slug}#${n.claimId}`}>
             Open the ruling and exhibits
           </Link>
         </div>

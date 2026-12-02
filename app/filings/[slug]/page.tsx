@@ -11,6 +11,7 @@ import { getHistory, getNotices, getRegister } from "@/lib/server/data";
 import { fmtDateLong, fmtDateTimeUtc, fmtInt, fmtUsd } from "@/lib/core/numbers";
 import { VERDICT_LONG, explorerAccount, short } from "@/lib/view/ui";
 import { STANDING_DISCLAIMER, authorLine, type Verdict } from "@/lib/core/types";
+import { SEVERITY } from "@/app/_lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -77,65 +78,98 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
     </div>
   );
   const closing = (
-    <div style={{ borderTop: "1px solid var(--hair)", paddingTop: 20, marginTop: 8 }}>
+    <div className="doc-close">
       <SealBlock seal={seal} rulingHashes={v.doc.order.map((id) => ({ claimId: id, ruling: v.rulings[id] as any })).filter((x) => x.ruling)} />
     </div>
   );
 
+  const schedule = v.doc.order
+    .map((id) => ({ id, r: v.rulings[id], c: v.claims[id] }))
+    .filter((x) => x.r)
+    .sort((a, b) => SEVERITY[a.r!.verdict] - SEVERITY[b.r!.verdict] || v.doc.order.indexOf(a.id) - v.doc.order.indexOf(b.id));
+  const toExplain = schedule.filter((x) => SEVERITY[x.r!.verdict] <= 2).length;
+
   return (
     <>
-      <section className="section" style={{ paddingTop: 32 }}>
+      <section className="page-top">
         <div className="wrap">
-          <p className="small" style={{ marginBottom: 6 }}>
+          <p className="crumb">
             <Link href="/register">The register</Link> / {m.issuer}
           </p>
-          <h1>
-            {m.issuer} ({m.ticker}): ruling
-          </h1>
-          <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center", margin: "12px 0 24px" }}>
-            {row && <Strip marks={row.strip} />}
-            <span className="small soft">
-              {summary}
-              {v.rulings && row?.priceUsd ? `. Priced at ${fmtUsd(row.priceUsd)} per ${m.ticker} (Coingecko).` : "."}
-            </span>
+          <div className="pg-head">
+            <div>
+              <h1>
+                {m.issuer} <span className="faint">{m.ticker}</span>
+              </h1>
+              <p className="lede">
+                {m.demo ? "Sworn's own demonstration filing on Solana devnet, outside the register's counts. " : ""}
+                Every claim in the Token Transparency filing of {fmtDateLong(m.filedDate)}, ruled against Coingecko and Solana.{" "}
+                {toExplain ? `${toExplain} need${toExplain === 1 ? "s" : ""} an explanation from the issuer.` : "Nothing in it needs an explanation."}
+              </p>
+              <div className="actions" style={{ marginTop: 18 }}>
+                <a className="btn btn-paper" href="#doc">
+                  Read the ruled filing
+                </a>
+                {!m.demo && (
+                  <Link className="btn" href={`/agent?f=${slug}#bench`}>
+                    Put it on the bench
+                  </Link>
+                )}
+                <a className="btn" href={m.sourceUrl}>
+                  The filing as published
+                </a>
+              </div>
+            </div>
+            <div className="fl-sum">
+              {row && <Strip marks={row.strip} />}
+              <p className="small soft">
+                {summary}
+                {v.rulings && row?.priceUsd ? `. Priced at ${fmtUsd(row.priceUsd)} per ${m.ticker} on Coingecko.` : "."}
+              </p>
+            </div>
           </div>
-          <details className="tmpl" style={{ marginBottom: 16 }} open>
-            <summary>Jump to a claim</summary>
-            <ul className="claim-index" style={{ marginTop: 8 }}>
-              {v.doc.order.map((id) => {
-                const r = v.rulings[id];
-                const c = v.claims[id];
-                return r ? (
+
+          {schedule.length > 0 && (
+            <section className="sched" aria-labelledby="sched-h">
+              <h2 id="sched-h" className="sched-h">
+                Schedule of claims
+              </h2>
+              <p className="small soft">Most serious first. Each links to its place in the filing and its exhibits.</p>
+              <ol className="sched-list">
+                {schedule.map(({ id, r, c }) => (
                   <li key={id}>
-                    <a href={`#${id}`}>
-                      <span className="s">§{c?.section}</span>
-                      <Stamp verdict={r.verdict} id={id} small />
-                      <span className="h">{r.headline.length > 60 ? r.headline.slice(0, 57) + "…" : r.headline}</span>
+                    <a href={`#${id}`} className={`sched-row v-${r!.verdict}`}>
+                      <span className="sched-s">§{c?.section}</span>
+                      <Stamp verdict={r!.verdict} id={id} small />
+                      <span className="sched-t">{r!.headline}</span>
                     </a>
                   </li>
-                ) : null;
-              })}
-            </ul>
-          </details>
-          <FilingDoc doc={v.doc} claims={v.claims} rulings={v.rulings} letters={v.letters} slug={slug} caption={caption} closing={closing} cluster={m.cluster} />
-          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginTop: 16 }}>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          <div id="doc" className="doc-wrap">
+            <FilingDoc doc={v.doc} claims={v.claims} rulings={v.rulings} letters={v.letters} slug={slug} caption={caption} closing={closing} cluster={m.cluster} />
+          </div>
+          <div className="doc-after">
             <Legend />
             {m.demo ? <p className="attrib">Read from Solana devnet RPC. Coingecko does not index devnet tokens.</p> : <Attribution />}
           </div>
-          <p className="tiny soft" style={{ marginTop: 10 }}>
+          <p className="tiny faint" style={{ marginTop: 10 }}>
             {STANDING_DISCLAIMER}
           </p>
         </div>
       </section>
 
-      <section className="section">
+      <section className="sec">
         <div className="wrap grid-2">
           <div>
             <h2>Claims Sworn can&apos;t check</h2>
             <p className="soft" style={{ marginTop: 8 }}>
               {cant.length ? "Nothing public settles these. Each says what would." : "Every claim in this filing could be checked."}
             </p>
-            <ul className="docket">
+            <ul className="docket fl-list">
               {cant.map((r) => (
                 <li key={r!.claimId} style={{ padding: "12px 0" }}>
                   <div className="small" style={{ fontWeight: 600 }}>
@@ -151,7 +185,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
             <p className="soft" style={{ marginTop: 8 }}>
               {struck.length ? `The reader proposed ${struck.length} claim${struck.length === 1 ? "" : "s"} that the guard threw out. They are never ruled.` : "The guard struck nothing in this filing."}
             </p>
-            <ul className="docket">
+            <ul className="docket fl-list">
               {struck.map((c) => {
                 const failed = c.guard.checks.filter((k) => !k.ok);
                 return (
@@ -171,7 +205,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {(findings?.topHolders || findings?.supplyBreakdown) && (
-        <section className="section">
+        <section className="sec">
           <div className="wrap grid-2">
             {findings?.topHolders && (
               <div>
@@ -180,7 +214,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
                   Coingecko&apos;s top {findings.topHolders.checked} holders of {m.ticker}, against every wallet this filing declares: {findings.topHolders.declaredInTop} of them are declared. Below, each holder of 1% or more that the filing doesn&apos;t name. This is not a finding of wrongdoing: most are exchanges, pools or custodians. A plain wallet with no Coingecko label is one the issuer may want to explain.
                 </p>
                 {findings.topHolders.undeclared.length ? (
-                  <table className="table small" style={{ marginTop: 10, width: "100%" }}>
+                  <div className="table-scroll"><table className="table small" style={{ marginTop: 10 }}>
                     <thead>
                       <tr>
                         <th>Rank</th>
@@ -202,7 +236,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 ) : (
                   <p className="small" style={{ marginTop: 8 }}>
                     No undeclared holder of 1% or more.
@@ -231,7 +265,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
       )}
 
       {v.doc.unplaced.length > 0 && (
-        <section className="section">
+        <section className="sec">
           <div className="wrap">
             <h2>Ruled but not placed in the text</h2>
             <p className="soft">These claims passed the guard, but their quote spans a layout the page can&apos;t underline.</p>
@@ -246,12 +280,12 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
         </section>
       )}
 
-      <section className="section">
+      <section className="sec">
         <div className="wrap grid-2">
           <div>
             <h2>Notices for this filing</h2>
             {mine.length ? (
-              <ul className="docket" style={{ marginTop: 8 }}>
+              <ul className="docket fl-list">
                 {mine.map((n) => (
                   <li key={n.id} style={{ padding: "12px 0", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
                     {n.status === "withdrawn" ? <span className="pill">Withdrawn</span> : <Stamp verdict={n.kind} id={n.claimId} small />}
@@ -267,9 +301,9 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
                 No notices. Nothing in this filing differs from the chain, fails its own arithmetic, or has changed since it was filed.
               </p>
             )}
-            <h3 style={{ marginTop: 28 }}>Replies</h3>
+            <h3 style={{ marginTop: 28 }}>Replies from the issuer</h3>
             <p className="small soft">
-              No reply yet. A reply from the issuer is published next to its notice in full, with how Sworn confirmed it came from the issuer. <Link href="/about#reply">How the right of reply works</Link>.
+              None yet. A reply desk, with the issuer&apos;s reply shown next to its notice, is planned and not built. Until then an issuer can write to Sworn, and any correction is logged in public. <Link href="/about#reply">How Sworn asks issuers to explain</Link>.
             </p>
           </div>
           <div>

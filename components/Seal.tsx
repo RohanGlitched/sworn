@@ -3,6 +3,7 @@ import { useState } from "react";
 import { fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
 import { explorerTx, short } from "@/lib/view/ui";
 import { verifySeal, type VerifyReport } from "@/lib/view/verify";
+import { BlindSeal } from "./home/Chapter";
 
 export interface SealLite {
   id: string;
@@ -17,52 +18,11 @@ export interface SealLite {
 }
 
 /** The blind seal: an uninked relief pressed into the sheet. */
-export function SealMark({ embossing }: { embossing?: boolean }) {
-  const pts: string[] = [];
-  const n = 36;
-  for (let i = 0; i < n * 2; i++) {
-    const a = (Math.PI * i) / n;
-    const r = i % 2 ? 58 : 63;
-    pts.push(`${(66 + r * Math.cos(a)).toFixed(2)},${(66 + r * Math.sin(a)).toFixed(2)}`);
-  }
-  const rim = pts.join(" ");
+export function SealMark({ embossing, id = "", count = 0, cluster = "devnet" }: { embossing?: boolean; id?: string; count?: number; cluster?: string }) {
   return (
-    <svg className={`seal${embossing ? " embossing" : ""}`} viewBox="0 0 132 132" role="img" aria-label="Blind seal of the register">
-      <defs>
-        <path id="sealRing" d="M66,66 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" />
-        <clipPath id="sealClip">
-          <polygon points={rim} />
-        </clipPath>
-        <linearGradient id="sealSweep" x1="0" x2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#fff" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <g fill="none" strokeWidth="1.4">
-        <polygon className="relief-hi" points={rim} transform="translate(-0.8,-0.8)" />
-        <polygon className="relief-lo" points={rim} transform="translate(0.8,0.8)" />
-        <circle className="relief-hi" cx="65.2" cy="65.2" r="50" />
-        <circle className="relief-lo" cx="66.8" cy="66.8" r="50" />
-        <circle className="relief-hi" cx="65.2" cy="65.2" r="30" />
-        <circle className="relief-lo" cx="66.8" cy="66.8" r="30" />
-        <path className="relief-hi" d="M53 65.5l8 8 16-17" transform="translate(-0.8,-0.8)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <path className="relief-lo" d="M53 65.5l8 8 16-17" transform="translate(0.8,0.8)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-      <text className="t-hi" transform="translate(-0.6,-0.6)">
-        <textPath href="#sealRing" startOffset="0">
-          SWORN  SEALED ON SOLANA DEVNET
-        </textPath>
-      </text>
-      <text className="t-lo" transform="translate(0.6,0.6)">
-        <textPath href="#sealRing" startOffset="0">
-          SWORN  SEALED ON SOLANA DEVNET
-        </textPath>
-      </text>
-      <g clipPath="url(#sealClip)">
-        <rect className="sweep" x="-30" y="0" width="60" height="132" fill="url(#sealSweep)" />
-      </g>
-    </svg>
+    <div className={`seal${embossing ? " embossing" : ""}`}>
+      <BlindSeal id={id || "pending"} count={count} cluster={cluster} />
+    </div>
   );
 }
 
@@ -87,7 +47,7 @@ export function SealBlock({ seal, embossing, rulingHashes, label }: { seal: Seal
         <div className="actions" style={{ marginTop: 8 }}>
           <button
             type="button"
-            className="btn small"
+            className="btn btn-sm"
             disabled={busy}
             onClick={async () => {
               setBusy(true);
@@ -104,14 +64,14 @@ export function SealBlock({ seal, embossing, rulingHashes, label }: { seal: Seal
         {rep && (
           <ul className="tiny" role="status" style={{ margin: "8px 0 0", paddingLeft: 18 }}>
             {rep.lines.map((l, i) => (
-              <li key={i} style={{ color: l.ok === false ? "var(--redline)" : undefined }}>
+              <li key={i} className={l.ok === false ? "bad" : l.ok ? "ok" : undefined}>
                 {l.text}
               </li>
             ))}
           </ul>
         )}
       </div>
-      <SealMark embossing={embossing} />
+      <SealMark embossing={embossing} id={seal.id} count={seal.count} cluster={seal.cluster} />
     </div>
   );
 }

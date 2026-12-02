@@ -202,9 +202,7 @@ function ChunkView({ c, r, span, hideMobile, p, hot, setHot, open }: { c: Chunk;
   const body = (
     <>
       {c.elided && (
-        <p className="block template elision" aria-label="Text omitted">
-          [ … ]
-        </p>
+        <p className="block template elision">Part of the filing is left out here.</p>
       )}
       {groupTemplates(c.blocks).map((g) =>
         Array.isArray(g) ? (

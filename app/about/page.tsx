@@ -9,16 +9,16 @@ export const metadata: Metadata = { title: "About", description: "Why Sworn exis
 export default async function AboutPage() {
   const seal = await getSeal();
   return (
-    <section className="section" style={{ paddingTop: 40 }}>
+    <section className="page-top">
       <div className="wrap">
-        <h1>Why Sworn exists</h1>
-        <p className="lede" style={{ marginTop: 8 }}>
+        <h1 style={{ marginBottom: 14 }}>Why Sworn exists</h1>
+        <p className="lede">
           Token issuers now publish standard disclosures. The publisher checks that every question has an answer. Sworn adds an independent, automated comparison of the answers with public chain and market data, claim by claim, with the evidence attached.
         </p>
-        <div className="grid-2" style={{ marginTop: 32 }}>
+        <div className="grid-2 about-grid">
           <div className="paper paper-pad" id="independence">
             <h2>Independence policy</h2>
-            <ul style={{ marginTop: 10 }}>
+            <ul className="about-list">
               <li>Fees never change a ruling, and no tier can hide or delay a notice.</li>
               <li>Every ruling is public, whoever pays and whoever is ruled on.</li>
               <li>Rules are versioned. A change is re-applied to every filing at once and logged.</li>
@@ -26,17 +26,19 @@ export default async function AboutPage() {
             </ul>
           </div>
           <div className="paper paper-pad" id="reply">
-            <h2>Right of reply</h2>
+            <h2>Asking issuers to explain</h2>
             <p style={{ marginTop: 10 }}>
-              An issuer named in a notice can reply, and the reply is published next to the notice in full, with a note on how Sworn confirmed it came from the issuer (its official site, domain or published channels).
+              A notice never accuses. It says what the filing states, what the chain or the filing&apos;s own numbers show, and asks the issuer to explain the difference. Often there is a good reason, such as tokens moved to a wallet the filing doesn&apos;t name.
             </p>
-            <p className="small soft">A notice about a real issuer is checked by hand and sent to the issuer first. Its post text is shown only 48 hours later, and a reply that arrives before then is published with it.</p>
+            <p className="small soft">
+              A notice about a real issuer is checked by hand and sent to the issuer before its post text is shown, 48 hours later. A reply desk, with the issuer&apos;s reply published next to the notice, is planned and not built yet. Until then, any correction is logged on this page.
+            </p>
           </div>
         </div>
-        <div className="grid-2" style={{ marginTop: 32 }}>
+        <div className="grid-2 about-grid">
           <div className="paper paper-pad" id="corrections">
             <h2>Corrections and changelog</h2>
-            <ul className="small" style={{ marginTop: 10 }}>
+            <ul className="small about-list">
               <li>2 Dec 2026. Guard v2: a share of supply such as &ldquo;52% of total supply&rdquo; is no longer read as a total; dollar figures are never token amounts. This removed false Differs rulings on Meteora and Kamino before publication.</li>
               <li>2 Dec 2026. Multisig rule G-701 counts only members with the vote permission. Helium&apos;s council now reads correctly.</li>
               <li>2 Dec 2026. Supply rule S-101 treats a launch or cap figure as a ceiling, so burns since launch no longer read as Differs.</li>

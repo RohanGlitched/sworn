@@ -1,65 +1,124 @@
 import Link from "next/link";
-import { getSeal } from "@/lib/server/data";
-import { CG_API, GT_SITE, explorerAccount, short } from "@/lib/view/ui";
-import { Wordmark } from "./Wordmark";
+import { getRegister, getSeal } from "@/lib/server/data";
+import { fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
+import { CG_API, GT_SITE, explorerAccount, explorerTx, short } from "@/lib/view/ui";
+import { Logo } from "./Logo";
+import { ToTopInline } from "./ToTop";
+
+const COLS: { title: string; links: [string, string][] }[] = [
+  {
+    title: "The register",
+    links: [
+      ["/register", "Every filing"],
+      ["/filings/jito", "The Jito ruling"],
+      ["/notices", "Notices"],
+      ["/agent", "The bench and agent log"],
+      ["/demo", "Demonstration filing"],
+    ],
+  },
+  {
+    title: "Docs",
+    links: [
+      ["/docs", "Start here"],
+      ["/docs#rule-1", "The 12 rules"],
+      ["/docs#verifiers", "Verifier schedule"],
+      ["/docs#sources", "Data sources"],
+      ["/docs#api", "API reference"],
+      ["/docs#limits", "Limits and the eval"],
+    ],
+  },
+  {
+    title: "Sworn",
+    links: [
+      ["/pricing", "Pricing"],
+      ["/about", "About"],
+      ["/about#independence", "Independence policy"],
+      ["/about#reply", "Asking issuers to explain"],
+      ["/about#corrections", "Corrections"],
+    ],
+  },
+  {
+    title: "Machine-readable",
+    links: [
+      ["/api/rulings", "/api/rulings"],
+      ["/api/notices", "/api/notices"],
+      ["/api/seal", "/api/seal"],
+      ["/api/declared-wallets", "/api/declared-wallets"],
+      ["/api/health", "/api/health"],
+    ],
+  },
+];
 
 export async function Footer() {
-  const seal = await getSeal();
+  const [seal, reg] = await Promise.all([getSeal(), getRegister()]);
   const build = process.env.SWORN_BUILD || "local";
+  const filings = reg.rows.filter((r) => !r.meta.demo).length;
   return (
-    <footer className="site-footer">
+    <footer className="foot">
       <div className="wrap">
-        <div className="cols">
-          <div>
-            <div className="wordmark" style={{ minHeight: 0, marginBottom: 8 }}>
-              <Wordmark size={22} />
-              Sworn
+        <div className="foot-top">
+          <div className="foot-say">
+            <p className="foot-line serif">Every claim, its ruling, and the calls that prove it.</p>
+            <p className="soft small">
+              {fmtInt(filings)} Solana filings on the register, last run {fmtDateTimeUtc(reg.at)}. Free to read, free to check.
+            </p>
+            <div className="actions">
+              <Link href="/register" className="btn btn-paper">
+                Open the register
+              </Link>
+              <Link href="/docs" className="btn">
+                Read the docs
+              </Link>
             </div>
-            <p className="soft" style={{ maxWidth: "34ch" }}>
-              An independent register that checks Token Transparency Filings against Coingecko and the Solana chain, and shows the evidence for every ruling.
-            </p>
-            <p className="attrib">
-              Data provided by <a href={CG_API}>Coingecko</a>. On-chain data provided by <a href={GT_SITE}>GeckoTerminal</a> and Solana mainnet RPC.
-            </p>
           </div>
-          <div>
-            <h4>The register</h4>
-            <ul>
-              <li><Link href="/register">All filings</Link></li>
-              <li><Link href="/filings/jito">Jito ruling</Link></li>
-              <li><Link href="/notices">Notices</Link></li>
-              <li><Link href="/agent">Agent log</Link></li>
-              <li><Link href="/demo">Demonstration filing</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Rules and terms</h4>
-            <ul>
-              <li><Link href="/docs">The rules of the register</Link></li>
-              <li><Link href="/docs#verifiers">Verifier schedule</Link></li>
-              <li><Link href="/docs#sources">Data sources</Link></li>
-              <li><Link href="/docs#limits">What Sworn cannot swear to</Link></li>
-              <li><Link href="/pricing">Pricing</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Independence and reply</h4>
-            <ul>
-              <li><Link href="/about#independence">Independence policy</Link></li>
-              <li><Link href="/about#reply">Right of reply</Link></li>
-              <li><Link href="/about#corrections">Corrections and changelog</Link></li>
-            </ul>
-            <p className="small soft" style={{ marginTop: 10 }}>
-              Notary (Solana devnet):{" "}
-              {seal?.signer ? <a href={explorerAccount(seal.signer, "devnet")}>{short(seal.signer, 6)}</a> : "not set"}
-            </p>
+          <div className="foot-seal" aria-label="The register's latest seal">
+            <Logo size={44} />
+            {seal ? (
+              <dl>
+                <dt>Latest seal</dt>
+                <dd>
+                  {seal.id}, {fmtInt(seal.count)} rulings
+                </dd>
+                <dt>Merkle root</dt>
+                <dd className="code">{short(seal.root, 8)}</dd>
+                <dt>Memo on Solana {seal.cluster}</dt>
+                <dd>{seal.tx ? <a href={explorerTx(seal.tx, seal.cluster)}>{short(seal.tx, 6)}</a> : "not written yet"}</dd>
+                <dt>Notary key</dt>
+                <dd>{seal.signer ? <a href={explorerAccount(seal.signer, seal.cluster)}>{short(seal.signer, 5)}</a> : "not set"}</dd>
+              </dl>
+            ) : (
+              <p className="small soft">Not sealed yet.</p>
+            )}
           </div>
         </div>
-        <div className="fine">
-          <span>Build {build}</span>
-          <span>Seals are written to Solana devnet while the register is in its first phase.</span>
-          <span>The demonstration filing is labelled wherever it appears.</span>
-          <span>Not investment advice. Rulings describe on-chain facts, not intent.</span>
+        <nav className="foot-cols" aria-label="Site map">
+          {COLS.map((c) => (
+            <div key={c.title}>
+              <h2 className="foot-h">{c.title}</h2>
+              <ul>
+                {c.links.map(([href, label]) => (
+                  <li key={href}>
+                    {href.startsWith("/api") ? <a href={href} className="code">{label}</a> : <Link href={href}>{label}</Link>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        <div className="foot-fine">
+          <p className="attrib">
+            Data provided by <a href={CG_API}>Coingecko</a>. On-chain data provided by <a href={GT_SITE}>GeckoTerminal</a> and Solana mainnet RPC. Filings are published by Blockworks under the Token Transparency Framework; Sworn is not affiliated with Blockworks, Coingecko or any issuer.
+          </p>
+          <p className="tiny soft">
+            A ruling is an automated comparison of a published filing with public chain and market data. It is not a legal finding, an audit opinion or investment advice. Seals are written to Solana devnet in this first phase. Build {build}.
+          </p>
+          <div className="foot-end">
+            <Link href="/" className="brand" aria-label="Sworn, home">
+              <Logo size={24} />
+              <span>Sworn</span>
+            </Link>
+            <ToTopInline />
+          </div>
         </div>
       </div>
     </footer>

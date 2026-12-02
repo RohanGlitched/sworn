@@ -1,56 +1,69 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import "./globals.css";
-import { Header } from "@/components/Header";
+import "./styles/base.css";
+import "./styles/chrome.css";
+import "./styles/home.css";
+import "./styles/bench.css";
+import "./styles/doc.css";
+import "./styles/pages.css";
+import "./styles/docs.css";
+import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { StaleBar } from "@/components/StaleBar";
 import { ToTop } from "@/components/ToTop";
+import { RoomGrain } from "@/components/RoomGrain";
+import { paletteItems } from "./_lib/site";
 
-const franklin = localFont({
+const archivo = localFont({
   src: [
-    { path: "./fonts/libre-franklin-latin-wght-normal.woff2", style: "normal", weight: "100 900" },
-    { path: "./fonts/libre-franklin-latin-wght-italic.woff2", style: "italic", weight: "100 900" },
+    { path: "./fonts/archivo-latin-standard-normal.woff2", style: "normal", weight: "100 900" },
+    { path: "./fonts/archivo-latin-standard-italic.woff2", style: "italic", weight: "100 900" },
   ],
-  variable: "--font-franklin",
+  variable: "--font-archivo",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+const serif = localFont({
+  src: [
+    { path: "./fonts/source-serif-4-latin-opsz-normal.woff2", style: "normal", weight: "200 900" },
+    { path: "./fonts/source-serif-4-latin-opsz-italic.woff2", style: "italic", weight: "200 900" },
+  ],
+  variable: "--font-serif",
   display: "swap",
 });
-const courier = localFont({
-  src: [
-    { path: "./fonts/courier-prime-latin-400-normal.woff2", style: "normal", weight: "400" },
-    { path: "./fonts/courier-prime-latin-700-normal.woff2", style: "normal", weight: "700" },
-    { path: "./fonts/courier-prime-latin-400-italic.woff2", style: "italic", weight: "400" },
-  ],
-  variable: "--font-courier",
+const mono = localFont({
+  src: [{ path: "./fonts/martian-mono-latin-wght-normal.woff2", style: "normal", weight: "100 800" }],
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: { default: "Sworn: token filings checked against the chain", template: "%s | Sworn" },
-  description:
-    "Issuers file Token Transparency disclosures. Sworn checks every claim in them against Coingecko and the Solana chain, every hour, and shows the evidence.",
+  description: "Token issuers publish sworn disclosure filings. Sworn checks every claim in them against Coingecko and the Solana chain, files a public ruling with the evidence, and seals it on Solana.",
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#c5d3e2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1a29" },
-  ],
+  themeColor: "#1b201e",
+  width: "device-width",
+  initialScale: 1,
 };
 
-// Sets the stored theme before first paint so there is no flash.
-const themeScript = `try{var t=localStorage.getItem("sworn-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
+// The dark room is the default. A stored choice of daylight is applied before first paint.
+const themeScript = `try{document.documentElement.classList.add("js");var t=localStorage.getItem("sworn-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const items = await paletteItems();
   return (
-    <html lang="en" className={`${franklin.variable} ${courier.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${serif.variable} ${mono.variable}`} data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <RoomGrain />
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header />
+        <Nav items={items} />
         <StaleBar />
         <main id="main">{children}</main>
         <Footer />

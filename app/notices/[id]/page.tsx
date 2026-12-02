@@ -24,18 +24,23 @@ export default async function NoticePage({ params }: { params: Promise<{ id: str
   const f = await getFiling(n.slug);
   const r = f?.rulings?.rulings.find((x) => x.claimId === n.claimId);
   return (
-    <section className="section" style={{ paddingTop: 32 }}>
+    <section className="page-top">
       <div className="wrap">
-        <p className="small" style={{ marginBottom: 6 }}>
+        <p className="crumb">
           <Link href="/notices">Notices</Link> / {n.id}
         </p>
-        <h1 style={{ marginBottom: 20 }}>Notice {n.id}</h1>
+        <h1 style={{ marginBottom: 12 }}>
+          Notice {n.id}: {n.issuer}, §{n.section}
+        </h1>
+        <p className="lede" style={{ marginBottom: 28 }}>
+          {n.status === "withdrawn" ? "This notice was withdrawn when its ruling stopped standing. It stays listed, with the reason." : `An explanation is requested from ${n.issuer}. This is a comparison of the filing with public data, not an accusation.`}
+        </p>
         <NoticeCard n={n} full />
-        <div className="grid-2" style={{ marginTop: 40 }}>
+        <div className="grid-2 nt-more">
           <div>
             <h2>Exhibits</h2>
             {r?.exhibits.length ? (
-              <ul className="docket" style={{ marginTop: 8 }}>
+              <ul className="docket fl-list">
                 {r.exhibits.map((e, i) => (
                   <li key={i} style={{ padding: "10px 0" }}>
                     <div className="small" style={{ fontWeight: 600 }}>
@@ -75,13 +80,13 @@ export default async function NoticePage({ params }: { params: Promise<{ id: str
               <li>{n.demo ? "Demonstration: published at once." : n.review === "checked" ? "Checked by hand." : "Waiting for the hand check, then 48 hours' notice to the issuer, before anyone posts it."}</li>
               {n.status === "withdrawn" && <li>Withdrawn{n.withdrawnAt ? ` at ${fmtDateTimeUtc(n.withdrawnAt)}` : ""}: {n.withdrawnReason}</li>}
             </ol>
-            <h2 style={{ marginTop: 28 }}>Reply</h2>
-            <p className="small" style={{ marginTop: 8 }}>
-              No reply yet. A reply from {n.issuer} is published here in full, with how Sworn confirmed it came from the issuer.
+            <h2 style={{ marginTop: 28 }}>Reply from {n.issuer}</h2>
+            <p className="small soft" style={{ marginTop: 8 }}>
+              None yet. A reply desk that shows the issuer&apos;s answer here is planned and not built. Until then an issuer can write to Sworn, and any correction is logged in public. <Link href="/about#reply">How Sworn asks issuers to explain</Link>.
             </p>
           </div>
         </div>
-        {n.demo ? <p className="attrib">Read from Solana devnet RPC. Coingecko does not index devnet tokens.</p> : <Attribution />}
+        <div className="pg-attrib">{n.demo ? <p className="attrib">Read from Solana devnet RPC. Coingecko does not index devnet tokens.</p> : <Attribution />}</div>
       </div>
     </section>
   );

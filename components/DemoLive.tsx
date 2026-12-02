@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { DemoRun } from "@/lib/core/demo";
 import { explorerTx } from "@/lib/view/ui";
 
@@ -19,10 +19,10 @@ interface Status {
   latency: { runs: number; host?: string | null; definition: string; detect: Stat | null; detectFromSend?: Stat | null; notice: Stat | null; seal: Stat | null; cureDetect: Stat | null } | null;
 }
 
-const s1 = (ms?: number) => (typeof ms === "number" ? `${(ms / 1000).toFixed(1)} s` : "…");
+const s1 = (ms?: number) => (typeof ms === "number" ? `${(ms / 1000).toFixed(ms < 1000 ? 2 : 1)} s` : "…");
 const t = (iso?: string) => (iso ? iso.slice(11, 19) + " UTC" : "");
 
-export function DemoLive() {
+export function DemoLive({ initialLatency = null }: { initialLatency?: Status["latency"] }) {
   const [st, setSt] = useState<Status | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -65,113 +65,159 @@ export function DemoLive() {
 
   const run = st?.runs[0];
   const online = st?.worker?.online;
-  const lat = st?.latency;
+  const lat = st?.latency ?? initialLatency;
+  const live = active && run && !run.cureRuledAt;
+  // the five steps of a run: name, done?, the measured time, and what happened
+  const steps: { k: string; done: boolean; time?: string; body: ReactNode }[] = run
+    ? [
+        {
+          k: "Breach sent",
+          done: !!run.stageTx,
+          time: t(run.confirmedAt),
+          body: run.stageTx ? (
+            <>
+              5,000,000 EXHBT from the locked team wallet to the exchange wallet. <a href={explorerTx(run.stageTx, "devnet")}>The transaction</a>
+            </>
+          ) : (
+            "Waiting for the worker to send it."
+          ),
+        },
+        {
+          k: "Watcher saw it",
+          done: !!run.detectedAt,
+          time: run.detectedAt ? (run.ms?.detect === 0 && typeof run.ms?.detectFromSend === "number" ? `${s1(run.ms.detectFromSend)} from sending` : `${s1(run.ms?.detect)}`) : undefined,
+          body: run.detectedAt
+            ? `${run.ms?.detect === 0 ? "Before the sender's own confirmation came back" : "After the transaction confirmed"}, through ${run.detectedBy === "subscription" ? "the account subscription" : "the 20-second poll"}.`
+            : "Waiting.",
+        },
+        {
+          k: "Ruled and filed",
+          done: !!run.noticeId || !!run.ruledAt,
+          time: run.noticeId ? s1(run.ms?.notice) : undefined,
+          body: run.noticeId ? (
+            <>
+              W-202 ruled {run.verdict === "breached" ? "Breached" : run.verdict}. <Link href={`/notices/${run.noticeId}`}>Notice {run.noticeId}</Link> filed.
+            </>
+          ) : run.ruledAt ? (
+            `Ruled ${run.verdict}.`
+          ) : (
+            "Waiting."
+          ),
+        },
+        {
+          k: "Sealed on devnet",
+          done: !!run.sealTx,
+          time: run.sealTx ? s1(run.ms?.seal) : undefined,
+          body: run.sealTx ? (
+            <>
+              The ruling&apos;s hash, written in a memo. <a href={explorerTx(run.sealTx, "devnet")}>The memo</a>
+            </>
+          ) : (
+            "Waiting."
+          ),
+        },
+        {
+          k: "Cured",
+          done: !!run.cureTx,
+          time: run.cureTx ? t(run.curedAt) : undefined,
+          body: run.cureTx ? (
+            <>
+              Tokens sent back (<a href={explorerTx(run.cureTx, "devnet")}>transaction</a>){run.cureVerdict ? `. W-202 holds again, the notice is withdrawn with the reason` : ""}
+              {run.withdrawalSealTx ? (
+                <>
+                  , and <a href={explorerTx(run.withdrawalSealTx, "devnet")}>the withdrawal is sealed</a>
+                </>
+              ) : null}
+              .
+            </>
+          ) : run.sealTx ? (
+            "Two minutes after the breach, the tokens go back."
+          ) : (
+            "Waiting."
+          ),
+        },
+      ]
+    : [];
+  const next = steps.findIndex((x) => !x.done);
+
   return (
-    <div className="paper paper-pad" style={{ marginTop: 20 }}>
-      <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
-        <div>
-          <div style={{ fontWeight: 700 }}>Stage the breach</div>
-          <div className="tiny soft" role="status" aria-live="polite">
-            {!st ? "Reading the worker's status…" : online ? `Worker online (heartbeat ${st.worker!.ageSeconds} s ago), watcher ${st.worker!.watcher?.mode ?? "off"}.` : "The worker is not answering right now, so a staging can't start."}{" "}
-            {st && !st.slot.ok ? `${st.slot.why}${st.slot.nextAt ? ` Next slot ${t(st.slot.nextAt)}.` : ""}` : ""}
+    <div className="dl">
+      <div className="dl-top">
+        <div className="dl-state">
+          <i className={`dl-led ${!st ? "" : online ? (live ? "on busy" : "on") : "off"}`} aria-hidden="true" />
+          <div>
+            <p className="dl-h">{live ? "A staged breach is running" : "Stage a breach on devnet"}</p>
+            <p className="dl-sub" role="status" aria-live="polite">
+              {!st
+                ? "Reading the worker's status."
+                : online
+                  ? `Worker online, last heartbeat ${st.worker!.ageSeconds} s ago. Watcher: ${st.worker!.watcher?.mode ?? "off"}.`
+                  : "The worker is not answering right now, so a staging can't start."}{" "}
+              {st && !st.slot.ok && !live ? `${st.slot.why}${st.slot.nextAt ? ` Next free slot at ${t(st.slot.nextAt)}.` : ""}` : ""}
+            </p>
           </div>
         </div>
-        <button type="button" className="btn primary" disabled={busy || !online || !st?.slot.ok || active} onClick={stage}>
-          {busy ? "Queuing…" : active ? "Running…" : "Stage the breach"}
+        <button type="button" className="btn dl-go" disabled={busy || !online || !st?.slot.ok || active} onClick={stage}>
+          {busy ? "Queuing" : active ? "Running" : "Stage the breach"}
         </button>
       </div>
-      {msg && (
-        <p className="small" style={{ marginTop: 10 }}>
-          {msg}
-        </p>
-      )}
-      {run && (
-        <div style={{ marginTop: 18 }}>
-          <div className="small soft" style={{ fontWeight: 600 }}>
-            Latest run {run.id} ({run.trigger.replace(/^trigger: /, "")})
-          </div>
-          <ol className="steps" style={{ marginTop: 8 }}>
-            <li>
-              <div className="who">Breach sent</div>
-              <div className="small">{run.stageTx ? <>5,000,000 EXHBT team → exchange, confirmed {t(run.confirmedAt)}: <a href={explorerTx(run.stageTx, "devnet")}>transaction</a></> : "waiting"}</div>
-            </li>
-            <li>
-              <div className="who">Watcher saw it</div>
-              <div className="small">{run.detectedAt ? `${run.ms?.detect === 0 && typeof run.ms?.detectFromSend === "number" ? `${s1(run.ms.detectFromSend)} after sending, before the sender's own confirmation came back` : `${s1(run.ms?.detect)} after confirmation`}, by ${run.detectedBy === "subscription" ? "the account subscription" : "the poll"}` : "waiting"}</div>
-            </li>
-            <li>
-              <div className="who">Ruled and filed</div>
-              <div className="small">
-                {run.noticeId ? (
-                  <>
-                    W-202 ruled {run.verdict}; <Link href={`/notices/${run.noticeId}`}>notice {run.noticeId}</Link> filed {s1(run.ms?.notice)} after confirmation
-                  </>
-                ) : run.ruledAt ? `ruled ${run.verdict}` : "waiting"}
-              </div>
-            </li>
-            <li>
-              <div className="who">Sealed on devnet</div>
-              <div className="small">{run.sealTx ? <>memo confirmed {s1(run.ms?.seal)} after the breach confirmed: <a href={explorerTx(run.sealTx, "devnet")}>transaction</a></> : "waiting"}</div>
-            </li>
-            <li>
-              <div className="who">Cured</div>
-              <div className="small">
-                {run.cureTx ? (
-                  <>
-                    tokens back at {t(run.curedAt)} (<a href={explorerTx(run.cureTx, "devnet")}>transaction</a>)
-                    {run.cureVerdict ? `; W-202 ruled ${run.cureVerdict}, the notice was withdrawn` : ""}
-                    {run.withdrawalSealTx ? (
-                      <>
-                        {" "}
-                        and the withdrawal sealed (<a href={explorerTx(run.withdrawalSealTx, "devnet")}>transaction</a>)
-                      </>
-                    ) : null}
-                  </>
-                ) : run.sealTx ? "two minutes after the breach" : "waiting"}
-              </div>
-            </li>
+      {msg && <p className="dl-msg">{msg}</p>}
+
+      {run ? (
+        <>
+          <p className="dl-run">
+            {live ? "This run" : "The latest run"}, {run.id}, {run.sentAt ? `sent ${t(run.sentAt)} on ${run.sentAt.slice(0, 10)}` : "queued"}
+            {run.host ? ` from ${run.host}` : ""}.
+          </p>
+          <ol className="dl-steps">
+            {steps.map((x, i) => (
+              <li key={x.k} className={x.done ? "done" : i === next && live ? "now" : "wait"}>
+                <i className="dl-dot" aria-hidden="true" />
+                <p className="dl-k">{x.k}</p>
+                {x.time ? <p className="dl-t">{x.time}</p> : null}
+                <p className="dl-b">{x.body}</p>
+              </li>
+            ))}
           </ol>
-          {run.error && <p className="note-box">This run stopped: {run.error}</p>}
-        </div>
-      )}
-      <div style={{ marginTop: 18 }}>
-        <div className="small soft" style={{ fontWeight: 600 }}>
-          Measured latency{lat?.runs ? ` over ${lat.runs} run${lat.runs === 1 ? "" : "s"}${lat.host ? ` on ${lat.host}` : ""}` : ""}
-        </div>
+          {run.error && <p className="dl-msg">This run stopped: {run.error}</p>}
+        </>
+      ) : st ? (
+        <p className="dl-run">No run yet. The first press starts one.</p>
+      ) : null}
+
+      <div className="dl-lat">
+        <p className="dl-lh">Measured{lat?.runs ? ` over ${lat.runs} run${lat.runs === 1 ? "" : "s"}${lat.host ? ` on ${lat.host}` : ""}` : ""}, from the breach&apos;s confirmation</p>
         {lat?.seal ? (
-          <table className="table small" style={{ marginTop: 6 }}>
-            <thead>
-              <tr>
-                <th>From the breach&apos;s confirmation to</th>
-                <th>Median</th>
-                <th>90th pct</th>
-                <th>Slowest</th>
-              </tr>
-            </thead>
-            <tbody>
+          <>
+            <dl className="dl-nums">
               {(
                 [
-                  ["the watcher seeing it", lat.detect],
-                  ["the watcher seeing it, counted from sending", lat.detectFromSend ?? null],
-                  ["the notice being filed", lat.notice],
-                  ["the seal confirming on devnet", lat.seal],
+                  ["Watcher sees it", lat.detect],
+                  ["Notice filed", lat.notice],
+                  ["Seal confirmed", lat.seal],
                 ] as const
               ).map(([k, v]) =>
                 v ? (
-                  <tr key={k}>
-                    <td>{k}</td>
-                    <td className="num">{s1(v.median)}</td>
-                    <td className="num">{s1(v.p90)}</td>
-                    <td className="num">{s1(v.max)}</td>
-                  </tr>
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>
+                      <b>{s1(v.median)}</b>
+                      <span>median; 90% within {s1(v.p90)}, slowest {s1(v.max)}</span>
+                    </dd>
+                  </div>
                 ) : null,
               )}
-            </tbody>
-          </table>
+            </dl>
+            {lat.definition && (
+              <details className="dl-def">
+                <summary>How these are measured</summary>
+                <p>{lat.definition}</p>
+              </details>
+            )}
+          </>
         ) : (
-          <p className="small">No run has been measured yet, so no time is shown.</p>
+          <p className="dl-sub">No run has been measured yet, so no time is shown.</p>
         )}
-        {lat?.definition && <p className="tiny soft">{lat.definition}</p>}
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ function Copy({ text, label }: { text: string; label: string }) {
   return (
     <button
       type="button"
-      className="btn small"
+      className="btn btn-sm"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -169,7 +169,7 @@ export function ExhibitPanel({
               {sect}, claim {claim.id}, ruled under {ruling.rule} v{ruling.ruleVersion}
             </div>
           </div>
-          <button ref={closeRef} type="button" className="btn small close" onClick={onClose}>
+          <button ref={closeRef} type="button" className="btn btn-sm close" onClick={onClose}>
             Close
           </button>
         </div>
@@ -214,7 +214,7 @@ export function ExhibitPanel({
           {ruling.explanationRequested && (
             <>
               <dt>Issuer</dt>
-              <dd>Explanation requested. The issuer&apos;s reply is published next to the notice.</dd>
+              <dd>Explanation requested in a public notice. A reply desk for issuers is planned; it is not built yet.</dd>
             </>
           )}
           {ruling.rulingHash && (
@@ -278,7 +278,7 @@ export function ExhibitPanel({
         {allowRerun && (
           <div style={{ marginTop: 16 }}>
             <div className="actions">
-              <button type="button" className="btn primary" disabled={busy} onClick={rerun}>
+              <button type="button" className="btn btn-paper" disabled={busy} onClick={rerun}>
                 {busy ? "Re-running…" : "Re-run this check"}
               </button>
             </div>
