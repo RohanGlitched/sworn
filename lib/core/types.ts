@@ -165,6 +165,8 @@ export interface Ruling {
   // identity: mint identity or "this is a deployed program" (true, but not a substantive check).
   // existence: the address exists but its stated role was not verified (ruled Can't check).
   class?: "identity" | "existence";
+  // The sources the verdict needed (a Holds that both the chain and Coingecko confirm lists both).
+  decidedBy?: ("chain" | "coingecko" | "filing")[];
   // Token movements of a declared wallet, largest first (W-201 on empty or emptied wallets).
   timeline?: TimelineRow[];
   // Coingecko-decided extras on a declared wallet: outflows since the filing date, in USD.
@@ -178,6 +180,8 @@ export interface TimelineRow {
   balanceAfter: number;
   counterparty?: string | null;
   counterpartyDeclared?: string | null; // role of the counterparty when it is a declared wallet
+  kind?: "burn"; // a burn has no receiver
+  via?: string; // the program that moved it, when known ("Streamflow Cancel")
 }
 
 export interface FilingMeta {
@@ -204,8 +208,8 @@ export interface FilingMeta {
 /** Who wrote the filing, in the words every page and notice uses. */
 export function authorLine(m: { authoredBy?: string; issuer: string; demo?: boolean }): string {
   if (m.demo) return "Demonstration filing written by Sworn";
-  if (m.authoredBy && m.authoredBy !== "Issuer") return `Prepared by ${m.authoredBy} from public sources`;
-  return `Filed by ${m.issuer}`;
+  if (m.authoredBy && m.authoredBy !== "Issuer") return `Filing prepared by ${m.authoredBy} from public sources`;
+  return `Filing by ${m.issuer}`;
 }
 
 export const STANDING_DISCLAIMER =
@@ -254,7 +258,8 @@ export interface Findings {
 }
 
 export interface Notice {
-  id: string; // N-0001
+  id: string; // N-0001 (real) or D-0001 (demonstration)
+  formerId?: string; // the number it had before demonstration notices got their own series
   kind: "differs" | "breached" | "doesnt_add_up" | "changed";
   filingId: string;
   slug: string;
@@ -275,7 +280,11 @@ export interface Notice {
   seal?: { tx?: string; cluster: string; memo?: string; at?: string } | null;
   finding?: string; // the ruling headline, e.g. "0 XYZ since 3 Mar 2026"
   authoredBy?: string;
-  status?: "open" | "withdrawn";
+  status?: "open" | "withdrawn" | "cured"; // cured: a demonstration breach put back
+  underReview?: boolean; // public view only: a real notice not yet checked by hand
+  revisedAt?: string;
+  revision?: string;
+  priorSeals?: { tx?: string; cluster: string; memo?: string; at?: string; rulingHash?: string }[];
   withdrawnAt?: string;
   withdrawnReason?: string;
   withdrawalSeal?: { tx?: string; cluster: string; memo?: string } | null;
@@ -286,6 +295,7 @@ export interface Notice {
 /** May this notice leave the register (X text shown)? Hand-checked and 48 h after the issuer was told. */
 export function postable(n: Notice, now = Date.now()): { ok: boolean; why: string } {
   if (n.status === "withdrawn") return { ok: false, why: "Withdrawn. It must not be posted." };
+  if (n.status === "cured") return { ok: false, why: "Cured: the demonstration breach was put back." };
   if (n.demo) return { ok: true, why: "Demonstration notice about Sworn's own devnet token." };
   if (n.review !== "checked") return { ok: false, why: "Not for posting yet: it needs a hand check first." };
   if (!n.issuerNotifiedAt) return { ok: false, why: "Not for posting yet: the issuer has not been sent the notice." };

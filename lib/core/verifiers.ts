@@ -2,9 +2,10 @@
 // returns a ruling by fixed rules. The model never takes part here.
 import type { AllocationRow, Claim, Exhibit, FilingMeta, Ruling, TimelineRow, Verdict } from "./types";
 import { Fetchers, squadsVault, decodeSquadsMultisig } from "./fetchers";
-import { fmt, fmtDate, fmtInt, fmtCompact, fmtUsd, monthsBetween } from "./numbers";
+import { fmt, fmtDate, fmtInt, fmtCompact, fmtUsd, monthsBetween, numbersIn } from "./numbers";
 import { short, SQUADS_V4_PROGRAM, TOKEN_PROGRAM, TOKEN_2022_PROGRAM, BPF_UPGRADEABLE, SYSTEM_PROGRAM, explorer } from "./rpc";
 import { PublicKey } from "@solana/web3.js";
+import { accountBalanceIn, closedIn, decodeStreamflowCreate, receiversIn, streamflowOps } from "./txparse";
 
 /**
  * Reviewer-curated context for one filing (filings/context/<slug>.json): the issuer's own docs
@@ -36,6 +37,8 @@ export interface VerifyCtx {
   now: Date;
   context?: FilingContext | null;
   text?: string; // the filing's answers (for multi-chain and similar wording checks)
+  /** Burns of this mint found in declared wallets' own histories during this run (filled by W-201). */
+  foundBurns?: Map<string, { tx: string; at: string; amount: number; holder: string; role: string | null }>;
 }
 
 export type Draft = Omit<Ruling, "claimId" | "filingId" | "slug" | "checkedAt" | "rulingHash" | "rule" | "ruleVersion">;
@@ -127,9 +130,13 @@ function authorityVerifier(code: string, which: "mint" | "freeze"): VerifierDef 
       const said = statedNone ? `There is no ${which} authority.` : c.values.address ? `The ${which} authority is ${short(c.values.address, 6)}.` : `A ${which} authority exists (${c.values.stated ?? "held"}).`;
       if (!m.info) return cant("Mint not readable now", said, okEx(m.exhibit), m.error);
       const chain = (m.info as any)[field] as string | null;
-      const cgSays = attr?.[cgField] as string | undefined; // "yes" | "no"
-      const agree = cgSays === undefined || (cgSays === "no") === (chain === null);
-      const srcNote = cgSays === undefined ? "Coingecko token info unavailable; chain only." : agree ? `Coingecko token info agrees (${cgField}: "${cgSays}").` : `Sources disagree: Coingecko says ${cgField} "${cgSays}". The chain is followed.`;
+      // Coingecko writes "yes"/"no", an address, "none" or JSON null: normalise before comparing.
+      const cgRaw = attr && cgField in attr ? (attr as any)[cgField] : undefined;
+      const cgNone = cgRaw === null || (typeof cgRaw === "string" && /^(no|none|null|false|)$/i.test(cgRaw.trim()));
+      const cgKnown = attr !== null && cgRaw !== undefined;
+      const agree = !cgKnown || cgNone === (chain === null);
+      const cgWord = cgRaw === null ? "null" : `"${cgRaw}"`;
+      const srcNote = !cgKnown ? "Coingecko token info unavailable; chain only." : agree ? `Coingecko token info agrees (${cgField}: ${cgWord}).` : `Sources disagree: Coingecko says ${cgField} ${cgWord}. The chain is followed.`;
       const shows = chain === null ? `No ${which} authority on the mint at slot ${fmtInt(m.info.slot)}. ${srcNote}` : `${which === "mint" ? "Mint" : "Freeze"} authority is ${short(chain, 6)} at slot ${fmtInt(m.info.slot)}. ${srcNote}`;
       const ex = okEx(m.exhibit, info.ok ? info.exhibit : null);
       let verdict: Verdict;
@@ -157,7 +164,6 @@ const CEILING = /launch|launched|initial|genesis|\bTGE\b|issued|hard cap|capped|
 const AT_LAUNCH = /launch|\bTGE\b|genesis|initial|issued/i;
 
 const AGGREGATOR = /coingecko|coin ?market ?cap|aggregator|market data/i;
-const MULTICHAIN = /\b(ethereum|erc-?20|polygon|arbitrum|bnb chain|bridg\w*|wrapped|cross-chain|other chains?)\b/i;
 
 const S101: VerifierDef = {
   code: "S-101",
@@ -208,7 +214,10 @@ const S101: VerifierDef = {
     if (rel <= tol) return draft("holds", { ...base, headline: `${fmt(chain)} ${T(ctx)} on chain`, said, shows: `Chain supply is ${fmt(chain)} ${T(ctx)} at slot ${fmtInt(m.info.slot)}.${lagNote}` });
     const ceiling = CEILING.test(c.quote) && (!c.values.asOf || AT_LAUNCH.test(c.quote));
     const noMint = m.info.mintAuthority === null;
-    const multi = !!ctx.context?.multichain || MULTICHAIN.test(ctx.text ?? "") || MULTICHAIN.test(c.quote);
+    // Only a filing that says supply is issued natively off this mint (a reviewer's context flag,
+    // e.g. Render's legacy RNDR) makes the Solana mint "not the whole supply". Wrapped or bridged
+    // copies, or a product that runs on other chains, don't.
+    const multi = !!ctx.context?.multichain;
 
     if (ceiling && gap < 0) {
       // A burn recorded on chain after the filing date: true when filed, changed since.
@@ -290,12 +299,16 @@ const S101: VerifierDef = {
   },
 };
 
-/** Burns the reviewer recorded for this filing, each re-read from the chain now. */
+/** Burns of this mint: those found in declared wallets' histories this run, plus any a reviewer recorded, each re-read from the chain now. */
 async function recordedBurns(ctx: VerifyCtx) {
   const out: { tx: string; at: string; amount: number; exhibits: Exhibit[] }[] = [];
+  for (const b of ctx.foundBurns?.values() ?? []) {
+    const t = await ctx.fx.tx(b.tx);
+    out.push({ tx: b.tx, at: b.at, amount: b.amount, exhibits: [{ ...t.exhibit, label: `Burn transaction: ${fmt(b.amount)} ${ctx.meta.ticker} burned from ${b.role ? "declared " + b.role + " " : ""}${short(b.holder, 4)}`, explorer: explorer.tx(b.tx) }] });
+  }
   const dec = (await ctx.fx.mint(ctx.meta.mint)).info?.decimals ?? 9;
   for (const e of ctx.context?.events ?? []) {
-    if (e.kind !== "burn") continue;
+    if (e.kind !== "burn" || out.some((x) => x.tx === e.tx)) continue;
     const t = await ctx.fx.tx(e.tx);
     const tx = t.tx;
     if (!tx?.blockTime || tx.meta?.err) continue;
@@ -545,32 +558,69 @@ function bucketsFor(role: string, ctx: VerifyCtx): (AllocationRow & { claimId: s
   for (const c of ctx.claims)
     if (c.type === "allocation_table")
       for (const r of c.values.rows ?? []) if (words(r.label, ctx).some((w) => want.has(w))) out.push({ ...r, claimId: c.id });
+  // Without a table row, a bucket the filing sizes in prose ("1.4B left for Team", a vesting
+  // schedule's total) counts too, once per amount.
+  if (!out.length)
+    for (const c of ctx.claims) {
+      const amt = c.type === "burn" || c.type === "unlock_schedule" || c.type === "vesting_progress" ? c.values.total ?? c.values.grant ?? null : null;
+      if (!amt || out.some((o) => o.amount === amt)) continue;
+      const hit = words(c.quote, ctx).find((w) => want.has(w));
+      if (hit) out.push({ label: `${hit[0].toUpperCase()}${hit.slice(1)} (as the filing sizes it in ${c.id})`, amount: amt, claimId: c.id });
+    }
   return out;
 }
 
 /**
- * Token movements of a holder, with balances, peak, the date it fell to (near) zero, and the
- * largest outflows since the peak. Counterparties that are declared wallets of the same filing
- * are named, so a move between two declared wallets reads as internal.
+ * Token movements of a holder, with balances rebuilt two ways: backwards from today's balance and
+ * forwards from zero. When the two don't meet (a transaction missing, or a balance the chain
+ * recorded that the rebuild doesn't reach), the history is marked incomplete and no peak or
+ * ranking is printed. Burns are told apart from transfers. Counterparties that are declared
+ * wallets of the same filing are named, so a move between two declared wallets reads as internal.
  */
-async function walletStory(h: Holding, ctx: VerifyCtx, supply: number | null) {
+export async function walletStory(h: Holding, ctx: VerifyCtx, supply: number | null) {
   const hist = await ctx.fx.history(h.holder, ctx.meta.mint, h.tokenAccounts);
   const declared = await declaredOwners(ctx);
   const moves = hist.moves;
-  // balances: walk back from the current balance (works even when old history is capped)
+  const missing: string[] = (hist as any).missing ?? [];
+  // backwards from the current balance (works even when old history is capped)
   const after: number[] = new Array(moves.length);
   let bal = h.balance ?? 0;
   for (let i = moves.length - 1; i >= 0; i--) {
     after[i] = bal;
     bal -= moves[i].change;
   }
+  const startBal = bal; // the balance before the first movement read
+  const scale = Math.max(1, h.balance ?? 0, ...moves.map((m) => Math.abs(m.change)));
+  const eps = Math.max(1e-6, scale * 1e-9);
+  const issues: string[] = [];
+  if (missing.length) issues.push(`${missing.length} transaction${missing.length === 1 ? "" : "s"} could not be read from the RPC`);
+  // forwards from zero: only when the whole history was read
+  if (!hist.capped && moves.length && Math.abs(startBal) > eps)
+    issues.push(`rebuilt forwards from zero the history ends at ${fmt(moves.reduce((s, m) => s + m.change, 0))}, not today's ${fmt(h.balance ?? 0)}`);
+  // each balance the chain recorded, where the wallet has one token account
+  if (h.tokenAccounts.length === 1)
+    for (let i = 0; i < moves.length; i++) {
+      const m = moves[i];
+      if (typeof m.absAfter === "number" && m.accountsTouched?.length === 1 && Math.abs(m.absAfter - after[i]) > eps) {
+        issues.push(`after tx ${short(m.tx, 6)} the chain recorded ${fmt(m.absAfter)}, the rebuild gives ${fmt(after[i])}`);
+        break;
+      }
+    }
+  const incomplete = issues.length > 0;
+  for (const m of moves)
+    if (m.kind === "burn") {
+      ctx.foundBurns ??= new Map();
+      ctx.foundBurns.set(m.tx, { tx: m.tx, at: m.at, amount: -m.change, holder: h.holder, role: declared.get(h.holder) ?? declared.get(h.address) ?? null });
+    }
   const rows: TimelineRow[] = moves.map((m, i) => ({
     at: m.at,
     tx: m.tx,
     change: m.change,
     balanceAfter: Math.max(0, after[i]),
     counterparty: m.counterparty,
-    counterpartyDeclared: m.counterparty && m.counterparty !== h.holder ? declared.get(m.counterparty) ?? null : null,
+    counterpartyDeclared: m.kind !== "burn" && m.counterparty && m.counterparty !== h.holder ? declared.get(m.counterparty) ?? null : null,
+    ...(m.kind === "burn" ? { kind: "burn" as const } : {}),
+    ...(m.via ? { via: m.via } : {}),
   }));
   let peakI = -1;
   rows.forEach((r, i) => {
@@ -579,15 +629,37 @@ async function walletStory(h: Holding, ctx: VerifyCtx, supply: number | null) {
   const neg = (x: number) => isNegligible(x, supply, ctx.priceUsd);
   let emptiedI = -1;
   for (let i = 0; i < rows.length; i++) {
-    const before = i === 0 ? rows[0].balanceAfter - rows[0].change : rows[i - 1].balanceAfter;
+    const before = i === 0 ? startBal : rows[i - 1].balanceAfter;
     if (!neg(before) && neg(rows[i].balanceAfter)) emptiedI = i;
   }
   const since = rows.slice(peakI + 1).filter((r) => r.change < 0);
   const outTotal = since.reduce((x, r) => x - r.change, 0);
   const outDeclared = since.filter((r) => r.counterpartyDeclared).reduce((x, r) => x - r.change, 0);
   const largest = [...since].sort((a, b) => a.change - b.change).slice(0, 3);
-  return { rows, peak: peakI >= 0 ? rows[peakI] : null, emptied: emptiedI >= 0 ? rows[emptiedI] : null, largest, outTotal, outDeclared, capped: hist.capped, total: hist.total, exhibits: hist.exhibits };
+  // the balance at the end of the filing date (null when the history can't say)
+  const filed = ctx.meta.filedDate;
+  let balAtFiling: number | null = null;
+  if (!incomplete) {
+    const lastBefore = [...rows].reverse().find((r) => r.at.slice(0, 10) <= filed);
+    if (lastBefore) balAtFiling = lastBefore.balanceAfter;
+    else if (!hist.capped) balAtFiling = Math.max(0, startBal);
+  }
+  return {
+    rows,
+    peak: !incomplete && peakI >= 0 ? rows[peakI] : null,
+    emptied: emptiedI >= 0 ? rows[emptiedI] : null,
+    largest: incomplete ? [] : largest,
+    outTotal,
+    outDeclared,
+    capped: hist.capped,
+    incomplete,
+    issues,
+    balAtFiling,
+    total: hist.total,
+    exhibits: hist.exhibits,
+  };
 }
+type Story = Awaited<ReturnType<typeof walletStory>>;
 
 /** Coingecko: outgoing transfers of this token since the filing date, priced in USD. */
 async function movedSinceFiling(h: Holding, ctx: VerifyCtx) {
@@ -601,30 +673,168 @@ async function movedSinceFiling(h: Holding, ctx: VerifyCtx) {
   const toDeclared = out.filter((x: any) => declared.has(x.to_address)).reduce((s: number, x: any) => s + Number(x.amount), 0);
   const moved = { since: ctx.meta.filedDate, transfers: out.length, tokens, usd: usd(tokens, ctx), toDeclared, capped: t.capped };
   const exhibits = t.exhibits.slice(0, 3).map((e) => ({ ...e, label: `Coingecko transfers out since the filing (${t.windows} window${t.windows === 1 ? "" : "s"} of ≤ 30 days, ${t.pages} page${t.pages === 1 ? "" : "s"})` }));
+  const scope = t.capped ? ` in the ${(t as any).windowsRead ?? 0} of ${t.windows} monthly windows read in full (the page budget stopped the rest)` : "";
   const text = out.length
-    ? ` Since the filing date, Coingecko lists ${t.capped ? "at least " : ""}${out.length} outgoing transfer${out.length === 1 ? "" : "s"} of ${fmt(tokens)} ${T(ctx)}${moved.usd ? ` (about ${fmtUsd(moved.usd)} at today's price)` : ""}${toDeclared ? `, ${fmt(toDeclared)} of it to other declared wallets` : ""}.`
-    : ` Coingecko lists no outgoing ${T(ctx)} transfers since the filing date.`;
+    ? ` Since the filing date, Coingecko lists ${t.capped ? "at least " : ""}${out.length} outgoing transfer${out.length === 1 ? "" : "s"} of ${fmt(tokens)} ${T(ctx)}${scope}${moved.usd ? ` (about ${fmtUsd(moved.usd)} at today's price)` : ""}${toDeclared ? `, ${fmt(toDeclared)} of it to other declared wallets` : ""}.`
+    : t.capped
+      ? ` Coingecko lists no outgoing ${T(ctx)} transfers${scope}; the windows not read in full are not counted as quiet.`
+      : ` Coingecko lists no outgoing ${T(ctx)} transfers since the filing date.`;
   return { moved, exhibits, text };
+}
+
+/** One outflow in plain words. A burn never names a receiver: nobody received the tokens. */
+export function outWords(r: TimelineRow, ticker?: string): string {
+  const amt = `${fmt(-r.change)}${ticker ? " " + ticker : ""}`;
+  if (r.kind === "burn") return `${amt} burned on ${fmtDate(r.at)}`;
+  const to = r.counterparty ? short(r.counterparty, 4) : "an account the transaction doesn't attribute to an owner";
+  return `${amt} to ${to}${r.counterpartyDeclared ? ` (declared: ${r.counterpartyDeclared})` : ""} on ${fmtDate(r.at)}${r.via && /Streamflow/.test(r.via) ? ` (${r.via})` : ""}`;
+}
+/** The same, short, for a headline. */
+function outShort(r: TimelineRow): string {
+  if (r.kind === "burn") return `${fmtCompact(-r.change)} burned on ${fmtDate(r.at)}`;
+  return r.counterpartyDeclared ? `${fmtCompact(-r.change)} to declared ${r.counterpartyDeclared} on ${fmtDate(r.at)}` : `${fmtCompact(-r.change)} left on ${fmtDate(r.at)} for an undeclared wallet`;
+}
+
+/**
+ * Follow tokens moved to other declared wallets: do the destinations still hold them? If not,
+ * what happened there after the move (burned, moved on to another declared wallet, or out)?
+ */
+async function followDestinations(moved: TimelineRow[], ctx: VerifyCtx, supply: number | null) {
+  const exhibits: Exhibit[] = [];
+  const byDest = new Map<string, { amount: number; at: string; role: string }>();
+  for (const r of moved) {
+    const d = byDest.get(r.counterparty!) ?? { amount: 0, at: r.at, role: r.counterpartyDeclared! };
+    d.amount += -r.change;
+    if (r.at < d.at) d.at = r.at;
+    byDest.set(r.counterparty!, d);
+  }
+  let heldNow = 0;
+  let movedSum = 0;
+  const notes: string[] = [];
+  const fates: { dest: string; role: string; row: TimelineRow }[] = [];
+  for (const [dest, d] of byDest) {
+    movedSum += d.amount;
+    const tb = await ctx.fx.tokenBalance(dest, ctx.meta.mint);
+    exhibits.push(tb.exhibit);
+    const now = tb.bal?.total ?? 0;
+    heldNow += Math.min(now, d.amount);
+    notes.push(`${short(dest, 4)} holds ${fmt(now)} ${T(ctx)} now`);
+    if (now >= d.amount * 0.95) continue;
+    // where did it go from there?
+    const dh = await holdingOf(dest, ctx);
+    const st = await walletStory(dh, ctx, supply);
+    exhibits.push(...st.exhibits.slice(-1));
+    const later = st.rows.filter((r) => r.change < 0 && r.at >= d.at && -r.change >= d.amount * 0.01).sort((a, b) => a.change - b.change);
+    for (const r of later.slice(0, 2)) fates.push({ dest, role: d.role, row: r });
+  }
+  const holds = movedSum > 0 && heldNow >= movedSum * 0.95;
+  return { holds, heldNow, movedSum, notes, fates, exhibits };
+}
+
+/** A declared address with no account now: read its history before calling it missing. */
+async function closedAddress(addr: string, role: string, said: string, h: Holding, ctx: VerifyCtx, supply: number | null): Promise<Draft> {
+  const net = ctx.meta.cluster === "devnet" ? "devnet" : "mainnet";
+  const sg = await ctx.fx.allSignatures(addr);
+  const ex: Exhibit[] = [...h.exhibits, sg.exhibit];
+  if (!sg.sigs.length)
+    return draft("differs", { headline: "No account at this address", said, shows: `There is no account at ${short(addr, 6)} on Solana ${net}, and the address has no transaction history: nothing was ever recorded there.`, exhibits: ex });
+  const ok = sg.sigs.filter((s) => !s.err);
+  const firstSig = ok[0] ?? sg.sigs[0];
+  const lastSig = ok[ok.length - 1] ?? sg.sigs[sg.sigs.length - 1];
+  const first = await ctx.fx.tx(firstSig.signature);
+  const last = await ctx.fx.tx(lastSig.signature);
+  ex.push({ ...first.exhibit, label: "First transaction of the address" }, { ...last.exhibit, label: "Last transaction of the address" });
+  const at = (s: { blockTime: number | null }) => new Date((s.blockTime ?? 0) * 1000).toISOString();
+  const fb = accountBalanceIn(first.tx, addr) ?? accountBalanceIn(last.tx, addr);
+  const span = `${fmtInt(sg.sigs.length)} transaction${sg.sigs.length === 1 ? "" : "s"}${sg.complete ? "" : " or more"} from ${fmtDate(at(firstSig))} to ${fmtDate(at(lastSig))}`;
+  if (!fb || fb.mint !== ctx.meta.mint)
+    return cant("No account now; it has history", said, ex, `There is no account at ${short(addr, 6)} on Solana ${net} now, but the address has ${span}, so it existed and was closed or emptied of SOL. ${fb ? `It was a token account for another mint (${short(fb.mint, 4)}).` : `It held no ${T(ctx)} in an account Sworn can see.`} A closed account is not a missing one, so this is not ruled a difference.`);
+  // balance on the filing date: the last transaction on or before that day
+  const filedEnd = Date.parse(ctx.meta.filedDate + "T23:59:59Z") / 1000;
+  const beforeFiling = ok.filter((s) => (s.blockTime ?? 0) <= filedEnd);
+  let balAtFiling = 0;
+  let filingTx: string | null = null;
+  if (beforeFiling.length) {
+    const s = beforeFiling[beforeFiling.length - 1];
+    const t = await ctx.fx.tx(s.signature);
+    const b = accountBalanceIn(t.tx, addr);
+    if (b) {
+      balAtFiling = b.post;
+      filingTx = s.signature;
+      ex.push({ ...t.exhibit, label: `Last transaction on or before the filing date (${fmtDate(at(s))}): balance after it` });
+    }
+  }
+  const closes = closedIn(last.tx).some((c) => c.account === addr);
+  const closedAt = at(lastSig);
+  const remaining = accountBalanceIn(last.tx, addr)?.pre ?? 0;
+  const to = receiversIn(last.tx, ctx.meta.mint, [fb.owner])[0];
+  const declared = await declaredOwners(ctx);
+  const toRole = to ? declared.get(to.owner) : undefined;
+  const createOp = streamflowOps(first.tx).find((o) => o.op === "Create");
+  const sched = decodeStreamflowCreate(createOp?.data ?? null);
+  const lastOps = streamflowOps(last.tx).map((o) => o.op);
+  const cancelled = lastOps.includes("Cancel");
+  const stream = !!createOp || lastOps.length > 0;
+  const dec = (await ctx.fx.mint(ctx.meta.mint)).info?.decimals ?? 0;
+  const ui = (raw: number) => raw / 10 ** dec;
+  const iso = (sec: number) => new Date(sec * 1000).toISOString();
+  const schedText = sched
+    ? ` The contract's Create instruction sets ${fmt(ui(sched.perPeriod))} ${T(ctx)} every ${sched.period === 86400 ? "day" : fmtInt(sched.period) + " s"} from ${fmtDate(iso(Math.max(sched.start, sched.cliff)))}, for ${fmt(ui(sched.deposited))} ${T(ctx)} in all, fully vested on ${fmtDate(iso(sched.end))}${sched.cancelableBySender ? "; the sender may cancel it" : ""}.`
+    : "";
+  const progress = sched && cancelled ? ` It ended ${monthsBetween(iso(Math.max(sched.start, sched.cliff)), closedAt).toFixed(0)} months into a ${monthsBetween(iso(Math.max(sched.start, sched.cliff)), iso(sched.end)).toFixed(0)}-month schedule.` : "";
+  const what = stream ? `a ${T(ctx)} escrow token account of a Streamflow vesting contract` : `a ${T(ctx)} token account`;
+  const createdText = `It was ${what}, created on ${fmtDate(at(firstSig))} (tx ${short(firstSig.signature, 6)})${fb.post ? ` with ${fmt(accountBalanceIn(first.tx, addr)?.post ?? fb.post)} ${T(ctx)}` : ""}.`;
+  const filingText = beforeFiling.length ? ` On the filing date, ${fmtDate(ctx.meta.filedDate)}, it held ${fmt(balAtFiling)} ${T(ctx)}${filingTx ? ` (balance after tx ${short(filingTx, 6)})` : ""}.` : ` It was created after the filing date of ${fmtDate(ctx.meta.filedDate)}.`;
+  const endText = ` On ${fmtDate(closedAt)} ${cancelled ? "the contract was cancelled (Streamflow Cancel) and " : ""}${closes ? "the account was closed" : "its last transaction ran"} (tx ${short(lastSig.signature, 6)})${remaining ? `; the remaining ${fmt(remaining)} ${T(ctx)} went to ${to ? short(to.owner, 4) : "another account"}${toRole ? ` (declared: ${toRole})` : ""}` : ""}.`;
+  const shows = `There is no account at ${short(addr, 6)} on Solana ${net} now, but the address has ${span}. ${createdText}${schedText}${filingText}${endText}${progress}`;
+  for (const e of ex) if (e.method === "getTransaction" && !e.explorer) e.explorer = explorer.tx(e === ex[ex.length - 1] ? lastSig.signature : firstSig.signature);
+  const live = !isNegligible(balAtFiling, supply, ctx.priceUsd);
+  const tl: TimelineRow[] = [
+    { at: at(firstSig), tx: firstSig.signature, change: accountBalanceIn(first.tx, addr)?.post ?? 0, balanceAfter: accountBalanceIn(first.tx, addr)?.post ?? 0, counterparty: null, ...(createOp ? { via: "Streamflow Create" } : {}) },
+    ...(filingTx ? [{ at: at(beforeFiling[beforeFiling.length - 1]), tx: filingTx, change: 0, balanceAfter: balAtFiling, counterparty: null }] : []),
+    { at: closedAt, tx: lastSig.signature, change: -remaining, balanceAfter: 0, counterparty: to?.owner ?? null, counterpartyDeclared: toRole ?? null, ...(cancelled ? { via: "Streamflow Cancel" } : {}) },
+  ];
+  const note = "A closed account is not a missing one: the address's own history is read before any ruling.";
+  if (closedAt.slice(0, 10) > ctx.meta.filedDate && live)
+    return {
+      verdict: "changed",
+      explanationRequested: false,
+      headline: cancelled ? `Lock ended early: Streamflow contract cancelled ${fmtDate(closedAt)}${remaining ? `, ${fmtCompact(remaining)} returned${toRole ? ` to declared ${toRole}` : ""}` : ""}` : `Account closed ${fmtDate(closedAt)}, after filing${remaining ? `; ${fmtCompact(remaining)} moved out` : ""}`,
+      said,
+      shows,
+      note,
+      exhibits: ex,
+      timeline: tl,
+      slot: lastSig.slot,
+    };
+  return draft("differs", {
+    headline: closedAt.slice(0, 10) <= ctx.meta.filedDate ? `Account closed ${fmtDate(closedAt)}, before filing` : `Empty on the filing date; closed ${fmtDate(closedAt)}`,
+    said,
+    shows,
+    note,
+    exhibits: ex,
+    timeline: tl,
+    slot: lastSig.slot,
+  });
 }
 
 const W201: VerifierDef = {
   code: "W-201",
-  version: 2,
+  version: 3,
   family: "Wallets",
   title: "Declared wallet holds the token",
-  rule: "A wallet the filing labels as holding this token must hold a balance that counts: above 0.01% of supply or $1,000 (or the stated amount ± 5%, and no more than the allocation bucket its label names). An empty or near-empty wallet is dated by its own history: if the balance left for another wallet the same filing declares, the move is internal and the role still holds. Otherwise it is Differs if it was empty by the filing date and Changed since filing if it emptied later. Coingecko lists every outgoing transfer since the filing, priced in USD.",
+  rule: "A wallet the filing labels as holding this token must hold a balance that counts: above 0.01% of supply or $1,000 (or the stated amount ± 5%, and no more than the allocation bucket its label names). An empty or near-empty wallet is dated by its own history, rebuilt backwards from today and forwards from zero; if the two don't meet, the history is incomplete and no peak is printed. A burn is a burn, never a transfer to an undeclared wallet. Tokens moved to another wallet the same filing declares hold only while that wallet still holds them; otherwise the ruling follows them. A wallet empty on the filing date is Differs; one emptied later is Changed since filing, and its headline cites only events after the filing date. An address with no account is read through its own transaction history first: a closed account is not a missing one. Coingecko lists every outgoing transfer since the filing, priced in USD.",
   tolerance: "> 0.01% of supply or $1,000; stated amount ± 5%",
-  sources: ["RPC getAccountInfo(address)", "RPC getTokenAccountsByOwner(address, {mint})", "RPC getSignaturesForAddress + getTransaction (history)", "GET /onchain/wallets/{address}/balances?networks=solana", "GET /onchain/networks/solana/wallets/{address}/transfers?token={mint}&direction=out (30-day windows, cursor)"],
+  sources: ["RPC getAccountInfo(address)", "RPC getTokenAccountsByOwner(address, {mint})", "RPC getSignaturesForAddress (every page) + getTransaction (history, burns, Streamflow instructions)", "GET /onchain/wallets/{address}/balances?networks=solana", "GET /onchain/networks/solana/wallets/{address}/transfers?token={mint}&direction=out (30-day windows, cursor)"],
   async run(c, ctx) {
     const addr = c.values.address!;
     const role = c.values.role ?? c.subject ?? "Declared wallet";
     const said = `${role} ${short(addr, 4)}${c.values.controller ? " (" + c.values.controller + ")" : ""} holds ${T(ctx)} for this role.`;
     const h = await holdingOf(addr, ctx);
-    if (!h.exists && h.ownerProgram === null && (h.balance ?? 0) === 0)
-      return draft("differs", { headline: "No account at this address", said, shows: `There is no account at ${short(addr, 6)} on Solana ${ctx.meta.cluster === "devnet" ? "devnet" : "mainnet"}.`, exhibits: h.exhibits });
-    if (h.balance === null) return cant("Balance not readable now", said, h.exhibits);
     const m = await ctx.fx.mint(ctx.meta.mint);
     const supply = m.info?.supply ?? null;
+    if (!h.exists && h.ownerProgram === null && (h.balance ?? 0) === 0 && !h.tokenAccounts.length) return closedAddress(addr, role, said, h, ctx, supply);
+    if (h.balance === null) return cant("Balance not readable now", said, h.exhibits);
     const pct = supply ? (h.balance / supply) * 100 : null;
     const base = { exhibits: h.exhibits, slot: h.slot, note: h.note };
 
@@ -648,8 +858,12 @@ const W201: VerifierDef = {
           note: "The wallet's label shares a word with one allocation bucket, and it holds more than that bucket. One wallet often holds several buckets; the filing doesn't say which this one holds, so the gap is not ruled a difference.",
           tolerance: "bucket + 5%",
         });
+      // Two sources: where Coingecko indexes the wallet, its balance must agree with the chain.
+      if (h.cgBalance !== null && Math.abs(h.cgBalance - h.balance) > Math.max(1, h.balance * 0.01))
+        return cant(`Chain ${fmtCompact(h.balance)}, Coingecko ${fmtCompact(h.cgBalance)}`, said, withMoved.exhibits, `The chain shows ${fmt(h.balance)} ${T(ctx)} at slot ${fmtInt(h.slot)}; Coingecko's wallet balance shows ${fmt(h.cgBalance)} (${(((h.cgBalance - h.balance) / h.balance) * 100).toFixed(1)}%). A Holds needs both sources to agree within 1%, so this waits for the next run.${mv.text}`);
       return draft("holds", {
         ...withMoved,
+        decidedBy: h.cgBalance !== null ? ["chain", "coingecko"] : ["chain"],
         headline: `${fmt(h.balance)} ${T(ctx)}${pct ? ` (${pct.toFixed(2)}% of supply)` : ""}`,
         said,
         shows: `The wallet holds ${fmt(h.balance)} ${T(ctx)} at slot ${fmtInt(h.slot)}${ctx.priceUsd ? `, about ${fmtUsd(h.balance * ctx.priceUsd)}` : ""}.${agreeNote(h, ctx)}${mv.text}`,
@@ -667,53 +881,116 @@ const W201: VerifierDef = {
       return cant(`Never held ${T(ctx)} directly`, said, ex, `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)} and its token accounts show no ${T(ctx)} movements. The filing labels it "${role}" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.`);
     if (!st.rows.length)
       return draft("differs", { ...base, exhibits: ex, headline: `${nowWord}; no history`, said, shows: `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)} and its token accounts show no ${T(ctx)} movements.` });
-    const timeline = [...new Map([...st.largest, st.rows[st.rows.length - 1], ...(st.peak ? [st.peak] : [])].map((r) => [r.tx, r])).values()].sort((a, b) => (a.at < b.at ? -1 : 1));
-    if (!st.capped && (!st.peak || isNegligible(st.peak.balanceAfter, supply, ctx.priceUsd)) && !c.values.amount)
+    if (!st.capped && !st.incomplete && (!st.peak || isNegligible(st.peak.balanceAfter, supply, ctx.priceUsd)) && !c.values.amount)
       return cant(`Never held ${T(ctx)} that counts`, said, ex, `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)}, and its whole ${T(ctx)} history (${st.rows.length} balance change${st.rows.length === 1 ? "" : "s"}) never went above ${fmt(st.peak?.balanceAfter ?? 0)}. The filing labels it "${role}" but states no amount, so a treasury that holds other assets is not ruled a difference.`);
-    for (const e of ex) if (e.method === "getTransaction" && st.rows.length) e.explorer = explorer.tx(st.rows[st.rows.length - 1].tx);
-    const out = (r: TimelineRow) => `${fmt(-r.change)} to ${r.counterparty ? short(r.counterparty, 4) : "an unknown owner"}${r.counterpartyDeclared ? ` (declared: ${r.counterpartyDeclared})` : ""} on ${fmtDate(r.at)}`;
+    const lastRow = st.rows[st.rows.length - 1];
+    for (const e of ex) if (e.method === "getTransaction") e.explorer = explorer.tx(lastRow.tx);
+    const filed = ctx.meta.filedDate;
+    const isAfter = (r: TimelineRow) => r.at.slice(0, 10) > filed;
+    const neg = (x: number) => isNegligible(x, supply, ctx.priceUsd);
+    const emptied = st.emptied ?? lastRow;
+    const emptyAtFiling = st.balAtFiling !== null ? neg(st.balAtFiling) : emptied.at.slice(0, 10) <= filed;
+    const historyNote = [
+      h.note,
+      st.incomplete ? `History incomplete: ${st.issues.join("; ")}. No peak or ranking is printed.` : st.capped ? `History read: the newest ${st.rows.length} balance changes of ${st.total} transactions; a peak is the highest within them.` : undefined,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const peakText = st.peak ? ` ${st.capped ? `Its highest balance within the ${fmtInt(st.rows.length)} balance changes read was` : "It peaked at"} ${fmt(st.peak.balanceAfter)} ${T(ctx)} on ${fmtDate(st.peak.at)}.` : "";
+    const filingBal = st.balAtFiling !== null ? ` On the filing date, ${fmtDate(filed)}, it held ${fmt(st.balAtFiling)} ${T(ctx)}.` : "";
+    // the outflows a ruling is about: since the filing (Changed), or since the peak (Differs)
+    const window = emptyAtFiling ? (st.peak ? st.rows.slice(st.rows.indexOf(st.peak) + 1) : st.rows) : st.rows.filter(isAfter);
+    const outs = window.filter((r) => r.change < 0);
+    const outSum = outs.reduce((s, r) => s - r.change, 0);
+    const internal = outs.filter((r) => r.counterpartyDeclared);
+    const internalSum = internal.reduce((s, r) => s - r.change, 0);
+    const timeline = [...new Map([...[...outs].sort((a, b) => a.change - b.change).slice(0, 4), lastRow, ...(st.peak ? [st.peak] : [])].map((r) => [r.tx, r])).values()].sort((a, b) => (a.at < b.at ? -1 : 1));
 
-    // Internal: the balance went to other wallets the same filing declares.
-    if (st.outTotal > 0 && st.outDeclared / st.outTotal >= 0.9) {
-      const dest = [...new Set(st.largest.filter((r) => r.counterpartyDeclared).map((r) => r.counterparty!))];
-      let destNote = "";
-      for (const d of dest.slice(0, 2)) {
-        const tb = await ctx.fx.tokenBalance(d, ctx.meta.mint);
-        ex.push(tb.exhibit);
-        if (tb.bal) destNote += ` ${short(d, 4)} holds ${fmt(tb.bal.total)} ${T(ctx)} now.`;
-      }
-      return draft("holds", {
+    // Internal: the balance went to other wallets the same filing declares. It holds only while they still hold it.
+    if (outSum > 0 && internalSum / outSum >= 0.9) {
+      const f = await followDestinations(internal, ctx, supply);
+      ex.push(...f.exhibits);
+      const movedText = internal.sort((a, b) => a.change - b.change).slice(0, 3).map((r) => outWords(r, T(ctx))).join("; ");
+      const first = [...internal].sort((a, b) => (a.at < b.at ? -1 : 1))[0];
+      if (f.holds)
+        return draft("holds", {
+          exhibits: ex,
+          slot: h.slot,
+          timeline,
+          headline: `Moved to declared ${first.counterpartyDeclared} ${fmtDate(first.at)}; still held there`,
+          said,
+          shows: `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)}. ${fmt(internalSum)} of the ${fmt(outSum)} ${T(ctx)} that left it ${emptyAtFiling ? "since its peak" : "since the filing"} went to wallets this filing also declares: ${movedText}. ${f.notes.join("; ")}, at least the amount moved there.`,
+          note: [historyNote, "A move between two wallets the same filing declares is internal, and the receiving wallet still holds the tokens."].filter(Boolean).join(" "),
+        });
+      // the destination no longer holds them: follow
+      const fateRows = f.fates.map((x) => x.row);
+      const fateAfter = fateRows.length ? fateRows.every((r) => isAfter(r)) : isAfter(first);
+      const fateShort = f.fates.length
+        ? f.fates
+            .slice(0, 2)
+            .map((x) => (x.row.kind === "burn" ? `burned there ${fmtDate(x.row.at)}` : x.row.counterpartyDeclared ? `moved on to declared ${x.row.counterpartyDeclared} ${fmtDate(x.row.at)}` : `${fmtCompact(-x.row.change)} left there ${fmtDate(x.row.at)} for an undeclared wallet`))
+            .join(", ")
+        : "no longer held there";
+      const fateText = f.fates.length ? ` From there: ${f.fates.map((x) => `${short(x.dest, 4)} (declared: ${x.role}): ${outWords(x.row, T(ctx))} (tx ${short(x.row.tx, 6)})`).join("; ")}.` : "";
+      const verdict: Verdict = !emptyAtFiling || fateAfter ? "changed" : "differs";
+      return {
+        verdict,
+        explanationRequested: verdict === "differs",
         exhibits: ex,
         slot: h.slot,
-        timeline,
-        headline: `Moved to declared ${st.largest[0].counterpartyDeclared} ${fmtDate(st.largest[0].at)}`,
+        timeline: [...timeline, ...fateRows],
+        headline: `Moved to declared ${first.counterpartyDeclared} ${fmtDate(first.at)}; ${fateShort}`,
         said,
-        shows: `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)}. ${fmt(st.outDeclared)} of the ${fmt(st.outTotal)} ${T(ctx)} that left it since its peak went to wallets this filing also declares: ${st.largest.filter((r) => r.counterpartyDeclared).map(out).join("; ")}.${destNote}`,
-        note: "A move between two wallets the same filing declares is internal: the tokens are still where the filing says they are, in aggregate.",
-      });
+        shows: `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)}.${filingBal} ${fmt(internalSum)} ${T(ctx)} left it for wallets this filing also declares: ${movedText}. ${f.notes.join("; ")}, less than the ${fmt(f.movedSum)} moved there.${fateText}`,
+        note: [historyNote, "A move to another declared wallet holds only while that wallet still holds the tokens; here they did not stay."].filter(Boolean).join(" ") || undefined,
+      } as Draft;
     }
 
-    const emptied = st.emptied ?? st.rows[st.rows.length - 1];
-    const beforeFiling = emptied.at.slice(0, 10) <= ctx.meta.filedDate;
-    const last = st.rows[st.rows.length - 1];
-    // One hop: where did the largest outflow go, and is it still there?
+    // One hop: where did the largest outflow to an undeclared wallet go, and is it still there?
     let hop = "";
-    const big = st.largest[0];
-    if (big?.counterparty && !big.counterpartyDeclared) {
+    const big = [...outs].filter((r) => r.kind !== "burn" && !r.counterpartyDeclared && r.counterparty).sort((a, b) => a.change - b.change)[0];
+    if (big?.counterparty) {
       const tb = await ctx.fx.tokenBalance(big.counterparty, ctx.meta.mint);
       const ac = await ctx.fx.account(big.counterparty);
       ex.push(tb.exhibit);
-      if (tb.bal) hop = ` The largest outflow's recipient ${short(big.counterparty, 4)} (${ac.owner === SYSTEM_PROGRAM ? "a plain wallet" : programName(ac.owner ?? "")}) holds ${fmt(tb.bal.total)} ${T(ctx)} now; it is not declared in this filing, so only the issuer can say whether it is a successor wallet.`;
+      if (tb.bal) hop = ` The largest outflow to a wallet this filing doesn't declare, ${fmt(-big.change)} to ${short(big.counterparty, 4)} (${ac.owner === SYSTEM_PROGRAM ? "a plain wallet" : programName(ac.owner ?? "")}), is held there as ${fmt(tb.bal.total)} ${T(ctx)} now; only the issuer can say whether it is a successor wallet.`;
     }
-    return draft(beforeFiling ? "differs" : "changed", {
+    const burned = outs.filter((r) => r.kind === "burn");
+    const burnedSum = burned.reduce((s, r) => s - r.change, 0);
+    const lastText = lastRow.change < 0 ? outWords(lastRow, T(ctx)) : `${fmt(lastRow.change)} in on ${fmtDate(lastRow.at)}`;
+
+    if (emptyAtFiling) {
+      const ranked = st.largest.length ? ` Largest outflows ${st.capped ? "within the history read" : "since"}: ${st.largest.map((r) => outWords(r)).join("; ")}.` : "";
+      const head = big && !st.incomplete ? `; ${fmtCompact(-big.change)} left on ${fmtDate(big.at)} for an undeclared wallet` : burnedSum >= outSum * 0.9 && burned.length ? `; ${fmtCompact(burnedSum)} burned ${fmtDate(burned[0].at)}` : "";
+      return draft("differs", {
+        exhibits: ex,
+        slot: h.slot,
+        timeline,
+        note: historyNote || undefined,
+        headline: `${nowWord} since ${fmtDate(emptied.at)}${head}`,
+        said,
+        shows: `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)}.${peakText}${filingBal}${ranked} Its last movement was ${lastText}, before the filing date of ${fmtDate(filed)}.${hop}`,
+      });
+    }
+
+    // Emptied after the filing: Changed since filing. Only events after the filing date are cited.
+    const since = [...outs].sort((a, b) => a.change - b.change);
+    const parts = burnedSum >= outSum * 0.9 && burned.length ? [`${fmtCompact(burnedSum)} burned ${burned.length === 1 ? "on " + fmtDate(burned[0].at) : `in ${burned.length} burns to ${fmtDate(burned[burned.length - 1].at)}`}`] : since.slice(0, 3).map(outShort);
+    const before = st.rows.filter((r) => !isAfter(r) && r.change < 0).sort((a, b) => a.change - b.change).slice(0, 2);
+    const beforeText = before.length && !st.incomplete ? ` Before the filing ${st.capped ? "(within the history read) " : ""}its largest outflows were ${before.map((r) => outWords(r)).join("; ")}.` : "";
+    const sinceText = since.length ? ` Since the filing: ${[...since].sort((a, b) => (a.at < b.at ? -1 : 1)).map((r) => outWords(r)).join("; ")}.` : "";
+    const burnSupply = burned.length ? ` A burn removes the tokens from supply; nobody received them.` : "";
+    return {
+      verdict: "changed",
+      explanationRequested: false,
       exhibits: ex,
       slot: h.slot,
       timeline,
-      note: [h.note, st.capped ? `History read: the newest ${st.rows.length} balance changes of ${st.total} transactions.` : undefined].filter(Boolean).join(" ") || undefined,
-      headline: `${nowWord} since ${fmtDate(emptied.at)}${big && -big.change > 0 ? `; ${fmtCompact(-big.change)} left on ${fmtDate(big.at)}${big.counterpartyDeclared ? "" : " for an undeclared wallet"}` : ""}`,
+      note: [historyNote, burnedSum >= outSum * 0.9 && burned.length ? "The reserve was burned after the filing; nothing is asked of the issuer." : undefined].filter(Boolean).join(" ") || undefined,
+      headline: `${nowWord} since ${fmtDate(emptied.at)}${parts.length ? "; " + parts.join(", ") : ", after the filing date"}`,
       said,
-      shows: `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)}.${st.peak ? ` It peaked at ${fmt(st.peak.balanceAfter)} ${T(ctx)} on ${fmtDate(st.peak.at)}.` : ""} Largest outflows since: ${st.largest.map(out).join("; ")}. Its last movement was ${last.change < 0 ? out(last) : `${fmt(last.change)} in on ${fmtDate(last.at)}`}, ${beforeFiling ? "before" : "after"} the filing date of ${fmtDate(ctx.meta.filedDate)}.${hop}`,
-    }) as Draft;
+      shows: `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)}.${filingBal}${peakText}${sinceText}${burnSupply}${beforeText}${hop}`,
+    } as Draft;
   },
 };
 
@@ -806,7 +1083,7 @@ const W202: VerifierDef = {
   version: 2,
   family: "Wallets",
   title: "Locked wallet hasn't moved",
-  rule: "Any outgoing transfer of this token from the wallet after the filing date and before the lock ends is a breach. Coingecko's transfers are read in windows of 30 days or less, up to today (UTC), following every page. For the devnet demonstration token the chain's own history is read instead, and with a stated locked amount the rule is net: the lock is breached while the wallet holds less than that amount, and a breach whose tokens came back is ruled Holds as cured, with both transactions kept.",
+  rule: "Any outgoing transfer of this token from the wallet after the filing date and before the lock ends is a breach. Coingecko's transfers are read in windows of 30 days or less, up to today (UTC), following the cursor with a page budget per window (10) under a ceiling (80); a walk the budget stopped that found nothing is Can't check, never Holds. For the devnet demonstration token the chain's own history is read instead, and with a stated locked amount the rule is net: the lock is breached while the wallet holds less than that amount, and a breach whose tokens came back is ruled Holds as cured, with both transactions kept.",
   tolerance: "zero outflows",
   sources: ["GET /onchain/networks/solana/wallets/{address}/transfers?token={mint}&direction=out&from=&to=&cursor=", "RPC accountSubscribe + getTransaction (watcher)"],
   async run(c, ctx) {
@@ -858,6 +1135,8 @@ const W202: VerifierDef = {
     const t = await ctx.fx.cgTransfersAll(addr, { token: ctx.meta.mint, direction: "out", from, to });
     if (!t.ok && !t.rows.length) return cant("Coingecko transfers unavailable at this run", said, t.exhibits.slice(0, 1), t.error);
     const rows = t.rows.filter((x: any) => x.direction === "out");
+    if (rows.length === 0 && t.capped)
+      return cant("Transfer history not read in full", said, t.exhibits.slice(0, 3), `Coingecko lists no outgoing ${T(ctx)} transfers in the ${(t as any).windowsRead ?? 0} of ${t.windows} monthly windows read in full; the page budget stopped the walk before the rest, so a quiet lock is not ruled Holds.`);
     if (rows.length === 0)
       return draft("holds", { headline: `No outflows since ${fmtDate(from)}`, said, shows: `Coingecko lists no outgoing ${T(ctx)} transfers from the wallet between ${fmtDate(from)} and ${fmtDate(to)} (${t.windows} windows).`, exhibits: t.exhibits.slice(0, 3), tolerance: "zero outflows" });
     const total = rows.reduce((s: number, x: any) => s + Number(x.amount), 0);
@@ -922,7 +1201,14 @@ const W205: VerifierDef = {
       // The filing itself may say nothing is deployed there yet.
       if (/\bnot (?:yet )?deployed|no program is deployed|none at present|not yet live|to be deployed/i.test(c.quote))
         return draft("holds", { headline: "Not deployed, as the filing says", said, shows: `There is no account at ${short(addr, 6)} on Solana ${net} at slot ${fmtInt(a.r.slot)}, which is what the filing states.`, exhibits: okEx(a.exhibit, tb.exhibit), slot: a.r.slot, class: "identity" } as Draft);
-      return draft("differs", { headline: "No account at this address", said, shows: `There is no account at ${short(addr, 6)} on Solana ${net} at slot ${fmtInt(a.r.slot)}, and it owns no ${T(ctx)} token account.`, exhibits: okEx(a.exhibit, tb.exhibit), slot: a.r.slot });
+      // A closed account is not a missing one: read the address's history first.
+      const sg = await ctx.fx.allSignatures(addr);
+      if (sg.sigs.length) {
+        const at = (x: { blockTime: number | null }) => new Date((x.blockTime ?? 0) * 1000).toISOString();
+        const lastS = sg.sigs[sg.sigs.length - 1];
+        return draft("cant_check", { class: "existence", headline: `No account now; closed after ${fmtDate(at(lastS))} (role not checked)`, said, shows: `There is no account at ${short(addr, 6)} on Solana ${net} at slot ${fmtInt(a.r.slot)}, but the address has ${fmtInt(sg.sigs.length)} transaction${sg.sigs.length === 1 ? "" : "s"} from ${fmtDate(at(sg.sigs[0]))} to ${fmtDate(at(lastS))}: it existed and was closed. Its stated role can't be read from an account that no longer exists.`, exhibits: okEx(a.exhibit, tb.exhibit, sg.exhibit), slot: a.r.slot } as Draft);
+      }
+      return draft("differs", { headline: "No account at this address", said, shows: `There is no account at ${short(addr, 6)} on Solana ${net} at slot ${fmtInt(a.r.slot)}, it owns no ${T(ctx)} token account, and it has no transaction history.`, exhibits: okEx(a.exhibit, tb.exhibit, sg.exhibit), slot: a.r.slot });
     }
     const ex: Exhibit[] = [a.exhibit];
     const slot = a.r.slot;
@@ -1084,12 +1370,15 @@ const A301: VerifierDef = {
     if (covered !== null && covered < 0.6 && rowsConsistent)
       return cant(`Part of the allocation: ${(covered * 100).toFixed(0)}% of supply`, said, ex, `These ${rows.length} rows cover ${fmt(amounts.reduce((s, x) => s + x, 0))} of ${fmt(total!)} ${T(ctx)}, and each row's percentage matches its amount. A table this partial is most likely one part of the allocation (such as the sale rounds), so the missing share is not ruled as unattributed.`);
     const ctxNote = docsContext(rows, total, gapTokens, ctx, ex);
+    // The issuer's own docs reconcile every row: lead with the likely cause, not the gap.
+    const clerical = /transcription error in the filing is the likely cause/.test(ctxNote);
+    if (clerical && headline) headline = `Likely transcription error: ${headline}`;
     if (problems.length === 0)
       return draft("holds", { headline: `Rows add up${total ? " to " + fmtCompact(total) : " to 100%"}`, said, shows: `Every check passes: ${[amounts.length === rows.length && total ? "amounts sum to the total" : "", pcts.length === rows.length ? "percentages sum to 100" : ""].filter(Boolean).join(", ")}.`, exhibits: ex, tolerance: "± 1 token; ± 0.05 points" });
     return draft("doesnt_add_up", {
       headline,
       said,
-      shows: "By the filing's own numbers, " + problems.join("; ") + "." + (ctxNote ? " " + ctxNote : ""),
+      shows: (clerical ? "Likely transcription error. " : "") + "By the filing's own numbers, " + problems.join("; ") + "." + (ctxNote ? " " + ctxNote : ""),
       exhibits: ex,
       tolerance: "± 1 token; ± 0.05 points",
       note: ctxNote ? "The issuer's docs are context for the likely cause. The ruling rests on the filing's own numbers." : undefined,
@@ -1195,15 +1484,51 @@ const A303: VerifierDef = {
     const same = v.date && v.otherDate ? v.date === v.otherDate : v.months !== undefined && v.months === v.otherMonths;
     if (same) return draft("holds", { headline: "Both passages agree", said, shows: "The two passages state the same term.", exhibits: ex });
     if (v.approximate) return cant("The passages can be read two ways", said, ex, `Read one way the passages disagree (${v.months ?? fmtDate(v.date)} vs ${v.otherMonths ?? fmtDate(v.otherDate)}); read another they agree. The filing should say which it means.${docNote}`);
+    // Show each passage up to and including its date, and let the filing's own "N years after TGE" say which date fits.
+    const inner = v.date && v.otherDate ? selfCheck([c.quote, other.quote], [v.date, v.otherDate], ctx.tgeDate ?? null) : "";
+    const passage = (q: string, iso?: string | null) => `"${aroundDate(q, iso)}"`;
     return draft("doesnt_add_up", {
       headline: v.date ? `Two end dates: ${fmtDate(v.date)} and ${fmtDate(v.otherDate)}` : `${v.months} vs ${v.otherMonths} months`,
       said,
-      shows: `By its own words the filing states this term twice, differently: §${c.section} "${c.quote.slice(0, 120)}" and §${other.section} "${other.quote.slice(0, 120)}".${docNote}`,
+      shows: `By its own words the filing states this term twice, differently: §${c.section} ${passage(c.quote, v.date)} and §${other.section} ${passage(other.quote, v.otherDate)}.${inner}${docNote}`,
       exhibits: ex,
       note: docNote ? "The issuer's docs are context for which passage is right. The ruling rests on the filing's own words." : undefined,
     });
   },
 };
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+/** The passage up to and including its written date (so the visible text always shows the date). */
+export function aroundDate(q: string, iso?: string | null, width = 150): string {
+  if (!iso) return q.length > width ? q.slice(0, width) + "…" : q;
+  const [y, m, d] = iso.split("-").map(Number);
+  const mon = MONTHS[m - 1];
+  const re = new RegExp(`(${mon}\\s+0?${d},?\\s+${y}|0?${d}\\s+${mon},?\\s+${y}|${iso})`, "i");
+  const hit = q.match(re);
+  if (!hit || hit.index === undefined) return q.length > width ? q.slice(0, width) + "…" : q;
+  const end = hit.index + hit[0].length;
+  const start = Math.max(0, end - width);
+  return (start > 0 ? "…" : "") + q.slice(start, end).replace(/^\S*\s/, start > 0 ? "" : "$&") + (end < q.length ? "…" : "");
+}
+const WORDNUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+/** A passage that also says "N years after TGE" (or "over months A-B") dates itself from the launch date. */
+export function selfCheck(quotes: string[], dates: string[], tge: string | null): string {
+  if (!tge) return "";
+  for (const q of quotes) {
+    const y = q.match(/\b(\d+|one|two|three|four|five|six)\s+years?\s+(?:after|from)\s+(?:the\s+)?TGE\b/i);
+    const mo = q.match(/months?\s+\d+\s*[-–]\s*(\d+)/i);
+    const months = y ? 12 * (Number(y[1]) || WORDNUM[y[1].toLowerCase()] || 0) : mo ? Number(mo[1]) : 0;
+    if (!months) continue;
+    const t = new Date(tge + "T00:00:00Z");
+    t.setUTCMonth(t.getUTCMonth() + months);
+    const implied = t.toISOString().slice(0, 10);
+    const match = dates.find((x) => x === implied);
+    if (!match) continue;
+    const other = dates.find((x) => x !== match);
+    return ` The filing's own words decide it: "${y ? y[0] : mo![0]}" counted from the launch date the filing gives (${fmtDate(tge)}) is ${fmtDate(implied)}, so ${other ? fmtDate(other) : "the other date"} is the likely typo.`;
+  }
+  return "";
+}
 
 // ---------------------------------------------------------------- Vesting family
 const V401: VerifierDef = {
@@ -1215,10 +1540,16 @@ const V401: VerifierDef = {
   tolerance: "schedule band",
   sources: ["the filing's own numbers"],
   async run(c, ctx) {
-    const v = c.values;
-    const said = `${v.amount ? fmt(v.amount) : "Part"} of ${v.grant ? fmt(v.grant) : "the grant"} had vested${v.asOf ? " by " + v.asOf : ""}.`;
+    const v = { ...c.values };
+    // Keep the issuer's own figure: a vested amount the reader left out is read back from the quote.
+    if (!v.amount && v.grant) v.amount = numbersIn(c.quote).filter((x) => x > 1000 && Math.abs(x - v.grant!) > 1).sort((a, b) => b - a).find((x) => x < v.grant!) ?? null;
+    const asOfWords = v.asOf ?? (c.quote.match(/\b(Q[1-4]\s+\d{4}|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4})\b/i)?.[1] ?? null);
+    const said = `${v.amount ? fmt(v.amount) : "Part"} of ${v.grant ? fmt(v.grant) : "the grant"} had vested${asOfWords ? (v.asOf ? " by " : " as of ") + asOfWords : ""}.`;
     const start = v.startDate ?? ctx.tgeDate;
-    if (!v.grant || !v.amount || !v.asOf || !v.vestMonths || !start) return cant("Needs grant dates", said, [], "The statement does not give every term (grant, vested amount, date, start, vesting length) needed to recompute it.");
+    if (!v.grant || !v.amount || !v.asOf || !v.vestMonths || !start) {
+      const lack = [!v.grant && "the grant", !v.amount && "the vested amount", !v.asOf && "an exact date", !v.vestMonths && "the vesting length", !start && "the start date"].filter(Boolean) as string[];
+      return cant(`Needs ${lack.slice(0, 2).join(" and ")} for this grant`, said, [], `To recompute the vested amount Sworn needs the grant, the vested amount, the date, the start and the vesting length for this statement; it lacks ${lack.join(", ")}. Terms stated elsewhere in the filing for other groups are not assumed to apply.`);
+    }
     const asOf = v.asOf.length === 7 ? v.asOf + "-28" : v.asOf;
     const months = monthsBetween(start, asOf);
     const cliff = v.cliffMonths ?? 0;
@@ -1244,8 +1575,10 @@ const M501: VerifierDef = {
   async run(c, ctx) {
     const v = c.values;
     const who = v.counterparty ?? "A market maker";
-    const terms = [v.percent !== undefined && v.percent !== null ? v.percent + "% of supply" : "", v.amount ? fmt(v.amount) + " " + T(ctx) : "", v.termMonths ? v.termMonths + " months" : ""].filter(Boolean).join(", ");
-    const said = `${who}: ${terms || "a loan"}.`;
+    const lent = v.amount ?? v.total ?? null;
+    const months = v.termMonths ?? v.vestMonths ?? null;
+    const terms = [lent ? fmt(lent) + " " + T(ctx) : "", v.percent !== undefined && v.percent !== null ? v.percent + "% of supply" : "", months ? `for ${months} months` : ""].filter(Boolean).join(", ");
+    const said = terms ? `${who} was lent ${terms}.` : `${who} has a market-making agreement; the filing gives no size for it.`;
     const total = ctx.claims.find((x) => x.type === "total_supply" && x.values.amount && CEILING.test(x.quote))?.values.amount ?? null;
     let note = "";
     if (v.percent && total) note = `${v.percent}% of ${fmtCompact(total)} = ${fmt((v.percent / 100) * total)} ${T(ctx)}.`;
@@ -1266,9 +1599,9 @@ const B601: VerifierDef = {
   version: 2,
   family: "Buybacks",
   title: "Buyback commitment",
-  rule: "The rate (a share of revenue or fees) can't be checked from the chain. When the filing declares a buyback wallet, Coingecko decides the direction: the token's latest trades are filtered by that wallet as the sender (buys), and its transfers in over the last 30 days are summed (every page). A stated amount bought back to date must not exceed what the wallet holds. An ongoing programme with no buys or inflows in 30 days Differs.",
+  rule: "The rate (a share of revenue or fees) can't be checked from the chain. When the filing declares a buyback wallet, Coingecko decides the direction: the wallet's own trades of this token over the last 30 days (buys, USD volume, last buy), and its transfers in over the same 30 days (page budget per window). A stated amount bought back to date must not exceed what the wallet holds. An ongoing programme with no buys or inflows in 30 days Differs; a walk the page budget stopped is never read as quiet.",
   tolerance: "≥ 1 buy or inflow in 30 days; holdings ≥ amount bought back",
-  sources: ["GET /onchain/networks/solana/tokens/{mint}/trades (tx_from_address)", "GET /onchain/networks/solana/wallets/{address}/transfers?token={mint}&direction=in&from=&cursor=", "RPC getTokenAccountsByOwner"],
+  sources: ["GET /onchain/networks/solana/wallets/{address}/trades?token={mint}&from=&to=&cursor= (Analyst)", "GET /onchain/networks/solana/wallets/{address}/transfers?token={mint}&direction=in&from=&cursor=", "RPC getTokenAccountsByOwner"],
   async run(c, ctx) {
     const v = c.values;
     const said = v.amount ? `${fmt(v.amount)} ${T(ctx)} ${v.percent ? `(${v.percent}% of supply) ` : ""}bought back to date.` : `${v.percent ? v.percent + "% of revenue or fees" : "Revenue"} goes to ${T(ctx)} buybacks${v.termMonths ? " for " + v.termMonths + " months" : ""}.`;
@@ -1278,20 +1611,25 @@ const B601: VerifierDef = {
     const h = await holdingOf(addr, ctx);
     const ex: Exhibit[] = [...h.exhibits];
     const keys = new Set([addr, h.holder]);
-    // B-602: buys in the token's latest trades, by sender
-    const tr = await ctx.fx.cgTrades(ctx.meta.mint);
-    const trades = (tr.data?.data ?? []).map((x: any) => x.attributes).filter((x: any) => keys.has(x.tx_from_address));
-    const buys = trades.filter((x: any) => x.kind === "buy");
+    // The wallet's own trades of this token over 30 days (Coingecko wallet trades), every key it trades from
+    const from = new Date(ctx.now.getTime() - 29 * 86400000).toISOString().slice(0, 10);
+    const today = ctx.now.toISOString().slice(0, 10);
+    const trs = [];
+    for (const k of keys) trs.push(await ctx.fx.cgWalletTrades(k, { token: ctx.meta.mint, from, to: today }));
+    const tr = { ok: trs.some((x) => x.ok), capped: trs.some((x) => x.capped) };
+    const trades = trs.flatMap((x) => x.rows);
+    const buys = trades.filter((x: any) => x.kind === "buy" || x.to_token_address === ctx.meta.mint);
     const buyUsd = buys.reduce((s: number, x: any) => s + Number(x.volume_in_usd ?? 0), 0);
-    if (tr.ok) ex.push({ ...tr.exhibit, label: `Latest trades of ${T(ctx)}: ${buys.length} buy${buys.length === 1 ? "" : "s"} sent by the buyback wallet` });
+    const buyTokens = buys.reduce((s: number, x: any) => s + Number(x.to_token_address === ctx.meta.mint ? x.to_token_amount : 0), 0);
+    const lastBuy = [...buys].sort((a: any, b: any) => (a.block_timestamp < b.block_timestamp ? 1 : -1))[0];
+    for (const x of trs) if (x.exhibits[0]) ex.push({ ...x.exhibits[0], label: `Trades sent by the buyback wallet, last 30 days (Coingecko): ${buys.length} buy${buys.length === 1 ? "" : "s"}` });
     // 30-day inflows
-    const from = new Date(ctx.now.getTime() - 30 * 86400000).toISOString().slice(0, 10);
     const t = await ctx.fx.cgTransfersAll(h.holder, { token: ctx.meta.mint, direction: "in", from, to: ctx.now.toISOString().slice(0, 10) });
     const rows = t.rows.filter((x: any) => x.direction === "in");
     const sum = rows.reduce((s: number, x: any) => s + Number(x.amount), 0);
     ex.push(...t.exhibits.slice(0, 2));
     const latest = rows.sort((a: any, b: any) => (a.block_timestamp < b.block_timestamp ? 1 : -1))[0];
-    const flow = `${buys.length ? `In the token's latest trades, the wallet sent ${buys.length} buy${buys.length === 1 ? "" : "s"} worth ${fmtUsd(buyUsd)}. ` : tr.ok ? "None of the token's latest trades were sent by the wallet. " : ""}${rows.length ? `It received ${t.capped ? "at least " : ""}${fmt(sum)} ${T(ctx)} in ${rows.length} transfers since ${fmtDate(from)}; latest ${fmtDate(latest.block_timestamp)}.` : `Coingecko lists no ${T(ctx)} transfers into it since ${fmtDate(from)}.`}`;
+    const flow = `${buys.length ? `Coingecko lists ${tr.capped ? "at least " : ""}${buys.length} ${T(ctx)} buy${buys.length === 1 ? "" : "s"} sent by the wallet since ${fmtDate(from)}${buyTokens ? `, ${fmt(buyTokens)} ${T(ctx)}` : ""} for ${fmtUsd(buyUsd)}; latest ${fmtDate(lastBuy.block_timestamp)}. ` : tr.ok ? `Coingecko lists no ${T(ctx)} trades sent by the wallet since ${fmtDate(from)} (a program may execute the buys for it). ` : ""}${rows.length ? `It received ${t.capped ? "at least " : ""}${fmt(sum)} ${T(ctx)} in ${rows.length} transfers since ${fmtDate(from)}${t.capped ? " (page budget reached)" : ""}; latest ${fmtDate(latest.block_timestamp)}.` : t.capped ? `The transfer walk hit its page budget before finding any ${T(ctx)} transfers into it.` : `Coingecko lists no ${T(ctx)} transfers into it since ${fmtDate(from)}.`}`;
     if (v.amount && h.balance !== null) {
       const okAmt = h.balance >= v.amount * 0.98;
       return draft(okAmt ? "holds" : "cant_check", {
@@ -1305,7 +1643,8 @@ const B601: VerifierDef = {
       });
     }
     if (!t.ok && !rows.length && !tr.ok) return cant("Coingecko trades and transfers unavailable at this run", said, ex, t.error);
-    if (buys.length || rows.length) return draft("holds", { headline: buys.length ? `${buys.length} buys (${fmtUsd(buyUsd)}) in the latest trades` : `${rows.length} inflows, ${fmtCompact(sum)} ${T(ctx)} in 30 days`, said, shows: `Buyback wallet ${short(addr, 4)}: ${flow} The rate itself can't be checked from the chain.`, exhibits: ex, tolerance: "≥ 1 buy or inflow in 30 days" });
+    if (buys.length || rows.length) return draft("holds", { headline: buys.length ? `${buys.length} buys (${fmtUsd(buyUsd)}) by the wallet in 30 days` : `${t.capped ? "≥ " : ""}${rows.length} inflows, ${fmtCompact(sum)} ${T(ctx)} in 30 days`, said, shows: `Buyback wallet ${short(addr, 4)}: ${flow} The rate itself can't be checked from the chain.`, exhibits: ex, tolerance: "≥ 1 buy or inflow in 30 days" });
+    if (t.capped || tr.capped) return cant("Trade and transfer walk not read in full", said, ex, `Buyback wallet ${short(addr, 4)}: ${flow}`);
     if (c.commitment === "forward" || /ongoing|continu|automatic|programmatic|recurring/i.test(c.quote)) return draft("differs", { headline: "No buys or inflows in 30 days", said, shows: `Buyback wallet ${short(addr, 4)}: ${flow}`, exhibits: ex });
     return cant("Past programme; no inflows in 30 days", said, ex);
   },

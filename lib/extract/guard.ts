@@ -283,3 +283,30 @@ function cleanValues(v: ClaimValues): ClaimValues {
   }
   return out;
 }
+
+/**
+ * G8, applied at examination time: a vesting schedule with no amount, cliff or length says
+ * nothing checkable ("Schedule: vesting."), and the same statement read twice in one section
+ * is ruled once. Both are struck with the reason, never silently dropped.
+ */
+export function postGuard(kept: Claim[]): { kept: Claim[]; struck: Claim[] } {
+  const out: Claim[] = [];
+  const struck: Claim[] = [];
+  const seen = new Map<string, string>();
+  for (const c of kept) {
+    const v = c.values ?? {};
+    if (c.type === "unlock_schedule" && !v.tgeAmount && !v.cliffMonths && !v.vestMonths && !v.total && !v.amount) {
+      struck.push({ ...c, guard: { status: "struck", checks: [...(c.guard?.checks ?? []), { rule: "G8 a schedule must state an amount, cliff or length", ok: false, note: "Nothing in it can be computed." }] } });
+      continue;
+    }
+    const key = `${c.type}|${c.section}|${JSON.stringify(v)}`;
+    const first = seen.get(key);
+    if (first) {
+      struck.push({ ...c, guard: { status: "struck", checks: [...(c.guard?.checks ?? []), { rule: "G8 one statement is ruled once", ok: false, note: `Same values in the same section as ${first}.` }] } });
+      continue;
+    }
+    seen.set(key, c.id);
+    out.push(c);
+  }
+  return { kept: out, struck };
+}
