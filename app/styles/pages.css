@@ -260,6 +260,12 @@ select {
 .rg-row:hover {
   background: linear-gradient(90deg, transparent, rgba(27, 33, 48, 0.035) 10%, rgba(27, 33, 48, 0.035) 90%, transparent);
 }
+/* a filing with something to explain carries the redline down its left edge */
+.rg-row.has-find {
+  box-shadow: inset 3px 0 0 var(--red);
+  padding-left: 12px;
+  margin-left: -12px;
+}
 .reg-empty {
   padding: 40px 0;
   display: grid;

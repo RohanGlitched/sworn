@@ -38,7 +38,9 @@ const holdWords = (r: RegRow) => {
 
 const FILTERS: Verdict[] = ["differs", "breached", "doesnt_add_up", "changed", "holds", "cant_check"];
 type Sort = "findings" | "no" | "filed" | "issues" | "name";
-const findings = (r: RegRow) => (r.counts ? r.counts.differs + r.counts.breached + r.counts.doesnt_add_up + r.counts.changed : 0);
+// what asks the issuer for an explanation; Changed since filing asks nothing, so it is counted apart
+const findings = (r: RegRow) => (r.counts ? r.counts.differs + r.counts.breached + r.counts.doesnt_add_up : 0);
+const changed = (r: RegRow) => r.counts?.changed ?? 0;
 const has = (r: RegRow, v: Verdict) => (r.counts?.[v] ?? 0) > 0;
 
 export function RegisterList({ rows }: { rows: RegRow[] }) {
@@ -49,7 +51,7 @@ export function RegisterList({ rows }: { rows: RegRow[] }) {
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
     let l = rows.filter((r) => (!t || r.issuer.toLowerCase().includes(t) || r.ticker.toLowerCase().includes(t) || r.slug.includes(t)) && on.every((v) => has(r, v)) && (!wallets || r.hasWallets));
-    if (sort === "findings") l = [...l].sort((a, b) => findings(b) - findings(a) || b.strip.length - a.strip.length);
+    if (sort === "findings") l = [...l].sort((a, b) => findings(b) - findings(a) || changed(b) - changed(a) || b.strip.length - a.strip.length);
     if (sort === "filed") l = [...l].sort((a, b) => (a.filedDate < b.filedDate ? 1 : -1));
     if (sort === "issues") l = [...l].sort((a, b) => b.openNotices - a.openNotices || findings(b) - findings(a));
     if (sort === "name") l = [...l].sort((a, b) => a.issuer.localeCompare(b.issuer));
@@ -137,7 +139,7 @@ export function RegisterList({ rows }: { rows: RegRow[] }) {
               const f = findings(r);
               return (
                 <li key={r.slug}>
-                  <Link href={`/filings/${r.slug}`} className="rg-row">
+                  <Link href={`/filings/${r.slug}`} className={`rg-row${f ? " has-find" : ""}`}>
                     <span className="rg-no tiny">{String(r.no).padStart(4, "0")}</span>
                     <span className="rg-who">
                       <span className="rg-name">
@@ -152,7 +154,7 @@ export function RegisterList({ rows }: { rows: RegRow[] }) {
                     <span className="rg-strip">
                       <Strip marks={r.strip} />
                       <span className="tiny soft">
-                        {r.counts ? `${r.strip.length} claims: ${f ? `${f} to explain, ` : ""}${holdWords(r)}` : "Not ruled yet"}
+                        {r.counts ? `${r.strip.length} claims: ${f ? `${f} to explain, ` : ""}${changed(r) ? `${changed(r)} changed since filing, ` : ""}${holdWords(r)}` : "Not ruled yet"}
                         {r.ruledAt ? `. Checked ${fmtDateTimeUtc(r.ruledAt)}` : ""}
                       </span>
                     </span>

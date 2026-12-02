@@ -223,7 +223,7 @@ details.tmpl {
 details.tmpl > summary {
   font-size: 13.5px;
   color: var(--ink-3);
-  min-height: 36px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   text-decoration: underline;
