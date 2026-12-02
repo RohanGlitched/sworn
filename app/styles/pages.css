@@ -538,13 +538,106 @@ select {
 }
 
 /* ---------- about ---------- */
-.about-grid {
-  margin-top: 28px;
-  overflow-wrap: anywhere;
-  gap: clamp(18px, 2.6vw, 32px);
+/* one sheet: a short charter in four articles */
+.about-sheet {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(26px, 4.4vw, 60px) clamp(20px, 5vw, 72px) clamp(26px, 4vw, 52px);
 }
-.about-grid h2 {
-  font-size: clamp(22px, 2vw, 27px);
+.ab-head {
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--ink);
+}
+.ab-head h1 {
+  color: var(--ink);
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 0 0 14px;
+}
+.ab-lede {
+  margin: 0;
+  font: 400 clamp(17px, 1.5vw, 19px)/1.6 var(--f-serif);
+  color: var(--ink-2);
+  max-width: 40em;
+}
+.ab-art {
+  padding: 26px 0 6px;
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+.ab-art + .ab-art {
+  border-top: 1px solid var(--ink-line);
+}
+.ab-art h2 {
+  color: var(--ink);
+  font-size: clamp(21px, 1.9vw, 25px);
+  margin: 0 0 12px;
+}
+.ab-art h2 span {
+  font-family: var(--f-serif);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink-2);
+  margin-right: 4px;
+}
+.ab-art p {
+  font-family: var(--f-serif);
+  font-size: 17px;
+  line-height: 1.62;
+  max-width: 40em;
+  color: var(--ink);
+}
+.ab-art p.small {
+  font-family: var(--f-sans);
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.ab-clauses {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: cl;
+  font: 400 17px/1.6 var(--f-serif);
+}
+.ab-clauses li {
+  counter-increment: cl;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  padding: 4px 0;
+}
+.ab-clauses li::before {
+  content: "1." counter(cl);
+  font: 600 14px/1.9 var(--f-sans);
+  color: var(--ink-3);
+}
+.ab-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ab-log li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ink-line);
+}
+.ab-log li:first-child {
+  border-top: 0;
+}
+.ab-log time {
+  font: 600 14px/1.65 var(--f-sans);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.ab-log p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+@media (max-width: 560px) {
+  .ab-log li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
 }
 .about-list {
   margin: 12px 0 0;
