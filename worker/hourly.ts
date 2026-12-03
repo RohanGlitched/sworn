@@ -3,6 +3,10 @@
 // demonstration queue and the watchers keep their own lane.
 import { log, store } from "./context";
 import type { FilingMeta } from "../lib/core/types";
+import { withDeadline } from "../lib/core/deadline";
+
+/** One filing never holds the run: past this its last good ruling is kept and the next filing starts. */
+export const FILING_LIMIT_MS = Number(process.env.SWORN_FILING_LIMIT_MS || 6 * 60_000);
 
 /** Credits this run may spend: what is left of the month's share, spread over the hours left, with room for a full refresh. */
 export function runCapFor(used: number, share: number, now = new Date()): number {
@@ -25,7 +29,7 @@ export async function hourlyRun(only?: string[], trigger = process.env.SWORN_TRI
   for (const m of index) {
     if (only && !only.includes(m.slug)) continue;
     try {
-      await examineFiling(m.slug, { trigger, stage: true, only: undefined });
+      await withDeadline(FILING_LIMIT_MS, "examining " + m.slug, () => examineFiling(m.slug, { trigger, stage: true, only: undefined }));
       filings++;
     } catch (e) {
       await log({ actor: "examiner", action: "run failed; last good ruling kept", reason: `${trigger} · job isolation (one token's failure never stops the fleet)`, subject: m.slug, outputs: (e as Error).message });
