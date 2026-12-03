@@ -1840,7 +1840,7 @@ a.vcard:hover {
   border-radius: 9px;
   background: var(--fill-1);
   padding: 10px 12px;
-  margin-top: auto;
+  margin-top: 16px;
 }
 .vcard .ex q {
   display: block;
@@ -3224,4 +3224,121 @@ a.vcard:hover {
 .bd-yours b {
   color: var(--tx-1);
   font-weight: 600;
+}
+
+/* Coingecko feed strip under the hero buttons */
+.cgstrip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 760px;
+  margin: 18px auto 0;
+  padding: 8px 8px 8px 12px;
+  border: 1px solid var(--line-2, var(--line));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-1) 70%, transparent);
+  font-size: 13px;
+  color: var(--tx-3);
+  text-align: left;
+}
+.cgs-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  font-weight: 560;
+  color: var(--tx-1);
+  white-space: nowrap;
+}
+.cgs-body {
+  flex: 1;
+  min-width: 0;
+}
+.cgs-body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cgs-body li,
+.cgs-body p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cgs-body li + li {
+  display: none;
+}
+.cgs-body b {
+  color: var(--tx-1);
+  font-weight: 560;
+}
+.cgs-body .tkr {
+  color: var(--tx-4);
+}
+.cgs-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--tx-1);
+  font-weight: 520;
+  white-space: nowrap;
+  background: var(--fill-1);
+}
+.cgs-more svg {
+  width: 12px;
+  height: 12px;
+}
+@media (min-width: 1100px) {
+  .cgs-body li + li {
+    display: block;
+  }
+  .cgs-body ul {
+    display: grid;
+  }
+}
+@media (max-width: 640px) {
+  .cgstrip {
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .cgs-body {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .cgs-body li,
+  .cgs-body p {
+    white-space: normal;
+  }
+  .cgs-more {
+    margin-left: auto;
+    min-height: 44px;
+  }
+}
+
+/* a shorter phone: repeated rows and scenes fold away, the full versions stay on desktop and on their own pages */
+@media (max-width: 640px) {
+  .jr-step:nth-child(2) .jr-m,
+  .jr-step:nth-child(3) .jr-m,
+  .jr-step:nth-child(4) .jr-m {
+    display: none;
+  }
+  .vcard .trig-rules,
+  .vcard .trig-p,
+  .vcard-f {
+    display: none;
+  }
+  .vcard .ex {
+    margin-top: 12px;
+  }
+  #who .who-grid article:nth-child(n + 3) {
+    display: none;
+  }
+  #pricing .tier ul li:nth-child(n + 4) {
+    display: none;
+  }
 }

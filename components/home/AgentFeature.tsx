@@ -94,7 +94,7 @@ export function AgentFeature({
       a: "Notary",
       w: /nothing to seal/.test(p.seal.action) ? `Root ${short(sealRoot, 8)} already sealed in ${sealId}` : `Sealed the register as ${sealId}`,
       sub: `${fmt(sealCount)} rulings in one Solana devnet memo, tx ${short(sealTx, 6)}`,
-      tb: `+${Date.parse(p.seal.at) - Date.parse(p.rule.at)} ms`,
+      tb: `+${(() => { const d = Date.parse(p.seal.at) - Date.parse(p.rule.at); return d < 1000 ? d + " ms" : d < 60_000 ? (d / 1000).toFixed(1) + " s" : Math.floor(d / 60_000) + " min " + Math.round((d % 60_000) / 1000) + " s"; })()}`,
       ts: hms(p.seal.at),
     });
 
@@ -113,7 +113,7 @@ export function AgentFeature({
           <h2 className="h-section" id="agent-h">
             An agent that never stops checking
           </h2>
-          <p className="lede">Hourly runs re-read the filings against the chain. Between runs a watcher reads the wallets issuers declare, and on Sworn&apos;s demonstration token a broken lock becomes a sealed notice in seconds.</p>
+          <p className="lede">Each hour every stored claim is ruled again against the chain; the model reads a filing only once. Between runs a watcher reads the wallets issuers declare, and on Sworn&apos;s demonstration token a broken lock becomes a sealed notice in seconds.</p>
         </div>
 
         <div className="panel frag">
@@ -258,11 +258,11 @@ export function AgentFeature({
               Re-checked every hour
             </h3>
             <p>
-              Hourly runs start at :05 UTC and re-read the filings against the chain; new filings are swept daily.
+              Hourly runs start at :05 UTC and re-rule every stored claim against the chain; new filings are swept daily and read once by the model.
               {lastHourly?.filings && lastHourly.ms ? (
                 <>
                   {" "}
-                  The last completed run read <b>{lastHourly.filings} filings in {Math.max(1, Math.round(lastHourly.ms / 60000))} minutes</b>.
+                  The last completed run re-ruled <b>{lastHourly.filings} filings in {Math.max(1, Math.round(lastHourly.ms / 60000))} minutes</b>.
                 </>
               ) : null}
             </p>

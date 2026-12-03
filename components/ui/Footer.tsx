@@ -24,6 +24,7 @@ const COLS: { h: string; links: { href: string; label: string; ext?: boolean }[]
       { href: "/docs#verifiers", label: "Verifiers" },
       { href: "/docs#verify", label: "Verify a seal" },
       { href: "/docs#eval", label: "Extraction eval" },
+      { href: "/accuracy", label: "Accuracy and errata" },
     ],
   },
   {

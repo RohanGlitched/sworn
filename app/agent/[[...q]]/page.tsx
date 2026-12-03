@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { PageHead } from "@/components/ui/PageHead";
 import { Attribution } from "@/components/ui/Attribution";
 import { I } from "@/components/ui/Icons";
+import { HOW_IT_WORKS } from "@/app/_lib/architecture";
 import { Beat } from "@/components/agent/Beat";
 import { RunReplay } from "@/components/agent/RunReplay";
 import { benchFiling } from "@/app/_lib/site";
@@ -137,7 +138,7 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
             </>
           ) : undefined
         }
-        lede="Sworn's agent runs on its own worker: it reads filings, rules each claim it finds and seals the result. Its last run on one filing is below, call by call, then the log of every job with the reason it ran. Reasons are rule text, never model output."
+        lede={"Sworn's agent runs on its own worker: it reads filings, rules each claim it finds and seals the result. Its last run on one filing is below, call by call, then the log of every job with the reason it ran. Reasons are rule text, never model output. " + HOW_IT_WORKS}
         side={
           <>
             <Link className="btn btn-sm btn-ghost" href="#log">
@@ -160,7 +161,7 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
               <div>
                 <dt>Next hourly run</dt>
                 <dd>{hb?.nextHourly ? fmtTimeUtc(hb.nextHourly).replace(/:\d\d UTC$/, "") : "None"}</dd>
-                <span>UTC, re-reads every filing</span>
+                <span>UTC, re-rules every claim</span>
               </div>
               <div>
                 <dt>Next daily sweep</dt>

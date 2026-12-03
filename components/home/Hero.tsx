@@ -25,7 +25,7 @@ function type(el,dl){var s=el.dataset.full,i=0;setTimeout(function tick(){i+=1;e
 at(650,function(){add('s-row')});at(750,function(){add('s-check')});at(950,function(){add('s1')});at(1300,function(){add('s2');cnt.forEach(count)});at(2350,function(){add('s3')});at(2650,function(){add('s-land')});at(2800,function(){ty.forEach(function(el,i){type(el,i*120)})});at(3350,function(){add('s-done')});
 at(4300,function(){['seq','s-row','s-check','s1','s2','s3','s-land','s-done'].forEach(function(c){d.classList.remove(c)});ty.forEach(function(el){el.textContent=el.dataset.full});cnt.forEach(function(el){el.textContent=nf(+el.dataset.to,+el.dataset.dp)})})}catch(e){}})();`;
 
-export function Hero({ w }: { w: HeroWindow }) {
+export function Hero({ w, strip }: { w: HeroWindow; strip?: React.ReactNode }) {
   const f = w.featured;
   return (
     <section className="hero" aria-labelledby="hero-h">
@@ -42,7 +42,7 @@ export function Hero({ w }: { w: HeroWindow }) {
             </span>
             <span className="an-t">
               <span className="opt-m">A broken lock, caught and sealed</span>
-              <span className="only-m">Breach caught and sealed</span> in {(w.latency.sealMedian / 1000).toFixed(1)} s
+              <span className="only-m">Breach caught and sealed</span> in {(w.latency.sealMedian / 1000).toFixed(1)} s median
             </span>
             <I name="arrow" className="arrow" />
           </Link>
@@ -87,6 +87,7 @@ export function Hero({ w }: { w: HeroWindow }) {
             </a>
           </li>
         </ul>
+        {strip}
       </div>
 
       <div className="stage" id="app">
@@ -200,7 +201,7 @@ function Side({ w }: { w: HeroWindow }) {
           </div>
         ) : null}
         <div className="row">
-          <span className="k">Hourly</span>at :05 UTC
+          <span className="k">Every hour</span>at :05 UTC
         </div>
         {w.watcherMode ? (
           <div className="row">
@@ -226,7 +227,7 @@ function Rows({ rows, sel }: { rows: HeroRow[]; sel: string }) {
           {r.issuer}
           <small>{r.ticker}</small>
         </span>
-        {r.group === "changed" && c ? <Pill v="changed" label={`${c.changed} changed`} /> : r.group === "review" && c ? <Pill v="under_review" label={`${c.under_review} under review`} /> : <Strip marks={r.strip} />}
+        {r.group === "changed" && c ? <Pill v="changed" label={`${c.changed} changed`} /> : r.group === "review" && c ? <Pill v="under_review" label={`${c.under_review} held for hand-check`} /> : <Strip marks={r.strip} />}
         <span className="when">{hm(r.ruledAt)}</span>
       </div>
     );
@@ -247,7 +248,7 @@ function Rows({ rows, sel }: { rows: HeroRow[]; sel: string }) {
         <>
           <div className="grp clean">
             <Dot v="under_review" />
-            Under review<span className="n">{held.length}</span>
+            Held for hand-check<span className="n">{held.length}</span>
           </div>
           {held.map(row)}
         </>
@@ -349,7 +350,7 @@ function Detail({ w }: { w: HeroWindow }) {
                       Filing says<span className="u-m"> ({T})</span>
                     </div>
                     <div className="v">
-                      <span className="cnt" data-from={0} data-to={f.cmp.filed} data-dp={0} data-at={0} suppressHydrationWarning>
+                      <span className="cnt" data-from={f.cmp.filed} data-to={f.cmp.filed} data-dp={0} data-at={0} suppressHydrationWarning>
                         {fmt(f.cmp.filed)}
                       </span>
                       <small>{T}</small>

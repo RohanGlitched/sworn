@@ -3,6 +3,9 @@ import type { CSSProperties } from "react";
 import { Hero } from "@/components/home/Hero";
 import { AgentFeature } from "@/components/home/AgentFeature";
 import { Journey } from "@/components/home/Journey";
+import { HOW_IT_WORKS } from "@/app/_lib/architecture";
+import { CgStrip } from "@/components/home/CgStrip";
+import { getStore } from "@/lib/core/store";
 import { BreachDemo } from "@/components/home/BreachDemo";
 import { VerifySeal } from "@/components/ui/VerifySeal";
 import { Copy } from "@/components/ui/Copy";
@@ -59,6 +62,8 @@ const AUDIENCES: { icon: IconName; who: string; asks: string; gets: string; href
 export default async function Home() {
   const [w, facts, demo, cg, wallets, ev, hb, cards] = await Promise.all([heroWindow(), siteFacts(), demoFacts(), coingeckoDepth(), declaredWallets(), getEval(), getHeartbeat(), verdictCards()]);
   const f = w.featured;
+  const cgRaw = await getStore().readJSON<{ at?: string; rows?: any[]; seal?: { id?: string } }>("public", "coingecko-discrepancies.json").catch(() => null);
+  const cgFeed = { rows: (cgRaw?.rows ?? []) as import("@/components/home/CgStrip").CgRow[], at: cgRaw?.at ?? null, seal: cgRaw?.seal?.id ?? null };
   const p = f ? await pipelineFor(f.slug) : null;
   const awake: AwakeInfo | null = hb ? { at: hb.at ?? null, current: hb.current ?? null, lastHourly: hb.lastHourly ?? null, hourlyRunning: hb.hourlyRunning ?? null, nextHourly: hb.nextHourly ?? null } : null;
   const recall = Math.round((ev?.totals?.recall ?? 0) * 100);
@@ -71,7 +76,7 @@ export default async function Home() {
 
   return (
     <>
-      <Hero w={w} />
+      <Hero w={w} strip={<CgStrip rows={cgFeed.rows} total={cgFeed.rows.length} at={cgFeed.at} seal={cgFeed.seal} />} />
 
       {/* proof strip: real counts */}
       <section className="proof" aria-label="The register in numbers">
@@ -93,7 +98,7 @@ export default async function Home() {
             </div>
             <div className="stat">
               <dt>runs start at :05 UTC{awake?.lastHourly?.ms ? `; the last full pass took ${Math.max(1, Math.round(awake.lastHourly.ms / 60000))} min` : ""}, with declared wallets watched in between</dt>
-              <dd>Hourly</dd>
+              <dd>1 h</dd>
             </div>
           </dl>
           <div className="sources">
@@ -252,7 +257,7 @@ export default async function Home() {
             })}
           </div>
           <p className="sec-note">
-            The reader is the only model in the line. On a hand-labelled set it found {recall}% of {ev?.totals?.labelled ?? 0} claims; a claim it misses is never ruled, which is a gap in coverage, not a wrong ruling. A ruling that asks for an explanation shows only &ldquo;Under review&rdquo; and its notice number until a person has checked it.{" "}
+            {HOW_IT_WORKS} On a hand-labelled set it found {recall}% of {ev?.totals?.labelled ?? 0} claims; a claim it misses is never ruled, which is a gap in coverage, not a wrong ruling. A claim held for a hand-check is shown only as a count until a person has checked it.{" "}
             <Link className="ln" href="/docs#verdicts">
               How each verdict is defined
             </Link>

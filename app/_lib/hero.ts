@@ -51,11 +51,9 @@ export const HERO_CASES: Record<string, HeroCase> = {
   streamflow: { slug: "streamflow", claims: ["streamflow-c05", "streamflow-c06", "streamflow-c08"], chapter: "streamflow-c08" },
   // Sanctum: the allocation adds up, a team wallet holds, and the Community Cold Multisig's 250M burned
   cloud: { slug: "cloud", claims: ["cloud-c02", "withheld-claim", "cloud-c06"], chapter: "cloud-c06" },
-  // Jito: shown only once its notices are checked by hand and published
-  jito: { slug: "jito", claims: ["jito-c02", "withheld-claim", "withheld-claim"], chapter: "withheld-claim" },
 };
 export const DEFAULT_CASE = "streamflow";
-const CASE_ORDER = ["streamflow", "cloud", "jito"];
+const CASE_ORDER = ["streamflow", "cloud"];
 
 /** Why a case can't play now, or null when it can. */
 async function refusal(c: HeroCase): Promise<string | null> {
@@ -65,7 +63,7 @@ async function refusal(c: HeroCase): Promise<string | null> {
   for (const id of ids) {
     const r = f.rulings.rulings.find((x) => x.claimId === id);
     if (!r) return `${id} has no ruling`;
-    if (r.verdict === "under_review" || r.withheld) return `${id} is under review`;
+    if (r.verdict === "under_review" || r.withheld) return "a claim in this case is held for hand-check";
   }
   const open = (await getNotices()).filter((n) => !n.demo && n.slug === c.slug && (n.status ?? "open") === "open");
   if (open.some((n) => n.underReview)) return "a notice on this filing is under review";

@@ -45,7 +45,7 @@ export function Beat({ initial, names }: { initial: Beat | null; names: Record<s
   const busy = state === "awake" && hb?.current ? hb.current : null;
   const head = state === "none" ? "No heartbeat yet" : state === "quiet" ? "Agent quiet" : busy ? "Working" : "Online, idle";
   const when = hb?.at ? (now ? ago(hb.at, now) : `at ${hhmm(hb.at)}`) : "";
-  const subject = busy ? (names[busy] ?? busy) : null;
+  const subject = busy ? (busy === "demo" ? "a staged demonstration" : (names[busy] ?? busy)) : null;
 
   return (
     <div className="panel ag-beat" aria-labelledby="beat-h">
