@@ -326,7 +326,8 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
       ctx.moveTo(x, top - 4);
       ctx.lineTo(x, H);
       ctx.stroke();
-      ctx.globalAlpha = 0.75;
+      // the time ticks are read, not decoration: full ink for contrast on the slip
+      ctx.globalAlpha = 1;
       ctx.fillStyle = dim;
       ctx.fillText(`${+(t / 1000).toFixed(1)} s`, x + 4, 9);
     }
@@ -483,6 +484,12 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
     },
     [start],
   );
+  // /agent is a cached page; the filing to put on the bench (?f=slug) is read here, in the browser
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("f");
+    if (want && /^[a-z0-9-]{1,40}$/.test(want) && want !== fRef.current.slug) load(want);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     const w = window as unknown as { __swornBench?: boolean };
     w.__swornBench = true;

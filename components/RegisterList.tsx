@@ -20,26 +20,20 @@ export interface RegRow {
   ruledAt: string | null;
   hasWallets: boolean;
   openNotices: number;
+  reviewNotices?: number;
   struck: number;
   classes?: { substantiveHolds: number; identity: number; existence: number } | null;
   undeclaredHolders?: number;
+  /** rulings that ask the issuer for an explanation (published ones) */
+  explain: number;
+  /** one line of counts, the same wording as everywhere else */
+  tally: string;
 }
 
-// "3 hold, 1 identity check, 1 address only": identity and existence checks are counted apart from real Holds
-const holdWords = (r: RegRow) => {
-  if (!r.counts) return "";
-  const c = r.classes;
-  const sub = c ? c.substantiveHolds : r.counts.holds;
-  let s = `${sub} hold`;
-  if (c?.identity) s += `, ${c.identity} identity check${c.identity === 1 ? "" : "s"}`;
-  if (c?.existence) s += `, ${c.existence} address${c.existence === 1 ? "" : "es"} found, role not checked`;
-  return s;
-};
-
-const FILTERS: Verdict[] = ["differs", "breached", "doesnt_add_up", "changed", "holds", "cant_check"];
+const FILTERS: Verdict[] = ["under_review", "differs", "breached", "doesnt_add_up", "changed", "holds", "cant_check"];
 type Sort = "findings" | "no" | "filed" | "issues" | "name";
-// what asks the issuer for an explanation; Changed since filing asks nothing, so it is counted apart
-const findings = (r: RegRow) => (r.counts ? r.counts.differs + r.counts.breached + r.counts.doesnt_add_up : 0);
+// what asks the issuer for an explanation, then what is under review; Changed since filing asks nothing unless the ruling says so
+const findings = (r: RegRow) => r.explain + (r.counts?.under_review ?? 0);
 const changed = (r: RegRow) => r.counts?.changed ?? 0;
 const has = (r: RegRow, v: Verdict) => (r.counts?.[v] ?? 0) > 0;
 
@@ -154,11 +148,11 @@ export function RegisterList({ rows }: { rows: RegRow[] }) {
                     <span className="rg-strip">
                       <Strip marks={r.strip} />
                       <span className="tiny soft">
-                        {r.counts ? `${r.strip.length} claims: ${f ? `${f} to explain, ` : ""}${changed(r) ? `${changed(r)} changed since filing, ` : ""}${holdWords(r)}` : "Not ruled yet"}
+                        {r.counts ? `${r.strip.length} claims: ${r.tally}` : r.tally}
                         {r.ruledAt ? `. Checked ${fmtDateTimeUtc(r.ruledAt)}` : ""}
                       </span>
                     </span>
-                    <span className="rg-notices small">{r.openNotices ? `${r.openNotices} open` : <span className="faint">No notices</span>}</span>
+                    <span className="rg-notices small">{r.openNotices ? (r.reviewNotices === r.openNotices ? `${r.openNotices} under review` : `${r.openNotices} open`) : <span className="faint">No notices</span>}</span>
                   </Link>
                 </li>
               );

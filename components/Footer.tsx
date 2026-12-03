@@ -58,7 +58,7 @@ export async function Footer() {
       <div className="wrap">
         <div className="foot-top">
           <div className="foot-say">
-            <p className="foot-line serif">Every claim, its ruling, and the calls that prove it.</p>
+            <p className="foot-line serif">Each claim the reader found, its ruling, and the calls behind it.</p>
             <p className="soft small">
               {fmtInt(filings)} Solana filings on the register, last run {fmtDateTimeUtc(reg.at)}. Free to read, free to check.
             </p>

@@ -5,7 +5,7 @@ import type { ChapterData, SheetBlock } from "@/app/_lib/site";
 
 type SheetTable = SheetBlock & { title?: string };
 import { fmtDate, fmtDateLong, fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
-import { explorerTx, rowClause, short, sourceName } from "@/lib/view/ui";
+import { addrGroups, explorerTx, rowClause, short, sourceName } from "@/lib/view/ui";
 
 // "Watch one claim get checked": a pinned chapter of about three screens of scroll.
 // Every visual state is a function of scroll progress, so the stamp and the seal are
@@ -16,14 +16,17 @@ const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
 const win = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 
-type Vars = { tilt: number; pen: number; tape: number; zero: number; fill: number; strike: number; stamp: number; seal: number };
+type Vars = { tilt: number; pen: number; tape: number; sheetin: number; zero: number; fill: number; strike: number; stamp: number; seal: number };
+// Sequenced, never crossfaded: the sheet is gone before the "0" comes in, and the "0" is gone before the sheet returns.
 function varsAt(p: number): Vars {
-  const tapeIn = ease(win(p, 0.2, 0.27)) * (1 - ease(win(p, 0.37, 0.42)));
-  const zero = ease(win(p, 0.41, 0.46)) * (1 - ease(win(p, 0.57, 0.61)));
+  const tapeIn = ease(win(p, 0.2, 0.26)) * (1 - ease(win(p, 0.36, 0.39)));
+  const sheetOut = ease(win(p, 0.39, 0.415)) * (1 - ease(win(p, 0.585, 0.61)));
+  const zero = ease(win(p, 0.42, 0.45)) * (1 - ease(win(p, 0.555, 0.58)));
   return {
     tilt: 1 - ease(win(p, 0, 0.17)),
     pen: ease(win(p, 0.03, 0.15)),
     tape: tapeIn,
+    sheetin: 1 - sheetOut,
     zero,
     fill: ease(win(p, 0.43, 0.55)),
     strike: ease(win(p, 0.61, 0.645)),
@@ -31,8 +34,17 @@ function varsAt(p: number): Vars {
     seal: ease(win(p, 0.82, 0.88)),
   };
 }
-const FINAL: Vars = { tilt: 0, pen: 1, tape: 0, zero: 0, fill: 1, strike: 1, stamp: 1, seal: 1 };
+const FINAL: Vars = { tilt: 0, pen: 1, tape: 0, sheetin: 1, zero: 0, fill: 1, strike: 1, stamp: 1, seal: 1 };
 const styleOf = (v: Vars) => Object.fromEntries(Object.entries(v).map(([k, x]) => [`--${k}`, x.toFixed(4)])) as CSSProperties;
+
+/** The big stamp's two lines, by verdict. Only a ruling that asks says "explanation requested". */
+function stampOf(d: ChapterData): { big: string; small: string } {
+  if (d.verdict === "differs") return { big: "Differs", small: d.explanationRequested ? "Explanation requested" : "See the ruling" };
+  if (d.verdict === "breached") return { big: "Breached", small: "Explanation requested" };
+  if (d.verdict === "changed") return { big: "Changed", small: d.explanationRequested ? "Since filing, explanation requested" : "Since filing, nothing asked" };
+  if (d.verdict === "holds") return { big: "Holds", small: "As filed" };
+  return { big: "Can't check", small: "Nothing public settles it" };
+}
 
 function Sheet({ d, sealed, table }: { d: ChapterData; sealed?: boolean; table: SheetTable | null }) {
   const heads = table?.heads ?? ["Primary Function", "Chain", "Address", "Control"];
@@ -53,7 +65,7 @@ function Sheet({ d, sealed, table }: { d: ChapterData; sealed?: boolean; table: 
               {k === ai && j === mark ? (
                 <>
                   <span className="v ch-addr">
-                    {c.split(/\s+/).map((x, i) => (
+                    {addrGroups(c).map((x, i) => (
                       <span key={i}>{x}</span>
                     ))}
                   </span>
@@ -77,8 +89,8 @@ function Sheet({ d, sealed, table }: { d: ChapterData; sealed?: boolean; table: 
         )}
         </Fragment>
       ))}
-      <div className="ch-stamp">
-        <svg viewBox="0 0 460 190" role="img" aria-label={`Stamp: Differs. Explanation requested. Rule ${d.rule}.`}>
+      <div className={`ch-stamp v-${d.verdict}`}>
+        <svg viewBox="0 0 460 190" role="img" aria-label={`Stamp: ${stampOf(d).big}. ${stampOf(d).small}. Rule ${d.rule}.`}>
           <defs>
             <filter id="chInk" x="-5%" y="-5%" width="110%" height="110%">
               <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n" />
@@ -90,10 +102,10 @@ function Sheet({ d, sealed, table }: { d: ChapterData; sealed?: boolean; table: 
             <rect x="8" y="8" width="444" height="174" rx="10" fill="none" strokeWidth="7" />
             <rect x="21" y="21" width="418" height="148" rx="5" fill="none" strokeWidth="2.5" />
             <text x="230" y="104" textAnchor="middle" className="st-big">
-              DIFFERS
+              {stampOf(d).big.toUpperCase()}
             </text>
             <text x="230" y="140" textAnchor="middle" className="st-small">
-              EXPLANATION REQUESTED
+              {stampOf(d).small.toUpperCase()}
             </text>
             <text x="230" y="163" textAnchor="middle" className="st-tiny">
               {d.rule} {fmtDate(d.checkedAt).toUpperCase()} {d.slot ? `SLOT ${fmtInt(d.slot)}` : ""}
@@ -189,20 +201,20 @@ function Tape({ d, letter }: { d: ChapterData; letter: string }) {
 }
 
 function Zero({ d }: { d: ChapterData }) {
-  const t0 = Date.parse(d.peak?.at ?? d.filedDate);
+  const t0 = Math.min(Date.parse(d.peak?.at ?? d.filedDate), Date.parse(d.filedDate));
   const t1 = Date.parse(d.checkedAt);
   const at = (iso: string) => clamp((Date.parse(iso.length === 10 ? iso + "T00:00:00Z" : iso) - t0) / (t1 - t0));
   const ticks = [
     d.peak && { at: d.peak.at, b: fmtDate(d.peak.at), s: `Peak: ${fmtInt(d.peak.balance)} ${d.ticker}` },
     d.largest && { at: d.largest.at, b: fmtDate(d.largest.at), s: `${fmtInt(-d.largest.change)} out` },
-    d.last && { at: d.last.at, b: fmtDate(d.last.at), s: `Last out: ${fmtInt(-d.last.change)}`, empty: true },
+    d.last && { at: d.last.at, b: fmtDate(d.last.at), s: d.last.burn ? `Burned: ${fmtInt(-d.last.change)}` : `Last out: ${fmtInt(-d.last.change)}`, empty: true },
     { at: d.filedDate, b: fmtDate(d.filedDate), s: "Filing dated", filed: true },
     { at: d.checkedAt, b: fmtDate(d.checkedAt), s: "Checked" },
   ].filter(Boolean) as { at: string; b: string; s: string; empty?: boolean; filed?: boolean }[];
   const a = d.last ? at(d.last.at) : 0;
   const b = at(d.filedDate);
   return (
-    <div className="ch-zero" aria-hidden="true">
+    <div className={`ch-zero v-${d.verdict}`} aria-hidden="true">
       <div className="z-num">0</div>
       <div className="z-said">
         <p className="k">The filing says</p>
@@ -220,6 +232,11 @@ function Zero({ d }: { d: ChapterData }) {
         {d.emptyBeforeFiling !== null && (
           <div className="z-span" style={{ left: `${a * 100}%`, width: `${(b - a) * 100}%` }}>
             <span>{d.emptyBeforeFiling} days empty before the filing was dated</span>
+          </div>
+        )}
+        {d.emptiedAfterFiling !== null && (
+          <div className="z-span after" style={{ left: `${b * 100}%`, width: `${(a - b) * 100}%` }}>
+            <span>{d.emptiedAfterFiling} days after the filing was dated</span>
           </div>
         )}
         {ticks.map((t, i) => (
@@ -240,14 +257,28 @@ function Zero({ d }: { d: ChapterData }) {
   );
 }
 
-const owner = (d: ChapterData) => (d.role || "issuer").replace(/\s*wallet$/i, "");
+const owner = (d: ChapterData) => (d.role || "issuer").replace(/\s*(wallet|multisig)$/i, "");
+const amt = (n: number, t: string) => `${fmtInt(Math.round(n))} ${t}`;
 
 function captions(d: ChapterData) {
   const addr = short(d.address, 4);
+  const lastOut = d.last ? (d.last.burn ? `Its last ${d.ticker} was burned on ${fmtDate(d.last.at)}: ${amt(-d.last.change, d.ticker)}.` : `Its last ${d.ticker} left on ${fmtDate(d.last.at)}: ${amt(-d.last.change, d.ticker)} to ${d.last.toRole ? `the declared ${d.last.toRole}` : short(d.last.to, 4)}.`) : "";
+  const ruled =
+    d.verdict === "differs" || d.verdict === "breached"
+      ? {
+          h: `Ruled: ${d.verdict === "breached" ? "breached" : "differs"}. Explanation requested.`,
+          p: `The filing says this wallet holds the ${owner(d)}'s ${d.ticker}; the chain shows none since ${fmtDate(d.last?.at)}. That is an unexplained discrepancy, not an accusation: there may be a good reason, such as a new wallet the filing doesn't name. The ruling asks ${d.issuer} for an explanation.`,
+        }
+      : d.verdict === "changed"
+        ? {
+            h: d.explanationRequested ? "Ruled: changed since filing. Explanation requested." : "Ruled: changed since filing. Nothing asked.",
+            p: `The filing's words held when it was dated${d.balanceAtFiling ? `: the wallet had ${amt(d.balanceAtFiling, d.ticker)} on ${fmtDate(d.filedDate)}` : ""}. The chain has moved since: ${d.headline}. ${d.explanationRequested ? `The move crosses what the filing declared, so the ruling asks ${d.issuer} to explain.` : "A change after filing is recorded, not charged; nothing is asked of the issuer unless a move crosses wallet roles or a dated commitment has passed."}`,
+          }
+        : { h: `Ruled: ${d.verdict === "holds" ? "holds" : "can't check"}.`, p: d.headline };
   return [
     {
-      h: `${d.issuer} swore this wallet holds the ${owner(d)}'s ${d.ticker}.`,
-      p: `Section ${d.section} of ${d.issuer}'s filing of ${fmtDateLong(d.filedDate)} lists the ${d.role || "declared wallet"} ${addr}, a multisig, among the wallets that hold its unissued ${d.ticker}.`,
+      h: `${d.issuer}'s filing says this wallet holds the ${owner(d)}'s ${d.ticker}.`,
+      p: `Section ${d.section} of the filing of ${fmtDateLong(d.filedDate)} lists the ${d.role || "declared wallet"}, ${addr}, among the wallets that hold ${d.ticker}.`,
     },
     {
       h: `${d.exhibits.length} calls to Solana and Coingecko.`,
@@ -256,20 +287,20 @@ function captions(d: ChapterData) {
     {
       h: `The wallet holds 0 ${d.ticker}.`,
       p: [
-        d.peak ? `It held ${fmtInt(d.peak.balance)} ${d.ticker} on ${fmtDate(d.peak.at)}.` : "",
-        d.last ? `Its last ${d.ticker} left on ${fmtDate(d.last.at)}: ${fmtInt(-d.last.change)} to ${short(d.last.to, 4)}.` : "",
+        d.peak ? `It held ${amt(d.peak.balance, d.ticker)} on ${fmtDate(d.peak.at)}.` : "",
+        d.emptyBeforeFiling === null && d.balanceAtFiling !== null ? `On ${fmtDate(d.filedDate)}, the day the filing is dated, it held ${amt(d.balanceAtFiling, d.ticker)}.` : "",
+        d.burned > 0 && !d.last?.burn ? `${amt(d.burned, d.ticker)} of it was burned.` : "",
+        lastOut,
         d.emptyBeforeFiling !== null ? `On ${fmtDate(d.filedDate)}, the day the filing is dated, it had been empty for ${d.emptyBeforeFiling} days.` : "",
+        d.emptiedAfterFiling !== null ? `It emptied ${d.emptiedAfterFiling} days after the filing was dated.` : "",
       ]
         .filter(Boolean)
         .join(" "),
     },
-    {
-      h: "Ruled: differs. Explanation requested.",
-      p: `The filing says this wallet holds the ${owner(d)}'s ${d.ticker}; the chain shows none since ${fmtDate(d.last?.at)}. That is an unexplained discrepancy, not an accusation: there may be a good reason, such as a new wallet the filing doesn't name. Sworn files a public notice and asks ${d.issuer} to explain.`,
-    },
+    ruled,
     {
       h: "Sealed on Solana devnet.",
-      p: d.seal ? `This ruling's hash is one of ${fmtInt(d.seal.count)} leaves under one Merkle root, written to Solana ${d.seal.cluster} in a memo. Your browser can recompute the root and find the memo.` : "The notary seals every ruling under one Merkle root in a Solana devnet memo.",
+      p: d.seal ? `This ruling's hash is one of ${fmtInt(d.seal.count)} leaves under one Merkle root, written to Solana ${d.seal.cluster} in a memo. Your browser can recompute the root and find the memo; a ruling changed later would no longer match it.` : "The notary seals every ruling under one Merkle root in a Solana devnet memo.",
     },
   ];
 }
@@ -334,16 +365,55 @@ export function Chapter({ d, letter, table }: { d: ChapterData; letter: string; 
       const s = Math.min(4, Math.floor(p / 0.2 + 0.0001));
       setStep((o) => (o === s ? o : s));
     };
+    // When the reader stops scrolling inside the chapter, ease to the nearest step (300 ms), so no one sits on a half frame.
+    let idle: ReturnType<typeof setTimeout> | null = null;
+    let snapping = false;
+    let snapRaf = 0;
+    const snap = () => {
+      const r = el.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      if (total <= 0) return;
+      const p = -r.top / total;
+      if (p <= 0.02 || p >= 0.98) return;
+      const s = Math.min(4, Math.floor(p / 0.2));
+      const target = s * 0.2 + 0.1;
+      if (Math.abs(p - target) < 0.012) return;
+      const from = window.scrollY;
+      const to = from + (target - p) * total;
+      const t0 = performance.now();
+      snapping = true;
+      const stepFn = (t: number) => {
+        const k = Math.min(1, (t - t0) / 300);
+        window.scrollTo(0, from + (to - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) snapRaf = requestAnimationFrame(stepFn);
+        else setTimeout(() => (snapping = false), 60);
+      };
+      snapRaf = requestAnimationFrame(stepFn);
+    };
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(run);
+      if (snapping) return;
+      if (idle) clearTimeout(idle);
+      idle = setTimeout(snap, 180);
+    };
+    const stopSnap = () => {
+      if (!snapping) return;
+      cancelAnimationFrame(snapRaf);
+      snapping = false;
     };
     run();
     window.addEventListener("scroll", kick, { passive: true });
     window.addEventListener("resize", kick);
+    window.addEventListener("wheel", stopSnap, { passive: true });
+    window.addEventListener("touchstart", stopSnap, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(snapRaf);
+      if (idle) clearTimeout(idle);
       window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", kick);
+      window.removeEventListener("wheel", stopSnap);
+      window.removeEventListener("touchstart", stopSnap);
     };
   }, [mode]);
 
@@ -360,7 +430,7 @@ export function Chapter({ d, letter, table }: { d: ChapterData; letter: string; 
     const stills: Vars[] = [
       { ...FINAL, strike: 0, stamp: 0, seal: 0, tilt: 0.4 },
       { ...FINAL, strike: 0, stamp: 0, seal: 0, tape: 1 },
-      { ...FINAL, zero: 1 },
+      { ...FINAL, zero: 1, sheetin: 0 },
       { ...FINAL, seal: 0 },
       FINAL,
     ];

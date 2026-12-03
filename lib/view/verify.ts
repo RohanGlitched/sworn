@@ -65,19 +65,27 @@ const DEVNET_RPC = "https://api.devnet.solana.com";
 
 export async function verifySeal(rulings: { claimId: string; ruling: Record<string, unknown> }[]): Promise<VerifyReport> {
   const lines: VerifyReport["lines"] = [];
-  const res = await fetch("/api/seal", { cache: "no-store" });
+  const res = await fetch("/api/seal");
   if (!res.ok) return { ok: false, lines: [{ ok: false, text: "Could not load the seal from Sworn. Try again." }] };
   const seal = await res.json();
   const leafHashes: string[] = seal.leaves.map((l: any) => l.rulingHash);
   const leafSet = new Set(leafHashes);
 
+  // A withheld ruling (its notice is under review) is published without its wording, so its hash can't be
+  // recomputed here. Its sealed hash is still checked as a leaf, and it still counts toward the root.
+  const held = rulings.filter(({ ruling }) => (ruling as any).verdict === "under_review" || (ruling as any).withheld);
+  const open = rulings.filter((x) => !held.includes(x));
   let matched = 0;
-  for (const { ruling } of rulings) {
+  for (const { ruling } of open) {
     const { rulingHash } = ruling as any;
     const h = await sha256Hex(canonical(rulingContent(ruling as any)));
     if (h === rulingHash && leafSet.has(h)) matched++;
   }
-  if (rulings.length) lines.push({ ok: matched === rulings.length, text: `${matched} of ${rulings.length} rulings on this page hash to a leaf of the seal.` });
+  if (open.length) lines.push({ ok: matched === open.length, text: `${matched} of ${open.length} rulings on this page hash to a leaf of the seal.` });
+  if (held.length) {
+    const inSeal = held.filter(({ ruling }) => leafSet.has(String((ruling as any).rulingHash ?? ""))).length;
+    lines.push({ ok: inSeal === held.length, text: `${held.length} withheld while ${held.length === 1 ? "its notice is" : "their notices are"} under review: not recomputed, hash sealed (${inSeal} of ${held.length} found as leaves).` });
+  }
 
   const root = await merkleRoot(leafHashes);
   const rootOk = root === seal.root;

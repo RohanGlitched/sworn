@@ -2,7 +2,9 @@ import "server-only";
 import { getStore } from "../core/store";
 import type { Block } from "../core/filing";
 import { NOTICE_FILES, publicView } from "../core/notices";
-import type { Claim, FilingMeta, LogEntry, Notice, RulingSet, Seal } from "../core/types";
+import { countsOf, scrubText, withheldRuling } from "../core/publication";
+import type { Claim, FilingMeta, LogEntry, Notice, Ruling, RulingSet, Seal, Verdict } from "../core/types";
+import { zeroCounts } from "../core/types";
 
 export interface ClaimsFile {
   filingId: string;
@@ -19,6 +21,10 @@ export interface ClaimsFile {
 }
 
 export interface RegisterRow {
+  /** Rulings that ask the issuer for an explanation (published ones only). Computed here from the gated rulings. */
+  explain?: number;
+  /** Rulings withheld while their notice is under review. */
+  review?: number;
   meta: FilingMeta & { authoredBy?: string };
   counts: RulingSet["counts"] | null;
   strip: RulingSet["rulings"][number]["verdict"][];
@@ -39,7 +45,22 @@ export async function getIndex(): Promise<FilingMeta[]> {
   return (await store().readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
 }
 export async function getRegister(): Promise<{ at: string; rows: RegisterRow[] }> {
-  return (await store().readJSON<{ at: string; rows: RegisterRow[] }>("public", "register.json")) ?? { at: "", rows: [] };
+  const reg = (await store().readJSON<{ at: string; rows: RegisterRow[] }>("public", "register.json")) ?? { at: "", rows: [] };
+  // counts and strips come from the gated rulings, so a withheld finding never shows in a tally
+  const rows = await Promise.all(
+    reg.rows.map(async (row) => {
+      const set = row.meta?.filingId ? await getRulings(row.meta.filingId) : null;
+      if (!set) return { ...row, counts: row.counts ? { ...zeroCounts(), ...row.counts } : null, explain: 0, review: 0 };
+      return {
+        ...row,
+        counts: set.counts,
+        strip: set.rulings.map((r) => r.verdict),
+        explain: set.rulings.filter((r) => r.explanationRequested && r.verdict !== "under_review").length,
+        review: set.counts.under_review ?? 0,
+      };
+    }),
+  );
+  return { at: reg.at, rows };
 }
 export async function getMeta(slug: string) {
   return store().readJSON<FilingMeta & { authoredBy?: string }>("public", `filings/${slug}/meta.json`);
@@ -50,8 +71,81 @@ export async function getBlocks(slug: string) {
 export async function getClaims(filingId: string) {
   return store().readJSON<ClaimsFile>("public", `claims/${filingId}.json`);
 }
-export async function getRulings(filingId: string) {
-  return store().readJSON<RulingSet>("public", `rulings/${filingId}.json`);
+export async function getRulings(filingId: string): Promise<RulingSet | null> {
+  const set = await store().readJSON<RulingSet>("public", `rulings/${filingId}.json`);
+  if (!set) return null;
+  return gateRulingSet(set, await reviewNotices());
+}
+
+// ---- the publication gate, once more on the way out ----
+// The worker publishes withheld rulings as "under_review" (lib/core/publication.ts). This is the
+// second lock: a ruling that says under_review is cut back to the projection whatever else it
+// carries, and a finding on a filing that still has a notice under review with no withheld ruling
+// to match it is withheld here, so no page, API or payload carries it.
+
+const PROJECTION_KEYS = new Set(["claimId", "filingId", "slug", "rule", "ruleVersion", "verdict", "headline", "said", "shows", "explanationRequested", "exhibits", "checkedAt", "rulingHash", "withheld"]);
+
+/** Claims whose notice is public (checked by hand, or withdrawn): never withheld by the fallback. */
+const published = new Set<string>();
+
+/** Under-review notice ids, by filing slug, oldest first. */
+async function reviewNotices(): Promise<Map<string, string[]>> {
+  const real = (await store().readJSON<Notice[]>(NOTICE_FILES.realPublic.area, NOTICE_FILES.realPublic.key)) ?? [];
+  const m = new Map<string, string[]>();
+  published.clear();
+  for (const n of real.map(publicView)) {
+    if (!n.underReview && n.claimId) published.add(n.claimId);
+    if (!n.underReview) continue;
+    m.set(n.slug, [...(m.get(n.slug) ?? []), n.id]);
+  }
+  for (const v of m.values()) v.sort();
+  return m;
+}
+
+const asksForAnswer = (r: Ruling) => r.explanationRequested || r.verdict === "differs" || r.verdict === "breached" || r.verdict === "doesnt_add_up";
+
+function clean(r: Ruling): Ruling {
+  const notice = r.withheld?.notice ?? (r.headline.match(/N-\d{4}/)?.[0] ?? "");
+  const p = withheldRuling(r, notice);
+  for (const k of Object.keys(p)) if (!PROJECTION_KEYS.has(k)) delete (p as any)[k];
+  return p;
+}
+
+export function gateRulingSet(set: RulingSet, review: Map<string, string[]>): RulingSet {
+  const ids = review.get(set.slug) ?? [];
+  let rulings = set.rulings.map((r) => (r.verdict === "under_review" ? clean(r) : r));
+  const covered = new Set(rulings.filter((r) => r.verdict === "under_review").map((r) => r.withheld?.notice));
+  const left = ids.filter((id) => !covered.has(id));
+  if (left.length) {
+    const num = (id: string) => Number(id.match(/c(\d+)$/)?.[1] ?? 0);
+    const open = rulings.filter((r) => r.verdict !== "under_review" && asksForAnswer(r) && !published.has(r.claimId)).sort((a, b) => num(a.claimId) - num(b.claimId));
+    const take = new Map<string, string>();
+    // notices are numbered in the order their claims were ruled; when the counts agree, pair them in order
+    open.forEach((r, i) => take.set(r.claimId, left[Math.min(i, left.length - 1)]));
+    rulings = rulings.map((r) => (take.has(r.claimId) ? withheldRuling(r, take.get(r.claimId)!) : r));
+  }
+  const withheld = rulings.filter((r) => r.verdict === "under_review");
+  if (!withheld.length) return { ...set, counts: { ...zeroCounts(), ...set.counts } };
+  return { ...set, rulings, counts: countsOf(rulings) };
+}
+
+/** Claim ids withheld on a filing, for the history and the log. */
+export async function withheldClaims(): Promise<{ claimId: string; headline: string; notice: string }[]> {
+  const idx = await getIndex();
+  const out: { claimId: string; headline: string; notice: string }[] = [];
+  const review = await reviewNotices();
+  for (const m of idx) {
+    if (!review.has(m.slug)) continue;
+    const raw = await store().readJSON<RulingSet>("public", `rulings/${m.filingId}.json`);
+    if (!raw) continue;
+    const gated = gateRulingSet(raw, review);
+    for (const r of gated.rulings) {
+      if (r.verdict !== "under_review") continue;
+      const orig = raw.rulings.find((x) => x.claimId === r.claimId);
+      out.push({ claimId: r.claimId, headline: orig && orig.verdict !== "under_review" ? orig.headline : "", notice: r.withheld?.notice ?? "" });
+    }
+  }
+  return out;
 }
 /**
  * Every notice, newest first: the real ones (a notice under review shows only that it exists)
@@ -90,12 +184,16 @@ export async function getLog(day?: string): Promise<LogEntry[]> {
   const d = day ?? days[0];
   if (!d) return [];
   const text = (await store().readText("public", `log/${d}.jsonl`)) ?? "";
+  const held = await withheldClaims();
+  const scrub = (t: string | undefined) => (held.length ? scrubText(t, held) : t);
   return text
     .split("\n")
     .filter(Boolean)
     .map((l) => {
       try {
-        return JSON.parse(l) as LogEntry;
+        const e = JSON.parse(l) as LogEntry;
+        if (!held.length) return e;
+        return { ...e, outputs: scrub(e.outputs), subject: e.subject, action: scrub(e.action) ?? e.action, reason: scrub(e.reason) ?? e.reason };
       } catch {
         return null;
       }
@@ -130,10 +228,11 @@ export async function getTotals() {
 /** Earlier runs of a filing's rulings (verdicts and hashes only), newest first. */
 export async function getHistory(filingId: string): Promise<{ ruledAt: string; verdicts: [string, string, string][] }[]> {
   const keys = await store().list("public", `rulings/history/${filingId}`);
+  const held = new Set((await withheldClaims()).map((w) => w.claimId));
   const out = [];
   for (const k of keys.sort().reverse().slice(0, 20)) {
     const h = await store().readJSON<{ ruledAt: string; verdicts: [string, string, string][] }>("public", k);
-    if (h) out.push(h);
+    if (h) out.push({ ...h, verdicts: h.verdicts.map(([id, v, hash]) => [id, held.has(id) ? "under_review" : v, hash] as [string, string, string]) });
   }
   return out;
 }

@@ -71,3 +71,27 @@ export function writtenBy(m: { authoredBy?: string; issuer: string; demo?: boole
   if (m.authoredBy && m.authoredBy !== "Issuer") return `Filing prepared by ${m.authoredBy} from public sources`;
   return `Filing written by ${m.issuer}`;
 }
+
+/** An address as groups that each stay on one line: the filing's own spacing if it has any, else runs of 11 characters. */
+export function addrGroups(s: string): string[] {
+  const parts = s.trim().split(/\s+/).filter(Boolean);
+  if (parts.length > 1) return parts;
+  const a = parts[0] ?? "";
+  if (a.length <= 16) return [a];
+  const out: string[] = [];
+  for (let i = 0; i < a.length; i += 11) out.push(a.slice(i, i + 11));
+  return out;
+}
+
+/** "View on Solscan ↗" for an explorer link; the whole URL goes in href and title, never in the text. */
+export function explorerLabel(url: string): string {
+  const host = (() => {
+    try {
+      return new URL(url).hostname.replace(/^www\./, "");
+    } catch {
+      return "";
+    }
+  })();
+  const name = /solscan/.test(host) ? "Solscan" : /explorer\.solana/.test(host) ? "Solana Explorer" : /solana\.fm/.test(host) ? "SolanaFM" : /xray/.test(host) ? "XRAY" : host || "the explorer";
+  return `View on ${name} ↗`;
+}

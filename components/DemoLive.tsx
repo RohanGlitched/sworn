@@ -169,7 +169,7 @@ export function DemoLive({ initialLatency = null }: { initialLatency?: Status["l
         <>
           <p className="dl-run">
             {live ? "This run" : "The latest run"}, {run.id}, {run.sentAt ? `sent ${t(run.sentAt)} on ${run.sentAt.slice(0, 10)}` : "queued"}
-            {run.host ? ` from ${run.host}` : ""}.
+            {run.host ? " from the worker" : ""}.
           </p>
           <div className="slip paper dl-slip" role="list" aria-label="Routing slip for this run">
             <p className="slip-head">
@@ -211,7 +211,7 @@ export function DemoLive({ initialLatency = null }: { initialLatency?: Status["l
       ) : null}
 
       <div className="dl-lat">
-        <p className="dl-lh">Measured{lat?.runs ? ` over ${lat.runs} run${lat.runs === 1 ? "" : "s"}${lat.host ? ` on ${lat.host}` : ""}` : ""}, from the breach&apos;s confirmation</p>
+        <p className="dl-lh">Measured{lat?.runs ? ` over ${lat.runs} run${lat.runs === 1 ? "" : "s"}${lat.host ? " on the worker" : ""}` : ""}, from the breach&apos;s confirmation</p>
         {lat?.seal ? (
           <>
             <Docket

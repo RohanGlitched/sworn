@@ -2,12 +2,15 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getSeal } from "@/lib/server/data";
 import { explorerAccount } from "@/lib/view/ui";
+import { CONTACT_URL, contactEmail } from "@/lib/core/notices";
+import { ReplyHow } from "@/components/ReplyHow";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 export const metadata: Metadata = { title: "About", description: "Why Sworn exists, its independence policy, the right of reply and the corrections log." };
 
 export default async function AboutPage() {
   const seal = await getSeal();
+  const mail = contactEmail();
   return (
     <section className="page-top">
       <div className="wrap">
@@ -39,7 +42,7 @@ export default async function AboutPage() {
               A notice never accuses. It says what the filing states, what the chain or the filing&apos;s own numbers show, and asks the issuer to explain the difference. Often there is a good reason, such as tokens moved to a wallet the filing doesn&apos;t name.
             </p>
             <p>
-              A notice about a real issuer stays under review until it is checked by hand and sent to the issuer; only its number and filing are shown, and what it says is published 48 hours later. A reply is free and is not part of any paid plan: an issuer writes on <a href="https://github.com/RohanGlitched/sworn/issues">the project&apos;s GitHub issues</a>, and the reply is published next to the notice. Any correction is logged in Article 4.
+              A notice about a real issuer stays under review until it is checked by hand and sent to the issuer; only its number and filing are shown, and what it says is published 48 hours later. A notice is filed when a ruling asks the issuer for an explanation. <ReplyHow lead="A reply is free and is not part of any paid plan." /> Corrections are listed in Article 4.
             </p>
           </section>
 
@@ -48,7 +51,13 @@ export default async function AboutPage() {
               <span>Article 3.</span> Who runs it
             </h2>
             <p>
-              Sworn is run by an independent operator. It is entered in the Long Tail hackathon (AI Agents track). Issuers, teams and readers can write on <a href="https://github.com/RohanGlitched/sworn/issues">the project&apos;s GitHub issues</a>; there is no email address yet.
+              Sworn is run by an independent operator. It is entered in the Long Tail hackathon (AI Agents track). Issuers, teams and readers can write on <a href={CONTACT_URL}>the project&apos;s GitHub issues</a>
+              {mail ? (
+                <>
+                  {" "}or to <a href={`mailto:${mail}`}>{mail}</a>
+                </>
+              ) : null}
+              .
             </p>
             <p className="small">
               Notary key (devnet): {seal?.signer ? <a className="anywhere" href={explorerAccount(seal.signer, "devnet")}>{seal.signer}</a> : "not set"}. <Link href="/docs">The rules of the register</Link>.

@@ -100,7 +100,10 @@ export function Nav({ items, mac: macFromServer = false }: { items: PaletteItem[
                 <path d="M11.6 11.6L16 16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
               </svg>
               <span className="check-label">Check a token</span>
-              <kbd className="check-kbd">{mac ? "⌘K" : "Ctrl K"}</kbd>
+              <kbd className="check-kbd">
+                <span className="k-mac">⌘K</span>
+                <span className="k-pc">Ctrl K</span>
+              </kbd>
             </button>
             <ThemeToggle />
             <Link href="/register" className="btn btn-paper btn-sm nav-cta">

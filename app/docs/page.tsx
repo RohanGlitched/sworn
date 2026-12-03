@@ -11,20 +11,22 @@ import { FoldOnPhone } from "@/components/docs/FoldOnPhone";
 import { DocsShell, type DocSection } from "@/components/docs/DocsShell";
 import { ApiCall } from "@/components/docs/ApiCall";
 import { siteOrigin } from "@/app/_lib/site";
+import { ReplyHow } from "@/components/ReplyHow";
 import { fmtDateTimeUtc, fmtInt } from "@/lib/core/numbers";
 import { VERDICT_LONG, CG_API, GT_SITE } from "@/lib/view/ui";
 import type { Ruling, Verdict } from "@/lib/core/types";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 export const metadata: Metadata = { title: "Docs", description: "The rules of the register, the verifier schedule, data sources, the API and the limits of what Sworn can check." };
 
 const VERDICTS: { v: Verdict; when: string }[] = [
   { v: "holds", when: "The chain or Coingecko shows what the filing says, within the stated tolerance." },
   { v: "differs", when: "The data shows something else. The ruling states both values and the size of the gap, and asks the issuer to explain." },
   { v: "breached", when: "A commitment, such as a lock or a schedule, was broken by a transaction after the filing." },
-  { v: "changed", when: "The claim was true when filed, and the chain has moved since. Recorded, not accused." },
+  { v: "changed", when: "The claim was true when filed, and the chain has moved since. Nothing is asked, unless the move crosses declared roles (Rule 3.6); then the ruling asks, as a question." },
   { v: "doesnt_add_up", when: "The filing's own numbers contradict each other: rows that don't sum, percentages that don't match amounts." },
   { v: "cant_check", when: "No public data can settle the claim. The ruling says what would settle it." },
+  { v: "under_review", when: "Not a verdict on the claim: the ruling is held back while its notice is checked by hand. It is published after the hand check and 48 hours' notice to the issuer." },
 ];
 
 const RPC_USE: Record<string, string> = {
@@ -59,13 +61,13 @@ export default async function DocsPage() {
       method: "POST",
       path: "/api/rerun",
       does: "Re-run one claim now, under the same rule, against Coingecko and Solana mainnet.",
-      curl: `curl -s -X POST ${origin}/api/rerun -H 'content-type: application/json' -d '{"slug":"jito","claimId":"withheld-claim"}'`,
+      curl: `curl -s -X POST ${origin}/api/rerun -H 'content-type: application/json' -d '{"slug":"marinade","claimId":"marinade-c01"}'`,
       note: "Capped per address and per day. The button on each exhibit does the same thing.",
     },
   ];
 
   const sections: DocSection[] = [
-    { id: "start", title: "What Sworn does", group: "Start here", subs: [{ id: "start-words", title: "Words used on this site" }, { id: "start-verdicts", title: "The six verdicts" }] },
+    { id: "start", title: "What Sworn does", group: "Start here", subs: [{ id: "start-words", title: "Words used on this site" }, { id: "start-verdicts", title: "The verdicts" }] },
     { id: "rule-1", title: "What a claim is", label: "Rule 1", group: "The rules of the register", subs: [] },
     { id: "rule-2", title: "How a claim is extracted", label: "Rule 2", group: "The rules of the register", subs: [{ id: "rule-2-guard", title: "The guard's seven checks" }] },
     { id: "rule-3", title: "How a verdict is reached", label: "Rule 3", group: "The rules of the register", subs: [] },
@@ -75,7 +77,7 @@ export default async function DocsPage() {
     { id: "rule-7", title: "Notices", label: "Rule 7", group: "The rules of the register", subs: [] },
     { id: "sources", title: "Data sources", label: "Rule 8", group: "The rules of the register", subs: [{ id: "sources-cg", title: "Coingecko endpoints" }, { id: "sources-rpc", title: "Solana RPC methods" }] },
     { id: "reply", title: "Explanations from issuers", label: "Rule 9", group: "The rules of the register", subs: [] },
-    { id: "limits", title: "What Sworn cannot swear to", label: "Rule 10", group: "The rules of the register", subs: [] },
+    { id: "limits", title: "What Sworn cannot check", label: "Rule 10", group: "The rules of the register", subs: [] },
     { id: "eval", title: "How the reader is evaluated", label: "Rule 11", group: "The rules of the register", subs: [{ id: "eval-rows", title: "Every labelled claim" }] },
     { id: "api", title: "The API", label: "Rule 12", group: "Reference", subs: API.map((a) => ({ id: a.id, title: `${a.method} ${a.path.replace("/jito", "/{slug}")}` })).concat([{ id: "api-planned", title: "Planned, not live" }]) },
   ];
@@ -106,11 +108,11 @@ export default async function DocsPage() {
                 <dt>Exhibit</dt>
                 <dd>The record of one call: what was asked, when, the slot, the time it took and a hash of the reply.</dd>
                 <dt>Notice</dt>
-                <dd>A public request for an explanation, filed when a ruling differs, doesn&apos;t add up or has changed.</dd>
+                <dd>A public request for an explanation, filed when a ruling asks the issuer for one. Replies are free and are published next to the notice.</dd>
                 <dt>Seal</dt>
-                <dd>One Merkle root over every ruling&apos;s hash, written to a Solana memo, so no ruling can change quietly.</dd>
+                <dd>One Merkle root over every ruling&apos;s hash, written to a memo on Solana devnet, so a changed ruling can be detected against an earlier seal.</dd>
               </dl>
-              <h3 id="start-verdicts">The six verdicts</h3>
+              <h3 id="start-verdicts">The verdicts</h3>
               <div className="doc-verdicts">
                 {VERDICTS.map((x) => (
                   <div key={x.v}>
@@ -156,11 +158,19 @@ export default async function DocsPage() {
                 <span>Rule 3.</span> How a verdict is reached
               </h2>
               <p>3.1 Each claim type is routed to one verifier in the schedule (Rule 4). The verifier is a fixed function with a version number and a stated tolerance. It reads only through recorded calls.</p>
-              <p>3.2 There are six verdicts, listed under <a href="#start-verdicts">the six verdicts</a> above.</p>
+              <p>3.2 There are six verdicts, listed under <a href="#start-verdicts">the verdicts</a> above. Under review is not a seventh: it marks a ruling held back while its notice is checked by hand, and is counted on its own.</p>
               <p>3.3 A source that fails during a run never turns a ruling into a blank. The last good ruling stays, marked &ldquo;not checked now&rdquo; with its age.</p>
               <p>3.4 Every ruling names the slot or the time of the data it read. Rulings never say &ldquo;today&rdquo;.</p>
-              <p>3.5 Holds is counted three ways. A substantive Holds checks something the issuer could get wrong. An identity check (the mint address is the token) is counted apart. An address whose stated role nothing on chain records (&ldquo;Address exists, role not checked&rdquo;) is counted with Can&apos;t check, never with Holds.</p>
-              <p>3.6 A balance under 0.01% of supply and under $1,000 is dust: it does not count as holding a role. A move between two wallets the same filing declares is internal: the role still holds, and the ruling notes the move.</p>
+              <p>3.5 Each verdict is one count, the same on every page and in the API. A mint identity check (the mint address is the token) is a Holds and is counted with the other Holds; its ruling says it is an identity check. An address whose stated role nothing on chain records (&ldquo;Address exists, role not checked&rdquo;) is a Can&apos;t check, never a Holds.</p>
+              <p>3.6 Declared wallets and their roles:</p>
+              <ul className="doc-ul">
+                <li>3.6.1 A balance under 0.01% of supply and under $1,000 is dust: it does not count as holding a role.</li>
+                <li>3.6.2 A move between two declared wallets with the same role is internal: the role still holds, and the ruling notes the move.</li>
+                <li>3.6.3 A move that crosses roles (say from a treasury to a team wallet) is ruled Changed since filing, and the ruling asks the issuer to explain it, as a question.</li>
+                <li>3.6.4 W-201 compares a wallet with its balance on the filing date and with the filing&apos;s own dated statements, not with today&apos;s balance alone.</li>
+                <li>3.6.5 An account owned by a program is named by that program (a vesting lock, a multisig), not called a wallet.</li>
+                <li>3.6.6 A stream to the sender&apos;s own wallet, or a lock the sender can cancel, is ruled &ldquo;revocable by the issuer&rdquo;, not locked.</li>
+              </ul>
               <p>3.7 An &ldquo;as of&rdquo; figure that can&apos;t be re-read at its date is never ruled Changed or Differs: the ruling says what moved since, and why it can&apos;t say more.</p>
             </section>
 
@@ -273,7 +283,7 @@ export default async function DocsPage() {
               <h2>
                 <span>Rule 7.</span> Notices
               </h2>
-              <p>7.1 A notice is filed for every ruling of Differs, Breached, Doesn&apos;t add up, or Changed since filing. Holds and Can&apos;t check rulings make no notice.</p>
+              <p>7.1 A notice is filed when a ruling asks the issuer for an explanation. Differs, Breached and Doesn&apos;t add up ask; Changed since filing asks only when a move crosses declared roles (Rule 3.6). Holds and Can&apos;t check never ask. Replies are free (Rule 9).</p>
               <p>7.2 Notice text is built from the notice&apos;s fields, in plain ASCII, at most 270 characters: the issuer and who wrote the filing (the issuer, or Blockworks from public sources), the section, the finding, what is asked, and the link. It carries no tags.</p>
               <p>7.3 A notice about a real issuer is checked by hand and sent to the issuer. Its post text is shown only 48 hours after that.</p>
               <p>7.4 A notice is never deleted. When its ruling no longer stands, or a reviewer finds it wrong, it is withdrawn with the reason, and the withdrawal is sealed.</p>
@@ -344,7 +354,7 @@ export default async function DocsPage() {
               </h2>
               <p>9.1 A notice asks the issuer to explain. It states what the filing says and what the data shows, and never alleges intent.</p>
               <p>9.2 A notice about a real issuer is checked by hand and sent to the issuer before its post text is shown, and the post text stays hidden for 48 hours after that.</p>
-              <p>9.3 A reply desk, which would confirm a reply came from the issuer and publish it next to the notice in full, is planned and not built yet. Until then, any correction is logged in public on the About page.</p>
+              <p>9.3 A reply is free. <ReplyHow lead="" /></p>
               <p>9.4 A reply never changes a ruling; only the chain can.</p>
               <p className="small">
                 <Link href="/about#reply">How Sworn asks issuers to explain</Link>
@@ -353,7 +363,7 @@ export default async function DocsPage() {
 
             <section id="limits" data-doc className="doc-s">
               <h2>
-                <span>Rule 10.</span> What Sworn cannot swear to
+                <span>Rule 10.</span> What Sworn cannot check
               </h2>
               <ul className="doc-ul">
                 <li>10.1 Movements, not reasons. An empty wallet may have a good explanation; a ruling asks, it does not accuse.</li>

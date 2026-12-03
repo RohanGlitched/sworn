@@ -6,7 +6,7 @@ import { fmtInt } from "@/lib/core/numbers";
 import { FeeSchedule } from "@/components/FeeSchedule";
 import { Attribution } from "@/components/Attribution";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 export const metadata: Metadata = { title: "Pricing", description: "The register is free. Paid plans are planned: they will buy speed, volume and tools, never a ruling." };
 
 // Why each planned plan exists, printed under its row of the fee schedule.
@@ -37,7 +37,7 @@ export default async function PricingPage() {
           <div>
             <h2>What it costs to run</h2>
             <p className="soft">
-              Across the agent&apos;s log so far, {totals.filings} filings used {fmtInt(stats.credits)} Coingecko credits, about {fmtInt(perFiling)} per filing, plus {fmtInt(stats.tokens.i + stats.tokens.o)} model tokens to read them. Each seal on Solana costs one signature fee, 5,000 lamports, plus a small priority fee.
+              Across the agent&apos;s log so far, {totals.filings} filings used {fmtInt(stats.credits)} Coingecko credits, about {fmtInt(perFiling)} per filing, plus {fmtInt(stats.tokens.i + stats.tokens.o)} model tokens to read them. Each seal on Solana devnet costs one signature fee, 5,000 lamports, plus a small priority fee.
             </p>
             <p className="small faint">Measured from the agent log. The hourly re-runs cost more than a single run; the worker&apos;s budget is capped at 60,000 credits a month.</p>
             <Attribution />
