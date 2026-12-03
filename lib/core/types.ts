@@ -189,6 +189,11 @@ export interface TimelineRow {
   balanceAfter: number;
   counterparty?: string | null;
   counterpartyDeclared?: string | null; // role of the counterparty when it is a declared wallet
+  counterpartyAccount?: string | null; // the token account the tokens landed in (or came from)
+  // A counterparty that is an account of a program is named by its program, never called a wallet:
+  // "a claim distributor (program 9R2C…)", "Magna (vesting)".
+  counterpartyName?: string | null;
+  counterpartyProgram?: string | null;
   kind?: "burn"; // a burn has no receiver
   via?: string; // the program that moved it, when known ("Streamflow Cancel")
 }
@@ -263,6 +268,38 @@ export interface Findings {
     declared: { address: string; role: string; balance: number | null }[];
     cgNonCirculating: number | null;
     declaredSum: number;
+    cgCirculating?: number | null;
+    cgTotal?: number | null;
+    impliedNonCirculating?: number | null; // Coingecko total − circulating
+  } | null;
+  /**
+   * C-102: the non-circulating supply Coingecko implies (total − circulating) against the sum the
+   * wallets this filing declares as locked, team, treasury or reserve hold on chain now.
+   */
+  nonCirculating?: {
+    at: string;
+    rule: "C-102";
+    verdict: "holds" | "differs" | "cant_check";
+    headline: string;
+    shows: string;
+    cgTotal: number | null;
+    cgCirculating: number | null;
+    impliedNonCirculating: number | null;
+    declaredSum: number;
+    wallets: { address: string; role: string; balance: number | null }[];
+    gap: number | null;
+    gapPercentOfSupply: number | null;
+    gapUsd: number | null;
+    exhibits: Exhibit[];
+  } | null;
+  /** Coingecko's supply figures against the chain's (a data-quality note for Coingecko, not a finding about the issuer). */
+  cgVsChain?: {
+    at: string;
+    chainSupply: number | null;
+    cgTotal: number | null;
+    cgCirculating: number | null;
+    totalGapPercent: number | null;
+    exhibits: Exhibit[];
   } | null;
 }
 
