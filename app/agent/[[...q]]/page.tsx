@@ -1,16 +1,26 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Bench } from "@/components/bench/Bench";
 import { Attribution } from "@/components/Attribution";
 import { Awake } from "@/components/Awake";
 import { Docket } from "@/components/Docket";
 import { benchFiling } from "@/app/_lib/site";
+import { heroCase } from "@/app/_lib/hero";
 import { getHealth, getHeartbeat, getLog, getLogDays, getRegister } from "@/lib/server/data";
 import { callStats } from "@/lib/server/stats";
 import { fmtDate, fmtDateTimeUtc, fmtInt, fmtTimeUtc } from "@/lib/core/numbers";
 import type { LogEntry } from "@/lib/core/types";
 
-export const dynamic = "force-dynamic";
+// The log is addressed by path, not query, so every view is a cached page:
+//   /agent                         latest day, everything, newest runs
+//   /agent/<day>[/<actor>|all[/p<n>]]   a day, one part of the agent, a page of runs
+//   /agent/<day>/run/<runId>        one whole run
+// The bench's filing (?f=slug) is picked up in the browser, so it never makes the page dynamic.
+export const revalidate = 120;
+export async function generateStaticParams() {
+  return [{ q: [] as string[] }];
+}
 export const metadata: Metadata = { title: "The agent", description: "Watch the agent check a filing, then read what it did and why: every job, its reason, every call it made and what it cost." };
 
 const ACTORS: { a: LogEntry["actor"]; who: string; what: string }[] = [
@@ -30,26 +40,45 @@ const why = (r: string) =>
     .replace(/^trigger: /, "")
     .replace(/^[a-z]+\.[a-z_-]+:\s*/i, "")
     .replace(/ · /g, "; ")
+    .replace(/\(getMultipleAccounts poll\)/g, "(found by the watcher's poll)")
+    .replace(/^watcher:\s*token account changed/i, "a declared wallet's token account changed")
+    .replace(/^watcher \(([^)]*)\)/, (_m, x: string) => `${x}, seen by the watcher`)
+    .replace(/^manual \(CLI\)/, "started by hand")
+    .replace(/^service start \(systemd\)/, "the worker started")
     .replace(/^schedule \(hourly\)/, "the hourly schedule")
     .replace(/^schedule \(daily\)/, "the daily sweep");
+
+/** The path of one view of the log; the newest day, everything, first page is plain /agent. */
+function logHref(day: string | undefined, latest: string | undefined, actor: string | undefined, page: number) {
+  if ((!day || day === latest) && !actor && page <= 1) return "/agent#log";
+  return `/agent/${day ?? latest}/${actor ?? "all"}${page > 1 ? `/p${page}` : ""}#log`;
+}
 
 // who or what started a run, in plain words
 const starter = (reason: string, actor: string) => {
   const r = reason.replace(/^trigger: /, "");
   if (/^schedule \(hourly\)/.test(r)) return "the hourly schedule";
   if (/^schedule \(daily\)|daily 03/.test(r)) return "the daily sweep";
-  if (/^service start/.test(r)) return "worker restart";
+  if (/^service start/.test(r)) return "the worker, on start";
   if (/^watcher \(/.test(r)) return "the watcher, when the demonstration lock moved";
   if (/^watcher/.test(r)) return "the watcher";
-  if (/^manual/.test(r)) return "hand, from the command line";
+  if (/^manual/.test(r)) return "started by hand";
   if (/^(request|site|api)/.test(r)) return "a request from the site";
   return `the ${(WHO[actor] ?? actor).toLowerCase()}`;
 };
 
-export default async function AgentPage({ searchParams }: { searchParams: Promise<{ actor?: string; day?: string; f?: string; p?: string; run?: string }> }) {
-  const { actor, day, f, p: pageParam, run: runParam } = await searchParams;
-  const slug = f && /^[a-z0-9-]{1,40}$/.test(f) ? f : "jito";
+export default async function AgentPage({ params }: { params: Promise<{ q?: string[] }> }) {
+  const { q: seg = [] } = await params;
+  if (seg.length > 3) notFound();
+  const slug = (await heroCase())?.slug ?? "jito";
   const [days, health, hb, stats, bench, reg] = await Promise.all([getLogDays(), getHealth(), getHeartbeat(), callStats(), benchFiling(slug).then((b) => b ?? benchFiling("jito")), getRegister()]);
+  const [day, second, third] = seg;
+  if (day && !days.includes(day)) notFound();
+  const runParam = second === "run" ? third : undefined;
+  if (second === "run" && !runParam) notFound();
+  const actor = second && second !== "run" && second !== "all" ? second : undefined;
+  if (actor && !ACTORS.some((x) => x.a === actor)) notFound();
+  const pageParam = second !== "run" && third ? (/^p\d{1,3}$/.test(third) ? third.slice(1) : notFound()) : undefined;
   // log subjects are filing slugs; show the issuer's name
   const names: Record<string, string> = Object.fromEntries(reg.rows.map((r) => [r.meta.slug, r.meta.demo ? `${r.meta.issuer} (demonstration)` : r.meta.issuer]));
   const d = day && days.includes(day) ? day : days[0];
@@ -70,16 +99,18 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
   const want = Number(pageParam);
   const pg = Number.isInteger(want) && want >= 1 && want <= pages ? want : 1;
   const one = runParam ? runs.find((r) => r.id === runParam) : undefined;
+  if (runParam && !one) notFound();
+  if (Number(pageParam) > pages) notFound();
   const shown = one ? [one] : runs.slice((pg - 1) * PER, pg * PER);
   // a long run shows its newest entries; the whole run is one link away
   const CAP = one ? Infinity : 30;
-  const runHref = (id: string) => `/agent?${new URLSearchParams({ ...(actor ? { actor } : {}), ...(day ? { day } : {}), run: id }).toString()}#log`;
-  const pageHref = (n: number) => `/agent?${new URLSearchParams({ ...(actor ? { actor } : {}), ...(day ? { day } : {}), ...(f ? { f } : {}), ...(n > 1 ? { p: String(n) } : {}) }).toString()}#log`;
+  const runHref = (id: string) => `/agent/${d}/run/${encodeURIComponent(id)}#log`;
+  const pageHref = (n: number) => logHref(d, days[0], actor, n);
   const dayCost = all.reduce(
     (s, e) => ({ credits: s.credits + (e.cost?.credits ?? 0), inT: s.inT + (e.cost?.inputTokens ?? 0), outT: s.outT + (e.cost?.outputTokens ?? 0), lamports: s.lamports + (e.cost?.lamports ?? 0), calls: s.calls + (e.calls?.filter((c) => !c.cached).length ?? 0) }),
     { credits: 0, inT: 0, outT: 0, lamports: 0, calls: 0 },
   );
-  const q = (a?: string) => `/agent?${new URLSearchParams({ ...(a ? { actor: a } : {}), ...(day ? { day } : {}), ...(f ? { f } : {}) }).toString()}#log`;
+  const q = (a?: string) => logHref(d, days[0], a, 1);
 
   return (
     <>
@@ -103,7 +134,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
             ]}
           />
           <div className="agent-awake">
-            <Awake initial={hb ? { at: hb.at ?? null, host: hb.host ?? null, current: hb.current ?? null, nextHourly: hb.nextHourly ?? null } : null} />
+            <Awake initial={hb ? { at: hb.at ?? null, current: hb.current ?? null, lastHourly: hb.lastHourly ?? null, hourlyRunning: hb.hourlyRunning ?? null, nextHourly: hb.nextHourly ?? null } : null} />
           </div>
         </div>
         {bench && (
@@ -149,7 +180,9 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
             {runs.length === 0 && <p className="soft">No entries for this part of the agent on {fmtDate(d)}. Every entry carries its trigger: a schedule, the watcher, a request from the site, or a run started by hand.</p>}
             {shown.map((r, k) => {
               const calls = r.items.reduce((s, x) => s + (x.e.calls?.filter((c) => !c.cached).length ?? 0), 0);
-              const first = r.items[0].e;
+              // the run is labelled by what started it: a watcher trigger anywhere in it wins over the scheduler's own entries
+              const trig = r.items.find((x) => /^trigger: watcher/.test(x.e.reason)) ?? r.items.find((x) => /^trigger: /.test(x.e.reason)) ?? r.items[0];
+              const first = trig.e;
               return (
                 <details key={r.id} className="run" open={!!one || (pg === 1 && k < 2)}>
                   <summary>
@@ -246,7 +279,7 @@ export default async function AgentPage({ searchParams }: { searchParams: Promis
             <ul className="docket fl-list">
               {days.slice(0, 10).map((x) => (
                 <li key={x}>
-                  <Link href={`/agent?day=${x}#log`}>{fmtDate(x)}</Link>
+                  <Link href={logHref(x, days[0], undefined, 1)}>{fmtDate(x)}</Link>
                   {x === d ? <span className="soft small"> (shown)</span> : null}
                 </li>
               ))}

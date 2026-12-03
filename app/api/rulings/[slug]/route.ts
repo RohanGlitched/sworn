@@ -1,7 +1,7 @@
 import { getFiling, getSeal } from "@/lib/server/data";
 import { merkleProof } from "@/lib/core/hash";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }> }) {
   const { slug } = await ctx.params;
@@ -15,6 +15,6 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
   });
   return Response.json(
     { filing: f.meta, ruledAt: f.rulings.ruledAt, counts: f.rulings.counts, seal: seal ? { id: seal.id, root: seal.root, tx: seal.tx, cluster: seal.cluster, memo: seal.memo } : null, rulings, struck: f.rulings.struck },
-    { headers: { "cache-control": "public, max-age=60" } },
+    { headers: { "cache-control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300" } },
   );
 }

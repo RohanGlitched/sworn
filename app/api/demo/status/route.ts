@@ -1,7 +1,7 @@
 import { freshStore } from "@/lib/core/store";
 import { slotFor, type DemoRequest, type DemoRun } from "@/lib/core/demo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 15;
 
 export async function GET() {
   const st = freshStore();
@@ -19,5 +19,5 @@ export async function GET() {
     pending,
     runs: (runs ?? []).slice(0, 10),
     latency,
-  });
+  }, { headers: { "cache-control": "public, max-age=0, s-maxage=15, stale-while-revalidate=300" } });
 }

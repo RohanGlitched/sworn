@@ -2,6 +2,10 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { Strip } from "./Strip";
+import { Stamp } from "./Stamp";
+import type { Verdict } from "@/lib/core/types";
+
 export interface PaletteItem {
   slug: string;
   issuer: string;
@@ -10,7 +14,11 @@ export interface PaletteItem {
   claims: number;
   findings: number;
   note: string;
+  strip: Verdict[];
 }
+
+const WORST: Verdict[] = ["differs", "breached", "doesnt_add_up", "under_review", "changed", "holds", "cant_check"];
+const worstOf = (s: Verdict[]) => WORST.find((v) => s.includes(v)) ?? null;
 
 const PAGES = [
   { href: "/register", label: "The register", hint: "Every filing, searchable" },
@@ -131,6 +139,10 @@ export function Palette({ items, open, onClose }: { items: PaletteItem[]; open: 
                   <span className="pal-name">
                     {r.f.issuer} <span className="faint">{r.f.ticker}</span>
                   </span>
+                  <span className="pal-strip" aria-hidden="true">
+                    {worstOf(r.f.strip) ? <Stamp verdict={worstOf(r.f.strip)!} id={r.f.slug} small /> : null}
+                    <Strip marks={r.f.strip} />
+                  </span>
                   <span className={`pal-note${r.f.findings ? " hot" : ""}`}>
                     {r.f.claims} claims, {r.f.note}
                   </span>
@@ -151,11 +163,16 @@ export function Palette({ items, open, onClose }: { items: PaletteItem[]; open: 
           )}
           {rows.length === 0 && (
             <li className="pal-empty">
-              No filing on the register matches &ldquo;{q}&rdquo;. Sworn rules Solana filings from the Blockworks Token Transparency register; a token without a filing has nothing to check yet.
+              <span className="stamp small v-cant_check" style={{ ["--rot" as any]: "-2deg" }}>
+                Not on file
+              </span>
+              <span>
+                No filing on the register matches &ldquo;{q}&rdquo;. Sworn rules Solana filings from the Blockworks Token Transparency register; a token without a filing has nothing to check yet. Try a ticker, such as {items[0]?.ticker ?? "JTO"}, or <a href="/register">browse the register</a>.
+              </span>
             </li>
           )}
         </ul>
-        <div className="pal-foot tiny">
+        <div className="pal-foot tiny" hidden={rows.length === 0}>
           <span>
             <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to open the ruling, <kbd>Shift</kbd> + <kbd>Enter</kbd> to put it on the bench
           </span>

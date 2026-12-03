@@ -483,6 +483,12 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
     },
     [start],
   );
+  // /agent is a cached page; the filing to put on the bench (?f=slug) is read here, in the browser
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("f");
+    if (want && /^[a-z0-9-]{1,40}$/.test(want) && want !== fRef.current.slug) load(want);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     const w = window as unknown as { __swornBench?: boolean };
     w.__swornBench = true;

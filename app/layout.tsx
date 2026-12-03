@@ -11,7 +11,6 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { StaleBar } from "@/components/StaleBar";
 import { RoomGrain } from "@/components/RoomGrain";
-import { headers } from "next/headers";
 import { paletteItems } from "./_lib/site";
 
 const archivo = localFont({
@@ -39,7 +38,7 @@ const mono = localFont({
 
 export const metadata: Metadata = {
   title: { default: "Sworn: token filings checked against the chain", template: "%s | Sworn" },
-  description: "Solana token disclosure filings, written by the issuer or prepared by Blockworks from public sources. Sworn checks every claim in them against Coingecko and the Solana chain, files a public ruling with the evidence, and seals it on Solana devnet.",
+  description: "Solana token disclosure filings, written by the issuer or prepared by Blockworks from public sources. Sworn checks the claims its reader finds in them (70% recall on a hand-labelled set) against Coingecko and the Solana chain, files a public ruling with the evidence, and seals it on Solana devnet.",
 };
 
 export const viewport: Viewport = {
@@ -48,13 +47,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// A stored choice wins; with none, the system setting decides. Applied before first paint.
-const themeScript = `try{var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("sworn-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t)}catch(e){}`;
+// A stored choice wins; with none, the system setting decides. Applied before first paint, with the
+// platform for the Ctrl K / Cmd K hint, so the page itself stays static.
+const themeScript = `try{var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("sworn-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);if(/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent))d.setAttribute("data-os","mac")}catch(e){}`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const items = await paletteItems();
-  const ua = (await headers()).get("user-agent") ?? "";
-  const mac = /Mac|iPhone|iPad/i.test(ua);
   return (
     <html lang="en" className={`${archivo.variable} ${serif.variable} ${mono.variable}`} data-theme="dark" suppressHydrationWarning>
       <head>
@@ -65,7 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Nav items={items} mac={mac} />
+        <Nav items={items} />
         <StaleBar />
         <main id="main">{children}</main>
         <Footer />
