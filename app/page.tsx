@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HeroSheet } from "@/components/home/HeroSheet";
 import { Docket } from "@/components/Docket";
-import { heroData } from "@/app/_lib/hero";
+import { heroCase, heroData } from "@/app/_lib/hero";
 import { Chapter } from "@/components/home/Chapter";
 import { Bench } from "@/components/bench/Bench";
 import { Stamp } from "@/components/Stamp";
@@ -9,42 +9,47 @@ import { Strip, Legend } from "@/components/Strip";
 import { Attribution } from "@/components/Attribution";
 import { DemoLive } from "@/components/DemoLive";
 import { Transcript } from "@/components/home/Transcript";
-import { Awake, type AwakeInfo } from "@/components/Awake";
+import { Awake } from "@/components/Awake";
+import { hourlyLine, type AwakeInfo } from "@/lib/view/hourly";
 import { getStore } from "@/lib/core/store";
 import { FeeSchedule } from "@/components/FeeSchedule";
-import { benchFiling, chapterData, noticeKindWord, sheetFrom, siteFacts, siteOrigin, verdictExamples } from "@/app/_lib/site";
+import { benchFiling, chapterData, noticeKindWord, rowTally, sheetFrom, siteFacts, siteOrigin, verdictExamples } from "@/app/_lib/site";
 import { getEval, getFiling, getHeartbeat } from "@/lib/server/data";
 import { filingView } from "@/lib/server/view";
 import { callStats, lastEntryOf } from "@/lib/server/stats";
 import { fmtDate, fmtDateTimeUtc, fmtInt, fmtTimeUtc } from "@/lib/core/numbers";
 import { ago, explorerTx, short } from "@/lib/view/ui";
 import type { Verdict } from "@/lib/core/types";
+import { contactEmail } from "@/lib/core/notices";
 
-export const dynamic = "force-dynamic";
+// Static, rebuilt at most every two minutes from the published files: no page render per visitor.
+export const revalidate = 120;
 
 const PIPE: { actor: "clerk" | "reader" | "guard" | "examiner" | "crier" | "notary"; who: string; does: string; plain: string }[] = [
   { actor: "clerk", who: "Clerk", plain: "Collects the filing", does: "Finds every Solana filing on the Blockworks Token Transparency register and stores each version exactly as written." },
   { actor: "reader", who: "Reader", plain: "Lists what it claims", does: "A language model reads the filing and lists the claims that can be checked, each with the exact words it came from." },
   { actor: "guard", who: "Guard", plain: "Throws out anything made up", does: "Code drops any claim whose quote, number, date or address is not in the filing. The model cannot add a fact." },
   { actor: "examiner", who: "Examiner", plain: "Checks each claim", does: "Fixed rules test each claim against Coingecko and Solana mainnet. Every call is kept as an exhibit." },
-  { actor: "crier", who: "Crier", plain: "Asks for an explanation", does: "Files a public notice for each claim that differs, doesn't add up or has changed, worded as a request, not a charge." },
-  { actor: "notary", who: "Notary", plain: "Seals the rulings", does: "Hashes every ruling and writes the Merkle root to a Solana memo, so no ruling can be changed quietly." },
+  { actor: "crier", who: "Crier", plain: "Asks for an explanation", does: "Files a notice when a ruling asks the issuer to explain, worded as a request, not a charge. It stays under review until a person has checked it and the issuer has had 48 hours' notice." },
+  { actor: "notary", who: "Notary", plain: "Seals the rulings", does: "Hashes every ruling and writes the Merkle root to a memo on Solana devnet, so a changed ruling can be detected against an earlier seal." },
 ];
 
 const MEANS: Record<string, { word: string; plain: string }> = {
-  holds: { word: "Holds", plain: "The chain or Coingecko shows what the filing says, within the tolerance the rule states." },
-  differs: { word: "Differs", plain: "The chain shows something else. Sworn files a notice and asks the issuer to explain." },
-  changed: { word: "Changed since filing", plain: "It was true on the day of filing. The chain has moved since." },
-  doesnt_add_up: { word: "Doesn't add up", plain: "The filing's own numbers disagree with each other. No chain needed." },
+  holds: { word: "Holds", plain: "The chain or Coingecko shows what the filing says, within the tolerance the rule states. A check that the mint is the token's own counts here too." },
+  differs: { word: "Differs", plain: "The chain shows something else. The ruling asks the issuer to explain, and a notice is filed." },
+  doesnt_add_up: { word: "Doesn't add up", plain: "The filing's own numbers disagree with each other. No chain needed. The ruling asks the issuer to explain." },
+  changed: { word: "Changed since filing", plain: "It was true on the day of filing. The chain has moved since. Nothing is asked, unless the move crosses wallet roles or a dated commitment has passed." },
   cant_check: { word: "Can't check", plain: "Nothing public can settle it, so the ruling says so and says why. It never guesses." },
+  under_review: { word: "Under review", plain: "A ruling that asks for an explanation, held back while a person checks it by hand. Its verdict and wording are published 48 hours after the issuer is told." },
 };
+const SHOWN: Verdict[] = ["holds", "differs", "doesnt_add_up", "changed", "cant_check", "under_review"];
 
 const AUDIENCES = [
   {
     id: "listing",
     who: "Exchange listing teams",
-    asks: "Is what this token swore at listing still true today?",
-    gets: "A ruling for every claim in the filing, rechecked by the worker, with a notice when a declared wallet empties or a number stops adding up.",
+    asks: "Is what this token's filing said at listing still true today?",
+    gets: "A ruling for each claim the reader found in the filing, rechecked by the worker, with a notice when a ruling asks the issuer to explain.",
     link: { href: "/register", label: "Browse the register" },
   },
   {
@@ -58,7 +63,7 @@ const AUDIENCES = [
     id: "issuers",
     who: "Token issuers",
     asks: "How do we show our filing is accurate?",
-    gets: "Today: a public, sealed record of every claim that holds. Planned, not built yet: countersigning a declared wallet on chain to earn a verified badge.",
+    gets: "Today: a public, sealed record of the claims that hold, and a free reply to any notice. Planned, not built yet: countersigning a declared wallet on chain to earn a verified badge.",
     link: { href: "/pricing#issuer", label: "See the issuer plan" },
   },
   {
@@ -71,31 +76,46 @@ const AUDIENCES = [
 ];
 
 export default async function Home() {
-  const [facts, jito, view, chapter, bench, examples, ev, hb, stats, origin, hero] = await Promise.all([siteFacts(), getFiling("jito"), filingView("jito", { mode: "excerpt" }), chapterData(), benchFiling("jito"), verdictExamples(), getEval(), getHeartbeat(), callStats(), siteOrigin(), heroData("jito")]);
+  // the case the hero and the chapter replay: never one with a ruling or notice under review (app/_lib/hero.ts)
+  const kase = await heroCase();
+  const slug = kase?.slug ?? "";
+  const [facts, caseFiling, view, chapter, bench, examples, ev, hb, stats, origin, hero] = await Promise.all([
+    siteFacts(),
+    kase ? getFiling(slug) : null,
+    kase ? filingView(slug, { mode: "excerpt" }) : null,
+    kase ? chapterData(slug, kase.chapter) : null,
+    kase ? benchFiling(slug) : null,
+    verdictExamples(),
+    getEval(),
+    getHeartbeat(),
+    callStats(),
+    siteOrigin(),
+    heroData(kase),
+  ]);
   const latency = await getStore().readJSON<any>("public", "demo/latency.json").catch(() => null);
-  const awake: AwakeInfo | null = hb ? { at: hb.at ?? null, host: hb.host ?? null, current: hb.current ?? null, nextHourly: hb.nextHourly ?? null } : null;
+  const awake: AwakeInfo | null = hb ? { at: hb.at ?? null, current: hb.current ?? null, lastHourly: hb.lastHourly ?? null, hourlyRunning: hb.hourlyRunning ?? null, nextHourly: hb.nextHourly ?? null } : null;
   const steps = await Promise.all(PIPE.map(async (s) => ({ ...s, last: await lastEntryOf(s.actor) })));
 
-  const blocks = jito?.blocks ?? [];
+  const blocks = caseFiling?.blocks ?? [];
   const addr = chapter?.address;
   const foot = blocks.find((b) => /reviews completeness only/i.test(b.text))?.text;
-  const s11 = sheetFrom(blocks, ["11"], addr);
+  const s11 = chapter ? sheetFrom(blocks, [chapter.section], addr) : [];
   const s11h = s11.find((b) => b.kind === "h");
   const s11t = s11.find((b) => b.kind === "table");
   const table = s11t ? { ...s11t, title: s11h?.text } : null;
   const letter = chapter && view ? view.letters[chapter.claimId] ?? "A" : "A";
 
-  const findingsByRow = (r: (typeof facts.rows)[number]) => (r.counts ? r.counts.differs + r.counts.breached + r.counts.doesnt_add_up + r.counts.changed : 0);
+  const findingsByRow = (r: (typeof facts.rows)[number]) => (r.counts ? r.counts.differs + r.counts.breached + r.counts.doesnt_add_up + r.counts.changed + (r.counts.under_review ?? 0) : 0);
   const topRows = [...facts.rows].filter((r) => r.counts).sort((a, b) => findingsByRow(b) - findingsByRow(a) || b.claims - a.claims).slice(0, 6);
   const cg = stats.rows.filter((r) => r.kind === "coingecko");
   const rpc = stats.rows.filter((r) => r.kind === "solana-rpc");
   const cgCalls = cg.reduce((s, r) => s + r.calls, 0);
   const rpcCalls = rpc.reduce((s, r) => s + r.calls, 0);
-  const sample = jito?.rulings?.rulings.find((r) => r.claimId === "withheld-claim");
+  const sample = kase ? caseFiling?.rulings?.rulings.find((r) => r.claimId === kase.chapter) : null;
   const recall = Math.round((ev?.totals?.recall ?? 0) * 100);
-  const cantReal = facts.counts.cant_check - facts.existence;
-  // what needs an explanation: the open notices about real issuers (the same count on every page)
-  const explain = facts.openNotices.length;
+  const review = facts.counts.under_review ?? 0;
+  const contact = contactEmail();
+  const open = facts.openNotices.length;
 
   return (
     <>
@@ -105,7 +125,9 @@ export default async function Home() {
           <div className="hero-copy">
             <h1 id="h1">Tokens publish disclosure filings. Sworn checks them against the chain.</h1>
             <p className="lede hero-sub">
-              Sworn reads each Token Transparency filing, whether the issuer wrote it or Blockworks prepared it from public sources, checks every claim it can against Coingecko and Solana, and files a public ruling with the evidence attached. Where a claim differs, it asks the issuer to explain.
+              <span className="hs-more">Sworn reads each Token Transparency filing, whether the issuer wrote it or Blockworks prepared it from public sources, checks the claims its reader finds against Coingecko and Solana, and files a public ruling with the evidence attached. </span>
+              <span className="hs-less">Sworn checks each token&apos;s disclosure filing against Coingecko and Solana and files a public ruling with the evidence. </span>
+              Where a claim differs, it asks the issuer to explain.
             </p>
             <div className="actions hero-actions">
               <Link className="btn btn-paper" href="/register">
@@ -130,17 +152,17 @@ export default async function Home() {
             items={[
               { n: fmtInt(facts.ruled), label: "Solana filings ruled", href: "/register" },
               { n: fmtInt(facts.claims), label: "claims checked" },
-              { n: fmtInt(facts.substantive), label: "hold against the chain" },
-              { n: fmtInt(explain), label: explain === 1 ? "needs an explanation" : "need an explanation", tone: "find" },
+              { n: fmtInt(facts.counts.holds), label: "hold" },
+              ...(facts.explain ? [{ n: fmtInt(facts.explain), label: facts.explain === 1 ? "asks for an explanation" : "ask for an explanation", tone: "find" as const }] : []),
               ...(facts.counts.changed ? [{ n: fmtInt(facts.counts.changed), label: "changed since filing" }] : []),
-              { n: fmtInt(facts.openNotices.length), label: facts.openNotices.length === 1 ? "open notice" : "open notices", href: "/notices", tone: "find" as const },
+              { n: fmtInt(open), label: open === 1 ? `open notice${review ? ", under review" : ""}` : `open notices${review && review >= open ? ", all under review" : review ? `, ${review} under review` : ""}`, href: "/notices" },
             ]}
             foot={
               <>
                 <p className="tiny soft">
                   {facts.seal?.tx ? (
                     <>
-                      Latest seal {facts.seal.id}, {fmtInt(facts.seal.count)} rulings, <a href={explorerTx(facts.seal.tx, facts.seal.cluster)}>memo on Solana {facts.seal.cluster}</a>.{" "}
+                      Latest seal {facts.seal.id}, {fmtInt(facts.seal.count)} rulings, <a href={explorerTx(facts.seal.tx, facts.seal.cluster)} title={explorerTx(facts.seal.tx, facts.seal.cluster)}>memo on Solana {facts.seal.cluster}</a>.{" "}
                     </>
                   ) : (
                     "Not sealed yet."
@@ -178,7 +200,7 @@ export default async function Home() {
                   <p className="slip-plain">{s.plain}</p>
                   <p className="slip-does small">{s.does}</p>
                   {s.last ? (
-                    <Link className="slip-init" href={`/agent?actor=${s.actor}&day=${s.last.day}#e-${s.last.idx}`} aria-label={`${s.who}: last entry ${ago(s.last.e.at)}, open it in the log`}>
+                    <Link className="slip-init" href={`/agent/${s.last.day}/${s.actor}#e-${s.last.idx}`} aria-label={`${s.who}: last entry ${ago(s.last.e.at)}, open it in the log`}>
                       <span className="slip-mark" aria-hidden="true">
                         {s.who.slice(0, 2)}
                       </span>
@@ -249,31 +271,52 @@ export default async function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2 id="ver-h">The rulings a claim can get</h2>
-            <p className="lede">Every claim gets exactly one. Each example below is a real ruling from the register, with the issuer&apos;s own words. A sixth, Breached, is for a promise broken after filing, such as a lock that moved; the demonstration above stages one.</p>
+            <p className="lede">Every ruled claim gets exactly one. Each example below is a real published ruling, with the filing&apos;s own words. Breached, for a promise broken after filing such as a lock that moved, is counted with Differs; the demonstration above stages one.</p>
           </div>
           <div className="verdicts paper">
-            {examples.map((x) => (
-              <article key={x.verdict} className={`vd v-${x.verdict}`}>
-                <div className="vd-mark">
-                  <Stamp verdict={x.verdict as Verdict} id={x.claimId} />
-                  <p className="small vd-plain">{MEANS[x.verdict].plain}</p>
-                  <p className="tiny faint">{fmtInt(facts.counts[x.verdict as Verdict] + (x.verdict === "differs" ? facts.counts.breached : 0))} on the register</p>
-                </div>
-                <div className="vd-ex">
-                  <p className="vd-who small">
-                    {x.issuer} {x.ticker}, {x.sect || "claim"}
-                  </p>
-                  <blockquote className="serif vd-q">&ldquo;{x.quote}&rdquo;</blockquote>
-                  <p className="vd-h">{x.headline}</p>
-                  <Link className="textlink small" href={`/filings/${x.slug}#${x.claimId}`}>
-                    Open the ruling and its {x.calls} exhibit{x.calls === 1 ? "" : "s"}
-                  </Link>
-                </div>
-              </article>
-            ))}
+            {SHOWN.map((v) => {
+              const x = examples.find((e) => e.verdict === v);
+              const n = facts.counts[v] + (v === "differs" ? facts.counts.breached : 0);
+              return (
+                <article key={v} className={`vd v-${v}`}>
+                  <div className="vd-mark">
+                    <Stamp verdict={v} id={x?.claimId ?? v} />
+                    <p className="small vd-plain">{MEANS[v].plain}</p>
+                    <p className="tiny faint">{fmtInt(n)} on the register</p>
+                  </div>
+                  {x ? (
+                    <div className="vd-ex">
+                      <p className="vd-who small">
+                        {x.issuer} {x.ticker}, {x.sect || "claim"}
+                      </p>
+                      <blockquote className="serif vd-q">&ldquo;{x.quote}&rdquo;</blockquote>
+                      <p className="vd-h">{x.headline}</p>
+                      <Link className="textlink small" href={`/filings/${x.slug}#${x.claimId}`}>
+                        Open the ruling and its {x.calls} exhibit{x.calls === 1 ? "" : "s"}
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="vd-ex vd-none">
+                      <p className="small soft">
+                        {v === "under_review"
+                          ? `${fmtInt(n)} ${n === 1 ? "ruling is" : "rulings are"} held back today. Each shows only its notice number until the hand check is done.`
+                          : review
+                            ? `No published example today. Rulings like this ask the issuer to explain, so each is under review until a person has checked it and the issuer has had 48 hours' notice.`
+                            : "No ruling on the register has this verdict today."}
+                      </p>
+                      {v === "under_review" ? (
+                        <Link className="textlink small" href="/notices">
+                          See the notices under review
+                        </Link>
+                      ) : null}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
           <p className="tiny faint" style={{ marginTop: 14 }}>
-            Counted apart: {fmtInt(facts.identity)} mint-identity checks that hold and {fmtInt(facts.existence)} addresses that exist but whose role can&apos;t be checked. Real can&apos;t-check claims: {fmtInt(cantReal)}.
+            One count per verdict on every page. How each is defined, including the mint checks counted as Holds, is in <Link href="/docs#rule-3">rule 3 of the docs</Link>.
           </p>
         </div>
       </section>
@@ -291,8 +334,6 @@ export default async function Home() {
             <div className="reg-list paper">
               <ul>
                 {topRows.map((r) => {
-                  const c = r.counts!;
-                  const find = findingsByRow(r);
                   return (
                     <li key={r.meta.slug}>
                       <Link className="reg-row" href={`/filings/${r.meta.slug}`}>
@@ -306,7 +347,7 @@ export default async function Home() {
                         </span>
                         <span className="reg-strip">
                           <Strip marks={r.strip} />
-                          <span className="tiny soft">{find ? `${find} to explain, ${c.holds} hold` : `${c.holds} hold, nothing to explain`}</span>
+                          <span className="tiny soft">{rowTally(r)}</span>
                         </span>
                       </Link>
                     </li>
@@ -322,7 +363,7 @@ export default async function Home() {
             </div>
             <aside className="reg-notices" aria-labelledby="open-h">
               <h3 id="open-h">Open notices</h3>
-              <p className="small soft">Each one asks an issuer to explain a claim. None is an accusation.</p>
+              <p className="small soft">Each one asks an issuer to explain a claim. None is an accusation, and a reply is free.</p>
               <ol>
                 {facts.openNotices.slice(0, 5).map((n) => (
                   <li key={n.id}>
@@ -331,9 +372,7 @@ export default async function Home() {
                         <span className="nt-id">{n.id}</span>
                         <span className={`nt-kind k-${n.underReview ? "review" : n.kind}`}>{noticeKindWord(n)}</span>
                       </span>
-                      <span className="nt-who">
-                        {n.issuer}, §{n.section}
-                      </span>
+                      <span className="nt-who">{n.underReview || !n.section ? `${n.issuer} (${n.ticker}), under review` : `${n.issuer}, §${n.section}`}</span>
                       <span className="small soft">{n.underReview ? "Under review: published after a hand check and 48 hours' notice to the issuer." : n.finding ?? n.shows}</span>
                     </Link>
                   </li>
@@ -356,8 +395,8 @@ export default async function Home() {
             <p className="lede">A filing is checked for completeness by its publisher, not for truth. These are the people who need the second check.</p>
           </div>
           <div className="who">
-            {AUDIENCES.map((a) => (
-              <article key={a.id} className={`who-row who-${a.id}`}>
+            {AUDIENCES.map((a, i) => (
+              <article key={a.id} className={`who-row who-${a.id}${i > 1 ? " who-more" : ""}`}>
                 <h3>{a.who}</h3>
                 <p className="serif who-q">&ldquo;{a.asks}&rdquo;</p>
                 <p className="small soft">{a.gets}</p>
@@ -367,11 +406,30 @@ export default async function Home() {
               </article>
             ))}
           </div>
+          <details className="who-fold">
+            <summary>Two more readers: issuers, and reporters</summary>
+            <div className="who">
+              {AUDIENCES.slice(2).map((a) => (
+                <article key={a.id} className={`who-row who-${a.id}`}>
+                  <h3>{a.who}</h3>
+                  <p className="serif who-q">&ldquo;{a.asks}&rdquo;</p>
+                  <p className="small soft">{a.gets}</p>
+                  <Link className="textlink small" href={a.link.href}>
+                    {a.link.label}
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </details>
           {foot && (
             <figure className="who-foot">
               <blockquote className="serif">&ldquo;Blockworks reviews completeness only and does not verify or warrant the accuracy of individual answers.&rdquo;</blockquote>
               <figcaption className="tiny soft">
-                From the footer of {jito?.meta.issuer}&apos;s filing of {fmtDate(jito?.meta.filedDate)}, <a href={jito?.meta.sourceUrl}>blockworks.com</a>. The same line closes every filing on the register.
+                From the footer of {caseFiling?.meta.issuer}&apos;s filing of {fmtDate(caseFiling?.meta.filedDate)},{" "}
+                <a className="tap" href={caseFiling?.meta.sourceUrl}>
+                  blockworks.com
+                </a>
+                . The same line closes every filing on the register.
               </figcaption>
             </figure>
           )}
@@ -422,7 +480,9 @@ export default async function Home() {
           <div className="dt-code">
             <p className="tiny soft">One real ruling, as the API returns it</p>
             <pre className="code">
-              <span className="c-cmd">curl {origin}/api/rulings/jito</span>
+              <span className="c-cmd">
+                curl {origin}/api/rulings/{slug || "jito"}
+              </span>
               {"\n\n"}
               {sample
                 ? JSON.stringify(
@@ -472,15 +532,15 @@ export default async function Home() {
               },
               {
                 q: "How do I know a ruling wasn't changed later?",
-                a: "Each ruling is hashed, and the hashes are sealed under one Merkle root written to a Solana memo. A filing's page can recompute the root in your browser and show you the memo. Sealing is on Solana devnet for now.",
+                a: "Each ruling is hashed, and the hashes are sealed under one Merkle root written to a memo on Solana devnet. A changed ruling would no longer match the earlier seal, so anyone who kept the earlier rulings can detect the change. A filing's page can recompute the root in your browser and show you the memo.",
               },
               {
-                q: "Can an issuer reply?",
-                a: "Not on the site yet. A reply desk, with the reply shown next to the notice, is planned. Until then an issuer can write to Sworn, and any correction is logged in public on the About page.",
+                q: "When is a notice filed, and can an issuer reply?",
+                a: `A notice is filed when a ruling asks the issuer for an explanation: a claim that differs, doesn't add up or was breached, or a change since filing that crosses wallet roles or passes a dated commitment. A change with nothing asked files no notice. Each notice is checked by hand and published 48 hours after the issuer is told. Replying is free, through GitHub issues${contact ? " or by email" : ""}, and a reply is published next to the notice.`,
               },
               {
                 q: "How often are filings checked?",
-                a: `Every hour, at five past, a worker re-rules every filing on the register against the chain and seals the result. Once a day it looks for new Solana filings on the Blockworks register.${hb?.nextHourly ? ` The next hourly run is at ${fmtDateTimeUtc(hb.nextHourly)}.` : ""}`,
+                a: `An hourly run starts at five past each hour; it re-rules the filings against the chain and seals what changed, and over public RPC one run can take longer than the hour, so each ruling shows when it was made. A watcher reads the declared wallets every 2 minutes and re-rules a claim when its wallet moves. Once a day the clerk looks for new Solana filings on the Blockworks register. ${hourlyLine(awake)}`.trim(),
               },
               { q: "Is it free?", a: "Yes. Every ruling, notice, seal and the API are free. The paid plans above are planned and not on sale." },
             ]}

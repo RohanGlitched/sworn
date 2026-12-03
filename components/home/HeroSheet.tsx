@@ -5,8 +5,9 @@ import { fmtDateLong, fmtDateTimeUtc } from "@/lib/core/numbers";
 import { BlindSeal } from "./Chapter";
 import { HeroPlay } from "./HeroPlay";
 
-/** The Jito filing on the desk, ruling itself: underline or strike, then the stamp, then the seal.
-    Pure CSS timing (see .hs-* in home.css), started when the sheet is in view; reduced motion shows the end state. */
+/** A filing on the desk, ruling itself: underline or strike, then the stamp, then the seal.
+    Pure CSS timing (see .hs-* in home.css), started as the page is parsed when the sheet is in view; reduced motion shows the end state. */
+const INSERTS = new Set(["differs", "breached", "changed"]);
 export function HeroSheet({ d }: { d: HeroData }) {
   return (
     <HeroPlay>
@@ -49,7 +50,7 @@ export function HeroSheet({ d }: { d: HeroData }) {
                         <dt>Sworn reads</dt>
                         <dd>
                           <mark className={`hs-claim c-${p.verdict}`}>{p.clause}</mark>
-                          {p.verdict === "differs" || p.verdict === "breached" ? (
+                          {INSERTS.has(p.verdict) ? (
                             <ins className="hs-ins">
                               <b aria-hidden="true">‸</b> {p.note}
                             </ins>
@@ -66,7 +67,7 @@ export function HeroSheet({ d }: { d: HeroData }) {
                     {STAMP_WORD[p.verdict]}
                   </span>
                   <span className="hs-note">
-                    {p.verdict === "differs" || p.verdict === "breached" ? (p.kind === "row" ? "Explanation requested" : p.note) : p.note}
+                    {p.note}
                     {p.letter ? <span className="hs-ex">Exhibit {p.letter}</span> : null}
                   </span>
                 </Link>
@@ -79,6 +80,7 @@ export function HeroSheet({ d }: { d: HeroData }) {
             <b>Examined by Sworn</b>
             {fmtDateTimeUtc(d.ruledAt)}
             {d.seal ? `. Latest register seal ${d.seal.id}, Solana ${d.seal.cluster}.` : "."}
+            {d.lastLetter ? ` Exhibit letters as on the full ruling page, A to ${d.lastLetter}.` : ""}
           </p>
           {d.seal ? (
             <div className="hs-seal" aria-hidden="true">

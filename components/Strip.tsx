@@ -15,7 +15,7 @@ export function Strip({ marks, label }: { marks: Verdict[]; label?: string }) {
 }
 
 export function Legend() {
-  const items: Verdict[] = ["holds", "differs", "doesnt_add_up", "changed", "cant_check"];
+  const items: Verdict[] = ["holds", "differs", "doesnt_add_up", "changed", "cant_check", "under_review"];
   return (
     <div className="legend">
       {items.map((v) => (

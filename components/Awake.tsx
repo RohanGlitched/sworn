@@ -2,19 +2,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ago } from "@/lib/view/ui";
+import { hhmm, hourlyLine, type AwakeInfo } from "@/lib/view/hourly";
+export { hourlyLine, type AwakeInfo };
 
-export interface AwakeInfo {
-  at: string | null;
-  host?: string | null;
-  current?: string | null;
-  lastHourly?: string | null;
-  nextHourly?: string | null;
-  nextDaily?: string | null;
-}
-
-const hhmm = (iso?: string | null) => (iso ? iso.slice(11, 16) + " UTC" : "");
-
-/** "Agent awake": the worker's heartbeat, read again every 30 seconds. Quiet after 3 minutes without a report. */
+/** "Agent awake": the worker's heartbeat (a CDN-cached API), read again every 60 seconds. Quiet after 3 minutes without a report. */
 export function Awake({ initial, variant = "line" }: { initial: AwakeInfo | null; variant?: "line" | "chip" }) {
   const [hb, setHb] = useState<AwakeInfo | null>(initial);
   const [now, setNow] = useState<number | null>(null);
@@ -23,14 +14,14 @@ export function Awake({ initial, variant = "line" }: { initial: AwakeInfo | null
     let alive = true;
     const load = async () => {
       try {
-        const r = await fetch("/api/heartbeat", { cache: "no-store" });
+        const r = await fetch("/api/heartbeat");
         if (r.ok && alive) setHb(await r.json());
       } catch {}
       if (alive) setNow(Date.now());
     };
     setNow(Date.now());
     load();
-    const id = setInterval(load, 30_000);
+    const id = setInterval(load, 60_000);
     const tick = setInterval(() => setNow(Date.now()), 5_000);
     return () => {
       alive = false;
@@ -47,7 +38,7 @@ export function Awake({ initial, variant = "line" }: { initial: AwakeInfo | null
 
   if (variant === "chip")
     return (
-      <Link href="/agent" className={`awake chip-awake s-${state}`} title={hb?.at ? `Last report ${when}${hb.host ? ` from ${hb.host}` : ""}` : undefined}>
+      <Link href="/agent" className={`awake chip-awake s-${state}`} title={hb?.at ? `Last report ${when} from the worker` : undefined}>
         <i className="awake-led" aria-hidden="true" />
         <span>{head}</span>
       </Link>
@@ -60,7 +51,7 @@ export function Awake({ initial, variant = "line" }: { initial: AwakeInfo | null
         <b>{head}.</b>{" "}
         {state === "none"
           ? "The worker has not written a heartbeat yet."
-          : `${busy ? `Working on ${hb!.current}. ` : ""}Last report ${when}${hb?.host ? ` from ${hb.host}` : ""}.${hb?.nextHourly ? ` Next hourly run at ${hhmm(hb.nextHourly)}.` : ""}`}
+          : `${busy ? `Working on ${hb!.current}. ` : ""}Last report ${when} from the worker. ${hourlyLine(hb)}`}
       </span>
     </p>
   );

@@ -26,6 +26,9 @@
   margin: 20px 0 0;
   max-width: 34em;
 }
+.hero-sub .hs-less {
+  display: none;
+}
 .hero-actions {
   margin-top: 26px;
 }
@@ -264,20 +267,24 @@
     animation: hs-nudge 3s linear both;
   }
   .js.hs-go .hs-play .hs-claim {
-    animation: hs-pen 0.5s cubic-bezier(0.5, 0, 0.3, 1) both;
-    animation-delay: calc(0.7s + var(--i) * 0.75s);
+    animation: hs-pen 0.45s cubic-bezier(0.5, 0, 0.3, 1) both;
+    animation-delay: calc(0.5s + var(--i) * 0.6s);
   }
+  /* first stamp at 0.9 s, then 1.5 and 2.1 s; the redline insertion at 2.4 s; the seal at 2.9 s */
   .js.hs-go .hs-play .hs-stamp {
-    animation: hs-strike 0.3s cubic-bezier(0.3, 0, 0.2, 1) both;
-    animation-delay: calc(1.25s + var(--i) * 0.75s);
+    animation: hs-strike 0.28s cubic-bezier(0.3, 0, 0.2, 1) both;
+    animation-delay: calc(0.9s + var(--i) * 0.6s);
   }
-  .js.hs-go .hs-play .hs-note,
+  .js.hs-go .hs-play .hs-note {
+    animation: hs-fade 0.4s var(--ease) both;
+    animation-delay: calc(1.05s + var(--i) * 0.6s);
+  }
   .js.hs-go .hs-play .hs-ins {
-    animation: hs-fade 0.45s var(--ease) both;
-    animation-delay: calc(1.45s + var(--i) * 0.75s);
+    animation: hs-fade 0.4s var(--ease) both;
+    animation-delay: calc(1.2s + var(--i) * 0.6s);
   }
   .js.hs-go .hs-play .hs-seal {
-    animation: hs-emboss 0.9s var(--ease) 3.55s both;
+    animation: hs-emboss 0.8s var(--ease) 2.9s both;
   }
 }
 @keyframes hs-pen {
@@ -291,7 +298,7 @@
 @keyframes hs-strike {
   from {
     opacity: 0;
-    transform: rotate(var(--rot)) scale(1.28);
+    transform: rotate(var(--rot)) scale(1.25);
   }
   to {
     opacity: 0.94;
@@ -320,18 +327,18 @@
 }
 @keyframes hs-nudge {
   0%,
-  41%,
-  47%,
-  66%,
-  72%,
-  91%,
-  97%,
+  29%,
+  35%,
+  49%,
+  55%,
+  69%,
+  75%,
   100% {
     transform: rotate(var(--hs-rot, -1.1deg));
   }
-  43%,
-  68%,
-  93% {
+  31%,
+  51%,
+  71% {
     transform: rotate(var(--hs-rot, -1.1deg)) translateY(1px);
   }
 }
@@ -356,23 +363,51 @@
     transform: rotate(-0.6deg);
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 600px) {
+  /* on a phone the ruling sits under its passage, full width, never clipped by a narrow margin */
+  .hero {
+    padding-top: calc(var(--nav-h) + 4px);
+  }
+  .hero h1 {
+    font-size: 31px;
+  }
+  .hero-sub {
+    margin-top: 12px;
+  }
+  .hero-sub .hs-more {
+    display: none;
+  }
+  .hero-sub .hs-less {
+    display: inline;
+  }
+  .hero-actions {
+    margin-top: 16px;
+  }
+  .hero-replay {
+    display: none;
+  }
   .hs {
-    --marg: 106px;
-    padding: 18px 0 0 16px;
+    --marg: 0px;
+    padding: 14px 0 0 14px;
+  }
+  .hs::after {
+    display: none;
   }
   .hs-head {
-    margin-right: 16px;
+    margin-right: 14px;
     grid-template-columns: minmax(0, 1fr);
   }
   .hs-filed {
     text-align: left;
   }
   .hs-title {
-    font-size: 30px;
+    font-size: 27px;
+  }
+  .hs-row {
+    grid-template-columns: minmax(0, 1fr);
   }
   .hs-text {
-    padding-right: 14px;
+    padding: 10px 14px 0 0;
   }
   .hs-p,
   .hs-rec dd {
@@ -383,22 +418,31 @@
     gap: 0;
   }
   .hs-marg {
-    padding-right: 8px;
+    padding: 6px 14px 6px 0;
+  }
+  .hs-stamp-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
   .hs-stamp {
-    font-size: 12.5px;
-    margin-left: -8px;
+    flex: none;
+    font-size: 13px;
+    margin: 0;
     padding: 6px 7px 5px;
   }
   .hs-note {
-    padding-left: 8px;
-    font-size: 12px;
+    padding-left: 0;
+    font-size: 12.5px;
+  }
+  .hs-foot {
+    grid-template-columns: minmax(0, 1fr) 72px;
   }
   .hs-foot p {
-    padding-right: 14px;
+    padding-right: 10px;
   }
   .hs-seal {
-    width: 84px;
+    width: 66px;
   }
 }
 
@@ -523,6 +567,7 @@ kbd {
   --tilt: 0;
   --pen: 1;
   --tape: 0;
+  --sheetin: 1;
   --zero: 0;
   --fill: 1;
   --strike: 1;
@@ -587,11 +632,11 @@ kbd {
   line-height: 1.12;
   font-stretch: 82%;
   margin-bottom: 12px;
-  animation: cap-in 0.5s var(--ease) both;
+  animation: cap-in 0.32s var(--ease) both;
 }
 .ch-cap p {
   max-width: 34em;
-  animation: cap-in 0.5s 0.05s var(--ease) both;
+  animation: cap-in 0.32s 0.04s var(--ease) both;
 }
 @keyframes cap-in {
   from {
@@ -644,7 +689,7 @@ kbd {
   transform-origin: 50% 0;
   transform: perspective(1500px) rotateX(calc(var(--tilt) * 30deg)) rotateZ(calc(var(--tilt) * -7deg)) translateY(calc(var(--tilt) * 40px));
   /* the sheet steps back quickly, so the receipt never sits half-seen over legible text */
-  opacity: calc((1 - var(--zero)) * (1 - 0.8 * min(1, var(--tape) * 2.5)));
+  opacity: calc(var(--sheetin) * (1 - 0.8 * min(1, var(--tape) * 2.5)));
   will-change: transform;
 }
 .ch-sec {
@@ -680,8 +725,18 @@ kbd {
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+.ch-stamp.v-changed {
+  color: var(--graphite);
+}
+.ch-stamp.v-holds {
+  color: var(--blue);
+}
+.ch-stamp.v-cant_check {
+  color: var(--ochre);
+}
 .ch-addr span {
-  display: inline;
+  display: inline-block;
+  white-space: nowrap;
   margin-right: 0.32em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -729,10 +784,11 @@ kbd {
   margin-right: 2px;
 }
 .ch-stamp {
+  /* in the band under the declared row, right-aligned, so the address and its control stay readable */
   position: absolute;
-  right: 1%;
-  top: 64px;
-  width: min(48%, 340px);
+  right: 3%;
+  bottom: clamp(104px, 10vw, 150px);
+  width: min(44%, 310px);
   color: var(--red);
   transform: rotate(-8deg) scale(calc(1.5 - var(--stamp) * 0.5));
   opacity: calc(var(--stamp) * 0.9);
@@ -1013,6 +1069,15 @@ kbd {
 }
 .z-tick.empty::before {
   background: var(--v-differs);
+}
+.ch-zero.v-changed .z-tick.empty::before {
+  background: var(--fg);
+}
+.z-span.after {
+  border-color: var(--fg-2);
+}
+.z-span.after span {
+  color: var(--fg-2);
 }
 
 .z-list {

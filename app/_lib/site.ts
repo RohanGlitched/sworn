@@ -1,7 +1,6 @@
 import "server-only";
 // Server-side view helpers for the site. Every figure here is read from data/public
 // through lib/server/data; nothing is typed in by hand.
-import { headers } from "next/headers";
 import { getFiling, getNotices, getRegister, getSeal, getHealth } from "@/lib/server/data";
 import type { Block } from "@/lib/core/filing";
 import type { Exhibit, Notice, Ruling, Verdict } from "@/lib/core/types";
@@ -36,11 +35,10 @@ export const RULE_TITLES: Record<string, string> = {
   "H-451": "Holder concentration",
 };
 
+/** The public address of the site. A constant (or SITE_URL), never read from the request, so pages stay static. */
+export const SITE_URL = (process.env.SITE_URL || "https://sworn-three.vercel.app").replace(/\/$/, "");
 export async function siteOrigin(): Promise<string> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3101";
-  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
-  return process.env.SITE_URL || `${proto}://${host}`;
+  return SITE_URL;
 }
 
 const DAY = 86_400_000;
@@ -51,6 +49,7 @@ export async function siteFacts() {
   const [reg, notices, seal, health] = await Promise.all([getRegister(), getNotices(), getSeal(), getHealth()]);
   const rows = reg.rows.filter((r) => !r.meta.demo);
   const counts: Record<Verdict, number> = { holds: 0, differs: 0, breached: 0, changed: 0, doesnt_add_up: 0, cant_check: 0, under_review: 0 };
+  let explain = 0;
   let identity = 0;
   let existence = 0;
   let substantive = 0;
@@ -58,6 +57,7 @@ export async function siteFacts() {
   for (const r of rows) {
     if (!r.counts) continue;
     for (const [k, v] of Object.entries(r.counts)) counts[k as Verdict] += v;
+    explain += r.explain ?? 0;
     identity += r.classes?.identity ?? 0;
     existence += r.classes?.existence ?? 0;
     substantive += r.classes?.substantiveHolds ?? r.counts.holds;
@@ -80,6 +80,8 @@ export async function siteFacts() {
     existence,
     substantive,
     findings,
+    /** Published rulings that ask the issuer for an explanation. */
+    explain,
     strip,
     notices,
     openNotices: open,
@@ -98,7 +100,7 @@ export async function paletteItems(): Promise<PaletteItem[]> {
     .filter((r) => !r.meta.demo)
     .map((r) => {
       const c = r.counts;
-      const find = c ? c.differs + c.breached + c.doesnt_add_up + c.changed : 0;
+      const find = c ? c.differs + c.breached + c.doesnt_add_up + c.changed + (c.under_review ?? 0) : 0;
       return {
         slug: r.meta.slug,
         issuer: r.meta.issuer,
@@ -106,10 +108,24 @@ export async function paletteItems(): Promise<PaletteItem[]> {
         mint: r.meta.mint,
         claims: r.strip.length,
         findings: find,
-        note: c ? (find ? `${find} to explain, ${c.holds} hold` : `${c.holds} hold, nothing to explain`) : "Not ruled yet",
+        strip: r.strip,
+        note: c ? rowTally(r) : "Not ruled yet",
       };
     })
     .sort((a, b) => b.findings - a.findings || a.issuer.localeCompare(b.issuer));
+}
+
+/** A filing's tally in words: what asks for an explanation, what is under review, what changed, what holds. One wording on every page. */
+export function rowTally(r: { counts: Record<Verdict, number> | null; explain?: number; review?: number }): string {
+  const c = r.counts;
+  if (!c) return "Not ruled yet";
+  const parts: string[] = [];
+  if (r.explain) parts.push(`${r.explain} to explain`);
+  if (c.under_review) parts.push(`${c.under_review} under review`);
+  if (c.changed) parts.push(`${c.changed} changed since filing, nothing asked`);
+  parts.push(`${c.holds} hold`);
+  if (!r.explain && !c.under_review) parts.push("nothing to explain");
+  return parts.join(", ");
 }
 
 /** One line naming a call, the way it was made. */
@@ -245,7 +261,7 @@ export function sheetFrom(blocks: Block[], sections: string[], markAddress?: str
 }
 
 /** The chapter's facts for one declared-wallet ruling, every figure computed from the ruling. */
-export async function chapterData(slug = "jito", claimId = "withheld-claim") {
+export async function chapterData(slug: string, claimId: string) {
   const f = await getFiling(slug);
   const r = f?.rulings?.rulings.find((x) => x.claimId === claimId);
   const c = f?.claims?.kept.find((x) => x.id === claimId);
@@ -256,7 +272,16 @@ export async function chapterData(slug = "jito", claimId = "withheld-claim") {
   const peak = tl.reduce<(typeof tl)[number] | null>((m, t) => (!m || t.balanceAfter > m.balanceAfter ? t : m), null);
   const addr = c.values.address ?? "";
   const role = c.values.role ?? "";
-  const emptyBeforeFiling = last && last.balanceAfter === 0 ? daysBetween(last.at, f.meta.filedDate) : null;
+  const filedAt = f.meta.filedDate + "T23:59:59Z";
+  const lastDay = last ? daysBetween(last.at, f.meta.filedDate) : null;
+  const emptyBeforeFiling = last && last.balanceAfter === 0 && lastDay !== null && lastDay > 0 ? lastDay : null;
+  // emptied after the filing was dated: how long the filing's words still held
+  const emptiedAfterFiling = last && last.balanceAfter === 0 && lastDay !== null && lastDay <= 0 ? -lastDay : null;
+  // the balance on the day the filing is dated, from the rebuilt history (null when the history doesn't reach it)
+  const before = tl.filter((t) => t.at <= filedAt);
+  const firstAfter = tl.find((t) => t.at > filedAt);
+  const balanceAtFiling = before.length ? before[before.length - 1].balanceAfter : firstAfter ? firstAfter.balanceAfter - firstAfter.change : null;
+  const burned = tl.filter((t) => t.kind === "burn").reduce((s, t) => s - t.change, 0);
   return {
     issuer: f.meta.issuer,
     ticker: f.meta.ticker,
@@ -278,9 +303,13 @@ export async function chapterData(slug = "jito", claimId = "withheld-claim") {
     inSeal: !!seal?.leaves.some((l) => l.rulingHash === r.rulingHash),
     exhibits: r.exhibits.map((e) => ({ source: e.source, label: e.label, name: callName(e), ms: e.ms ?? null, slot: e.slot ?? null, sha: e.sha256 ?? null, status: e.status ?? null, excerpt: e.source === "solana-rpc" && !e.sha256 ? e.excerpt ?? null : null })),
     peak: peak ? { at: peak.at, balance: peak.balanceAfter } : null,
-    last: last ? { at: last.at, change: last.change, to: last.counterparty ?? null, balance: last.balanceAfter } : null,
+    last: last ? { at: last.at, change: last.change, to: last.counterparty ?? null, toRole: last.counterpartyDeclared ?? null, burn: last.kind === "burn", balance: last.balanceAfter } : null,
     largest: tl.filter((t) => t.change < 0).sort((a, b) => a.change - b.change)[0] ?? null,
     emptyBeforeFiling,
+    emptiedAfterFiling,
+    balanceAtFiling,
+    burned,
+    explanationRequested: r.explanationRequested,
     filedToChecked: daysBetween(f.meta.filedDate, r.checkedAt),
     seal: seal ? { id: seal.id, root: seal.root, count: seal.count, tx: seal.tx ?? null, slot: seal.slot ?? null, cluster: seal.cluster, at: seal.at } : null,
     counts: f.rulings!.counts,
@@ -290,8 +319,9 @@ export type ChapterData = NonNullable<Awaited<ReturnType<typeof chapterData>>>;
 
 /** One real example per verdict, preferring the clearest ones the register has. */
 export async function verdictExamples() {
+  // a preferred example is used only while it still has that verdict; a withheld ruling never has one
   const prefer: Record<string, [string, string][]> = {
-    holds: [["jito", "jito-c08"]],
+    holds: [["marinade", "marinade-c05"], ["jito", "jito-c08"]],
     differs: [["jito", "withheld-claim"]],
     changed: [["marinade", "marinade-c01"], ["cloud", "cloud-c06"]],
     doesnt_add_up: [["raydium", "withheld-claim"], ["jito", "withheld-claim"]],
