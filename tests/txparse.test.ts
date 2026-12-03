@@ -156,15 +156,24 @@ describe("W-201 on an address with no account (N-0042, t-c9)", async () => {
     history: async () => ({ moves: [], exhibits: [], capped: false, total: 0, missing: [] }),
     cgTransfersAll: async () => ({ ok: true, rows: [], exhibits: [], pages: 1, windows: 1, capped: false }),
   };
-  const claims = [C("t-c9", "declared_wallet", { address: ESCROW, role: "Team lock" }), C("streamflow-c01", "declared_wallet", { address: sender, role: "Treasury" })];
+  const claims = [C("t-c9", "declared_wallet", { address: ESCROW, role: "Reserve lock" }), C("streamflow-c01", "declared_wallet", { address: sender, role: "Treasury" })];
   const meta: any = { slug: "streamflow", filingId: "f", issuer: "Streamflow", ticker: "STREAM", filedDate: "2026-01-26", mint: esc.mint, cluster: "mainnet-beta" };
   const ctx: any = { meta, claims, fx, priceUsd: 0.05, now: new Date("2026-12-02T12:00:00Z") };
-  it("reads the history and rules Changed since filing: the lock ended early", async () => {
+  it("a lock its issuer could cancel is Differs, asked as a question", async () => {
     const d = await routeClaim(claims[0]).run(claims[0], ctx);
+    expect(d.verdict).toBe("differs");
+    expect(d.explanationRequested).toBe(true);
+    expect(d.headline).toMatch(/^Lock revocable by the issuer: a Streamflow stream/);
+    expect(d.headline).toMatch(/cancelled 5 Mar 2026/);
+    expect(d.shows).toMatch(/Explanation requested: .*\?/);
+    expect(d.headline).not.toMatch(/No account/);
+  });
+  it("a wallet not called a lock reads the history and rules Changed: the stream ended early", async () => {
+    const c = { ...claims[0], values: { ...claims[0].values, role: "Reserve" } };
+    const d = await routeClaim(c).run(c, { ...ctx, claims: [c, claims[1]] });
     expect(d.verdict).toBe("changed");
     expect(d.explanationRequested).toBe(false);
     expect(d.headline).toMatch(/^Lock ended early: Streamflow contract cancelled 5 Mar 2026, 104.0M returned to declared Treasury/);
-    expect(d.headline).not.toMatch(/No account/);
     expect(d.shows).toMatch(/2 transactions/);
   });
   it("an address with no history at all is still 'No account'", async () => {
