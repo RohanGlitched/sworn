@@ -206,7 +206,7 @@ export async function getMint(mint: string, url?: string): Promise<{ info: MintI
 }
 
 export interface TokenAccountsOf {
-  accounts: { pubkey: string; amount: number; raw: bigint }[];
+  accounts: { pubkey: string; amount: number; raw: bigint; decimals?: number }[];
   total: number;
   slot?: number;
 }
@@ -221,7 +221,7 @@ export async function getTokenBalance(owner: string, mint: string, url?: string)
   if (!r.ok || !r.result) return { bal: null, r };
   const accs = (r.result.value ?? []).map((x: any) => {
     const ta = x.account.data.parsed.info.tokenAmount;
-    return { pubkey: x.pubkey as string, amount: Number(ta.uiAmountString), raw: BigInt(ta.amount) };
+    return { pubkey: x.pubkey as string, amount: Number(ta.uiAmountString), raw: BigInt(ta.amount), decimals: Number(ta.decimals ?? 0) };
   });
   return { bal: { accounts: accs, total: accs.reduce((s: number, a: any) => s + a.amount, 0), slot: r.slot }, r };
 }

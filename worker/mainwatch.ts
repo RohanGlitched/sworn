@@ -7,6 +7,8 @@ import type { Claim, FilingMeta } from "../lib/core/types";
 import { jobRunId, log, store, takeCalls, untrackCalls } from "./context";
 import type { LogCall } from "../lib/core/types";
 import { tokenAmount } from "./watcher";
+import { isMaterial } from "./materiality";
+import type { RulingSet } from "../lib/core/types";
 
 export interface WatchTarget {
   slug: string;
@@ -16,16 +18,26 @@ export interface WatchTarget {
   mint: string;
   account: string;
   last: string | null; // raw amount, as a string
+  /** Raw amount when this claim was last ruled: changes are measured from here, so slow dust adds up. */
+  ruledRaw: string | null;
+  /** The raw amount seen at the previous poll: a change is ruled only once it has held for two polls. */
+  prevRaw: string | null;
+  decimals: number;
+  supply: number | null; // tokens, from the last ruling
+  priceUsd: number | null;
 }
 
 const POLL_MS = 120_000;
-const MIN_GAP_MS = 30 * 60_000; // one claim is re-ruled at most every 30 minutes
+const MIN_GAP_MS = 60 * 60_000; // one claim is re-ruled at most every hour
+const GLOBAL_GAP_MS = 15 * 60_000; // and the watcher re-rules (and seals) at most once every 15 minutes
 
 export class MainnetWatcher {
   targets: WatchTarget[] = [];
   lastPollAt: string | null = null;
   lastChangeAt: string | null = null;
   changes = 0;
+  dustIgnored = 0;
+  private lastRuleAt = 0;
   errors = 0;
   private timer: NodeJS.Timeout | null = null;
   private ruledAt = new Map<string, number>();
@@ -39,11 +51,12 @@ export class MainnetWatcher {
     for (const m of index) {
       if (m.demo || !m.mint) continue;
       const claims = await store.readJSON<{ kept: Claim[] }>("public", `claims/${m.filingId}.json`);
+      const set = await store.readJSON<RulingSet>("public", `rulings/${m.filingId}.json`).catch(() => null);
       for (const c of claims?.kept ?? []) {
         const a = c.values?.address as string | undefined;
         if (c.type !== "declared_wallet" || !a || a === m.mint) continue;
         const { bal } = await getTokenBalance(a, m.mint).catch(() => ({ bal: null }));
-        for (const acc of bal?.accounts ?? []) out.push({ slug: m.slug, claimId: c.id, role: String(c.values?.role ?? "wallet"), owner: a, mint: m.mint, account: acc.pubkey, last: acc.raw.toString() });
+        for (const acc of bal?.accounts ?? []) out.push({ slug: m.slug, claimId: c.id, role: String(c.values?.role ?? "wallet"), owner: a, mint: m.mint, account: acc.pubkey, last: acc.raw.toString(), ruledRaw: acc.raw.toString(), prevRaw: acc.raw.toString(), decimals: acc.decimals ?? 0, supply: set?.supplyNow ?? null, priceUsd: set?.priceUsd ?? null });
       }
     }
     this.targets = out.slice(0, 200);
@@ -87,22 +100,30 @@ export class MainnetWatcher {
         const t = chunk[k];
         const amt = v?.data?.[0] ? tokenAmount(Buffer.from(v.data[0], "base64")) : 0n;
         const now = (amt ?? 0n).toString();
-        if (now !== t.last) {
-          t.last = now;
-          changed.push(t);
-        }
+        const settled = now === t.prevRaw; // unchanged since the previous poll: the move has landed
+        t.prevRaw = now;
+        t.last = now;
+        if (now === t.ruledRaw || !settled) return;
+        const scale = 10 ** t.decimals;
+        const m = isMaterial({ ruled: Number(t.ruledRaw ?? "0") / scale, now: Number(now) / scale, supply: t.supply, priceUsd: t.priceUsd });
+        if (m.material) changed.push(t);
+        else this.dustIgnored++;
       });
     }
     this.lastPollAt = new Date().toISOString();
     const due = changed.filter((t) => Date.now() - (this.ruledAt.get(t.claimId) ?? 0) > MIN_GAP_MS);
-    if (!due.length) return;
-    for (const t of due) this.ruledAt.set(t.claimId, Date.now());
+    if (!due.length || Date.now() - this.lastRuleAt < GLOBAL_GAP_MS) return;
+    this.lastRuleAt = Date.now();
+    for (const t of due) {
+      this.ruledAt.set(t.claimId, Date.now());
+      t.ruledRaw = t.last; // the balance this ruling will see; later changes are measured from it
+    }
     this.changes += due.length;
     this.lastChangeAt = this.lastPollAt;
     await log({
       actor: "watcher",
       action: `${due.length === 1 ? "a declared wallet's balance" : `${due.length} declared wallets' balances`} changed on mainnet`,
-      reason: "a declared wallet's token account changed (found by the 2-minute poll)",
+      reason: "a declared wallet's token account changed by more than 0.01% of supply or $1,000 and held that balance for two polls (found by the 2-minute poll)",
       // the wallet, the token account that changed and its new raw amount, per claim
       outputs: due.map((t) => `${t.slug} ${t.claimId} ${t.role}: wallet ${short(t.owner)}, token account ${short(t.account)} now ${t.last}`).join("; "),
       calls: mine,
@@ -112,6 +133,6 @@ export class MainnetWatcher {
   }
 
   status() {
-    return { accounts: this.targets.length, claims: new Set(this.targets.map((t) => t.claimId)).size, pollS: POLL_MS / 1000, lastPollAt: this.lastPollAt, lastChangeAt: this.lastChangeAt, changes: this.changes, errors: this.errors };
+    return { accounts: this.targets.length, claims: new Set(this.targets.map((t) => t.claimId)).size, pollS: POLL_MS / 1000, lastPollAt: this.lastPollAt, lastChangeAt: this.lastChangeAt, changes: this.changes, dustIgnored: this.dustIgnored, errors: this.errors };
   }
 }

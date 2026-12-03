@@ -139,6 +139,11 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
   }
   if (cons.issues.length) await log({ actor: "examiner", action: `consistency pass: ${cons.issues.length} issue${cons.issues.length === 1 ? "" : "s"} fixed`, reason: "rule: rulings on the same filing may not contradict each other", subject: slug, outputs: cons.issues.join(" · ").slice(0, 900) });
   for (const r of rulings) if (!r.decidedBy) r.decidedBy = decidedByOf(r);
+  // Findings decided by Coingecko's data come first, so the C-102 ruling is lettered, hashed and sealed with the rest.
+  const findings = meta.demo ? undefined : await findingsFor(ctx, claimsFile.kept).catch(() => undefined);
+  const cg102 = findings?.nonCirculating ? c102Ruling(findings.nonCirculating, meta, ctx) : null;
+  if (cg102) rulings.push(cg102);
+  for (const r of rulings) if ((r.rule === "S-102" || r.rule === "S-104") && (r.decidedBy ?? []).includes("coingecko")) r.note = [r.note, CIRCULARITY_NOTE].filter(Boolean).join(" ");
   // exhibit letters: one real sequence per ruling page
   let n = 0;
   for (const r of rulings) for (const e of r.exhibits) e.letter = letters(n++);
@@ -154,7 +159,6 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
   const counts = zeroCounts();
   for (const r of rulings) counts[r.verdict]++;
   const mint = await fx.mint(meta.mint);
-  const findings = meta.demo ? undefined : await findingsFor(ctx, claimsFile.kept).catch(() => undefined);
   const set: RulingSet & { classes?: Record<string, number> } = {
     filingId: meta.filingId,
     slug,
@@ -188,6 +192,39 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
     outputs: summary + (findings?.topHolders?.undeclared.length ? ` · ${findings.topHolders.undeclared.length} large holders not named in the filing` : "") + (changes.length ? ` · changed: ${changes.join("; ")}` : ""),
   });
   return set;
+}
+
+/** Coingecko's circulating supply is itself reported by the issuer or its team, so a Holds on it is "Coingecko repeats the filing", not an independent measurement. */
+export const CIRCULARITY_NOTE = "Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.";
+
+/**
+ * C-102 as a sealed ruling: Coingecko's implied non-circulating supply (total minus circulating)
+ * against the on-chain sum of the wallets the filing declares as locked, team, treasury or reserve.
+ * It rules on Coingecko's data, not on a claim of the filing: it has no claim, so no notice is ever
+ * filed against the issuer for it. Only Holds (Coingecko agrees) and Differs (Coingecko says no)
+ * are sealed; a Can't check stays a finding on the filing page.
+ */
+export function c102Ruling(nc: NonNullable<Findings["nonCirculating"]>, meta: FilingMeta, ctx: VerifyCtx): Ruling | null {
+  if (nc.verdict !== "holds" && nc.verdict !== "differs") return null;
+  const n = nc.wallets?.length ?? 0;
+  return {
+    claimId: `${meta.slug}-cg102`,
+    filingId: meta.filingId,
+    slug: meta.slug,
+    rule: "C-102",
+    ruleVersion: 1,
+    verdict: nc.verdict,
+    headline: nc.headline,
+    said: `The filing declares ${n} wallet${n === 1 ? "" : "s"} as locked, team, treasury or reserve (tokens a data provider counts as not circulating).`,
+    shows: `${nc.shows} ${CIRCULARITY_NOTE}`,
+    note: "A check on Coingecko's data, not a claim of the filing: a Differs here is a data-quality finding for Coingecko, never a notice against the issuer.",
+    tolerance: "2% of supply",
+    delta: nc.gap !== null && nc.gap !== undefined ? { tokens: nc.gap, percent: nc.gapPercentOfSupply ?? undefined, usd: nc.gapUsd ?? undefined } : undefined,
+    explanationRequested: false,
+    exhibits: nc.exhibits,
+    decidedBy: ["chain", "coingecko"],
+    checkedAt: new Date().toISOString(),
+  };
 }
 
 export function classCounts(rulings: Ruling[]) {
@@ -317,7 +354,9 @@ async function findingsFor(ctx: VerifyCtx, claims: Claim[]): Promise<Findings> {
   if (coin.ok) {
     const mint = await ctx.fx.mint(ctx.meta.mint);
     const chain = mint.info?.supply ?? null;
-    out.cgVsChain = { at: coin.exhibit.at, chainSupply: chain, cgTotal, cgCirculating: cgCirc, totalGapPercent: chain && cgTotal !== null ? ((cgTotal - chain) / chain) * 100 : null, exhibits: [{ ...coin.exhibit, label: "Coin record (Coingecko)" }, mint.exhibit] };
+    const platforms = Object.keys((coin.data?.platforms ?? {}) as Record<string, string>).filter(Boolean);
+    const multichain = platforms.length > 1 || !!ctx.context?.multichain;
+    out.cgVsChain = { at: coin.exhibit.at, platforms, multichain, chainSupply: chain, cgTotal, cgCirculating: cgCirc, totalGapPercent: chain && cgTotal !== null ? ((cgTotal - chain) / chain) * 100 : null, exhibits: [{ ...coin.exhibit, label: "Coin record (Coingecko)" }, mint.exhibit] };
   }
   return out;
 }
@@ -365,12 +404,26 @@ export async function writeRegister() {
         c102: nc ? { verdict: nc.verdict, declaredNonCirculating: nc.declaredSum, gap: nc.gap, gapPercentOfSupply: nc.gapPercentOfSupply, gapUsd: nc.gapUsd } : null,
       });
     const vs = set?.findings?.cgVsChain;
-    if (nc?.verdict === "differs") feed.push({ kind: "non_circulating", slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId, rule: "C-102", at: nc.at, headline: nc.headline, detail: nc.shows, coingecko: nc.impliedNonCirculating, chain: nc.declaredSum, gapPercentOfSupply: nc.gapPercentOfSupply, gapUsd: nc.gapUsd, exhibits: nc.exhibits.map((e) => ({ label: e.label, url: e.url, method: e.method, at: e.at, sha256: e.sha256 })) });
-    if (vs && vs.totalGapPercent !== null && Math.abs(vs.totalGapPercent) > 1)
-      feed.push({ kind: "total_supply", slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId, at: vs.at, headline: `Coingecko total supply ${fmtCompact(vs.cgTotal)} vs ${fmtCompact(vs.chainSupply)} on chain`, detail: `Coingecko's total_supply is ${fmt(vs.cgTotal)} ${m.ticker}; the mint's supply on Solana mainnet is ${fmt(vs.chainSupply)} (${vs.totalGapPercent > 0 ? "+" : ""}${vs.totalGapPercent.toFixed(2)}%). Burns or mints the aggregator has not picked up are the usual cause.`, coingecko: vs.cgTotal, chain: vs.chainSupply, gapPercentOfSupply: vs.totalGapPercent, gapUsd: set?.priceUsd && vs.cgTotal !== null && vs.chainSupply !== null ? Math.abs(vs.cgTotal - vs.chainSupply) * set.priceUsd : null, exhibits: vs.exhibits.map((e) => ({ label: e.label, url: e.url, method: e.method, at: e.at, sha256: e.sha256 })) });
+    const exs = (list: { label: string; url?: string; method?: string; at: string; sha256?: string }[]) => list.map((e) => ({ label: e.label, url: e.url, method: e.method, at: e.at, sha256: e.sha256 }));
+    const base = { slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId };
+    if (nc?.verdict === "differs") {
+      // clean: every declared wallet was read, and Coingecko's total and circulating figures were both present
+      const clean = nc.declaredSum > 0 && nc.cgTotal !== null && nc.cgCirculating !== null && nc.wallets.every((w) => w.balance !== null);
+      feed.push({ kind: "non_circulating", ...base, rule: "C-102", at: nc.at, cgAsOf: nc.at, headline: nc.headline, detail: nc.shows, coingecko: nc.impliedNonCirculating, chain: nc.declaredSum, gapPercentOfSupply: nc.gapPercentOfSupply, gapUsd: nc.gapUsd, clean, caveat: CIRCULARITY_NOTE, exhibits: exs(nc.exhibits) });
+    }
+    if (vs && vs.totalGapPercent !== null && Math.abs(vs.totalGapPercent) > 1) {
+      const gapUsd = set?.priceUsd && vs.cgTotal !== null && vs.chainSupply !== null ? Math.abs(vs.cgTotal - vs.chainSupply) * set.priceUsd : null;
+      if (vs.multichain) {
+        // Coingecko's total_supply counts every chain; the mint is one of them. Kept as a caveated row, never as a finding.
+        const chains = (vs.platforms ?? []).join(", ");
+        feed.push({ kind: "total_supply", ...base, at: vs.at, cgAsOf: vs.at, headline: `Coingecko total supply ${fmtCompact(vs.cgTotal)} counts ${(vs.platforms ?? []).length || "several"} chains; the Solana mint holds ${fmtCompact(vs.chainSupply)}`, detail: `Not compared: Coingecko lists ${m.ticker} on ${chains || "more than one chain"}, and its total_supply of ${fmt(vs.cgTotal)} counts all of them. The Solana mint's supply is ${fmt(vs.chainSupply)}. The difference is expected and is not a data error.`, coingecko: vs.cgTotal, chain: vs.chainSupply, gapPercentOfSupply: null, gapUsd: null, clean: false, caveat: "multichain: compared with the Solana mint only", exhibits: exs(vs.exhibits) });
+      } else {
+        feed.push({ kind: "total_supply", ...base, at: vs.at, cgAsOf: vs.at, headline: `Coingecko total supply ${fmtCompact(vs.cgTotal)} vs ${fmtCompact(vs.chainSupply)} on chain`, detail: `Coingecko's total_supply is ${fmt(vs.cgTotal)} ${m.ticker}; the mint's supply on Solana mainnet is ${fmt(vs.chainSupply)} (${vs.totalGapPercent > 0 ? "+" : ""}${vs.totalGapPercent.toFixed(2)}%). Coingecko lists this coin on Solana only, so the two figures are for the same token. A burn or mint the aggregator has not picked up is a likely cause.`, coingecko: vs.cgTotal, chain: vs.chainSupply, gapPercentOfSupply: vs.totalGapPercent, gapUsd, clean: (vs.platforms ?? []).length === 1 && vs.chainSupply !== null && vs.cgTotal !== null, exhibits: exs(vs.exhibits) });
+      }
+    }
     for (const r of set?.rulings ?? [])
       if (r.rule === "S-102" && r.verdict !== "under_review" && !asksExplanation(r) && /Coingecko's market cap ÷ price/.test(r.shows) && r.delta?.percent !== undefined && Math.abs(r.delta.percent) > 2)
-        feed.push({ kind: "circulating_history", slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId, at: r.checkedAt, claimId: r.claimId, headline: r.headline, detail: r.shows, coingecko: null, chain: null, gapPercentOfSupply: r.delta.percent, gapUsd: r.delta.usd ?? null, exhibits: r.exhibits.map((e) => ({ label: e.label, url: e.url, method: e.method, at: e.at, sha256: e.sha256 })) });
+        feed.push({ kind: "circulating_history", ...base, at: r.checkedAt, cgAsOf: r.cgAsOf ?? r.checkedAt, claimId: r.claimId, headline: r.headline, detail: r.shows, coingecko: null, chain: null, gapPercentOfSupply: r.delta.percent, gapUsd: r.delta.usd ?? null, clean: false, caveat: CIRCULARITY_NOTE, exhibits: exs(r.exhibits) });
   }
   const seal = await store.readJSON<any>("public", "seals/latest.json");
   await store.writeJSON("public", "register.json", { at: new Date().toISOString(), rows });
@@ -382,8 +435,9 @@ export async function writeRegister() {
   });
   await store.writeJSON("public", "coingecko-discrepancies.json", {
     at: new Date().toISOString(),
-    note: "Where Coingecko's figures and the Solana chain (or the declared wallets read on chain) disagree, with the calls that show it. A data-quality feed for Coingecko: none of these is a finding about the issuer.",
+    note: "Where Coingecko's figures and the Solana chain (or the declared wallets read on chain) disagree, with the calls that show it. A data-quality feed for Coingecko: none of these is a finding about the issuer. `clean` is true only for a like-for-like comparison (every declared wallet read; a token Coingecko lists on Solana alone); a coin Coingecko lists on several chains is kept with a caveat and clean false. Coingecko's circulating supply is itself reported by the issuer, which the caveat field says where it applies.",
     seal: seal ? { id: seal.id, root: seal.root, tx: seal.tx, cluster: seal.cluster } : null,
+    summary: { filingsChecked: providers.length, rows: feed.length, clean: feed.filter((f) => f.clean).length, caveated: feed.filter((f) => !f.clean).length },
     rows: feed,
   });
 }
