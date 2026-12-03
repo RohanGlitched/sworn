@@ -9,7 +9,7 @@ async function main() {
   const pg = await ctx.newPage();
   await pg.goto(`${base}/filings/streamflow`, { waitUntil: "networkidle", timeout: 90_000 });
   await pg.waitForTimeout(1500);
-  const shot = (await pg.screenshot({ clip: { x: 60, y: 370, width: 1320, height: 520 } })).toString("base64");
+  const shot = (await pg.screenshot({ clip: { x: 60, y: 345, width: 1320, height: 545 } })).toString("base64");
   fs.mkdirSync("docs", { recursive: true });
   const html = `<!doctype html><meta charset="utf-8"><style>
   html,body{margin:0;width:1800px;height:1000px;background:#08090a;color:#f7f8f8;font-family:Inter,Segoe UI,Arial,sans-serif;overflow:hidden}

@@ -11,10 +11,9 @@ async function main() {
     ["home", "/"],
     ["register", "/register"],
     ["filing-streamflow", "/filings/streamflow"],
-    ["notices", "/notices"],
     ["docs", "/docs"],
     ["accuracy", "/accuracy"],
-    ["demo", "/demo", async (p) => { await p.getByText("Break the demonstration lock").first().scrollIntoViewIfNeeded(); await p.mouse.wheel(0, -200); }],
+    ["demo", "/demo", async (p) => { await p.locator(".bd").first().scrollIntoViewIfNeeded(); await p.mouse.wheel(0, -200); }],
     ["agent", "/agent"],
   ];
   for (const [name, path, act] of shots) {
