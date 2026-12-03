@@ -207,8 +207,8 @@ export interface TimelineRow {
 export interface FilingMeta {
   slug: string; // jito
   filingId: string;
-  issuer: string; // Jito
-  ticker: string; // JTO
+  issuer: string; // Acme
+  ticker: string; // ACM
   framework: string; // B1 | B2
   ttfVersion: string;
   filedDate: string; // YYYY-MM-DD
@@ -305,6 +305,9 @@ export interface Findings {
     cgTotal: number | null;
     cgCirculating: number | null;
     totalGapPercent: number | null;
+    /** Chains Coingecko lists this coin on (its `platforms`). More than one: its total_supply counts them all, the mint is one chain. */
+    platforms?: string[];
+    multichain?: boolean;
     exhibits: Exhibit[];
   } | null;
 }

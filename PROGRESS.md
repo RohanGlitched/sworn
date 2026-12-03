@@ -21,6 +21,7 @@ The paper, stamp and felt UI is gone. The site now uses the approved Linear-styl
 
 Verification of every finding against mainnet RPC: `judging/R2-fix-verification.md` (no ruling failed).
 
+- **W-201 reads history first.** An address with no account is read through its own signatures (first and last tx, balance on the filing date, closeAccount, Streamflow Create/Withdraw/Cancel decoded) before any "no account" ruling. A reviewer withdrew a notice that had rested on a missing account; its text is private (never hand-reviewed) and the withdrawal is sealed on devnet.
 - **Burns.** burn/burnChecked (Token and Token-2022) are read from every transaction (`lib/core/txparse.ts`); a burn has no receiver and is never worded as tokens leaving for a wallet. streamflow-c08, cloud-c06 and withheld-claim re-ruled. Regression fixtures of the real transactions are in `fixtures/tx/` (`tests/txparse.test.ts`).
 - **Internal moves** hold only while the destination still holds the tokens; otherwise the ruling follows them (streamflow-c10: Changed, "burned there 23 Sep 2026"). A consistency pass across a filing's rulings (`lib/core/consistency.ts`) relabels known burns and downgrades an internal-move Holds the destination contradicts.
 - **Balances** are rebuilt backwards and forwards from zero; if they don't meet, the history is marked incomplete and no peak is printed. Signature paging goes to the end; a transaction the RPC drops is retried.
@@ -55,6 +56,7 @@ Still open: Coingecko liquidity_events is keyed by pool and covers only PumpSwap
 - 274 rulings over 32 filings, 103 claims struck by the guard.
 - Holds 153 (111 substantive, 42 identity), Breached 0, Changed 4, Can't check 112 (28 existence); the rest are under review.
 - Seal S-498948: root `10ea3f2a…abeb` over 274 rulings, devnet tx `2p72GscqU17S5X3xHxNibaVJ976xhm883Kfryyz647Vz3VYRXsDwLLGAkg7bUs5UBhnBRc6QVLJBb8ZimgCD9nAD`. `npx tsx scripts/verify-attestation.ts` checks 274/274.
+- Notices: real notices stay under review or private; none is described here. Withdrawals of never-reviewed notices are sealed on devnet and their public view is a stub. Demonstration notices are filed, sealed, withdrawn on cure and sealed again.
 
 ## Measured watcher latency (VM, 20 runs)
 
@@ -129,7 +131,7 @@ Notes for the backend:
    - Examiner: 20 verifiers, each with evidence exhibits.
    - Crier, devnet notary, and an evaluation against hand labels.
    - First full register run: **14 filings, 170 rulings**. 109 Holds, 2 Changed, 56 Can't check, and the rest under review (notices pending a hand check).
-   - Notable findings (those under review are not listed here):
+   - Notable findings: those under review, or withdrawn before review, are not listed here.
 3. **Signature screen**: the live Jito sheet on `/`.
    - The server renders the real filing text. `/api/hero` (SSE) rules 6 claims live through the same verifiers as the worker, with one shared run per 60 s.
    - Stamps land one by one with fixed rotations. Verdict underlines include a redline strike plus an insertion caret for Differs.
@@ -225,6 +227,7 @@ LEAK-UNTRACK DONE 8b47e5b (ungated rulings, history, log, judging/ untracked or 
 
 ### For the UI agent
 - `contactEmail()` now always returns null (no email is ever published). Use `issuerReplyUrl()` and `ISSUER_REPLY_LABEL` ("Issuers reply here") from `lib/core/notices.ts`; the template is `.github/ISSUE_TEMPLATE/issuer-reply.md`.
+- `app/_lib/site.ts`: no example or copy may name a claim under review.
 
 ### Backend pass: what changed and why (3 Dec 2026)
 - **Root cause of the stuck hourly.** The mainnet watcher re-ruled with `fresh: true`, and `fresh` forced every Coingecko call past the cache, including the 30-day transfer walks of a busy wallet (up to 80 pages of 0.5 to 7 s each, rate-gated). A re-rule of one busy wallet took longer than 4 minutes in a local repro, and the single queue held everything behind it (the hourly child waited in `while (current === "mainnet-watch")`). Fixes: `fresh` now applies only to current-state reads (`freshAllowed`), every job has a deadline (`lib/core/deadline.ts`: AsyncLocalStorage, read by every RPC and Coingecko call, the notary memo has its own 90 s timeout), three lanes (demo, watch, daily), the hourly stops a watcher re-rule instead of waiting for it, the hourly child is killed after 50 min, and a missed slot is made up after a restart.

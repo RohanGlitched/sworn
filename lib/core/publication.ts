@@ -36,7 +36,10 @@ export function gateMap(realNotices: Notice[] | null | undefined, sets: Pick<Rul
 }
 
 /** Does this ruling ask the issuer for an explanation (and so file a notice)? */
-export function asksExplanation(r: Pick<Ruling, "verdict" | "explanationRequested">): boolean {
+export function asksExplanation(r: Pick<Ruling, "verdict" | "explanationRequested"> & { rule?: string }): boolean {
+  // C-102 is a finding about Coingecko's data against the declared wallets, not about the issuer:
+  // it never asks an issuer for an explanation and is never withheld.
+  if (r.rule === "C-102") return false;
   if (r.verdict === "differs" || r.verdict === "breached" || r.verdict === "doesnt_add_up") return true;
   return r.verdict === "changed" && !!r.explanationRequested;
 }

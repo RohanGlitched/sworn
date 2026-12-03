@@ -8,7 +8,7 @@ async function main() {
   const shots: [string, string, ((p: typeof pg) => Promise<void>)?][] = [
     ["home", "/", async (p) => { await p.getByText("All 6 claims checked").first().waitFor({ timeout: 90_000 }).catch(() => {}); }],
     ["register", "/register"],
-    ["ruling-jito", "/filings/jito#withheld-claim", async (p) => { await p.locator("#withheld-claim").scrollIntoViewIfNeeded(); await p.mouse.wheel(0, -120); }],
+    ["ruling-streamflow", "/filings/streamflow#streamflow-c08", async (p) => { await p.locator("#streamflow-c08").scrollIntoViewIfNeeded(); await p.mouse.wheel(0, -120); }],
     ["notices", "/notices"],
     ["demo", "/demo", async (p) => { await p.getByText("Stage the breach").first().scrollIntoViewIfNeeded(); await p.mouse.wheel(0, -200); }],
     ["agent", "/agent"],
