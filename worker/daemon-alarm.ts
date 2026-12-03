@@ -7,7 +7,7 @@ export function lastSlot(now = Date.now()): number {
   return d.getTime();
 }
 export interface Alarm {
-  kind: "hourly_late" | "hourly_overrunning";
+  kind: "hourly_late" | "hourly_overrunning" | "filing_stale";
   since: string;
   message: string;
 }

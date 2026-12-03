@@ -26,6 +26,10 @@ interface LastHourly {
   ms: number;
   filings: number;
   reruled: number;
+  /** Filings current and unchanged, left alone this run. */
+  skipped?: number;
+  /** Filings carried over to the next run (a time limit). */
+  carried?: number;
   sealId: string | null;
   noticesAdded?: number;
   withheld?: number;
@@ -112,7 +116,6 @@ let hourlyAt = nextAt(5);
 let dailyAt = nextAt(30, 3);
 
 /** A worker command in a fresh process (the hourly run; the sweep's ingest and read). */
-const HOURLY_LIMIT_MS = 55 * 60_000;
 function child(args: string[], env: Record<string, string> = {}, limitMs = 90 * 60_000): Promise<number> {
   return new Promise((resolve) => {
     const p = spawn(process.execPath, [...process.execArgv, "worker/run.ts", ...args], { cwd: process.cwd(), env: { ...process.env, ...env }, stdio: "inherit" });
@@ -144,7 +147,18 @@ async function hourly(trigger = "trigger: schedule (hourly)") {
   const t0 = Date.now();
   state.hourlyRunning = { startedAt: new Date(t0).toISOString() };
   await heartbeat().catch(() => {});
-  const code = await child(["hourly"], { SWORN_TRIGGER: trigger }, HOURLY_LIMIT_MS);
+  // Three phases, one process each, one after the other (the VM has 2 GB: the disk caches are
+  // loaded once per process). A phase that is killed or fails never stops the next: the seal phase
+  // always runs, so what the earlier phases staged is sealed and published.
+  const env = { SWORN_TRIGGER: trigger, SWORN_RUN_STARTED: new Date(t0).toISOString() };
+  let code = 0;
+  for (const [lane, limit] of [["light", 20], ["heavy", 40], ["seal", 15]] as const) {
+    const c = await child(["hourly", `--lane=${lane}`], env, limit * 60_000);
+    if (c) {
+      code = code || c;
+      console.error(`hourly ${lane} phase exited with code ${c}`);
+    }
+  }
   const r = await store.readJSON<Partial<LastHourly>>("state", "daemon/last-hourly.json").catch(() => null);
   const fresh = !!r?.at && Date.parse(r.at) >= t0;
   state.lastHourly = {
@@ -153,6 +167,8 @@ async function hourly(trigger = "trigger: schedule (hourly)") {
     ms: Date.now() - t0,
     filings: fresh ? r!.filings ?? 0 : 0,
     reruled: fresh ? r!.reruled ?? r!.filings ?? 0 : 0,
+    skipped: fresh ? r!.skipped : undefined,
+    carried: fresh ? r!.carried : undefined,
     sealId: fresh ? r!.sealId ?? null : null,
     noticesAdded: fresh ? r!.noticesAdded : undefined,
     withheld: fresh ? r!.withheld : undefined,
@@ -296,9 +312,20 @@ async function publishAlarm(a: Alarm | null) {
   if (a) await log({ actor: "scheduler", action: `alarm: ${a.kind.replace("_", " ")}`, reason: "hourly watchdog", outputs: a.message }).catch(() => {});
 }
 
+/** `filing_stale`: rulings still on superseded rule versions for hours (written by the hourly seal phase). */
+let staleRead = { at: 0, alarm: null as Alarm | null };
+async function staleAlarm(): Promise<Alarm | null> {
+  if (Date.now() - staleRead.at < 5 * 60_000) return staleRead.alarm;
+  const s = await store.readJSON<{ at: string; behind: number; rows: { slug: string; hours: number }[] }>("state", "daemon/stale.json").catch(() => null);
+  const alarm: Alarm | null = s?.rows?.length ? { kind: "filing_stale", since: s.at, message: `${s.rows.length} filing${s.rows.length === 1 ? "" : "s"} still ruled under superseded rules for more than ${staleHoursLabel()} h: ${s.rows.slice(0, 6).map((r) => `${r.slug} (${r.hours} h)`).join(", ")}${s.rows.length > 6 ? ", ..." : ""}.` } : null;
+  staleRead = { at: Date.now(), alarm };
+  return alarm;
+}
+const staleHoursLabel = () => String(Number(process.env.SWORN_STALE_ALARM_MS || 4 * 3600_000) / 3600_000);
+
 async function heartbeat() {
   const last = (await runs())[0];
-  const alarm = hourlyAlarm(Date.now(), state.lastHourly?.startedAt ?? null, state.hourlyRunning, state.lastHourly?.ms ?? 10 * 60_000);
+  const alarm = hourlyAlarm(Date.now(), state.lastHourly?.startedAt ?? null, state.hourlyRunning, state.lastHourly?.ms ?? 10 * 60_000) ?? (await staleAlarm());
   await publishAlarm(alarm);
   await store.writeJSON("public", "heartbeat.json", {
     alarm,

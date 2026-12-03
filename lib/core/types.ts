@@ -148,6 +148,8 @@ export interface Exhibit {
   excerpt?: string; // short, human-readable excerpt of the response
   explorer?: string; // explorer link for tx/account
   cached?: boolean;
+  /** A hashed list of every page of a multi-page read (a transfer walk): its sha256 is the hash of this list. */
+  manifest?: { window: string; page: number; at: string; status: number | null; sha256: string | null; cached: boolean; rows: number }[];
 }
 
 export interface Ruling {
@@ -168,6 +170,8 @@ export interface Ruling {
   slot?: number;
   checkedAt: string;
   rulingHash?: string;
+  /** When the newest Coingecko response behind this ruling was read (cached answers keep their original time). Not part of the sealed content. */
+  cgAsOf?: string;
   /** Merkle root over the sha256 of every Coingecko response, transaction and filing text the ruling read (lib/core/hash.ts evidenceRootOf). Part of the ruling's sealed content. */
   evidenceRoot?: string;
   error?: string; // if a source failed; last good ruling is kept by the examiner
@@ -335,7 +339,13 @@ export interface Notice {
   priorSeals?: { tx?: string; cluster: string; memo?: string; at?: string; rulingHash?: string }[];
   withdrawnAt?: string;
   withdrawnReason?: string;
+  /** Public view only: a notice withdrawn before any hand check; its text stays private (hash sealed). */
+  stub?: boolean;
   withdrawalSeal?: { tx?: string; cluster: string; memo?: string } | null;
+  /** Earlier withdrawal seals, kept when the recorded reason was corrected and sealed again. */
+  priorWithdrawalSeals?: { tx?: string; cluster: string; memo?: string }[];
+  reasonCorrectedAt?: string;
+  ruleMoved?: string; // a real notice whose ruling no longer matches: held open for a hand check
   issuerNotifiedAt?: string | null; // posting needs review "checked" and 48 h after this
   /** Where the issuer replies: a public GitHub issue from the template. No email address is kept anywhere. */
   issuerChannel?: { label: string; url: string };

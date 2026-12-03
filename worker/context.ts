@@ -5,6 +5,7 @@ import { loadEnv } from "../lib/core/env";
 import { onCgCall, setPersistentCache, type CgCallRecord } from "../lib/core/cg";
 import { onRpcCall, setPersistentTxCache, setPersistentSigCache, type RpcCallRecord } from "../lib/core/rpc";
 import { fileCache, getStore, dataRoot } from "../lib/core/store";
+import { setWindowCheckpoint } from "../lib/core/fetchers";
 import type { LogCall, LogEntry } from "../lib/core/types";
 
 loadEnv();
@@ -21,6 +22,20 @@ setPersistentTxCache({ get: (k) => txFile.get(k), set: (k, v) => txFile.set(k, v
 // A wallet's signature list: read once, then only extended (see pagedSignatures).
 const sigFile = fileCache(path.join(dataRoot(), "state", "cache", "sigs.json"));
 setPersistentSigCache({ get: (k) => sigFile.get(k), set: (k, v) => sigFile.set(k, v) });
+/** Write the disk caches now (a finished transfer window, a stopped filing). */
+export function flushCaches() {
+  try {
+    cgFile.flush();
+    txFile.flush();
+    sigFile.flush();
+  } catch {}
+}
+let lastCheckpoint = 0;
+setWindowCheckpoint(() => {
+  if (Date.now() - lastCheckpoint < 20_000) return; // cheap windows in quick succession share one write
+  lastCheckpoint = Date.now();
+  flushCaches();
+});
 // written every few minutes too, so a long run that is stopped keeps what it read
 setInterval(() => {
   try {

@@ -84,21 +84,27 @@ async function main() {
         break;
       }
       case "hourly": {
-        // The daemon runs this in a child process so the demonstration and the watcher never wait on it.
+        // The daemon runs this in child processes (--lane=light, --lane=heavy, --lane=seal) so the
+        // demonstration and the watcher never wait on it; with no lane it runs all three.
         const { hourlyRun } = await import("./hourly");
-        const r = await hourlyRun(target ? target.split(",") : undefined);
-        // The daemon reads this into its heartbeat (lastHourly): proof the hourly loop completes.
-        await store.writeJSON("state", "daemon/last-hourly.json", {
-          startedAt: new Date(started).toISOString(),
-          at: new Date().toISOString(),
-          ms: Date.now() - started,
-          filings: r.filings,
-          reruled: r.filings,
-          sealId: r.sealId,
-          noticesAdded: r.noticesAdded,
-          withheld: r.withheld,
-          credits: totals.cgCredits,
-        });
+        const lane = ((process.argv.find((a) => a.startsWith("--lane=")) ?? "--lane=all").split("=")[1] || "all") as "all" | "light" | "heavy" | "seal";
+        const r = await hourlyRun(target ? target.split(",") : undefined, undefined, lane);
+        // Only the last phase writes the result the daemon reads into its heartbeat (lastHourly).
+        if (lane === "all" || lane === "seal") {
+          await store.writeJSON("state", "daemon/last-hourly.json", {
+            startedAt: process.env.SWORN_RUN_STARTED || new Date(started).toISOString(),
+            at: new Date().toISOString(),
+            ms: Date.now() - Date.parse(process.env.SWORN_RUN_STARTED || new Date(started).toISOString()),
+            filings: r.filings,
+            reruled: r.filings,
+            skipped: r.acc.skipped.length,
+            carried: r.acc.carried.length,
+            sealId: r.sealId,
+            noticesAdded: r.noticesAdded,
+            withheld: r.withheld,
+            credits: r.acc.credits,
+          });
+        }
         break;
       }
       case "notices": {

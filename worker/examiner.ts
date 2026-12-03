@@ -143,6 +143,10 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
   let n = 0;
   for (const r of rulings) for (const e of r.exhibits) e.letter = letters(n++);
   for (const r of rulings) {
+    // verifiers relabel the exhibits they keep; the manifest keeps its own name
+    for (const e of r.exhibits) if (e.manifest) e.label = "Every transfer page read (manifest of response hashes)";
+    const cgAt = r.exhibits.filter((e) => e.source === "coingecko" && e.status && e.status < 300).map((e) => e.at).sort().pop();
+    if (cgAt) r.cgAsOf = cgAt;
     r.evidenceRoot = evidenceRootOf(r.exhibits);
     r.rulingHash = hashRuling(r);
   }

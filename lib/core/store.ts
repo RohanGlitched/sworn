@@ -1,6 +1,6 @@
 // One storage interface for the worker and the site: local JSON files (data/), or Google
 // Cloud Storage (lib/core/gcs.ts, keyless) with the committed files as the read fallback.
-import { promises as fs, existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { promises as fs, existsSync, readFileSync, writeFileSync, mkdirSync, statSync, renameSync } from "node:fs";
 import path from "node:path";
 
 export type Area = "public" | "state";
@@ -115,12 +115,24 @@ export function setStore(s: Store | null) {
 /** A small synchronous JSON file cache for Coingecko responses (worker only). */
 export function fileCache(file: string) {
   let map: Record<string, any> = {};
-  if (existsSync(file)) {
+  const readDisk = (): Record<string, any> | null => {
     try {
-      map = JSON.parse(readFileSync(file, "utf8"));
+      return JSON.parse(readFileSync(file, "utf8"));
     } catch {
-      map = {};
+      return null;
     }
+  };
+  const mtime = () => {
+    try {
+      return statSync(file).mtimeMs;
+    } catch {
+      return 0;
+    }
+  };
+  let seenAt = 0;
+  if (existsSync(file)) {
+    map = readDisk() ?? {};
+    seenAt = mtime();
   }
   let dirty = false;
   return {
@@ -129,10 +141,22 @@ export function fileCache(file: string) {
       map[k] = v;
       dirty = true;
     },
+    /**
+     * Written whole, but never over another process's work: if the file changed on disk since this
+     * process last read or wrote it (the daemon and its hourly child share these caches), the entries
+     * only the disk has are merged in first. Replaced atomically, so a reader never sees half a file.
+     */
     flush: () => {
       if (!dirty) return;
       mkdirSync(path.dirname(file), { recursive: true });
-      writeFileSync(file, JSON.stringify(map));
+      if (existsSync(file) && mtime() !== seenAt) {
+        const disk = readDisk();
+        if (disk) for (const k of Object.keys(disk)) if (!(k in map)) map[k] = disk[k];
+      }
+      const tmp = file + "." + process.pid + ".tmp";
+      writeFileSync(tmp, JSON.stringify(map));
+      renameSync(tmp, file);
+      seenAt = mtime();
       dirty = false;
     },
   };

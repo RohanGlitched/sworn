@@ -77,15 +77,52 @@ describe("evidence root", () => {
 });
 
 describe("hourly order and budget", () => {
-  it("fast filings first (oldest first), filings that hit their limit last", async () => {
-    const { examineOrder } = await import("../worker/hourly");
-    const seen = {
-      a: { ok: false, at: "2026-12-03T10:00:00Z" },
-      b: { ok: true, at: "2026-12-03T09:00:00Z" },
-      c: { ok: true, at: "2026-12-03T08:00:00Z" },
-      d: { ok: false, at: "2026-12-03T09:30:00Z" },
-    };
-    expect(examineOrder(["a", "b", "c", "d", "e"], seen)).toEqual(["e", "c", "b", "d", "a"]);
+  const st = (slug: string, ruledAt: string | null, o: any = {}) => ({ slug, ruledAt, behind: false, claimsChanged: false, ...o });
+  it("filings behind the rules first, oldest ruling first; a failure no longer sends a filing last", async () => {
+    const { examineOrder } = await import("../worker/hourly-plan");
+    const order = examineOrder([
+      st("current-new", "2026-12-03T21:00:00Z"),
+      st("failed-behind", "2026-12-03T08:00:00Z", { behind: true, seen: { ok: false, at: "2026-12-03T21:00:00Z" } }),
+      st("behind-newer", "2026-12-03T12:00:00Z", { behind: true }),
+      st("current-old", "2026-12-03T18:00:00Z"),
+      st("never", null),
+    ]);
+    expect(order).toEqual(["never", "failed-behind", "behind-newer", "current-old", "current-new"]);
+  });
+  it("skips filings that are current and fresh, and sends slow or unfinished ones to the heavy lane", async () => {
+    const { planHourly } = await import("../worker/hourly-plan");
+    const now = Date.parse("2026-12-03T22:00:00Z");
+    const plan = planHourly(
+      [
+        st("fresh", "2026-12-03T21:30:00Z"),
+        st("old-current", "2026-12-03T10:00:00Z"),
+        st("slow", "2026-12-03T09:00:00Z", { behind: true, seen: { ok: true, at: "x", ms: 400_000 } }),
+        st("unfinished", "2026-12-03T08:00:00Z", { behind: true, seen: { ok: false, at: "x" } }),
+        st("changed", "2026-12-03T21:30:00Z", { claimsChanged: true }),
+      ],
+      now,
+    );
+    expect(plan.skipped).toEqual(["fresh"]);
+    expect(plan.heavy).toEqual(["unfinished", "slow"]);
+    expect(plan.light).toEqual(["changed", "old-current"]);
+  });
+  it("raises filing_stale only after the hours, and only for filings behind", async () => {
+    const { staleAlarms } = await import("../worker/hourly-plan");
+    const now = Date.parse("2026-12-03T22:00:00Z");
+    const rows = staleAlarms([st("a", "2026-12-03T09:00:00Z", { behind: true }), st("b", "2026-12-03T21:00:00Z", { behind: true }), st("c", "2026-12-03T01:00:00Z")], now);
+    expect(rows.map((r) => r.slug)).toEqual(["a"]);
+  });
+  it("finds rulings made under older versions", async () => {
+    const { staleRulings } = await import("../worker/hourly-plan");
+    const cur = new Map([["W-201", 5]]);
+    expect(staleRulings([{ rule: "W-201", ruleVersion: 3 }, { rule: "W-201", ruleVersion: 5 }, { rule: "X", ruleVersion: 1 }] as any, cur).length).toBe(1);
+  });
+  it("words: counts and durations", async () => {
+    const { nFilings, duration } = await import("../worker/hourly-plan");
+    expect(nFilings(1)).toBe("1 filing");
+    expect(nFilings(3)).toBe("3 filings");
+    expect(duration(2_077_690)).toBe("35 min");
+    expect(duration(41_000)).toBe("41 s");
   });
 });
 

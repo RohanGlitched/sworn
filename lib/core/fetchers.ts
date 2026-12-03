@@ -4,6 +4,7 @@ import { PublicKey } from "@solana/web3.js";
 import { cg, cgPaths, transferWindows, type CgResult, type TransferQuery } from "./cg";
 import { BPF_UPGRADEABLE, getAccountOwner, getMint, getParsed, getSignatures, pagedSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
 import type { Exhibit } from "./types";
+import { canonical, sha256Hex } from "./hash";
 import { movementsOf, type TxMovement } from "./txparse";
 
 export interface FetcherOpts {
@@ -28,6 +29,16 @@ export interface Movement extends Partial<Omit<TxMovement, "change" | "counterpa
  * the cache: a busy wallet's walk is dozens of pages, and the months already read cannot change.
  */
 export const freshAllowed = (path: string) => /\/onchain\/wallets\/[^/]+\/balances|\/supply_breakdown|\/top_holders|\/tokens\/[^/]+\/info|\/simple\/price|^\/coins\/[^/?]+\?/.test(path);
+
+/**
+ * Called each time a transfer-walk window has been read in full. The worker points it at its disk
+ * caches: past windows are cached for a year, so flushing here makes each finished window a
+ * checkpoint, and a filing stopped by its time limit resumes at the next unread window.
+ */
+let windowCheckpoint: (() => void) | null = null;
+export const setWindowCheckpoint = (f: (() => void) | null) => {
+  windowCheckpoint = f;
+};
 
 export class Fetchers {
   private memo = new Map<string, Promise<any>>();
@@ -107,6 +118,8 @@ export class Fetchers {
     return this.once("xferAll:" + addr + JSON.stringify(q), async () => {
       const rows: any[] = [];
       const exhibits: Exhibit[] = [];
+      // Every page read, in order: the first two stay as full exhibits, all of them are in the manifest.
+      const manifest: NonNullable<Exhibit["manifest"]> = [];
       let pages = 0;
       let capped = false;
       let windowsRead = 0;
@@ -126,6 +139,7 @@ export class Fetchers {
           const r = await this.cgTransfers(addr, { token: q.token, direction: q.direction, from: w.from, to: w.to, cursor });
           pages++;
           wp++;
+          manifest.push({ window: `${w.from}..${w.to}`, page: wp, at: r.exhibit.at, status: r.exhibit.status ?? null, sha256: r.exhibit.sha256 ?? null, cached: !!r.exhibit.cached, rows: r.ok ? (r.data?.data ?? []).length : 0 });
           if (!r.ok) {
             error = r.error;
             exhibits.push(r.exhibit);
@@ -137,8 +151,10 @@ export class Fetchers {
           if (got.length || exhibits.length < 2) exhibits.push(r.exhibit);
           cursor = r.data?.meta?.next_cursor ?? undefined;
         } while (cursor);
-        if (full) windowsRead++;
-        else if (!error) windowsCapped++;
+        if (full) {
+          windowsRead++;
+          windowCheckpoint?.(); // a finished window is a checkpoint: it is on disk before the next one starts
+        } else if (!error) windowsCapped++;
         if (error || pages >= maxPages) break;
       }
       const seen = new Set<string>();
@@ -148,7 +164,22 @@ export class Fetchers {
         seen.add(k);
         return true;
       });
-      return { ok: !error, rows: uniq, exhibits, pages, windows: windows.length, windowsRead, windowsCapped, capped: capped || (!!error && windowsRead < windows.length), error };
+      // The raw pages stay in the cache; the manifest commits to every one of them by hash.
+      if (!error && manifest.length > exhibits.length) {
+        const first = exhibits[0];
+        const nWin = new Set(manifest.map((m) => m.window)).size;
+        exhibits.unshift({
+          source: "coingecko",
+          label: "Every transfer page read (manifest of response hashes)",
+          url: first?.url,
+          at: manifest.map((m) => m.at).sort().pop() ?? new Date().toISOString(),
+          sha256: sha256Hex(canonical(manifest)),
+          excerpt: `${manifest.length} pages over ${nWin} window${nWin === 1 ? "" : "s"}, ${manifest.reduce((n, m) => n + m.rows, 0)} transfers; each page's response hash is listed in this exhibit's manifest. The first two pages are shown in full above.`,
+          manifest,
+        });
+      }
+      const asOf = manifest.map((m) => m.at).sort().pop() ?? null;
+      return { ok: !error, rows: uniq, exhibits, asOf, pages, windows: windows.length, windowsRead, windowsCapped, capped: capped || (!!error && windowsRead < windows.length), error };
     });
   }
 
@@ -281,6 +312,11 @@ export class Fetchers {
       const closedFound: string[] = [];
       if (ownerScan > 0 && !accounts.includes(holder)) {
         const r = await getSignatures(holder, Math.min(1000, ownerScan), undefined, this.url);
+        if (!r.ok) {
+          // a failed read is never an empty history: the history is marked incomplete
+          capped = true;
+          exhibits.push({ ...r.exhibit, label: "The holder's own signatures (this read failed)" });
+        }
         if (r.ok) {
           const seen = new Set(sigs.map((x) => x.signature));
           const own = ((r.result ?? []) as Sig[]).filter((x) => !x.err && !seen.has(x.signature));
