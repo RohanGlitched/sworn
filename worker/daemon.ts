@@ -320,11 +320,16 @@ async function staleAlarm(): Promise<Alarm | null> {
   staleRead = { at: Date.now(), alarm };
   return alarm;
 }
+/** The daily sweep could not read the filing pages (written by clerk.discover). */
+async function clerkAlarm(): Promise<Alarm | null> {
+  const c = await store.readJSON<{ at: string; kind: Alarm["kind"] | null; message?: string }>("state", "daemon/clerk.json").catch(() => null);
+  return c?.kind && c.message ? { kind: c.kind, since: c.at, message: c.message } : null;
+}
 const staleHoursLabel = () => String(Number(process.env.SWORN_STALE_ALARM_MS || 4 * 3600_000) / 3600_000);
 
 async function heartbeat() {
   const last = (await runs())[0];
-  const alarm = hourlyAlarm(Date.now(), state.lastHourly?.startedAt ?? null, state.hourlyRunning, state.lastHourly?.ms ?? 10 * 60_000) ?? (await staleAlarm());
+  const alarm = hourlyAlarm(Date.now(), state.lastHourly?.startedAt ?? null, state.hourlyRunning, state.lastHourly?.ms ?? 10 * 60_000) ?? (await staleAlarm()) ?? (await clerkAlarm());
   await publishAlarm(alarm);
   await store.writeJSON("public", "heartbeat.json", {
     alarm,

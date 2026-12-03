@@ -79,7 +79,23 @@ export async function sitemapSlugs() {
   return { slugs: [...slugs].sort(), calls };
 }
 
-const UA = "Mozilla/5.0 (compatible; SwornClerk/0.2)";
+const UA = "SwornClerk/0.3 (reads public Token Transparency filings; once a day)";
+
+/** Where filing pages live now (blockworks.com/token-transparency/... answers 301 to here). */
+const PAGE_URL = (slug: string) => `https://app.blockworks.com/disclosures/filing/${slug}`;
+
+/** The site answered with its bot check instead of the page. Sworn does not try to get past it. */
+export class BlockedError extends Error {
+  constructor(public status: number) {
+    super(`Blockworks answered HTTP ${status} with its security checkpoint (a bot check) instead of the filing page. Sworn does not work around it.`);
+    this.name = "BlockedError";
+  }
+}
+
+/** A page body or header that is the bot check, not a filing. */
+export function isChallenge(status: number, headers: { get(k: string): string | null }, body: string): boolean {
+  return headers.get("x-vercel-mitigated") === "challenge" || (status === 429 && /Security Checkpoint/i.test(body.slice(0, 4000)));
+}
 
 interface PageFiling {
   slug: string;
@@ -97,13 +113,19 @@ interface PageFiling {
   filename: string;
 }
 
-/** Fetch one filing page and read its __NEXT_DATA__ (filing fields + the Markdown export). */
+/**
+ * Fetch one filing page and read its __NEXT_DATA__ (filing fields + the Markdown export).
+ * Follows the redirect from the old address. Returns null for a page that is not there or not in
+ * the expected shape; throws BlockedError when the site shows its bot check.
+ */
 export async function fetchFilingPage(slug: string): Promise<PageFiling | null> {
   const cached = await store.readJSON<PageFiling & { at: string }>("state", `bw/${slug}.json`);
   if (cached && Date.now() - new Date(cached.at).getTime() < 3 * 86400_000) return cached;
-  const r = await fetch(`https://blockworks.com/token-transparency/filing/${slug}`, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(20_000) });
+  const r = await fetch(PAGE_URL(slug), { headers: { "user-agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20_000) });
+  const body = await r.text();
+  if (isChallenge(r.status, r.headers, body)) throw new BlockedError(r.status);
   if (!r.ok) return null;
-  const h = await r.text();
+  const h = body;
   const m = h.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
   if (!m) return null;
   const p = JSON.parse(m[1])?.props?.pageProps;
@@ -152,16 +174,29 @@ export async function discover(opts: { trigger?: string; limit?: number } = {}) 
   const symbolOf = new Map<string, string>((list.data ?? []).map((c: any) => [c.id, String(c.symbol ?? "").toUpperCase()]));
   const results: { slug: string; assetSlug: string | null; solana: boolean; added?: boolean; why?: string }[] = [];
   const pending = slugs.filter((s) => !known.has(s)).slice(0, opts.limit ?? 1000);
+  // Pages that cannot be read: after 3 in a row the sweep stops (it never hammers a site that refuses it).
+  let unreadable = 0;
+  let blocked = false;
+  let read = 0;
   for (const slug of pending) {
+    if (blocked || unreadable >= 3) {
+      results.push({ slug, assetSlug: null, solana: false, why: blocked ? "not read: the site's bot check blocks automated reads" : "not read: the sweep stopped after 3 unreadable pages in a row" });
+      continue;
+    }
     let pf: PageFiling | null = null;
     try {
       pf = await fetchFilingPage(slug);
-    } catch {}
+    } catch (e) {
+      if (e instanceof BlockedError) blocked = true;
+    }
     await new Promise((r) => setTimeout(r, 900));
     if (!pf) {
-      results.push({ slug, assetSlug: null, solana: false, why: "page not readable" });
+      unreadable++;
+      results.push({ slug, assetSlug: null, solana: false, why: blocked ? "not read: the site's bot check blocks automated reads" : "page not readable" });
       continue;
     }
+    unreadable = 0;
+    read++;
     const mint = pf.assetSlug ? solanaOf.get(pf.assetSlug) : undefined;
     if (!mint) {
       results.push({ slug, assetSlug: pf.assetSlug, solana: false, why: pf.assetSlug ? "Coingecko lists no Solana address for this coin" : "filing carries no Coingecko id" });
@@ -186,15 +221,28 @@ export async function discover(opts: { trigger?: string; limit?: number } = {}) 
   }
   writeFileSync(REG_FILE, JSON.stringify(reg, null, 1) + "\n");
   const added = results.filter((r) => r.added).map((r) => r.slug);
-  await store.writeJSON("public", "discovered.json", { at: new Date().toISOString(), total: slugs.length, inRegister: reg.map((r) => r.slug), checked: results });
+  const unread = results.filter((r) => /^not read|page not readable/.test(r.why ?? "")).length;
+  // A slug that names a Coingecko coin with a Solana mint is a candidate even when its page cannot be read.
+  // Candidates are only listed (the filing text is needed to rule on one), never added to the register.
+  const candidates = results
+    .filter((r) => /^not read|page not readable/.test(r.why ?? "") && solanaOf.has(r.slug))
+    .map((r) => ({ slug: r.slug, coingeckoId: r.slug, mint: solanaOf.get(r.slug)! }));
+  // Many unreadable pages is an alarm, not a quiet zero: more than a quarter of the pages checked, and at least 5.
+  const alarm =
+    unread >= 5 && unread / Math.max(1, pending.length) > 0.25
+      ? { at: new Date().toISOString(), kind: blocked ? "clerk_blocked" : "clerk_unreadable", message: `${unread} of ${pending.length} filing pages could not be read in the last sweep${blocked ? " (the site's bot check blocks automated reads)" : ""}, so new Solana filings cannot be found by their page.${candidates.length ? ` ${candidates.length} unread slug${candidates.length === 1 ? "" : "s"} match a Coingecko coin with a Solana mint: ${candidates.map((c) => c.slug).slice(0, 8).join(", ")}.` : ""}` }
+      : null;
+  await store.writeJSON("state", "daemon/clerk.json", alarm ?? { at: new Date().toISOString(), kind: null });
+  await store.writeJSON("public", "discovered.json", { at: new Date().toISOString(), total: slugs.length, inRegister: reg.map((r) => r.slug), pagesRead: read, pagesUnread: unread, blocked, candidates, checked: results });
+  if (alarm) await log({ actor: "clerk", action: `alarm: ${alarm.kind.replace("_", " ")}`, reason: opts.trigger ?? "trigger: manual (CLI)", outputs: alarm.message });
   await log({
     actor: "clerk",
     action: "swept the Blockworks sitemaps for Solana filings",
     reason: opts.trigger ?? "trigger: manual (CLI)",
     calls: [...calls, ...takeCalls()],
-    outputs: `${slugs.length} filing slugs; ${pending.length} checked; ${added.length} new Solana filings saved${added.length ? ": " + added.join(", ") : ""}`,
+    outputs: `${slugs.length} filing slugs; ${pending.length} not in the register; ${read} pages read${unread ? `, ${unread} not read` : ""}; ${added.length} new Solana filings saved${added.length ? ": " + added.join(", ") : ""}`,
   });
-  return { total: slugs.length, checked: pending.length, added };
+  return { total: slugs.length, checked: pending.length, added, read, unread, blocked, candidates };
 }
 
 const REG_FILE = path.join(process.cwd(), "filings", "registry.json");
