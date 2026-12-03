@@ -1,0 +1,82 @@
+{
+  "label": "Sworn issuer-reply Blink end to end, external signer, devnet",
+  "at": "2026-12-03T21:32:50.238Z",
+  "site": "https://sworn-three.vercel.app",
+  "cluster": "devnet",
+  "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+  "notice": "D-0029",
+  "signer": "AtJWbw9C29C4EaocbJjdian6HivG5wqm1sd24Y3CSFM3",
+  "signerNote": "A fresh keypair made for this run. It is not a Sworn key. It was given 0.003 devnet SOL (no value) by Sworn's devnet notary key so it could pay the network fee; the funding transfer is listed below.",
+  "steps": [
+    {
+      "step": "1. fund the external signer with devnet SOL",
+      "signature": "4BmAwNgp5RigNvLPcbJUM53p5DsYz3siGeGUkJP7PB6hyKbGZ28cWesRyh99sY23tNJ4CBso1f248Ve8iPxXLFJ1",
+      "explorer": "https://explorer.solana.com/tx/4BmAwNgp5RigNvLPcbJUM53p5DsYz3siGeGUkJP7PB6hyKbGZ28cWesRyh99sY23tNJ4CBso1f248Ve8iPxXLFJ1?cluster=devnet"
+    },
+    {
+      "step": "2. card GET conforms (headers, OPTIONS, fields, icon) and actions.json maps /notices/* to it",
+      "endpoint": "https://sworn-three.vercel.app/api/actions/reply/D-0029",
+      "optionsStatus": 204,
+      "headers": {
+        "x-action-version": "2.4",
+        "x-blockchain-ids": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "cors": "*"
+      },
+      "title": "Sworn notice D-0029: Sworn Demonstration Exhibit (EXHBT)",
+      "actions": [
+        "Acknowledge",
+        "Dispute",
+        "Reply"
+      ],
+      "iconStatus": 200,
+      "actionsJsonRules": [
+        {
+          "pathPattern": "/notices/*",
+          "apiPath": "/api/actions/reply/*"
+        },
+        {
+          "pathPattern": "/api/actions/**",
+          "apiPath": "/api/actions/**"
+        }
+      ]
+    },
+    {
+      "step": "3. refusals: a notice under review is not offered; a bad account gets {message}",
+      "underReview": {
+        "status": 404,
+        "message": "This notice is not public yet, so it cannot be answered here."
+      },
+      "badAccount": {
+        "status": 400,
+        "message": "The request needs a valid Solana account."
+      }
+    },
+    {
+      "step": "4. POST {account} returns an unsigned devnet memo; the external signer signs, sends and confirms",
+      "endpoint": "https://sworn-three.vercel.app/api/actions/reply/D-0029?stance=comment&text=...",
+      "headers": {
+        "x-action-version": "2.4",
+        "x-blockchain-ids": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "cors": "*"
+      },
+      "message": "Signing a devnet memo: \"sworn-reply/1 D-0029 comment h=f08cf08493a6 | E2E test reply from an external signer on devnet.\". It costs a few thousandths of a cent of devnet SOL and records your reply to notice D-0029 for anyone to read.",
+      "memo": "sworn-reply/1 D-0029 comment h=f08cf08493a6 | E2E test reply from an external signer on devnet.",
+      "feePayer": "AtJWbw9C29C4EaocbJjdian6HivG5wqm1sd24Y3CSFM3",
+      "signature": "5AFoopT9xCLtsSabcTczWC2nudDqCov7Yhud5rqnbZ5morEZeMmoKiQnTb8banQiTfTR3ovy7peozbANF11VnBuJ",
+      "explorer": "https://explorer.solana.com/tx/5AFoopT9xCLtsSabcTczWC2nudDqCov7Yhud5rqnbZ5morEZeMmoKiQnTb8banQiTfTR3ovy7peozbANF11VnBuJ?cluster=devnet"
+    },
+    {
+      "step": "5. links.next reads the memo back from devnet and answers with a completed card",
+      "href": "https://sworn-three.vercel.app/api/actions/reply/D-0029/done?stance=comment&text=E2E+test+reply+from+an+external+signer+on+devnet.",
+      "status": 200,
+      "title": "Reply recorded on notice D-0029",
+      "description": "Signed by AtJWbw9C29C4EaocbJjdian6HivG5wqm1sd24Y3CSFM3, a wallet this filing does not name (Sworn cannot tell it is the issuer). On devnet: https://explorer.solana.com/tx/5AFoopT9xCLtsSabcTczWC2nudDqCov7Yhud5rqnbZ5morEZeMmoKiQnTb8banQiTfTR3ovy7peozbANF11VnBuJ?cluster=devnet. Memo: sworn-reply/1 D-0029 comment h=f08cf08493a6 | E2E test reply from an external signer on devnet."
+    },
+    {
+      "step": "5b. the same signature claimed by another account is refused",
+      "status": 404,
+      "message": "Could not find that signature on devnet yet. If it was sent, open the link in Explorer and try again."
+    }
+  ],
+  "ok": true
+}
