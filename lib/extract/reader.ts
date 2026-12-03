@@ -144,3 +144,42 @@ export class HandReader implements Reader {
     return { claims: j.claims, model: "hand", promptVersion: "hand-v1", ms: 0 };
   }
 }
+
+/**
+ * One schema-constrained Gemini call with no tools (the critic pass uses it). Same model, same
+ * credentials and temperature 0 as the reader. Never throws: an error comes back in `error`.
+ */
+export async function geminiJSON(opts: { system: string; user: string; schema: unknown; maxOutputTokens?: number; model?: string }): Promise<{ json: any; model: string; inputTokens?: number; outputTokens?: number; ms: number; responseSha256?: string; error?: string }> {
+  const started = Date.now();
+  const model = opts.model ?? env("GEMINI_MODEL", "gemini-3.5-flash");
+  const location = env("VERTEX_LOCATION", "global");
+  const host = location === "global" ? "aiplatform.googleapis.com" : `${location}-aiplatform.googleapis.com`;
+  const url = `https://${host}/v1/projects/${env("GCP_PROJECT_ID")}/locations/${location}/publishers/google/models/${model}:generateContent`;
+  const body: any = {
+    systemInstruction: { parts: [{ text: opts.system }] },
+    contents: [{ role: "user", parts: [{ text: opts.user }] }],
+    generationConfig: { temperature: 0, maxOutputTokens: opts.maxOutputTokens ?? 4096, responseMimeType: "application/json", responseSchema: opts.schema, thinkingConfig: { thinkingLevel: "low" } },
+  };
+  try {
+    const token = await accessToken();
+    let res = await post(url, token, body);
+    if (res.status === 400 && /thinking/i.test(res.text)) {
+      delete body.generationConfig.thinkingConfig;
+      res = await post(url, token, body);
+    }
+    const ms = Date.now() - started;
+    if (res.status !== 200) return { json: null, model, ms, error: `Vertex AI returned ${res.status}: ${res.text.slice(0, 200)}` };
+    const j = JSON.parse(res.text);
+    const text = (j.candidates?.[0]?.content?.parts ?? []).filter((p: any) => !p.thought).map((p: any) => p.text ?? "").join("");
+    let json: any = null;
+    let error: string | undefined;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      error = "The model's answer was not valid JSON.";
+    }
+    return { json, model, ms, inputTokens: j.usageMetadata?.promptTokenCount, outputTokens: (j.usageMetadata?.candidatesTokenCount ?? 0) + (j.usageMetadata?.thoughtsTokenCount ?? 0), responseSha256: sha256Hex(res.text), error };
+  } catch (e) {
+    return { json: null, model, ms: Date.now() - started, error: (e as Error).message.slice(0, 200) };
+  }
+}

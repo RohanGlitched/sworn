@@ -380,7 +380,7 @@ export interface LogCall {
 export interface LogEntry {
   at: string;
   runId: string;
-  actor: "clerk" | "reader" | "guard" | "examiner" | "watcher" | "notary" | "crier" | "scheduler";
+  actor: "clerk" | "reader" | "guard" | "examiner" | "watcher" | "notary" | "crier" | "scheduler" | "critic";
   action: string;
   reason: string; // rule id or trigger, never model text
   subject?: string; // slug / claim id

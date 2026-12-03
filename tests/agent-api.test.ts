@@ -60,6 +60,6 @@ describe("MCP", () => {
     }
     const sv: any = await getSealView();
     expect(sv.count).toBeGreaterThan(0);
-    expect(await getRuling("jito-c01")).toBeTruthy();
+    expect(await getRuling("metaplex-c07")).toBeTruthy();
   });
 });

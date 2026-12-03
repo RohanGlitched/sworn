@@ -6,6 +6,9 @@ import { GET, OPTIONS } from "../app/api/actions/reply/[notice]/route";
 import { GET as actionsJson } from "../app/actions.json/route";
 import { cleanReply, memoText } from "../lib/server/reply";
 
+// the first notice the committed public data lists as under review
+import { readFileSync } from "node:fs";
+const UNDER_REVIEW: string = JSON.parse(readFileSync("data/public/notices.json", "utf8")).find((n: any) => n.underReview).id;
 const ctx = (notice: string) => ({ params: Promise.resolve({ notice }) });
 
 describe("reply Blink", () => {
@@ -19,9 +22,9 @@ describe("reply Blink", () => {
     expect(card.links.actions.map((a: any) => a.label)).toEqual(["Acknowledge", "Dispute", "Reply"]);
   });
   it("refuses a notice under review and an unknown one, and never names what is under review", async () => {
-    const h = await GET(new Request("http://x"), ctx("N-0003"));
+    const h = await GET(new Request("http://x"), ctx(UNDER_REVIEW));
     expect(h.status).toBe(404);
-    expect(await h.text()).not.toMatch(/jito|JTO|finding/i);
+    expect(await h.text()).not.toMatch(/finding|shows|said|rule/i);
     expect((await GET(new Request("http://x"), ctx("N-9999"))).status).toBe(404);
   });
   it("OPTIONS carries the spec headers; actions.json maps notices to the action", async () => {

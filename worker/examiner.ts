@@ -18,6 +18,7 @@ import { consistencyPass } from "../lib/core/consistency";
 import type { ClaimsFile } from "./reader";
 import { log, runId, store } from "./context";
 import { publishSet, readFull } from "./publish";
+import { criticPass } from "./critic";
 
 export const DEVNET_RPC = () => process.env.DEMO_RPC_URL || process.env.NOTARY_RPC_URL || "https://api.devnet.solana.com";
 
