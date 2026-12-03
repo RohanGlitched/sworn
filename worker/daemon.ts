@@ -112,7 +112,7 @@ let hourlyAt = nextAt(5);
 let dailyAt = nextAt(30, 3);
 
 /** A worker command in a fresh process (the hourly run; the sweep's ingest and read). */
-const HOURLY_LIMIT_MS = 50 * 60_000;
+const HOURLY_LIMIT_MS = 55 * 60_000;
 function child(args: string[], env: Record<string, string> = {}, limitMs = 90 * 60_000): Promise<number> {
   return new Promise((resolve) => {
     const p = spawn(process.execPath, [...process.execArgv, "worker/run.ts", ...args], { cwd: process.cwd(), env: { ...process.env, ...env }, stdio: "inherit" });

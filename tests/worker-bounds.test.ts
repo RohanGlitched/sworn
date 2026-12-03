@@ -75,3 +75,16 @@ describe("evidence root", () => {
     expect(hashRulingObject(base)).toBe(hashRulingObject({ ...base, evidenceRoot: undefined }));
   });
 });
+
+describe("hourly order and budget", () => {
+  it("fast filings first (oldest first), filings that hit their limit last", async () => {
+    const { examineOrder } = await import("../worker/hourly");
+    const seen = {
+      a: { ok: false, at: "2026-12-03T10:00:00Z" },
+      b: { ok: true, at: "2026-12-03T09:00:00Z" },
+      c: { ok: true, at: "2026-12-03T08:00:00Z" },
+      d: { ok: false, at: "2026-12-03T09:30:00Z" },
+    };
+    expect(examineOrder(["a", "b", "c", "d", "e"], seen)).toEqual(["e", "c", "b", "d", "a"]);
+  });
+});
