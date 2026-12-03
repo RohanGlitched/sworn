@@ -56,6 +56,11 @@ export function ttlFor(path: string): number {
   else if (path.includes("/supply_breakdown")) t = 6 * 3600_000;
   else if (path.includes("/top_holders")) t = 6 * 3600_000;
   else if (path.startsWith("/coins/list")) t = 24 * 3600_000;
+  else if (path.includes("/market_chart/range")) {
+    const to = Number(path.match(/[?&]to=(\d+)/)?.[1] ?? 0) * 1000;
+    t = to && to < Date.now() - 2 * 86400_000 ? 365 * 24 * 3600_000 : 60 * 60_000;
+  }
+  else if (path.includes("/volume_chart")) t = 6 * 3600_000;
   else if (path.includes("/holders_chart")) t = 60 * 60_000;
   else if (path.includes("/transfers") || /\/wallets\/[^/]+\/trades/.test(path)) {
     const to = path.match(/[?&]to=(\d{4}-\d{2}-\d{2})/)?.[1];
@@ -73,7 +78,8 @@ function excerptOf(body: string): string {
 
 /**
  * GET a Coingecko Pro path (starting with "/"). Gate, cache, backoff on 429/5xx
- * (honours Retry-After up to 10 s), 8 s timeout, stale-on-error.
+ * (honours Retry-After up to 10 s), a timeout that grows on each retry (the transfers and trades
+ * walks are slow: 20 s, then 30 s; other paths 10 s, then 20 s), stale-on-error.
  */
 export async function cg<T = any>(path: string, label: string, opts: { fresh?: boolean } = {}): Promise<CgResult<T>> {
   const base = CG_BASE();
@@ -142,7 +148,7 @@ export async function cg<T = any>(path: string, label: string, opts: { fresh?: b
       const res = await gate.run(() =>
         fetch(url, {
           headers: { [keyHeader(base)]: key, accept: "application/json" },
-          signal: AbortSignal.timeout(8000),
+          signal: AbortSignal.timeout(timeoutFor(path, attempt)),
           cache: "no-store",
         }),
       );
@@ -189,6 +195,12 @@ export async function cg<T = any>(path: string, label: string, opts: { fresh?: b
     error: errorSentence(lastStatus),
     exhibit: { source: "coingecko", label, url: keyFree, status: lastStatus, at: new Date().toISOString() },
   };
+}
+
+/** The slow on-chain walks get longer; every path gets more time on each retry. */
+export function timeoutFor(path: string, attempt: number): number {
+  const slow = path.includes("/transfers") || path.includes("/trades") || path.includes("/market_chart") || path.includes("/top_holders");
+  return slow ? (attempt === 0 ? 20_000 : 30_000) : attempt === 0 ? 10_000 : 20_000;
 }
 
 /** Pro keys go to pro-api.coingecko.com; Demo keys to api.coingecko.com with their own header. */
@@ -275,6 +287,10 @@ export const cgPaths = {
   },
   tokenTrades: (mint: string, minUsd?: number) => `/onchain/networks/solana/tokens/${mint}/trades${minUsd ? "?trade_volume_in_usd_greater_than=" + minUsd : ""}`,
   coinsListPlatforms: () => `/coins/list?include_platform=true`,
+  /** Daily points over a range (unix seconds): the first days after a launch, when /history has no market cap. */
+  marketChartRange: (id: string, from: number, to: number) => `/coins/${id}/market_chart/range?vs_currency=usd&from=${from}&to=${to}`,
+  /** An exchange's daily volume in BTC over N days (B-601: the fees a buyback is a share of). */
+  exchangeVolumeChart: (id: string, days: number) => `/exchanges/${id}/volume_chart?days=${days}`,
 };
 
 /** Public links for exhibits (never the API URL with a key; the API URL has none). */
