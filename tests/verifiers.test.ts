@@ -173,3 +173,48 @@ describe("routing", () => {
     expect(routeClaim(claim("d", "declared_wallet", { address: TEAM, role: "Program upgrade authority" })).code).toBe("W-205");
   });
 });
+
+describe("honest Holds (R4)", () => {
+  const t1 = claim("c1", "declared_wallet", { address: TREAS, role: "Foundation Treasury 1" }, "q1", "11");
+  it("a treasury wallet that lost 44% to an undeclared wallet is Changed, not Holds", async () => {
+    const r = await routeClaim(t1).run(
+      t1,
+      ctxFor([t1], {
+        balances: { [TREAS]: 56_000_000 },
+        moves: {
+          [TREAS]: [
+            { at: "2026-01-01T00:00:00Z", tx: "in", change: 100_000_000, counterparty: null },
+            { at: "2026-08-01T00:00:00Z", tx: "out", change: -44_000_000, counterparty: EXCH },
+          ],
+        },
+      }),
+    );
+    expect(r.verdict).toBe("changed");
+    expect(r.explanationRequested).toBe(false);
+  });
+  it("a 10% outflow still Holds", async () => {
+    const r = await routeClaim(t1).run(
+      t1,
+      ctxFor([t1], {
+        balances: { [TREAS]: 90_000_000 },
+        moves: {
+          [TREAS]: [
+            { at: "2026-01-01T00:00:00Z", tx: "in", change: 100_000_000, counterparty: null },
+            { at: "2026-08-01T00:00:00Z", tx: "out", change: -10_000_000, counterparty: EXCH },
+          ],
+        },
+      }),
+    );
+    expect(r.verdict).toBe("holds");
+  });
+  it("a buyback wallet that only receives tokens is Can't check", async () => {
+    const bb = claim("c9", "buyback", { address: TREAS, percent: 20 }, "20% of fees go to buybacks", "9");
+    const f = stub({ balances: { [TREAS]: 5_000_000 } });
+    f.cgWalletTrades = async () => ({ ok: true, rows: [], exhibits: [], capped: false });
+    f.cgTransfersAll = async () => ({ ok: true, rows: [{ direction: "in", amount: "1000", block_timestamp: "2026-11-30T00:00:00Z" }], exhibits: [], pages: 1, windows: 1, capped: false });
+    f.cgSimplePrice = async () => ({ data: null, exhibit: ex("p") });
+    const r = await routeClaim(bb).run(bb, { ...ctxFor([bb], { balances: {} }), fx: f });
+    expect(r.verdict).toBe("cant_check");
+    expect(r.headline).toMatch(/no purchases seen/);
+  });
+});

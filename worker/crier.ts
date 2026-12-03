@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { short } from "../lib/core/rpc";
-import { NOTICE_FILES, publicView } from "../lib/core/notices";
+import { ISSUER_REPLY_LABEL, NOTICE_FILES, issuerReplyUrl, publicView } from "../lib/core/notices";
 import { authorLine, postable, type Claim, type FilingMeta, type Notice, type Ruling, type RulingSet } from "../lib/core/types";
 import { log, store } from "./context";
 
@@ -85,6 +85,8 @@ export async function readNotices(demo: boolean): Promise<Notice[]> {
 /** Write one partition; for real notices also the public view (under review: existence only). */
 export async function writeNotices(demo: boolean, all: Notice[]) {
   all.sort((a, b) => (a.id < b.id ? 1 : -1));
+  // every notice names where the issuer replies (a public issue; never an email address)
+  for (const n of all) n.issuerChannel = { label: ISSUER_REPLY_LABEL, url: issuerReplyUrl() };
   if (demo) return store.writeJSON(NOTICE_FILES.demo.area, NOTICE_FILES.demo.key, all);
   await store.writeJSON(NOTICE_FILES.real.area, NOTICE_FILES.real.key, all);
   await store.writeJSON(NOTICE_FILES.realPublic.area, NOTICE_FILES.realPublic.key, all.map(publicView));

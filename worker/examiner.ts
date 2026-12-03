@@ -1,8 +1,9 @@
 // examiner: rules every kept claim of a filing with the verifier schedule, then adds the
 // Coingecko-decided findings that are not claims of the filing (undeclared large holders,
 // declared non-circulating wallets vs Coingecko's supply breakdown).
-import { hashRulingObject } from "../lib/core/hash";
+import { evidenceRootOf, hashRulingObject } from "../lib/core/hash";
 import { DeadlineError } from "../lib/core/deadline";
+import { asksExplanation } from "../lib/core/publication";
 import { cg, cgPaths } from "../lib/core/cg";
 import { Fetchers } from "../lib/core/fetchers";
 import { REGISTRY } from "../lib/core/registry";
@@ -141,7 +142,10 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
   // exhibit letters: one real sequence per ruling page
   let n = 0;
   for (const r of rulings) for (const e of r.exhibits) e.letter = letters(n++);
-  for (const r of rulings) r.rulingHash = hashRuling(r);
+  for (const r of rulings) {
+    r.evidenceRoot = evidenceRootOf(r.exhibits);
+    r.rulingHash = hashRuling(r);
+  }
 
   const counts = zeroCounts();
   for (const r of rulings) counts[r.verdict]++;
@@ -232,9 +236,14 @@ async function findingsFor(ctx: VerifyCtx, claims: Claim[]): Promise<Findings> {
   const seen = new Set<string>();
   const wallets = claims.filter((c) => (c.type === "declared_wallet" || c.type === "wallet_lock") && c.values.address && c.values.address !== ctx.meta.mint && !seen.has(c.values.address) && seen.add(c.values.address));
   const rows: { address: string; role: string; balance: number | null; counts: boolean }[] = [];
+  const holders = new Set<string>(); // two declared addresses that resolve to one holder count once
   for (const w of wallets) {
     const h = await holdingOf(w.values.address!, ctx).catch(() => null);
     const role = w.values.role ?? w.subject ?? "declared wallet";
+    if (h) {
+      if (holders.has(h.holder)) continue;
+      holders.add(h.holder);
+    }
     rows.push({ address: w.values.address!, role, balance: h ? h.balance : null, counts: NOT_CIRCULATING.test(role) && !CIRCULATING.test(role) });
   }
   const coin = await ctx.fx.cgCoin(ctx.meta.coingeckoId);
@@ -272,14 +281,22 @@ async function findingsFor(ctx: VerifyCtx, claims: Claim[]): Promise<Findings> {
       const gap = implied - sum;
       const gapPct = (gap / supply) * 100;
       const gapUsd = ctx.priceUsd ? Math.abs(gap) * ctx.priceUsd : null;
-      const differs = Math.abs(gapPct) > 2 && (gapUsd === null || gapUsd > 50_000);
+      // One-sided. Only "the declared wallets hold MORE than Coingecko counts as not circulating"
+      // is a finding about Coingecko's data (it may count locked tokens as circulating). The other
+      // direction (Coingecko counts more as not circulating than the filing declares) is just
+      // allocations the filing doesn't declare: nothing to report, never a Differs. The gap is a
+      // share of supply in both directions.
+      const overDeclared = gap < 0;
+      const big = Math.abs(gapPct) > 2 && (gapUsd === null || gapUsd > 50_000);
+      const differs = overDeclared && big;
+      const undeclared = !overDeclared && big;
       const who = `${counted.length} wallet${counted.length === 1 ? "" : "s"} this filing declares as locked, team, treasury or reserve`;
       out.nonCirculating = {
         at: coin.exhibit.at,
         rule: "C-102",
-        verdict: differs ? "differs" : "holds",
-        headline: differs ? `Coingecko implies ${fmtCompact(implied)} not circulating; declared wallets hold ${fmtCompact(sum)}` : `Coingecko's ${fmtCompact(implied)} not circulating matches the declared wallets' ${fmtCompact(sum)}`,
-        shows: `Coingecko lists ${fmt(cgTotal)} ${T} total and ${fmt(cgCirc)} circulating, so ${fmt(implied)} not circulating. The ${who} hold ${fmt(sum)} ${T} on chain now. The gap is ${fmt(Math.abs(gap))} ${T} (${Math.abs(gapPct).toFixed(2)}% of supply${gapUsd !== null ? `, about ${fmtUsd(gapUsd)}` : ""}). ${differs ? (gap > 0 ? "Coingecko counts more as not circulating than the declared wallets hold: tokens Coingecko treats as locked may sit in wallets the filing doesn't declare, or its figure is out of date." : "The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.") : "Within 2% of supply."}`,
+        verdict: differs ? "differs" : undeclared ? "cant_check" : "holds",
+        headline: differs ? `Coingecko implies ${fmtCompact(implied)} not circulating; declared wallets hold ${fmtCompact(sum)}` : undeclared ? `Coingecko counts ${fmtCompact(implied)} as not circulating; the filing declares wallets holding ${fmtCompact(sum)}` : `Coingecko's ${fmtCompact(implied)} not circulating matches the declared wallets' ${fmtCompact(sum)}`,
+        shows: `Coingecko lists ${fmt(cgTotal)} ${T} total and ${fmt(cgCirc)} circulating, so ${fmt(implied)} not circulating. The ${who} hold ${fmt(sum)} ${T} on chain now. The gap is ${fmt(Math.abs(gap))} ${T} (${Math.abs(gapPct).toFixed(2)}% of supply${gapUsd !== null ? `, about ${fmtUsd(gapUsd)}` : ""}). ${differs ? "The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating." : undeclared ? "Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one." : "Within 2% of supply."}`,
         cgTotal,
         cgCirculating: cgCirc,
         impliedNonCirculating: implied,
@@ -348,7 +365,7 @@ export async function writeRegister() {
     if (vs && vs.totalGapPercent !== null && Math.abs(vs.totalGapPercent) > 1)
       feed.push({ kind: "total_supply", slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId, at: vs.at, headline: `Coingecko total supply ${fmtCompact(vs.cgTotal)} vs ${fmtCompact(vs.chainSupply)} on chain`, detail: `Coingecko's total_supply is ${fmt(vs.cgTotal)} ${m.ticker}; the mint's supply on Solana mainnet is ${fmt(vs.chainSupply)} (${vs.totalGapPercent > 0 ? "+" : ""}${vs.totalGapPercent.toFixed(2)}%). Burns or mints the aggregator has not picked up are the usual cause.`, coingecko: vs.cgTotal, chain: vs.chainSupply, gapPercentOfSupply: vs.totalGapPercent, gapUsd: set?.priceUsd && vs.cgTotal !== null && vs.chainSupply !== null ? Math.abs(vs.cgTotal - vs.chainSupply) * set.priceUsd : null, exhibits: vs.exhibits.map((e) => ({ label: e.label, url: e.url, method: e.method, at: e.at, sha256: e.sha256 })) });
     for (const r of set?.rulings ?? [])
-      if (r.rule === "S-102" && r.verdict !== "under_review" && /Coingecko's market cap ÷ price/.test(r.shows) && r.delta?.percent !== undefined && Math.abs(r.delta.percent) > 2)
+      if (r.rule === "S-102" && r.verdict !== "under_review" && !asksExplanation(r) && /Coingecko's market cap ÷ price/.test(r.shows) && r.delta?.percent !== undefined && Math.abs(r.delta.percent) > 2)
         feed.push({ kind: "circulating_history", slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId, at: r.checkedAt, claimId: r.claimId, headline: r.headline, detail: r.shows, coingecko: null, chain: null, gapPercentOfSupply: r.delta.percent, gapUsd: r.delta.usd ?? null, exhibits: r.exhibits.map((e) => ({ label: e.label, url: e.url, method: e.method, at: e.at, sha256: e.sha256 })) });
   }
   const seal = await store.readJSON<any>("public", "seals/latest.json");

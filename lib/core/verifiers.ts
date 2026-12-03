@@ -507,7 +507,7 @@ const S104: VerifierDef = {
 
 const S105: VerifierDef = {
   code: "S-105",
-  version: 1,
+  version: 2,
   family: "Supply",
   title: "Unlock schedule vs circulating",
   rule: "Expected circulating today = unlocked at launch + vested share of the rest, computed two ways (vesting starts after the cliff; vesting counts from launch). Coingecko's circulating must sit inside that band ± 2%.",
@@ -518,6 +518,40 @@ const S105: VerifierDef = {
     const said = `Schedule: ${v.tgeAmount ? fmt(v.tgeAmount) + " at launch, " : ""}${v.cliffMonths ? v.cliffMonths + "-month cliff, " : ""}${v.vestMonths ? v.vestMonths + "-month vest" : "vesting"}.`;
     const total = v.total ?? ctx.claims.find((x) => x.type === "total_supply")?.values.amount;
     const start = v.startDate ?? ctx.tgeDate;
+    if (v.vestMonths && !v.tgeAmount && start) {
+      // A bucket schedule with no launch amount: what the schedule itself says is unlocked by now,
+      // against the wallet the filing declares for that bucket (it must still hold what is locked).
+      const sup = (await ctx.fx.mint(ctx.meta.mint)).info?.supply ?? null;
+      const tot = v.total ?? (v.percent && sup ? (sup * v.percent) / 100 : null);
+      const months = monthsBetween(start, ctx.now.toISOString());
+      if (tot && months > 0) {
+        const cliff = v.cliffMonths ?? 0;
+        const u1 = Math.min(1, Math.max(0, months - cliff) / v.vestMonths);
+        const u2 = months >= cliff ? Math.min(1, months / v.vestMonths) : 0;
+        const uLo = Math.min(u1, u2);
+        const uHi = Math.max(u1, u2);
+        const mustLock = tot * (1 - uHi);
+        const sched = `${fmt(tot)} ${T(ctx)} over ${v.vestMonths} months${cliff ? ` after a ${cliff}-month cliff` : ""}, from ${fmtDate(start)}: ${months.toFixed(1)} months in, ${(uLo * 100).toFixed(0)}${uHi > uLo ? `–${(uHi * 100).toFixed(0)}` : ""}% unlocked (${fmt(tot * uLo)}${uHi > uLo ? `–${fmt(tot * uHi)}` : ""} ${T(ctx)}), so at least ${fmt(mustLock)} still locked.`;
+        const qw = new Set(words(c.quote, ctx));
+        const wc = ctx.claims.find((x) => x.type === "declared_wallet" && x.values.address && x.values.address !== ctx.meta.mint && words(x.values.role ?? "", ctx).some((w) => qw.has(w)));
+        if (wc && mustLock > 0) {
+          const h = await holdingOf(wc.values.address!, ctx);
+          if (h.balance !== null) {
+            const ok = h.balance >= mustLock * 0.95;
+            return draft(ok ? "holds" : "cant_check", {
+              headline: ok ? `${wc.values.role} holds ${fmtCompact(h.balance)} ≥ ${fmtCompact(mustLock)} still locked` : `${wc.values.role} holds ${fmtCompact(h.balance)} < ${fmtCompact(mustLock)} still locked`,
+              said,
+              shows: `${sched} The declared ${wc.values.role} ${short(wc.values.address!, 4)} holds ${fmt(h.balance)} ${T(ctx)} at slot ${fmtInt(h.slot)}.${ok ? "" : " It holds less than the schedule says is still locked; the tokens may sit in another wallet the filing does not tie to this schedule, so this is not ruled a difference."}`,
+              exhibits: h.exhibits,
+              slot: h.slot,
+              tolerance: "balance ≥ the still-locked amount, − 5%",
+              decidedBy: ["chain"],
+            });
+          }
+        }
+        return cant(`Schedule computes: ${(uLo * 100).toFixed(0)}${uHi > uLo ? `–${(uHi * 100).toFixed(0)}` : ""}% unlocked, ${fmtCompact(mustLock)} still locked`, said, [], `${sched} The filing names no wallet for this schedule, so nothing on chain or at Coingecko can be compared with it.`);
+      }
+    }
     if (!v.tgeAmount || !v.vestMonths || !total || !start) return cant("Schedule not complete enough to compute", said, [], "Needs launch amount, vesting length, total and start date in the filing.");
     const coin = await ctx.fx.cgCoin(ctx.meta.coingeckoId);
     const circ = coin.data?.market_data?.circulating_supply as number | undefined;
@@ -1025,11 +1059,11 @@ function byRole(rows: TimelineRow[]): Map<string, TimelineRow[]> {
 
 const W201: VerifierDef = {
   code: "W-201",
-  version: 4,
+  version: 5,
   family: "Wallets",
   title: "Declared wallet holds the token",
-  rule: "A wallet the filing labels as holding this token must hold a balance that counts: above 0.01% of supply or $1,000 (or the stated amount ± 5%, and no more than the allocation bucket its label names). Every declared wallet's balance is rebuilt on the filing date from its own history (closed token accounts included) and compared with today: a change of more than half, a move from a community, DAO or treasury wallet into a team or investor wallet, or a date the filing itself gives (\"we expect this wallet to be empty by July 2025\") that has passed while the wallet still holds tokens, makes it Changed since filing; the last two ask the issuer a question. An empty or near-empty wallet is dated by its own history, rebuilt backwards from today and forwards from zero; if the two don't meet, the history is incomplete and no peak is printed. A burn is a burn, never a transfer. An account of a program (a claim distributor, Magna, Streamflow, Jupiter Lock) is named by its program, never called a wallet. Tokens moved to another wallet of the same role hold only while that wallet still holds them; otherwise the ruling follows them. A wallet empty on the filing date is Differs; one emptied later is Changed since filing, and its headline cites only events after the filing date, burns first. An address with no account is read through its own transaction history first: a closed account is not a missing one. Coingecko lists every outgoing transfer since the filing, priced in USD, with burns counted apart.",
-  tolerance: "> 0.01% of supply or $1,000; stated amount ± 5%; ± 50% of the filing-date balance (and at least 0.1% of supply)",
+  rule: "A wallet the filing labels as holding this token must hold a balance that counts: above 0.01% of supply or $1,000 (or the stated amount ± 5%, and no more than the allocation bucket its label names). Every declared wallet's balance is rebuilt on the filing date from its own history (closed token accounts included) and compared with today: a change of more than a quarter for a team, investor, treasury or reserve wallet (more than half for any other role), tokens that left for wallets the filing does not declare worth more than a fifth of the filing-date balance, a move from a community, DAO or treasury wallet into a team or investor wallet, or a date the filing itself gives (\"we expect this wallet to be empty by July 2025\") that has passed while the wallet still holds tokens, makes it Changed since filing; the last two ask the issuer a question. An empty or near-empty wallet is dated by its own history, rebuilt backwards from today and forwards from zero; if the two don't meet, the history is incomplete and no peak is printed. A burn is a burn, never a transfer. An account of a program (a claim distributor, Magna, Streamflow, Jupiter Lock) is named by its program, never called a wallet. Tokens moved to another wallet of the same role hold only while that wallet still holds them; otherwise the ruling follows them. A wallet empty on the filing date is Differs; one emptied later is Changed since filing, and its headline cites only events after the filing date, burns first. An address with no account is read through its own transaction history first: a closed account is not a missing one. Coingecko lists every outgoing transfer since the filing, priced in USD, with burns counted apart.",
+  tolerance: "> 0.01% of supply or $1,000; stated amount ± 5%; ± 25% of the filing-date balance for team, investor, treasury and reserve wallets, ± 50% for others (and at least 0.1% of supply); no more than 20% of it sent to undeclared wallets",
   sources: ["RPC getAccountInfo(address)", "RPC getTokenAccountsByOwner(address, {mint})", "RPC getSignaturesForAddress (every page; the holder's own signatures for closed token accounts) + getTransaction (history, burns, Streamflow instructions)", "GET /onchain/wallets/{address}/balances?networks=solana", "GET /onchain/networks/solana/wallets/{address}/transfers?token={mint}&direction=out (30-day windows, cursor)"],
   async run(c, ctx) {
     const addr = c.values.address!;
@@ -1059,11 +1093,16 @@ const W201: VerifierDef = {
       await nameRows([...ins, ...outsAfter], ctx);
       const crossIn = ins.filter((r) => r.counterpartyDeclared && crossesRoles(r.counterpartyDeclared, role) && !neg(r.change));
       const delta = bal0 !== null ? h.balance - bal0 : null;
-      const bigMove = delta !== null && !neg(Math.abs(delta)) && Math.abs(delta) >= (supply ? supply * 0.001 : 0) && (bal0! <= 0 || Math.abs(delta) / bal0! > 0.5);
+      // Team, investor, treasury and reserve wallets are held to a quarter; other roles to half.
+      const tight = roleClass(role) === "insider" || roleClass(role) === "treasury";
+      const bigMove = delta !== null && !neg(Math.abs(delta)) && Math.abs(delta) >= (supply ? supply * 0.001 : 0) && (bal0! <= 0 || Math.abs(delta) / bal0! > (tight ? 0.25 : 0.5));
+      // Tokens that left for wallets the filing does not declare (not burns, not program accounts).
+      const undeclaredOut = outsAfter.filter(isUndeclaredWallet).reduce((s, r) => s - r.change, 0);
+      const leaked = tight && bal0 !== null && bal0 > 0 && !neg(undeclaredOut) && undeclaredOut / bal0 > 0.2;
       const passed = !!commit && commit.by < today;
       const filingBalText = bal0 !== null ? ` On the filing date, ${fmtDate(filed)}, it held ${fmt(bal0)} ${T(ctx)}${bal0 > 0 && delta !== null ? ` (${delta >= 0 ? "+" : ""}${((delta / bal0) * 100).toFixed(1)}% since)` : ""}.` : ` Its balance on the filing date could not be rebuilt${st.incomplete ? ` (${st.issues.join("; ")})` : st.capped ? ` (the history read starts after it: newest ${fmtInt(st.rows.length)} balance changes of ${fmtInt(st.total)} transactions)` : ""}.`;
 
-      if (passed || crossIn.length || bigMove) {
+      if (passed || crossIn.length || bigMove || leaked) {
         const insTop = [...ins].sort((a, b) => b.change - a.change).slice(0, 4);
         const outsTop = [...outsAfter].sort((a, b) => a.change - b.change).slice(0, 3);
         const inSum = ins.reduce((s, r) => s + r.change, 0);
@@ -1091,8 +1130,8 @@ const W201: VerifierDef = {
           headline: fitHeadline(head, parts),
           said,
           shows: `The wallet holds ${fmt(h.balance)} ${T(ctx)} at slot ${fmtInt(h.slot)}${pct ? ` (${pct.toFixed(2)}% of supply)` : ""}.${filingBalText}${flow}${commitText}${asked ? ` Explanation requested: ${questions.join(" ")}` : ""}`,
-          note: [h.note, asked ? "Asked as a question: the chain shows where the tokens went, not why. Only the issuer can say." : "The balance moved by more than half since the filing date; nothing is asked of the issuer."].filter(Boolean).join(" "),
-          tolerance: "± 50% of the filing-date balance; the filing's own dates; moves across roles",
+          note: [h.note, asked ? "Asked as a question: the chain shows where the tokens went, not why. Only the issuer can say." : bigMove ? `The balance moved by more than ${tight ? "a quarter" : "half"} since the filing date; nothing is asked of the issuer.` : "A fifth or more of the filing-date balance left for wallets the filing does not declare; nothing is asked of the issuer."].filter(Boolean).join(" "),
+          tolerance: "± 25% (team, investor, treasury, reserve) or ± 50% of the filing-date balance; 20% to undeclared wallets; the filing's own dates; moves across roles",
           delta: delta !== null ? { tokens: delta, usd: usd(delta, ctx), percent: bal0 ? (delta / bal0) * 100 : undefined } : undefined,
         } as Draft;
       }
@@ -1124,7 +1163,7 @@ const W201: VerifierDef = {
         headline: `${fmt(h.balance)} ${T(ctx)}${pct ? ` (${pct.toFixed(2)}% of supply)` : ""}`,
         said,
         shows: `The wallet holds ${fmt(h.balance)} ${T(ctx)} at slot ${fmtInt(h.slot)}${ctx.priceUsd ? `, about ${fmtUsd(h.balance * ctx.priceUsd)}` : ""}.${filingBalText}${agreeNote(h, ctx)}${mv.text}${commitHold}`,
-        tolerance: "> 0.01% of supply or $1,000; ± 50% of the filing-date balance",
+        tolerance: "> 0.01% of supply or $1,000; ± 25% / 50% of the filing-date balance; < 20% to undeclared wallets",
       });
     }
 
@@ -1214,7 +1253,7 @@ const W201: VerifierDef = {
     if (big?.counterparty) {
       const tb = await ctx.fx.tokenBalance(big.counterparty, ctx.meta.mint);
       ex.push(tb.exhibit);
-      if (tb.bal) hop = ` The largest outflow to a wallet this filing doesn't declare, ${fmt(-big.change)} to ${short(big.counterparty, 4)} (${big.counterpartyName ?? "a plain wallet"}), is held there as ${fmt(tb.bal.total)} ${T(ctx)} now; only the issuer can say whose wallet it is.`;
+      if (tb.bal) hop = ` The largest outflow to a wallet this filing doesn't declare, ${fmt(-big.change)} to ${short(big.counterparty, 4)} (${big.counterpartyName ?? "a plain wallet"}), is held there as ${fmt(tb.bal.total)} ${T(ctx)} now. The filing does not declare this address.`;
     }
     const prog = [...outs].filter(isProgramRow).sort((a, b) => a.change - b.change)[0];
     if (prog?.counterparty) {
@@ -1264,7 +1303,7 @@ const W201: VerifierDef = {
 
 const W203: VerifierDef = {
   code: "W-203",
-  version: 1,
+  version: 2,
   family: "Wallets",
   title: "Wallet equals non-circulating supply",
   rule: "When the filing says a wallet is the non-circulating supply, its balance must equal Coingecko's total − circulating supply.",
@@ -1282,7 +1321,7 @@ const W203: VerifierDef = {
     return draft(Math.abs(rel) <= 0.02 ? "holds" : "differs", {
       headline: `${fmtCompact(h.balance)} vs ${fmtCompact(nonCirc)} non-circulating`,
       said,
-      shows: `The wallet holds ${fmt(h.balance)} ${T(ctx)}; Coingecko's total − circulating is ${fmt(md.total_supply)} − ${fmt(md.circulating_supply)} = ${fmt(nonCirc)} (gap ${fmt(nonCirc - h.balance)}, ${(Math.abs(rel) * 100).toFixed(2)}%).`,
+      shows: `The wallet holds ${fmt(h.balance)} ${T(ctx)}; Coingecko's total − circulating is ${fmt(md.total_supply)} − ${fmt(md.circulating_supply)} = ${fmt(nonCirc)} (gap ${fmt(nonCirc - h.balance)}, ${((Math.abs(nonCirc - h.balance) / md.total_supply) * 100).toFixed(2)}% of supply, ${(Math.abs(rel) * 100).toFixed(2)}% of the non-circulating figure; the ruling's 2% tolerance is of that figure).`,
       tolerance: "2%",
       exhibits: okEx(...h.exhibits, coin.exhibit),
       slot: h.slot,
@@ -1455,7 +1494,7 @@ function offsetOf(bytes: Buffer | null, key: string): number {
 
 const W205: VerifierDef = {
   code: "W-205",
-  version: 2,
+  version: 3,
   family: "Wallets",
   title: "Declared address and its role",
   rule: "An address the filing names must exist, and its stated role is checked where the chain records it: an upgrade authority against each declared program's program-data authority (the Squads v4 vault is derived from the multisig), a null upgrade authority against the program data, an owner or admin against the bytes of the declared account it governs, a Token-2022 extension authority against the mint, and a pool or vault against its owner program. If no record of the role is found, the ruling is \"Address exists (role not checked)\", counted with Can't check, never with Holds.",
@@ -1551,6 +1590,8 @@ const W205: VerifierDef = {
           if (off >= 0) {
             ex.push(raw.exhibit);
             const field = KNOWN_FIELDS[`${acc.owner}:${off}`];
+            // A byte offset is not a role: Holds needs the decoded field name.
+            if (!field) return draft("cant_check", { class: "existence", headline: `Recorded in ${short(o, 4)} at byte ${off} (field not decoded)`, said, shows: `The account ${short(o, 6)} (owned by ${programName(acc.owner)}) contains ${keyWord(k)} at byte ${off}. Sworn does not decode this program's layout, so it cannot tell which field that is, and an address found at an offset is not shown to hold the role the filing gives it.`, note: "Existence is not the role. This ruling is not counted with Holds.", exhibits: [...ex, raw.exhibit], slot });
             return ok(`Recorded in ${short(o, 4)}${field ? ` as ${field}` : ` at byte ${off}`}`, `The account ${short(o, 6)} (owned by ${programName(acc.owner)}) records ${keyWord(k)} at byte ${off}${field ? `, its ${field} field` : "; the field name is not decoded"}.`);
           }
         }
@@ -1927,7 +1968,7 @@ const FEE_VENUES: Record<string, { id: string; label: string; feeLow: number; fe
 
 const B601: VerifierDef = {
   code: "B-601",
-  version: 3,
+  version: 4,
   family: "Buybacks",
   title: "Buyback commitment",
   rule: "When the filing commits a share of a venue's fees to buybacks, Coingecko decides the size: the venue's 30-day volume (/exchanges/{id}/volume_chart, in BTC, priced in USD) × the fee range of its pools × the stated share gives the buybacks to expect, and the buyback wallet's 30-day inflows of the token (Coingecko transfers, priced at today's price) must fall within that range, 30% either side; outside it Doesn't add up and the issuer is asked how the share is applied. An inflow walk the page budget stopped is a lower bound and is never ruled short. Without a venue, the wallet's own trades and inflows over 30 days decide the direction only. A stated amount bought back to date must not exceed what the wallet holds.",
@@ -2018,7 +2059,10 @@ const B601: VerifierDef = {
         });
       }
     }
-    if (buys.length || rows.length) return draft("holds",{ headline: buys.length ? `${buys.length} buys (${fmtUsd(buyUsd)}) by the wallet in 30 days` : `${t.capped ? "≥ " : ""}${rows.length} inflows, ${fmtCompact(sum)} ${T(ctx)} in 30 days`, said, shows: `Buyback wallet ${short(addr, 4)}: ${flow} The rate itself can't be checked from the chain.`, exhibits: ex, tolerance: "≥ 1 buy or inflow in 30 days" });
+    // Receipts are not purchases: a wallet that only receives tokens could never buy and still hold them.
+    if (!buys.length && rows.length)
+      return cant(`${t.capped ? "≥ " : ""}${rows.length} inflows, no purchases seen`, said, ex, `Buyback wallet ${short(addr, 4)}: ${flow} Receiving tokens is not buying them, so the buyback claim is not ruled Holds without a purchase.`);
+    if (buys.length) return draft("holds",{ headline: buys.length ? `${buys.length} buys (${fmtUsd(buyUsd)}) by the wallet in 30 days` : `${t.capped ? "≥ " : ""}${rows.length} inflows, ${fmtCompact(sum)} ${T(ctx)} in 30 days`, said, shows: `Buyback wallet ${short(addr, 4)}: ${flow} The rate itself can't be checked from the chain.`, exhibits: ex, tolerance: "≥ 1 buy or inflow in 30 days" });
     if (t.capped || tr.capped) return cant("Trade and transfer walk not read in full", said, ex, `Buyback wallet ${short(addr, 4)}: ${flow}`);
     if (c.commitment === "forward" || /ongoing|continu|automatic|programmatic|recurring/i.test(c.quote)) return draft("differs", { headline: "No buys or inflows in 30 days", said, shows: `Buyback wallet ${short(addr, 4)}: ${flow}`, exhibits: ex });
     return cant("Past programme; no inflows in 30 days", said, ex);

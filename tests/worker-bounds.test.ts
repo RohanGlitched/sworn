@@ -58,3 +58,20 @@ describe("spend", () => {
     expect(freshAllowed("/onchain/wallets/abc/balances?networks=solana")).toBe(true);
   });
 });
+
+describe("evidence root", () => {
+  it("commits to Coingecko responses and transactions, not to slot-bound account reads", async () => {
+    const { evidenceRootOf } = await import("../lib/core/hash");
+    const a = [{ source: "coingecko", sha256: "aa" }, { source: "solana-rpc", method: "getTransaction", sha256: "bb" }, { source: "solana-rpc", method: "getAccountInfo", sha256: "cc" }];
+    const b = [{ source: "solana-rpc", method: "getAccountInfo", sha256: "zz" }, { source: "solana-rpc", method: "getTransaction", sha256: "bb" }, { source: "coingecko", sha256: "aa" }];
+    expect(evidenceRootOf(a)).toBe(evidenceRootOf(b));
+    expect(evidenceRootOf([{ source: "coingecko", sha256: "ab" }, a[1]])).not.toBe(evidenceRootOf(a));
+    expect(evidenceRootOf([{ source: "solana-rpc", method: "getAccountInfo", sha256: "cc" }])).toBeUndefined();
+  });
+  it("the ruling hash changes when its evidence changes", async () => {
+    const { hashRulingObject } = await import("../lib/core/hash");
+    const base: any = { claimId: "x-c1", filingId: "f", rule: "W-201", ruleVersion: 5, verdict: "holds", headline: "h", said: "s", shows: "t", exhibits: [] };
+    expect(hashRulingObject({ ...base, evidenceRoot: "1" })).not.toBe(hashRulingObject({ ...base, evidenceRoot: "2" }));
+    expect(hashRulingObject(base)).toBe(hashRulingObject({ ...base, evidenceRoot: undefined }));
+  });
+});

@@ -168,6 +168,8 @@ export interface Ruling {
   slot?: number;
   checkedAt: string;
   rulingHash?: string;
+  /** Merkle root over the sha256 of every Coingecko response, transaction and filing text the ruling read (lib/core/hash.ts evidenceRootOf). Part of the ruling's sealed content. */
+  evidenceRoot?: string;
   error?: string; // if a source failed; last good ruling is kept by the examiner
   // identity: mint identity or "this is a deployed program" (true, but not a substantive check).
   // existence: the address exists but its stated role was not verified (ruled Can't check).
@@ -335,6 +337,8 @@ export interface Notice {
   withdrawnReason?: string;
   withdrawalSeal?: { tx?: string; cluster: string; memo?: string } | null;
   issuerNotifiedAt?: string | null; // posting needs review "checked" and 48 h after this
+  /** Where the issuer replies: a public GitHub issue from the template. No email address is kept anywhere. */
+  issuerChannel?: { label: string; url: string };
   latency?: { txAt?: string; detectedAt?: string; ruledAt?: string; noticeAt?: string; sealedAt?: string; ms?: number } | null;
 }
 

@@ -49,6 +49,7 @@ export function publicView(n: Notice): Notice {
     authoredBy: n.authoredBy,
     status: "open",
     issuerNotifiedAt: n.issuerNotifiedAt ?? null,
+    issuerChannel: n.issuerChannel,
     seal: null,
     underReview: true,
   };

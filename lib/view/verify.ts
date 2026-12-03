@@ -31,6 +31,7 @@ export function rulingContent(r: Record<string, any>): Record<string, unknown> {
     note: txt(r.note),
     tolerance: r.tolerance,
     class: r.class,
+    evidenceRoot: r.evidenceRoot,
     explanationRequested: r.explanationRequested,
     delta: r.delta ? { tokens: r.delta.tokens, percent: r.delta.percent } : undefined,
     timeline: (r.timeline ?? []).map((t: any) => ({ tx: t.tx, change: t.change, kind: t.kind })),

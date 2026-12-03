@@ -3,7 +3,7 @@
 // Usage: npx tsx scripts/verify-attestation.ts
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { hashRulingObject, merkleRoot } from "../lib/core/hash";
+import { evidenceRootOf, hashRulingObject, merkleRoot } from "../lib/core/hash";
 import type { RulingSet, Seal } from "../lib/core/types";
 
 const pub = path.join(process.cwd(), "data", "public");
@@ -12,11 +12,23 @@ const leaves = new Set(seal.leaves.map((l) => l.rulingHash));
 
 let ok = 0;
 let bad = 0;
+let evOk = 0;
+let evBad = 0;
+let evNone = 0;
 // The register is what filings/index.json lists; the demonstration filing sits outside it.
 const inRegister = new Set((JSON.parse(readFileSync(path.join(pub, "filings", "index.json"), "utf8")) as { filingId: string }[]).map((m) => m.filingId + ".json"));
 for (const f of readdirSync(path.join(pub, "rulings")).filter((x) => inRegister.has(x))) {
   const set: RulingSet = JSON.parse(readFileSync(path.join(pub, "rulings", f), "utf8"));
   for (const r of set.rulings) {
+    if (r.verdict !== "under_review") {
+      // the evidence root is part of the sealed content: recompute it from the exhibits' response hashes
+      if ((r as any).evidenceRoot === undefined) evNone++;
+      else if (evidenceRootOf(r.exhibits) === (r as any).evidenceRoot) evOk++;
+      else {
+        evBad++;
+        console.log("evidence root differs", r.claimId);
+      }
+    }
     const h = hashRulingObject(r as any);
     if (h === r.rulingHash && leaves.has(h)) ok++;
     else {
@@ -27,6 +39,7 @@ for (const f of readdirSync(path.join(pub, "rulings")).filter((x) => inRegister.
 }
 const root = merkleRoot(seal.leaves.map((l) => l.rulingHash));
 console.log(`${ok} rulings hash to a seal leaf, ${bad} do not.`);
+console.log(`${evOk} rulings: evidence root recomputed from their exhibits' hashes and matches; ${evBad} do not; ${evNone} are older rulings with no evidence root.`);
 console.log(`root recomputed ${root === seal.root ? "matches" : "DOES NOT match"} ${seal.root}`);
 
 (async () => {
@@ -40,5 +53,5 @@ console.log(`root recomputed ${root === seal.root ? "matches" : "DOES NOT match"
   const logs: string[] = j?.result?.meta?.logMessages ?? [];
   const signer = j?.result?.transaction?.message?.accountKeys?.[0];
   console.log(`devnet tx ${seal.tx}: memo ${logs.some((l) => l.includes(seal.memo)) ? "carries this root" : "NOT FOUND"}, signer ${signer}, slot ${j?.result?.slot}`);
-  process.exit(bad || root !== seal.root ? 1 : 0);
+  process.exit(bad || evBad || root !== seal.root ? 1 : 0);
 })();

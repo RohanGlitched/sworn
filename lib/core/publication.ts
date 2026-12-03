@@ -53,6 +53,7 @@ export function withheldRuling(r: Ruling, notice: string): Ruling {
     exhibits: [],
     checkedAt: r.checkedAt,
     rulingHash: r.rulingHash,
+    evidenceRoot: r.evidenceRoot,
     withheld: { notice: notice.startsWith("N-") ? notice : "" },
   };
 }

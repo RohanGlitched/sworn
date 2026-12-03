@@ -68,6 +68,19 @@ export function verifyProof(leaf: string, proof: ProofStep[], root: string): boo
 }
 
 /**
+ * The evidence a ruling committed to: Coingecko responses, transactions, and the filing's own
+ * text, each by the sha256 of the exact response body. A live account read (getAccountInfo and
+ * the like) embeds the slot it was read at and changes every minute, so it is listed on the
+ * ruling but not committed. The root is part of the ruling's content, hence of its sealed leaf.
+ */
+export function evidenceRootOf(exhibits: { source: string; method?: string; sha256?: string }[] | undefined): string | undefined {
+  const fixed = new Set(["filing", "arithmetic", "issuer-docs", "coingecko"]);
+  const hashes = (exhibits ?? []).filter((e) => e.sha256 && (e.method === "getTransaction" || fixed.has(e.source))).map((e) => e.sha256 as string);
+  if (!hashes.length) return undefined;
+  return merkleRoot([...new Set(hashes)].sort());
+}
+
+/**
  * What a ruling's hash commits to: its content, not when it was read. The run time, slot numbers,
  * call timings and prices at today's rate are left out, so a ruling whose finding hasn't changed
  * keeps its leaf from one hourly run to the next. Exhibits keep their source, call and link, and
@@ -90,6 +103,7 @@ export function rulingContent(r: Record<string, any>): Record<string, unknown> {
     note: txt(r.note),
     tolerance: r.tolerance,
     class: r.class,
+    evidenceRoot: r.evidenceRoot,
     explanationRequested: r.explanationRequested,
     delta: r.delta ? { tokens: r.delta.tokens, percent: r.delta.percent } : undefined,
     timeline: (r.timeline ?? []).map((t: any) => ({ tx: t.tx, change: t.change, kind: t.kind })),
