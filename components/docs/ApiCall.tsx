@@ -1,11 +1,14 @@
 "use client";
 import { useState } from "react";
+import { Copy } from "@/components/ui/Copy";
+import { I } from "@/components/ui/Icons";
 
-/** One API call: the curl line to copy, and for read-only routes a button that runs it from your browser. */
+const LINES = 40;
+
+/** One API call: the curl line to copy and, for read-only routes, "Try it", which runs the same cached GET from your browser. */
 export function ApiCall({ curl, path, tryable }: { curl: string; path: string; tryable?: boolean }) {
-  const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [out, setOut] = useState<{ status: number; ms: number; body: string; more: number } | null>(null);
+  const [out, setOut] = useState<{ status: number; ms: number; cache: string | null; body: string; more: number } | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   const run = async () => {
@@ -20,7 +23,7 @@ export function ApiCall({ curl, path, tryable }: { curl: string; path: string; t
         pretty = JSON.stringify(JSON.parse(text), null, 2);
       } catch {}
       const lines = pretty.split("\n");
-      setOut({ status: r.status, ms: Math.round(performance.now() - t0), body: lines.slice(0, 40).join("\n"), more: Math.max(0, lines.length - 40) });
+      setOut({ status: r.status, ms: Math.round(performance.now() - t0), cache: r.headers.get("x-vercel-cache"), body: lines.slice(0, LINES).join("\n"), more: Math.max(0, lines.length - LINES) });
     } catch {
       setErr("The request did not reach the server. Check your connection and try again.");
     } finally {
@@ -29,43 +32,54 @@ export function ApiCall({ curl, path, tryable }: { curl: string; path: string; t
   };
 
   return (
-    <div className="api-call">
-      <pre className="code">
-        <span className="c-cmd">{curl}</span>
-      </pre>
-      <div className="actions api-act">
-        <button
-          type="button"
-          className="btn btn-sm"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(curl);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1600);
-            } catch {}
-          }}
-        >
-          {copied ? "Copied" : "Copy the command"}
-        </button>
-        {tryable && (
-          <button type="button" className="btn btn-sm" disabled={busy} onClick={run}>
-            {busy ? "Calling…" : out ? "Call it again" : "Call it from your browser"}
-          </button>
-        )}
+    <div className="dx-call">
+      <div className="code">
+        <div className="code-bar">
+          <span>curl</span>
+          <span className="r">
+            <Copy text={curl} label="Copy" />
+            {tryable ? (
+              <button type="button" className="btn-xs dx-try" disabled={busy} onClick={run}>
+                <I name="play" />
+                {busy ? "Calling" : out ? "Run again" : "Try it"}
+              </button>
+            ) : null}
+          </span>
+        </div>
+        <pre>
+          <span className="c-p">$ </span>
+          <span className="c-k">{curl}</span>
+        </pre>
       </div>
-      {err && (
-        <p className="small" role="alert">
+      {err ? (
+        <p className="dx-err" role="alert">
           {err}
         </p>
-      )}
-      {out && (
-        <div className="api-out" role="status">
-          <p className="tiny soft">
-            HTTP {out.status} in {out.ms} ms{out.more ? `. First 40 lines shown; ${out.more} more in the full response.` : "."}
-          </p>
-          <pre className="code">{out.body}</pre>
+      ) : null}
+      {out ? (
+        <div className="code dx-out" role="status">
+          <div className="code-bar">
+            <span className={`dx-st${out.status < 300 ? " ok" : " bad"}`}>
+              <i aria-hidden="true" />
+              HTTP {out.status}
+            </span>
+            <span>{out.ms} ms</span>
+            {out.cache ? <span>Edge cache {out.cache}</span> : null}
+            <span className="r">
+              <button type="button" className="btn-xs" onClick={() => setOut(null)} aria-label="Close the response">
+                <I name="x" />
+                Close
+              </button>
+            </span>
+          </div>
+          <pre>{out.body}</pre>
+          {out.more ? (
+            <p className="dx-more">
+              First {LINES} lines shown; {out.more} more in the full response. <a href={path}>Open the full JSON</a>
+            </p>
+          ) : null}
         </div>
-      )}
+      ) : null}
     </div>
   );
 }
