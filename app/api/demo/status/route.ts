@@ -17,7 +17,8 @@ export async function GET() {
     worker: hb ? { at: hb.at, ageSeconds: ageS, online: ageS !== null && ageS < 180, current: hb.current, watcher: hb.watcher, hourly: hb.hourlyRunning ? `Hourly run in progress, about ${hb.hourlyRunning.minutesLeft ?? "?"} min left (its own process; stagings do not wait for it).` : null } : null,
     slot: slotFor(runs ?? []),
     pending,
-    runs: (runs ?? []).slice(0, 10),
-    latency,
+    // the worker's machine name is not published; "worker" says the same thing
+    runs: (runs ?? []).slice(0, 10).map((r) => ((r as { host?: string }).host ? { ...r, host: "worker" } : r)),
+    latency: latency?.host ? { ...latency, host: "worker" } : latency,
   }, { headers: { "cache-control": "public, max-age=0, s-maxage=15, stale-while-revalidate=300" } });
 }

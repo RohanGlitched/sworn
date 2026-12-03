@@ -23,7 +23,8 @@ export const metadata: Metadata = { title: "Demonstration filing", description: 
 export default async function DemoPage() {
   const seal = await getSeal();
   const tok = await getStore().readJSON<DemoToken>("public", "demo/token.json");
-  const latency = await getStore().readJSON<any>("public", "demo/latency.json").catch(() => null);
+  const raw = await getStore().readJSON<any>("public", "demo/latency.json").catch(() => null);
+  const latency = raw?.host ? { ...raw, host: "worker" } : raw;
   return (
     <section className="page-top">
       <div className="wrap">
