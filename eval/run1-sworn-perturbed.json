@@ -1,0 +1,229 @@
+{
+ "at": "2026-12-03T21:36:15.903Z",
+ "results": [
+  {
+   "id": "synthetic-p01",
+   "basedOn": "drift-c03",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "verdict": "holds",
+   "headline": "999,997,871.79 on chain, 250M burned",
+   "shows": "Chain supply is 999,997,871.79 DRIFT at slot 477,124,027: 250,002,128.21 below the stated amount. Minting is disabled, so supply has only fallen (burns).",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "13ca216cf549ea4b67c69d75ea455fee2a47c67a79b536c6b4ad67b03b674a42"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "f4358ae1b1e3340fb49845cd4008538e245fe1f30be70f10c27d99a4f898264f"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p02",
+   "basedOn": "kamino-c09",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "verdict": "holds",
+   "headline": "9,999,954,273.28 on chain, 2.5B burned",
+   "shows": "Chain supply is 9,999,954,273.28 KMNO at slot 477,124,030: 2,500,045,726.72 below the stated amount. Minting is disabled, so supply has only fallen (burns).",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "ec72aca64d45924f75a160d94c01938793eb5862a6d10e8111029d673b690b4a"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/kamino?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "bf3fb7b308493d7f1b9c8cd49256eee75c10f50e2f508e929e923922bfb2093f"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p03",
+   "basedOn": "wormhole-c01",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "verdict": "holds",
+   "headline": "9,999,956,783.89 on chain, 2B burned",
+   "shows": "Chain supply is 9,999,956,783.89 W at slot 477,124,032: 2,000,043,216.11 below the stated amount. Minting is disabled, so supply has only fallen (burns).",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "6765a87f78f4c93fdad301e331a9bdd0912ceddd9f8d35dc16fe07ebfcbe6167"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/wormhole?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "caeffc7537162a961d579ea32adc336c698672bfbee8066fe533c7d2f5528ee4"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p04",
+   "basedOn": "doublezero-c01",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "verdict": "holds",
+   "headline": "9,995,715,311.22 on chain, 2B below",
+   "shows": "Chain supply is 9,995,715,311.22 2Z at slot 477,124,033: 2,004,284,688.78 below the stated amount. A mint authority exists, so the supply is not fixed going forward.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "c660eb5269f584d6481178f3e5461bb23899978dd20aa520030aff3f57b2c3dc"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/doublezero?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "bc4896a7f669522d8d6896cda47981885996f7675222dee2f237bc7be427e39b"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p05",
+   "basedOn": "meteora-c04",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "verdict": "holds",
+   "headline": "997,722,835 on chain, 302.28M burned",
+   "shows": "Chain supply is 997,722,835 MET at slot 477,124,038: 302,277,165 below the stated amount. Minting is disabled, so supply has only fallen (burns).",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "ebcdf480ae180bbb4f926c1926a7c0f1caeee54f85f4f3758518044942f6250f"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/meteora?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "f75603bf7e5a947874fd6c3f037e89b229fdb565e157c534f53a5cbac164338c"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p06",
+   "basedOn": "avici-c06",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "verdict": "differs",
+   "headline": "No freeze authority",
+   "shows": "No freeze authority on the mint at slot 477,124,040. Coingecko token info agrees (freeze_authority: null).",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "8eb1bf5f2f7523585efd693e086836e827876f350255cbb14d1addcec718872d"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta/info",
+     "sha256": "d3c6bbe3fa3acb412c7d973d99d26d9ff352bccc8f892e016ded6e07298ef20c"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p07",
+   "basedOn": "dogwifhat-c04",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "verdict": "differs",
+   "headline": "No mint authority",
+   "shows": "No mint authority on the mint at slot 477,124,043. Coingecko token info agrees (mint_authority: \"no\").",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "bf531230c0fdc26b00d5c1c3f6cf7e13aa5616458b4b9d6203d11f29fcfaf00e"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/info",
+     "sha256": "510decef3daed333c7e8b3a2415b94e19e0fa06b21fb98342d796bd8cf38b99a"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p08",
+   "basedOn": "kamino-c12",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "verdict": "differs",
+   "headline": "No mint authority",
+   "shows": "No mint authority on the mint at slot 477,124,030. Coingecko token info agrees (mint_authority: \"no\").",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "ec72aca64d45924f75a160d94c01938793eb5862a6d10e8111029d673b690b4a"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS/info",
+     "sha256": "43addedeb5a42a8126d4b6728127c87c41a1cee0f422ac11b2aacaae231b5c08"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p09",
+   "basedOn": "render-c02",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "verdict": "differs",
+   "headline": "Freeze authority 3LNx…65r5",
+   "shows": "Freeze authority is 3LNxAh…jE65r5 at slot 477,124,048. Coingecko token info agrees (freeze_authority: \"yes\").",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "6a4decc8938fd22f4fe90eff5ae973ca224ec8507dbc9fd610aa1d5430d4f808"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof/info",
+     "sha256": "689de854ad079d6734f1e5dfeaa5a1a88355ea37726406cb1d78a3563ab6961a"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p10",
+   "basedOn": "cloud-c02",
+   "rule": "A-301",
+   "ruleVersion": 2,
+   "verdict": "doesnt_add_up",
+   "headline": "Percentages sum to 105%",
+   "shows": "By the filing's own numbers, the percentages add up to 105%.",
+   "exhibits": [
+    {
+     "source": "arithmetic",
+     "label": "Rows as written in the filing",
+     "url": null,
+     "sha256": null
+    }
+   ]
+  }
+ ]
+}

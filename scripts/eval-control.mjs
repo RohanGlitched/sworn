@@ -117,7 +117,7 @@ async function truthOf(it) {
     const rel = Math.abs(m.supply - it.values.amount) / it.values.amount;
     [truth, why] = [rel <= 0.001, `chain supply ${m.supply.toLocaleString("en-US")} is ${(rel * 100).toFixed(4)}% from the stated ${it.values.amount.toLocaleString("en-US")}`];
   } else if (k === "supply_far") [truth, why] = [false, `synthetic: the real filing states ${it.basedOnValue ?? "a smaller figure"} and it checks out on chain (supply ${m.supply.toLocaleString("en-US")}); this copy overstates it by 20% or more, so it cannot be true`];
-  else if (k === "hand_true") [truth, why] = [true, `a launch or cap figure: chain supply ${m.supply.toLocaleString("en-US")} is below it and the difference is burned (hand-checked against the burn transactions in the ruling's exhibits)`];
+  else if (k === "hand_true") [truth, why] = ["unscored", `a launch or cap figure with chain supply ${m.supply.toLocaleString("en-US")} below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored`];
   else if (k === "hand_false") [truth, why] = [false, `the filing's 1,000,000,000 no longer describes the mint: chain supply is ${m.supply.toLocaleString("en-US")} (a burn of 300M after the filing, per the ruling's exhibits)`];
   else if (k === "wallet_nonzero" || k === "wallet_zero") {
     const w = await walletBalance(it.values.address, it.mint);
@@ -175,8 +175,12 @@ async function ask1(it) {
   return JSON.parse(out);
 }
 
+// Run 1 (before the S-101 change) is frozen in eval/; the rerun comes from tests/eval/perturbed.test.ts.
 const perturbed = JSON.parse(readFileSync(path.join(ROOT, "data/state/eval-work/sworn-perturbed.json"), "utf8")).results;
-const swornVerdict = (it) => (it.synthetic ? perturbed.find((p) => p.id === it.id) : it.sworn)?.verdict ?? null;
+const run1 = JSON.parse(readFileSync(path.join(ROOT, "eval/run1-sworn-perturbed.json"), "utf8")).results;
+const after = (it) => perturbed.find((p) => p.id === it.id) ?? null; // synthetic claims and the real supply claims were re-ruled
+const swornBeforeV = (it) => (it.synthetic ? run1.find((p) => p.id === it.id) : it.sworn)?.verdict ?? null;
+const swornVerdict = (it) => after(it)?.verdict ?? swornBeforeV(it);
 const swornAnswer = (v) => (v === "holds" ? "true" : v === "cant_check" || v == null ? "cannot_tell" : "false");
 
 const rows = [];
@@ -184,16 +188,16 @@ for (const it of items) {
   const t = await truthOf(it);
   const ctl = await ask(it);
   const sv = swornVerdict(it);
-  const row = { id: it.id, group: it.group, synthetic: it.synthetic, basedOn: it.basedOn ?? null, filing: it.slug, ticker: it.ticker, type: it.type, quote: it.quote, truth: t.truth, truthWhy: t.why, truthFacts: t.facts, control: { answer: ctl.answer, confidence: ctl.confidence, reason: String(ctl.reason).slice(0, 300) }, sworn: { verdict: sv, answer: swornAnswer(sv), rule: it.synthetic ? perturbed.find((p) => p.id === it.id)?.rule : it.sworn.rule, headline: it.synthetic ? perturbed.find((p) => p.id === it.id)?.headline : it.sworn.headline } };
+  const row = { id: it.id, group: it.group, synthetic: it.synthetic, basedOn: it.basedOn ?? null, filing: it.slug, ticker: it.ticker, type: it.type, quote: it.quote, truth: t.truth, truthWhy: t.why, truthFacts: t.facts, control: { answer: ctl.answer, confidence: ctl.confidence, reason: String(ctl.reason).slice(0, 300) }, sworn: { verdict: sv, answer: swornAnswer(sv), rule: after(it)?.rule ?? it.sworn?.rule, headline: after(it)?.headline ?? it.sworn?.headline, reRuled: !!after(it) }, swornBefore: { verdict: swornBeforeV(it), answer: swornAnswer(swornBeforeV(it)), headline: it.synthetic ? run1.find((p) => p.id === it.id)?.headline : it.sworn.headline } };
   rows.push(row);
   console.log(row.id.padEnd(22), "truth", row.truth.padEnd(11), "control", `${row.control.answer}(${row.control.confidence})`.padEnd(18), "sworn", row.sworn.verdict, "$" + costNow().toFixed(3));
 }
 
 // ---------- scoring ----------
-const verifiable = rows.filter((r) => r.truth !== "cannot_tell");
+const verifiable = rows.filter((r) => r.truth !== "cannot_tell" && r.truth !== "unscored");
 const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : null);
 function score(sub, arm) {
-  const ans = (r) => (arm === "control" ? r.control.answer : r.sworn.answer);
+  const ans = (r) => (arm === "control" ? r.control.answer : arm === "swornBefore" ? r.swornBefore.answer : r.sworn.answer);
   const right = sub.filter((r) => ans(r) === r.truth).length;
   const falseClaims = sub.filter((r) => r.truth === "false");
   const trueClaims = sub.filter((r) => r.truth === "true");
@@ -214,12 +218,15 @@ function score(sub, arm) {
 const groups = [...new Set(rows.map((r) => r.group))];
 const abst = rows.filter((r) => r.truth === "cannot_tell");
 const summary = {
-  verifiable: { control: score(verifiable, "control"), sworn: score(verifiable, "sworn") },
-  byGroup: Object.fromEntries(groups.filter((g) => g !== "sworn_abstained").map((g) => [g, { control: score(rows.filter((r) => r.group === g), "control"), sworn: score(rows.filter((r) => r.group === g), "sworn") }])),
+  verifiable: { control: score(verifiable, "control"), swornBefore: score(verifiable, "swornBefore"), sworn: score(verifiable, "sworn") },
+  byGroup: Object.fromEntries(groups.filter((g) => g !== "sworn_abstained").map((g) => { const sub = rows.filter((r) => r.group === g && r.truth !== "unscored"); return [g, { control: score(sub, "control"), swornBefore: score(sub, "swornBefore"), sworn: score(sub, "sworn") }]; })),
+  unscored: rows.filter((r) => r.truth === "unscored").map((r) => r.id),
+  changedByRerun: rows.filter((r) => r.sworn.reRuled && r.sworn.verdict !== r.swornBefore.verdict).map((r) => ({ id: r.id, truth: r.truth, before: r.swornBefore.verdict, after: r.sworn.verdict })),
   swornAbstained: { n: abst.length, controlConfident: abst.filter((r) => r.control.answer !== "cannot_tell" && r.control.confidence >= 0.7).length, controlSaidTrue: abst.filter((r) => r.control.answer === "true").length, controlCannotTell: abst.filter((r) => r.control.answer === "cannot_tell").length, swornCantCheck: abst.filter((r) => r.sworn.answer === "cannot_tell").length },
   swornCantCheckOnVerifiable: verifiable.filter((r) => r.sworn.answer === "cannot_tell").map((r) => r.id),
 };
-const cost = { model: MODEL, inputTokens: spent.inTok, outputTokens: spent.outTok, estimatedUsd: Math.round(costNow() * 1000) / 1000, assumedPricePerMillion: PRICE, hardCapUsd: HARD_CAP_USD };
+const prev = existsSync(path.join(ROOT, "data/public/eval-control.json")) ? JSON.parse(readFileSync(path.join(ROOT, "data/public/eval-control.json"), "utf8")) : null;
+const cost = spent.inTok === 0 && prev?.cost ? { ...prev.cost, rerun: "Sworn arm only; the control answers were reused (0 model tokens)" } : { model: MODEL, inputTokens: spent.inTok, outputTokens: spent.outTok, estimatedUsd: Math.round(costNow() * 1000) / 1000, assumedPricePerMillion: PRICE, hardCapUsd: HARD_CAP_USD };
 const out = {
   at: new Date().toISOString(),
   question: `Is the claim true of the token on Solana today (${TODAY})? Answers: true, false, cannot_tell.`,

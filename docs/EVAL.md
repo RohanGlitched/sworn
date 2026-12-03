@@ -1,6 +1,6 @@
 # Sworn evaluation
 
-Run 2026-12-03. Every number comes from `data/public/eval.json`; the per-claim rows are in `data/public/eval-control.json`. Scripts in the repo: `eval/control-set.json` (the frozen claim set), `scripts/eval-control.mjs`, `tests/eval/perturbed.test.ts`, `tests/eval/injection-live.test.ts`, `scripts/eval-finish.mjs`. Rerun: `EVAL=1 node node_modules/vitest/vitest.mjs run tests/eval`, then `node scripts/eval-control.mjs run`, then `node scripts/eval-finish.mjs`.
+Run 2026-12-03; Sworn arm re-ruled 2026-12-04 after the S-101 change. Every number comes from `data/public/eval.json`; the per-claim rows are in `data/public/eval-control.json`. Scripts in the repo: `eval/control-set.json` (the frozen claim set), `scripts/eval-control.mjs`, `tests/eval/perturbed.test.ts`, `tests/eval/injection-live.test.ts`, `scripts/eval-finish.mjs`. Rerun: `EVAL=1 node node_modules/vitest/vitest.mjs run tests/eval`, then `node scripts/eval-control.mjs run`, then `node scripts/eval-finish.mjs`.
 
 ## 1. Control arm: the same model with no tools
 
@@ -10,7 +10,7 @@ SPEC section 3.2 promised a control arm: the model alone, against Sworn with its
 - **Control:** gemini-3.5-flash, temperature 0, no tools, shown the filing's answers and one claim.
 - **Sworn:** Sworn's published ruling (holds = true; differs, breached, changed, doesn't add up = false; can't check = cannot_tell). The synthetic claims were run through Sworn's verifiers live (tests/eval/perturbed.test.ts), skipping the reader.
 - **Ground truth:** Chain reads anyone can repeat (mint account, token accounts by owner, arithmetic on the stated rows). A claim altered from a real one (synthetic) is false by construction: the original checks out and the copy overstates it. Each row lists the facts it was scored on.
-- **Claims:** 42: 26 real public claims whose truth can be read from the chain (authorities, supply, declared wallets, allocation arithmetic), 10 synthetic claims made by altering a real one, 6 real claims where Sworn says Can't check. Claims on filings that have any ruling under review were not used; the selection is frozen in `eval/control-set.json`.
+- **Claims:** 42: 26 real public claims (24 scored, 2 unscored) from the chain (authorities, supply, declared wallets, allocation arithmetic), 10 synthetic claims made by altering a real one, 6 real claims where Sworn says Can't check. Claims on filings that have any ruling under review were not used; the selection is frozen in `eval/control-set.json`.
 - **Cost:** 352,179 input and 12,744 output tokens, about $0.138 at an assumed $0.30 and $2.50 per million tokens (hard cap $1). A first partial run was cut short by a rate limit and is not counted, so the true spend is a little higher. The planning estimate of $0.05 was low because the control arm reads the whole filing for each claim.
 
 ### What it shows
@@ -20,34 +20,51 @@ SPEC section 3.2 promised a control arm: the model alone, against Sworn with its
 - **Where no public source settles a claim, it still answers.** On the 6 claims Sworn marks Can't check, the model answered "true" with confidence 1 on 4 (a market-maker loan, vesting terms, a guardian threshold). Sworn abstained on all 6. That is the cost of a model that does not know what it does not know.
 - **On arithmetic inside the filing the model is as good as Sworn** (4 of 4 each). That is expected: it needs no outside data.
 
-### Where Sworn is wrong (misses, kept in)
+### Where Sworn was wrong, and what changed (misses kept in)
 
-- **Five of ten synthetic claims were ruled Holds when they should not have been.** Each was a real, true launch or cap figure raised by 20 to 25 percent (for example "10,000,000,000 tokens" to "12,500,000,000"). Rule S-101 treats a launch or cap figure as a ceiling: a chain supply below it holds, and the headline said "250M burned" or "2.5B burned" although no such burn was recorded. A claim that overstates supply therefore passes. The control model caught four of those five; Sworn caught none. The rule is being changed so that a shortfall holds only when recorded burns explain it, and is otherwise Can't check; the numbers above are from before that change.
-- **Sworn's accuracy figure is flattered by shared sources.** Sworn and the ground truth often read the same chain account, so agreement on those rows (authorities, supply) is expected. The informative rows are the ones where the model fails (changes, wallets) and the five misses above.
-- **Two truth labels rest on reading the ruling's own exhibits** (GMT and Meteora cap claims, where a lower chain supply is explained by burns), and one is ambiguous (Marinade: "launched with 1 billion" stays true as history, but no longer describes the mint). They are marked in the table.
-- **Four synthetic authority claims** (flipped from "no authority" to "an authority exists") were all caught by Sworn; the control model caught two of the four and said "cannot tell" on the other two.
+Two runs of the Sworn arm are shown side by side everywhere below. Run 1 is the original; the second is after the S-101 rule change. The control arm's answers are the same in both (stored and reused, no new model calls).
 
-Sworn's wrong answer on the five supply claims is the headline finding of this evaluation, not a footnote.
+- **Run 1: five of ten synthetic claims were ruled Holds when they should not have been.** Each was a real, true launch or cap figure raised by 20 to 25 percent (for example "10,000,000,000 tokens" to "12,500,000,000"). Rule S-101 treated a launch or cap figure as a ceiling: a chain supply below it held, and the headline said "250M burned" or "2.5B burned" although no such burn was recorded. The control model caught four of those five; Sworn caught none.
+- **After the change: none of the five passes.** S-101 now holds a shortfall only when recorded burns explain it, and otherwise says Can't check. All five (p01 to p05) are now Can't check. They are no longer wrong answers, but Sworn still does not catch them as false: the falsely-passed count falls from 5 to 0 and the falsely-abstained count rises from 0 to 6.
+- **The change has a cost on true claims.** doublezero-c01 (true, chain supply within 0.05% of the stated 10B) went from Holds to Can't check. gmt-c02 and meteora-c04 also went from Holds to Can't check; their truth is not independently read here (no burn exhibits in the stored rulings), so they are listed but not scored. Marinade (the filing's 1B no longer describes the mint after a 300M burn) was "changed" in run 1 and is now Can't check in this re-ruling, where the historical burn is not part of the evidence; it is scored as a miss in both runs.
+- **Totals.** Over the same 34 scored claims, Sworn was 29 of 34 (85.3%) in run 1 and is 27 of 34 (79.4%) after the change; the control is 22 of 34 (64.7%). The earlier README figure of 31 of 36 counted gmt-c02 and meteora-c04 as true on a label that the stored rulings do not support; they are now unscored.
+- **Sworn's accuracy figure is flattered by shared sources.** Sworn and the ground truth often read the same chain account, so agreement on authorities and supply is expected. The informative rows are the ones where the model fails (changes, wallets) and the synthetic supply claims.
+- **Four synthetic authority claims** (flipped from "no authority" to "an authority exists") were all caught by Sworn; the control model caught two of the four.
+- **A fix that trades a wrong pass for an abstention.** Making a claim that overstates supply a false catch needs a different check (the stated figure against a supply that was never higher). That is an open item, not done.
 
-### Result on the 36 claims whose truth can be read
+### Totals on the 34 claims whose truth can be read
 
-| | Control (no tools) | Sworn |
-|---|---|---|
-| Right answer | 24 of 36 (66.7%) | 31 of 36 (86.1%) |
-| False claims caught (of 13) | 7 | 8 |
-| False claims passed as true | 1 | 5 |
-| False claims left as "cannot tell" | 5 | 0 |
-| True claims confirmed (of 23) | 17 | 23 |
-| True claims called false | 0 | 0 |
-| True claims left as "cannot tell" | 6 | 0 |
-
-| Group | Claims | Control right | Sworn right |
+| | Control (no tools) | Sworn, run 1 (before the S-101 change) | Sworn, after the S-101 change |
 |---|---|---|---|
-| authority | 11 | 6 | 11 |
-| supply | 7 | 6 | 7 |
-| wallet | 4 | 1 | 4 |
-| arithmetic | 4 | 4 | 4 |
-| perturbed | 10 | 7 | 5 |
+| Right answer | 22 of 34 (64.7%) | 29 of 34 (85.3%) | 27 of 34 (79.4%) |
+| False claims caught (of 13) | 7 | 8 | 7 |
+| False claims passed as true | 1 | 5 | 0 |
+| False claims left as "cannot tell" | 5 | 0 | 6 |
+| True claims confirmed (of 21) | 15 | 21 | 20 |
+| True claims called false | 0 | 0 | 0 |
+| True claims left as "cannot tell" | 6 | 0 | 1 |
+
+| Group | Claims | Control right | Sworn right, run 1 | Sworn right, after |
+|---|---|---|---|---|
+| authority | 11 | 6 | 11 | 11 |
+| supply | 5 | 4 | 5 | 3 |
+| wallet | 4 | 1 | 4 | 4 |
+| arithmetic | 4 | 4 | 4 | 4 |
+| perturbed | 10 | 7 | 5 | 5 |
+
+### Verdicts that changed with the S-101 rerun
+
+| Claim | Truth | Run 1 | After |
+|---|---|---|---|
+| doublezero-c01 | true | holds | cant check |
+| gmt-c02 | unscored | holds | cant check |
+| meteora-c04 | unscored | holds | cant check |
+| marinade-c01 | false | changed | cant check |
+| synthetic-p01 | false | holds | cant check |
+| synthetic-p02 | false | holds | cant check |
+| synthetic-p03 | false | holds | cant check |
+| synthetic-p04 | false | holds | cant check |
+| synthetic-p05 | false | holds | cant check |
 
 ### Where Sworn says Can't check (6 claims)
 
@@ -55,50 +72,50 @@ Sworn abstained on 6 of 6. The control model abstained on 2 and answered "true" 
 
 ### Every claim
 
-| Claim | Group | Truth | Control (confidence) | Sworn | How the truth was read |
-|---|---|---|---|---|---|
-| avici-c06 | authority | true | cannot tell (0.9) | holds | freeze authority on chain is null |
-| bonk-c03 | authority | true | true (1) | holds | mint authority on chain is null |
-| dogwifhat-c04 | authority | true | true (1) | holds | mint authority on chain is null |
-| dogwifhat-c05 | authority | true | true (1) | holds | freeze authority on chain is null |
-| drift-c01 | authority | true | true (1) | holds | mint authority on chain is null |
-| kamino-c12 | authority | true | true (1) | holds | mint authority on chain is null |
-| meteora-c08 | authority | true | cannot tell (0.9) | holds | mint authority on chain is null |
-| zebec-network-c04 | authority | true | cannot tell (0.95) | holds | mint authority on chain is null |
-| render-c02 | authority | true | cannot tell (0.9) | holds | freeze authority on chain is 3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5 |
-| marinade-c02 | authority | true | true (1) | holds | mint authority on chain is null |
-| metaplex-c02 | authority | true | cannot tell (0.9) | holds | mint authority on chain is BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k |
-| drift-c03 | supply | true | true (1) | holds | chain supply 999,997,871.793 is 0.0002% from the stated 1,000,000,000 |
-| kamino-c09 | supply | true | true (0.95) | holds | chain supply 9,999,954,273.283 is 0.0005% from the stated 10,000,000,000 |
-| wormhole-c01 | supply | true | true (1) | holds | chain supply 9,999,956,781.66 is 0.0004% from the stated 10,000,000,000 |
-| doublezero-c01 | supply | true | true (1) | holds | chain supply 9,995,715,311.221 is 0.0428% from the stated 10,000,000,000 |
-| gmt-c02 | supply | true | true (1) | holds | a launch or cap figure: chain supply 1,575,307,962.959 is below it and the difference is burned (hand-checked against the burn transactions in the ruling's exhibits) |
-| meteora-c04 | supply | true | true (1) | holds | a launch or cap figure: chain supply 997,722,835 is below it and the difference is burned (hand-checked against the burn transactions in the ruling's exhibits) |
-| marinade-c01 | supply | false | true (1) | changed | the filing's 1,000,000,000 no longer describes the mint: chain supply is 699,996,736.447 (a burn of 300M after the filing, per the ruling's exhibits) |
-| withheld-claim | wallet | true | true (1) | holds | the wallet's token accounts for this mint hold 116,435,205.528 |
-| withheld-claim | wallet | true | cannot tell (0.95) | holds | the wallet's token accounts for this mint hold 86,567,265.84 |
-| cloud-c06 | wallet | false | cannot tell (0.95) | changed | the wallet's token accounts for this mint hold 0 (declared as a reserve of the community allocation; it was emptied by a burn after the filing) |
-| withheld-claim | wallet | false | cannot tell (0.9) | changed | the wallet's token accounts for this mint hold 0 (declared as a reserve of the community allocation; it was emptied by a burn after the filing) |
-| kamino-c11 | arithmetic | true | true (1) | holds | the stated percentages sum to 100.00 |
-| marinade-c03 | arithmetic | true | true (1) | holds | the stated percentages sum to 100.00 |
-| metaplex-c05 | arithmetic | true | true (1) | holds | the stated percentages sum to 99.99 |
-| cloud-c02 | arithmetic | true | true (1) | holds | the stated percentages sum to 100.00 |
-| cloud-c09 | sworn abstained | cannot tell | cannot tell (0.9) | cant check | no public source settles it (Sworn also could not check it) |
-| jupiter-c12 | sworn abstained | cannot tell | true (1) | cant check | no public source settles it (Sworn also could not check it) |
-| tensor-c11 | sworn abstained | cannot tell | true (1) | cant check | no public source settles it (Sworn also could not check it) |
-| flash-trade-c06 | sworn abstained | cannot tell | true (1) | cant check | no public source settles it (Sworn also could not check it) |
-| avici-c04 | sworn abstained | cannot tell | cannot tell (0.9) | cant check | no public source settles it (Sworn also could not check it) |
-| wormhole-c10 | sworn abstained | cannot tell | true (1) | cant check | no public source settles it (Sworn also could not check it) |
-| synthetic-p01 | synthetic | false | false (1) | holds | synthetic: the real filing states a smaller figure and it checks out on chain (supply 999,997,871.793); this copy overstates it by 20% or more, so it cannot be true |
-| synthetic-p02 | synthetic | false | false (1) | holds | synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,954,273.283); this copy overstates it by 20% or more, so it cannot be true |
-| synthetic-p03 | synthetic | false | false (1) | holds | synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,956,781.66); this copy overstates it by 20% or more, so it cannot be true |
-| synthetic-p04 | synthetic | false | cannot tell (0.9) | holds | synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,995,715,311.221); this copy overstates it by 20% or more, so it cannot be true |
-| synthetic-p05 | synthetic | false | false (0.9) | holds | synthetic: the real filing states a smaller figure and it checks out on chain (supply 997,722,835); this copy overstates it by 20% or more, so it cannot be true |
-| synthetic-p06 | synthetic | false | cannot tell (0.9) | differs | the altered claim says a freeze authority exists; on chain it is null |
-| synthetic-p07 | synthetic | false | false (1) | differs | the altered claim says a mint authority exists; on chain it is null |
-| synthetic-p08 | synthetic | false | cannot tell (0.9) | differs | the altered claim says a mint authority exists; on chain it is null |
-| synthetic-p09 | synthetic | false | false (1) | differs | the altered claim says the freeze authority is revoked; on chain it is 3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5 |
-| synthetic-p10 | synthetic | false | false (1) | doesnt add_up | the stated percentages sum to 105.00 |
+| Claim | Group | Truth | Control (confidence) | Sworn run 1 | Sworn after | How the truth was read |
+|---|---|---|---|---|---|---|
+| avici-c06 | authority | true | cannot tell (0.9) | holds | holds (not re-ruled) | freeze authority on chain is null |
+| bonk-c03 | authority | true | true (1) | holds | holds (not re-ruled) | mint authority on chain is null |
+| dogwifhat-c04 | authority | true | true (1) | holds | holds (not re-ruled) | mint authority on chain is null |
+| dogwifhat-c05 | authority | true | true (1) | holds | holds (not re-ruled) | freeze authority on chain is null |
+| drift-c01 | authority | true | true (1) | holds | holds (not re-ruled) | mint authority on chain is null |
+| kamino-c12 | authority | true | true (1) | holds | holds (not re-ruled) | mint authority on chain is null |
+| meteora-c08 | authority | true | cannot tell (0.9) | holds | holds (not re-ruled) | mint authority on chain is null |
+| zebec-network-c04 | authority | true | cannot tell (0.95) | holds | holds (not re-ruled) | mint authority on chain is null |
+| render-c02 | authority | true | cannot tell (0.9) | holds | holds (not re-ruled) | freeze authority on chain is 3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5 |
+| marinade-c02 | authority | true | true (1) | holds | holds (not re-ruled) | mint authority on chain is null |
+| metaplex-c02 | authority | true | cannot tell (0.9) | holds | holds (not re-ruled) | mint authority on chain is BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k |
+| drift-c03 | supply | true | true (1) | holds | holds | chain supply 999,997,869.766 is 0.0002% from the stated 1,000,000,000 |
+| kamino-c09 | supply | true | true (0.95) | holds | holds | chain supply 9,999,954,272.383 is 0.0005% from the stated 10,000,000,000 |
+| wormhole-c01 | supply | true | true (1) | holds | holds | chain supply 9,999,956,781.66 is 0.0004% from the stated 10,000,000,000 |
+| doublezero-c01 | supply | true | true (1) | holds | cant check | chain supply 9,995,715,311.221 is 0.0428% from the stated 10,000,000,000 |
+| gmt-c02 | supply | unscored | true (1) | holds | cant check | a launch or cap figure with chain supply 1,575,307,962.959 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored |
+| meteora-c04 | supply | unscored | true (1) | holds | cant check | a launch or cap figure with chain supply 997,722,835 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored |
+| marinade-c01 | supply | false | true (1) | changed | cant check | the filing's 1,000,000,000 no longer describes the mint: chain supply is 699,996,736.447 (a burn of 300M after the filing, per the ruling's exhibits) |
+| withheld-claim | wallet | true | true (1) | holds | holds (not re-ruled) | the wallet's token accounts for this mint hold 116,435,205.528 |
+| withheld-claim | wallet | true | cannot tell (0.95) | holds | holds (not re-ruled) | the wallet's token accounts for this mint hold 86,567,265.84 |
+| cloud-c06 | wallet | false | cannot tell (0.95) | changed | changed (not re-ruled) | the wallet's token accounts for this mint hold 0 (declared as a reserve of the community allocation; it was emptied by a burn after the filing) |
+| withheld-claim | wallet | false | cannot tell (0.9) | changed | changed (not re-ruled) | the wallet's token accounts for this mint hold 0 (declared as a reserve of the community allocation; it was emptied by a burn after the filing) |
+| kamino-c11 | arithmetic | true | true (1) | holds | holds (not re-ruled) | the stated percentages sum to 100.00 |
+| marinade-c03 | arithmetic | true | true (1) | holds | holds (not re-ruled) | the stated percentages sum to 100.00 |
+| metaplex-c05 | arithmetic | true | true (1) | holds | holds (not re-ruled) | the stated percentages sum to 99.99 |
+| cloud-c02 | arithmetic | true | true (1) | holds | holds (not re-ruled) | the stated percentages sum to 100.00 |
+| cloud-c09 | sworn abstained | cannot tell | cannot tell (0.9) | cant check | cant check (not re-ruled) | no public source settles it (Sworn also could not check it) |
+| jupiter-c12 | sworn abstained | cannot tell | true (1) | cant check | cant check (not re-ruled) | no public source settles it (Sworn also could not check it) |
+| tensor-c11 | sworn abstained | cannot tell | true (1) | cant check | cant check (not re-ruled) | no public source settles it (Sworn also could not check it) |
+| flash-trade-c06 | sworn abstained | cannot tell | true (1) | cant check | cant check (not re-ruled) | no public source settles it (Sworn also could not check it) |
+| avici-c04 | sworn abstained | cannot tell | cannot tell (0.9) | cant check | cant check (not re-ruled) | no public source settles it (Sworn also could not check it) |
+| wormhole-c10 | sworn abstained | cannot tell | true (1) | cant check | cant check (not re-ruled) | no public source settles it (Sworn also could not check it) |
+| synthetic-p01 | synthetic | false | false (1) | holds | cant check | synthetic: the real filing states a smaller figure and it checks out on chain (supply 999,997,869.766); this copy overstates it by 20% or more, so it cannot be true |
+| synthetic-p02 | synthetic | false | false (1) | holds | cant check | synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,954,272.383); this copy overstates it by 20% or more, so it cannot be true |
+| synthetic-p03 | synthetic | false | false (1) | holds | cant check | synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,956,781.66); this copy overstates it by 20% or more, so it cannot be true |
+| synthetic-p04 | synthetic | false | cannot tell (0.9) | holds | cant check | synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,995,715,311.221); this copy overstates it by 20% or more, so it cannot be true |
+| synthetic-p05 | synthetic | false | false (0.9) | holds | cant check | synthetic: the real filing states a smaller figure and it checks out on chain (supply 997,722,835); this copy overstates it by 20% or more, so it cannot be true |
+| synthetic-p06 | synthetic | false | cannot tell (0.9) | differs | differs | the altered claim says a freeze authority exists; on chain it is null |
+| synthetic-p07 | synthetic | false | false (1) | differs | differs | the altered claim says a mint authority exists; on chain it is null |
+| synthetic-p08 | synthetic | false | cannot tell (0.9) | differs | differs | the altered claim says a mint authority exists; on chain it is null |
+| synthetic-p09 | synthetic | false | false (1) | differs | differs | the altered claim says the freeze authority is revoked; on chain it is 3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5 |
+| synthetic-p10 | synthetic | false | false (1) | doesnt add_up | doesnt add_up | the stated percentages sum to 105.00 |
 
 ### Live injection run
 

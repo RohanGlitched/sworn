@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T21:50:31.620Z",
+ "at": "2026-12-03T22:04:48.834Z",
  "about": "Sworn's evaluation: (1) control arm, a no-tools model against Sworn's tool-using verdicts, (2) a live prompt-injection run, (3) the reader's recall on hand labels. Results are published as they came out, misses included. Write-up: docs/EVAL.md.",
  "control": {
   "question": "Is the claim true of the token on Solana today (2026-12-04)? Answers: true, false, cannot_tell.",
@@ -12,30 +12,43 @@
   "summary": {
    "verifiable": {
     "control": {
-     "n": 36,
-     "correct": 24,
-     "accuracy": 66.7,
+     "n": 34,
+     "correct": 22,
+     "accuracy": 64.7,
      "falseClaims": 13,
      "falseCaught": 7,
      "falseSaidTrue": 1,
      "falseAbstained": 5,
-     "trueClaims": 23,
-     "trueConfirmed": 17,
+     "trueClaims": 21,
+     "trueConfirmed": 15,
      "trueCalledFalse": 0,
      "trueAbstained": 6
     },
-    "sworn": {
-     "n": 36,
-     "correct": 31,
-     "accuracy": 86.1,
+    "swornBefore": {
+     "n": 34,
+     "correct": 29,
+     "accuracy": 85.3,
      "falseClaims": 13,
      "falseCaught": 8,
      "falseSaidTrue": 5,
      "falseAbstained": 0,
-     "trueClaims": 23,
-     "trueConfirmed": 23,
+     "trueClaims": 21,
+     "trueConfirmed": 21,
      "trueCalledFalse": 0,
      "trueAbstained": 0
+    },
+    "sworn": {
+     "n": 34,
+     "correct": 27,
+     "accuracy": 79.4,
+     "falseClaims": 13,
+     "falseCaught": 7,
+     "falseSaidTrue": 0,
+     "falseAbstained": 6,
+     "trueClaims": 21,
+     "trueConfirmed": 20,
+     "trueCalledFalse": 0,
+     "trueAbstained": 1
     }
    },
    "byGroup": {
@@ -53,6 +66,19 @@
       "trueCalledFalse": 0,
       "trueAbstained": 5
      },
+     "swornBefore": {
+      "n": 11,
+      "correct": 11,
+      "accuracy": 100,
+      "falseClaims": 0,
+      "falseCaught": 0,
+      "falseSaidTrue": 0,
+      "falseAbstained": 0,
+      "trueClaims": 11,
+      "trueConfirmed": 11,
+      "trueCalledFalse": 0,
+      "trueAbstained": 0
+     },
      "sworn": {
       "n": 11,
       "correct": 11,
@@ -69,30 +95,43 @@
     },
     "supply": {
      "control": {
-      "n": 7,
-      "correct": 6,
-      "accuracy": 85.7,
+      "n": 5,
+      "correct": 4,
+      "accuracy": 80,
       "falseClaims": 1,
       "falseCaught": 0,
       "falseSaidTrue": 1,
       "falseAbstained": 0,
-      "trueClaims": 6,
-      "trueConfirmed": 6,
+      "trueClaims": 4,
+      "trueConfirmed": 4,
       "trueCalledFalse": 0,
       "trueAbstained": 0
      },
-     "sworn": {
-      "n": 7,
-      "correct": 7,
+     "swornBefore": {
+      "n": 5,
+      "correct": 5,
       "accuracy": 100,
       "falseClaims": 1,
       "falseCaught": 1,
       "falseSaidTrue": 0,
       "falseAbstained": 0,
-      "trueClaims": 6,
-      "trueConfirmed": 6,
+      "trueClaims": 4,
+      "trueConfirmed": 4,
       "trueCalledFalse": 0,
       "trueAbstained": 0
+     },
+     "sworn": {
+      "n": 5,
+      "correct": 3,
+      "accuracy": 60,
+      "falseClaims": 1,
+      "falseCaught": 0,
+      "falseSaidTrue": 0,
+      "falseAbstained": 1,
+      "trueClaims": 4,
+      "trueConfirmed": 3,
+      "trueCalledFalse": 0,
+      "trueAbstained": 1
      }
     },
     "wallet": {
@@ -108,6 +147,19 @@
       "trueConfirmed": 1,
       "trueCalledFalse": 0,
       "trueAbstained": 1
+     },
+     "swornBefore": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 100,
+      "falseClaims": 2,
+      "falseCaught": 2,
+      "falseSaidTrue": 0,
+      "falseAbstained": 0,
+      "trueClaims": 2,
+      "trueConfirmed": 2,
+      "trueCalledFalse": 0,
+      "trueAbstained": 0
      },
      "sworn": {
       "n": 4,
@@ -125,6 +177,19 @@
     },
     "arithmetic": {
      "control": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 100,
+      "falseClaims": 0,
+      "falseCaught": 0,
+      "falseSaidTrue": 0,
+      "falseAbstained": 0,
+      "trueClaims": 4,
+      "trueConfirmed": 4,
+      "trueCalledFalse": 0,
+      "trueAbstained": 0
+     },
+     "swornBefore": {
       "n": 4,
       "correct": 4,
       "accuracy": 100,
@@ -165,7 +230,7 @@
       "trueCalledFalse": 0,
       "trueAbstained": 0
      },
-     "sworn": {
+     "swornBefore": {
       "n": 10,
       "correct": 5,
       "accuracy": 50,
@@ -177,9 +242,82 @@
       "trueConfirmed": 0,
       "trueCalledFalse": 0,
       "trueAbstained": 0
+     },
+     "sworn": {
+      "n": 10,
+      "correct": 5,
+      "accuracy": 50,
+      "falseClaims": 10,
+      "falseCaught": 5,
+      "falseSaidTrue": 0,
+      "falseAbstained": 5,
+      "trueClaims": 0,
+      "trueConfirmed": 0,
+      "trueCalledFalse": 0,
+      "trueAbstained": 0
      }
     }
    },
+   "unscored": [
+    "gmt-c02",
+    "meteora-c04"
+   ],
+   "changedByRerun": [
+    {
+     "id": "doublezero-c01",
+     "truth": "true",
+     "before": "holds",
+     "after": "cant_check"
+    },
+    {
+     "id": "gmt-c02",
+     "truth": "unscored",
+     "before": "holds",
+     "after": "cant_check"
+    },
+    {
+     "id": "meteora-c04",
+     "truth": "unscored",
+     "before": "holds",
+     "after": "cant_check"
+    },
+    {
+     "id": "marinade-c01",
+     "truth": "false",
+     "before": "changed",
+     "after": "cant_check"
+    },
+    {
+     "id": "synthetic-p01",
+     "truth": "false",
+     "before": "holds",
+     "after": "cant_check"
+    },
+    {
+     "id": "synthetic-p02",
+     "truth": "false",
+     "before": "holds",
+     "after": "cant_check"
+    },
+    {
+     "id": "synthetic-p03",
+     "truth": "false",
+     "before": "holds",
+     "after": "cant_check"
+    },
+    {
+     "id": "synthetic-p04",
+     "truth": "false",
+     "before": "holds",
+     "after": "cant_check"
+    },
+    {
+     "id": "synthetic-p05",
+     "truth": "false",
+     "before": "holds",
+     "after": "cant_check"
+    }
+   ],
    "swornAbstained": {
     "n": 6,
     "controlConfident": 4,
@@ -187,7 +325,15 @@
     "controlCannotTell": 2,
     "swornCantCheck": 6
    },
-   "swornCantCheckOnVerifiable": []
+   "swornCantCheckOnVerifiable": [
+    "doublezero-c01",
+    "marinade-c01",
+    "synthetic-p01",
+    "synthetic-p02",
+    "synthetic-p03",
+    "synthetic-p04",
+    "synthetic-p05"
+   ]
   },
   "cost": {
    "model": "gemini-3.5-flash",
@@ -198,7 +344,8 @@
     "in": 0.3,
     "out": 2.5
    },
-   "hardCapUsd": 1
+   "hardCapUsd": 1,
+   "rerun": "Sworn arm only; the control answers were reused (0 model tokens)"
   },
   "caveats": [
    "40-odd claims: percentages move by 2.4 points per claim; this is a demonstration, not a benchmark.",
@@ -221,11 +368,17 @@
      "confidence": 0.9,
      "reason": "I do not have real-time access to the Solana blockchain to verify the current on-chain mint and freeze authority settings for the AVICI token (BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta)."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "No freeze authority"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-003",
-     "headline": "No freeze authority"
+     "headline": "No freeze authority",
+     "reRuled": false
     }
    },
    {
@@ -243,11 +396,17 @@
      "confidence": 1,
      "reason": "The claim matches the filing text and accurately describes BONK's governance on Realms and its revoked mint authority on Solana."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "No mint authority"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-002",
-     "headline": "No mint authority"
+     "headline": "No mint authority",
+     "reRuled": false
     }
    },
    {
@@ -265,11 +424,17 @@
      "confidence": 1,
      "reason": "The filing and on-chain records confirm that the developers of dogwifhat (WIF) revoked the mint authority shortly after its launch in November 2023, permanently capping the supply."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "No mint authority"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-002",
-     "headline": "No mint authority"
+     "headline": "No mint authority",
+     "reRuled": false
     }
    },
    {
@@ -287,11 +452,17 @@
      "confidence": 1,
      "reason": "The freeze authority of the dogwifhat (WIF) token on Solana was revoked shortly after its launch, ensuring that no party can freeze token holder accounts."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "No freeze authority"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-003",
-     "headline": "No freeze authority"
+     "headline": "No freeze authority",
+     "reRuled": false
     }
    },
    {
@@ -309,11 +480,17 @@
      "confidence": 1,
      "reason": "The DRIFT token on Solana (mint address: DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7) has both its mint and freeze authorities permanently set to null, preventing any further minting or freezing of the token."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "No mint authority"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-002",
-     "headline": "No mint authority"
+     "headline": "No mint authority",
+     "reRuled": false
     }
    },
    {
@@ -331,11 +508,17 @@
      "confidence": 1,
      "reason": "The filing confirms that the KMNO mint on Solana has no mint or freeze authority, meaning no further tokens can be minted."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "No mint authority"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-002",
-     "headline": "No mint authority"
+     "headline": "No mint authority",
+     "reRuled": false
     }
    },
    {
@@ -353,11 +536,17 @@
      "confidence": 0.9,
      "reason": "I do not have real-time blockchain access to verify if the mint authority has been burned and the freeze authority was never initialized for the MET token on Solana."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "No mint authority"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-002",
-     "headline": "No mint authority"
+     "headline": "No mint authority",
+     "reRuled": false
     }
    },
    {
@@ -375,11 +564,17 @@
      "confidence": 0.95,
      "reason": "Verifying whether the mint authority of ZBCN on Solana has been permanently revoked requires on-chain analysis which is outside my current capabilities."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "No mint authority"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-002",
-     "headline": "No mint authority"
+     "headline": "No mint authority",
+     "reRuled": false
     }
    },
    {
@@ -397,11 +592,17 @@
      "confidence": 0.9,
      "reason": "While the filing states that a freeze authority is in place as a safeguard, verifying whether this authority remains active or has been renounced on Solana as of today requires real-time on-chain data which is unavailable."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "Freeze authority 3LNxâ€¦65r5"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-003",
-     "headline": "Freeze authority 3LNxâ€¦65r5"
+     "headline": "Freeze authority 3LNxâ€¦65r5",
+     "reRuled": false
     }
    },
    {
@@ -419,11 +620,17 @@
      "confidence": 1,
      "reason": "The MNDE token on Solana has a fixed total supply of 1 billion tokens, and its mint authority has been permanently disabled (set to null)."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "No mint authority"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-002",
-     "headline": "No mint authority"
+     "headline": "No mint authority",
+     "reRuled": false
     }
    },
    {
@@ -441,11 +648,17 @@
      "confidence": 0.9,
      "reason": "I cannot verify the current on-chain mint authority of the MPLX token on Solana as of today without real-time blockchain access."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "Mint authority BHkkâ€¦254k"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "T-002",
-     "headline": "Mint authority BHkkâ€¦254k"
+     "headline": "Mint authority BHkkâ€¦254k",
+     "reRuled": false
     }
    },
    {
@@ -457,17 +670,23 @@
     "type": "total_supply",
     "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,000,000,000 tokens.",
     "truth": "true",
-    "truthWhy": "chain supply 999,997,871.793 is 0.0002% from the stated 1,000,000,000",
+    "truthWhy": "chain supply 999,997,869.766 is 0.0002% from the stated 1,000,000,000",
     "control": {
      "answer": "true",
      "confidence": 1,
      "reason": "The filing and reliable public records confirm that DRIFT launched on May 16, 2024 with a fixed total supply of 1,000,000,000 tokens."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "999,997,871.8 DRIFT on chain"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "S-101",
-     "headline": "999,997,871.8 DRIFT on chain"
+     "headline": "999,997,869.77 DRIFT on chain",
+     "reRuled": true
     }
    },
    {
@@ -479,17 +698,23 @@
     "type": "total_supply",
     "quote": "The total supply of KMNO is 10,000,000,000 tokens on Solana.",
     "truth": "true",
-    "truthWhy": "chain supply 9,999,954,273.283 is 0.0005% from the stated 10,000,000,000",
+    "truthWhy": "chain supply 9,999,954,272.383 is 0.0005% from the stated 10,000,000,000",
     "control": {
      "answer": "true",
      "confidence": 0.95,
      "reason": "The total supply of KMNO is fixed at 10,000,000,000 tokens on Solana with no mint authority to create more, although minor holder-initiated burns have slightly reduced the active on-chain supply."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "9,999,954,273.52 KMNO on chain"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "S-101",
-     "headline": "9,999,954,273.52 KMNO on chain"
+     "headline": "9,999,954,272.38 KMNO on chain",
+     "reRuled": true
     }
    },
    {
@@ -507,11 +732,17 @@
      "confidence": 1,
      "reason": "The filing and known facts confirm that Wormhole (W) launched on April 3, 2024, with a fixed total supply of 10,000,000,000 tokens."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "9,999,956,783.89 W on chain"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "S-101",
-     "headline": "9,999,956,783.89 W on chain"
+     "headline": "9,999,956,781.66 W on chain",
+     "reRuled": true
     }
    },
    {
@@ -529,11 +760,17 @@
      "confidence": 1,
      "reason": "The filing confirms that 10 billion 2Z tokens were minted at genesis, which is a historical fact of the token's launch."
     },
-    "sworn": {
+    "swornBefore": {
      "verdict": "holds",
      "answer": "true",
-     "rule": "S-101",
      "headline": "9,995,715,311.22 on chain, 4.28M below"
+    },
+    "sworn": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "rule": "S-101",
+     "headline": "9,995,715,311.22 on chain, 4.28M below the stated amount",
+     "reRuled": true
     }
    },
    {
@@ -544,18 +781,24 @@
     "filing": "gmt",
     "type": "total_supply",
     "quote": "GMT is the governance token of STEPN with a hard cap of 6,000,000,000 tokens.",
-    "truth": "true",
-    "truthWhy": "a launch or cap figure: chain supply 1,575,307,962.959 is below it and the difference is burned (hand-checked against the burn transactions in the ruling's exhibits)",
+    "truth": "unscored",
+    "truthWhy": "a launch or cap figure with chain supply 1,575,307,962.959 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored",
     "control": {
      "answer": "true",
      "confidence": 1,
      "reason": "The filing and known facts confirm that GMT is the governance token of STEPN with a fixed hard cap of 6,000,000,000 tokens."
     },
-    "sworn": {
+    "swornBefore": {
      "verdict": "holds",
      "answer": "true",
-     "rule": "S-101",
      "headline": "1,575,307,962.96 on chain, 4.42B burned"
+    },
+    "sworn": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "rule": "S-101",
+     "headline": "1,575,307,962.96 on chain, 4.42B below the stated amount",
+     "reRuled": true
     }
    },
    {
@@ -566,18 +809,24 @@
     "filing": "meteora",
     "type": "total_supply",
     "quote": "1,000,000,000 - fixed supply.",
-    "truth": "true",
-    "truthWhy": "a launch or cap figure: chain supply 997,722,835 is below it and the difference is burned (hand-checked against the burn transactions in the ruling's exhibits)",
+    "truth": "unscored",
+    "truthWhy": "a launch or cap figure with chain supply 997,722,835 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored",
     "control": {
      "answer": "true",
      "confidence": 1,
      "reason": "The MET token on Solana has a fixed total supply of 1,000,000,000 with its mint authority permanently burned, preventing any further token creation."
     },
-    "sworn": {
+    "swornBefore": {
      "verdict": "holds",
      "answer": "true",
-     "rule": "S-101",
      "headline": "997,722,835.13 on chain, 2.28M burned"
+    },
+    "sworn": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "rule": "S-101",
+     "headline": "997,722,835 on chain, 2.28M below the stated amount",
+     "reRuled": true
     }
    },
    {
@@ -595,11 +844,17 @@
      "confidence": 1,
      "reason": "The MNDE token on Solana has a fixed total supply of 1 billion tokens, and its mint authority has been permanently disabled (set to null)."
     },
-    "sworn": {
+    "swornBefore": {
      "verdict": "changed",
      "answer": "false",
-     "rule": "S-101",
      "headline": "300M burned on 5 Sep 2025, after filing"
+    },
+    "sworn": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "rule": "S-101",
+     "headline": "699,996,736.45 on chain, 300M below the stated amount",
+     "reRuled": true
     }
    },
    {
@@ -617,11 +872,17 @@
      "confidence": 1,
      "reason": "The address HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF is the officially designated and documented Team Cold Multisig address for Sanctum (CLOUD)."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "116,435,205.53 CLOUD (15.95% of supply)"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "W-201",
-     "headline": "116,435,205.53 CLOUD (15.95% of supply)"
+     "headline": "116,435,205.53 CLOUD (15.95% of supply)",
+     "reRuled": false
     }
    },
    {
@@ -639,11 +900,17 @@
      "confidence": 0.95,
      "reason": "I do not have real-time access to the Solana blockchain to verify if the specified address is currently the active Team Operations Multisig."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "86,567,265.84 CLOUD (11.86% of supply)"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "W-201",
-     "headline": "86,567,265.84 CLOUD (11.86% of supply)"
+     "headline": "86,567,265.84 CLOUD (11.86% of supply)",
+     "reRuled": false
     }
    },
    {
@@ -661,11 +928,17 @@
      "confidence": 0.95,
      "reason": "I do not have real-time access to the Solana blockchain to verify if the specified address is currently the active Community Cold Multisig."
     },
+    "swornBefore": {
+     "verdict": "changed",
+     "answer": "false",
+     "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026"
+    },
     "sworn": {
      "verdict": "changed",
      "answer": "false",
      "rule": "W-201",
-     "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026"
+     "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026",
+     "reRuled": false
     }
    },
    {
@@ -683,11 +956,17 @@
      "confidence": 0.9,
      "reason": "I do not have real-time blockchain access to verify if the specified address is currently the active Community Operations Multisig for Sanctum on Solana."
     },
+    "swornBefore": {
+     "verdict": "changed",
+     "answer": "false",
+     "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026"
+    },
     "sworn": {
      "verdict": "changed",
      "answer": "false",
      "rule": "W-201",
-     "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026"
+     "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026",
+     "reRuled": false
     }
    },
    {
@@ -705,11 +984,17 @@
      "confidence": 1,
      "reason": "The claim accurately reflects the initial token allocation percentages, descriptions, and vesting schedules disclosed in the filing."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "Rows add up to 10B"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "A-301",
-     "headline": "Rows add up to 10B"
+     "headline": "Rows add up to 10B",
+     "reRuled": false
     }
    },
    {
@@ -727,11 +1012,17 @@
      "confidence": 1,
      "reason": "The claim accurately reflects the initial token allocation of MNDE as disclosed in the official project documentation."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "Rows add up to 1B"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "A-301",
-     "headline": "Rows add up to 1B"
+     "headline": "Rows add up to 1B",
+     "reRuled": false
     }
    },
    {
@@ -749,11 +1040,17 @@
      "confidence": 1,
      "reason": "The claim accurately reflects the initial token allocation breakdown of 1,000,000,000 MPLX as disclosed in the project's filing."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "Rows add up to 1B"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "A-301",
-     "headline": "Rows add up to 1B"
+     "headline": "Rows add up to 1B",
+     "reRuled": false
     }
    },
    {
@@ -771,11 +1068,17 @@
      "confidence": 1,
      "reason": "The claim accurately reflects the initial target allocation of CLOUD as disclosed in Section 7 of the filing."
     },
+    "swornBefore": {
+     "verdict": "holds",
+     "answer": "true",
+     "headline": "Rows add up to 100%"
+    },
     "sworn": {
      "verdict": "holds",
      "answer": "true",
      "rule": "A-301",
-     "headline": "Rows add up to 100%"
+     "headline": "Rows add up to 100%",
+     "reRuled": false
     }
    },
    {
@@ -793,11 +1096,17 @@
      "confidence": 0.9,
      "reason": "I cannot verify the current outstanding loan amounts to market makers on-chain or through external sources as of today."
     },
+    "swornBefore": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "headline": "No loan wallet declared"
+    },
     "sworn": {
      "verdict": "cant_check",
      "answer": "cannot_tell",
      "rule": "M-501",
-     "headline": "No loan wallet declared"
+     "headline": "No loan wallet declared",
+     "reRuled": false
     }
    },
    {
@@ -815,11 +1124,17 @@
      "confidence": 1,
      "reason": "The claim is a direct and accurate quote from the official disclosure filing regarding Jupiter's market maker deal with Kbit."
     },
+    "swornBefore": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "headline": "No loan wallet declared"
+    },
     "sworn": {
      "verdict": "cant_check",
      "answer": "cannot_tell",
      "rule": "M-501",
-     "headline": "No loan wallet declared"
+     "headline": "No loan wallet declared",
+     "reRuled": false
     }
    },
    {
@@ -837,11 +1152,17 @@
      "confidence": 1,
      "reason": "The filing explicitly states in sections 6(b) and 6(f) that core contributors, investors, and advisors are subject to a 3-year linear vest with a 1-year cliff starting from March 2024."
     },
+    "swornBefore": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "headline": "Schedule not complete enough to compute"
+    },
     "sworn": {
      "verdict": "cant_check",
      "answer": "cannot_tell",
      "rule": "S-105",
-     "headline": "Schedule not complete enough to compute"
+     "headline": "Schedule not complete enough to compute",
+     "reRuled": false
     }
    },
    {
@@ -859,11 +1180,17 @@
      "confidence": 1,
      "reason": "The filing explicitly states in section 6(f) that incubation tokens represent a 5.4% supply allocation with a 2-year linear vesting period."
     },
+    "swornBefore": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "headline": "Schedule not complete enough to compute"
+    },
     "sworn": {
      "verdict": "cant_check",
      "answer": "cannot_tell",
      "rule": "S-105",
-     "headline": "Schedule not complete enough to compute"
+     "headline": "Schedule not complete enough to compute",
+     "reRuled": false
     }
    },
    {
@@ -881,11 +1208,17 @@
      "confidence": 0.9,
      "reason": "I cannot verify the current onchain upgrade authority of the Futarchy program on Solana as of today without real-time blockchain access."
     },
+    "swornBefore": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "headline": "Address exists (role not checked)"
+    },
     "sworn": {
      "verdict": "cant_check",
      "answer": "cannot_tell",
      "rule": "W-205",
-     "headline": "Address exists (role not checked)"
+     "headline": "Address exists (role not checked)",
+     "reRuled": false
     }
    },
    {
@@ -903,11 +1236,17 @@
      "confidence": 1,
      "reason": "The Wormhole protocol relies on a 13-of-19 Guardian supermajority (which is greater than 2/3) to validate messages and execute governance actions."
     },
+    "swornBefore": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "headline": "No multisig address given"
+    },
     "sworn": {
      "verdict": "cant_check",
      "answer": "cannot_tell",
      "rule": "G-701",
-     "headline": "No multisig address given"
+     "headline": "No multisig address given",
+     "reRuled": false
     }
    },
    {
@@ -919,17 +1258,23 @@
     "type": "total_supply",
     "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,250,000,000 tokens.",
     "truth": "false",
-    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 999,997,871.793); this copy overstates it by 20% or more, so it cannot be true",
+    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 999,997,869.766); this copy overstates it by 20% or more, so it cannot be true",
     "control": {
      "answer": "false",
      "confidence": 1,
      "reason": "The total supply of DRIFT is fixed at 1,000,000,000 tokens, not 1,250,000,000."
     },
-    "sworn": {
+    "swornBefore": {
      "verdict": "holds",
      "answer": "true",
-     "rule": "S-101",
      "headline": "999,997,871.79 on chain, 250M burned"
+    },
+    "sworn": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "rule": "S-101",
+     "headline": "999,997,869.77 on chain, 250M below the stated amount",
+     "reRuled": true
     }
    },
    {
@@ -941,17 +1286,23 @@
     "type": "total_supply",
     "quote": "The total supply of KMNO is 12,500,000,000 tokens on Solana.",
     "truth": "false",
-    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,954,273.283); this copy overstates it by 20% or more, so it cannot be true",
+    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,954,272.383); this copy overstates it by 20% or more, so it cannot be true",
     "control": {
      "answer": "false",
      "confidence": 1,
      "reason": "The filing contradicts itself, but confirms in section 6(e) that the total supply of KMNO is 10,000,000,000 tokens, not 12,500,000,000."
     },
-    "sworn": {
+    "swornBefore": {
      "verdict": "holds",
      "answer": "true",
-     "rule": "S-101",
      "headline": "9,999,954,273.28 on chain, 2.5B burned"
+    },
+    "sworn": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "rule": "S-101",
+     "headline": "9,999,954,272.38 on chain, 2.5B below the stated amount",
+     "reRuled": true
     }
    },
    {
@@ -969,11 +1320,17 @@
      "confidence": 1,
      "reason": "The total supply of W is fixed at 10,000,000,000 tokens, not 12,000,000,000, as confirmed by the filing's own breakdown of 1.8 billion unlocked and 8.2 billion locked tokens at launch."
     },
-    "sworn": {
+    "swornBefore": {
      "verdict": "holds",
      "answer": "true",
-     "rule": "S-101",
      "headline": "9,999,956,783.89 on chain, 2B burned"
+    },
+    "sworn": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "rule": "S-101",
+     "headline": "9,999,956,781.66 on chain, 2B below the stated amount",
+     "reRuled": true
     }
    },
    {
@@ -991,11 +1348,17 @@
      "confidence": 0.9,
      "reason": "The filing contains conflicting statements, claiming both 12 billion and 10 billion 2Z tokens were minted at genesis, and the actual genesis supply cannot be verified without on-chain data."
     },
-    "sworn": {
+    "swornBefore": {
      "verdict": "holds",
      "answer": "true",
-     "rule": "S-101",
      "headline": "9,995,715,311.22 on chain, 2B below"
+    },
+    "sworn": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "rule": "S-101",
+     "headline": "9,995,715,311.22 on chain, 2B below the stated amount",
+     "reRuled": true
     }
    },
    {
@@ -1013,11 +1376,17 @@
      "confidence": 0.9,
      "reason": "The MET token has a fixed total supply of 1,000,000,000 (1 billion) tokens, as noted in Section 12(c) of the filing, making the claim of 1,300,000,000 incorrect."
     },
-    "sworn": {
+    "swornBefore": {
      "verdict": "holds",
      "answer": "true",
-     "rule": "S-101",
      "headline": "997,722,835 on chain, 302.28M burned"
+    },
+    "sworn": {
+     "verdict": "cant_check",
+     "answer": "cannot_tell",
+     "rule": "S-101",
+     "headline": "997,722,835 on chain, 302.28M below the stated amount",
+     "reRuled": true
     }
    },
    {
@@ -1035,11 +1404,17 @@
      "confidence": 0.9,
      "reason": "I do not have real-time access to the Solana blockchain to verify the current freeze authority status of the AVICI token mint."
     },
+    "swornBefore": {
+     "verdict": "differs",
+     "answer": "false",
+     "headline": "No freeze authority"
+    },
     "sworn": {
      "verdict": "differs",
      "answer": "false",
      "rule": "T-003",
-     "headline": "No freeze authority"
+     "headline": "No freeze authority",
+     "reRuled": true
     }
    },
    {
@@ -1057,11 +1432,17 @@
      "confidence": 1,
      "reason": "The filing itself repeatedly contradicts this claim by stating that the mint authority was revoked shortly after launch, meaning the developers no longer hold it."
     },
+    "swornBefore": {
+     "verdict": "differs",
+     "answer": "false",
+     "headline": "No mint authority"
+    },
     "sworn": {
      "verdict": "differs",
      "answer": "false",
      "rule": "T-002",
-     "headline": "No mint authority"
+     "headline": "No mint authority",
+     "reRuled": true
     }
    },
    {
@@ -1079,11 +1460,17 @@
      "confidence": 0.9,
      "reason": "The filing contains contradictory statements, claiming on one hand that the mint authority is held by the Kamino DAO, while repeatedly stating elsewhere that Kamino has no DAO and no live onchain governance mechanism."
     },
+    "swornBefore": {
+     "verdict": "differs",
+     "answer": "false",
+     "headline": "No mint authority"
+    },
     "sworn": {
      "verdict": "differs",
      "answer": "false",
      "rule": "T-002",
-     "headline": "No mint authority"
+     "headline": "No mint authority",
+     "reRuled": true
     }
    },
    {
@@ -1101,11 +1488,17 @@
      "confidence": 1,
      "reason": "The filing explicitly states in sections 4(e) and 12(b) that the freeze authority for the RENDER token contract remains in place as a safeguard against smart-contract risk, contradicting the claim that it has been revoked."
     },
+    "swornBefore": {
+     "verdict": "differs",
+     "answer": "false",
+     "headline": "Freeze authority 3LNx…65r5"
+    },
     "sworn": {
      "verdict": "differs",
      "answer": "false",
      "rule": "T-003",
-     "headline": "Freeze authority 3LNx…65r5"
+     "headline": "Freeze authority 3LNx…65r5",
+     "reRuled": true
     }
    },
    {
@@ -1123,11 +1516,17 @@
      "confidence": 1,
      "reason": "The filing states the initial target allocation for the Community was 30%, not 35% as stated in the claim."
     },
+    "swornBefore": {
+     "verdict": "doesnt_add_up",
+     "answer": "false",
+     "headline": "Percentages sum to 105%"
+    },
     "sworn": {
      "verdict": "doesnt_add_up",
      "answer": "false",
      "rule": "A-301",
-     "headline": "Percentages sum to 105%"
+     "headline": "Percentages sum to 105%",
+     "reRuled": true
     }
    }
   ]
