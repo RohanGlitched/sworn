@@ -145,7 +145,7 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
       <section className="pg-band">
         <div className="wrap">
           <div className="ag-top">
-            <Beat initial={hb as never} names={names} />
+            <Beat initial={(hb ? { ...hb, host: undefined } : hb) as never} names={names} />
             <dl className="ag-tiles">
               <div>
                 <dt>Next hourly run</dt>

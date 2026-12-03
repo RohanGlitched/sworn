@@ -297,7 +297,9 @@ export async function demoFacts() {
     st.readJSON<any>("public", "demo/latency.json").catch(() => null),
     st.readJSON<any>("public", "demo/token.json").catch(() => null),
   ]);
-  return { runs: (runs ?? []).slice(0, 8), total: (runs ?? []).length, latency, token: token ? { mint: token.mint as string, supply: token.supply as number, label: token.label as string } : null };
+  // the worker's machine name is not published, as in /api/demo/status
+  const pub = (runs ?? []).slice(0, 8).map((r) => ((r as { host?: string }).host ? { ...r, host: "worker" } : r));
+  return { runs: pub, total: (runs ?? []).length, latency, token: token ? { mint: token.mint as string, supply: token.supply as number, label: token.label as string } : null };
 }
 
 /** Declared wallets across the register, for the watcher. */
