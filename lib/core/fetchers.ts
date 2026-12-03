@@ -40,6 +40,9 @@ export const setWindowCheckpoint = (f: (() => void) | null) => {
   windowCheckpoint = f;
 };
 
+/** Transactions read at once when a wallet history is rebuilt (the gate in rpc.ts still spaces the calls). */
+const TX_POOL = Number(process.env.SWORN_TX_POOL || 6);
+
 export class Fetchers {
   private memo = new Map<string, Promise<any>>();
   constructor(public opts: FetcherOpts = {}) {}
@@ -320,6 +323,13 @@ export class Fetchers {
         if (r.ok) {
           const seen = new Set(sigs.map((x) => x.signature));
           const own = ((r.result ?? []) as Sig[]).filter((x) => !x.err && !seen.has(x.signature));
+          {
+            let next = 0;
+            const worker = async () => {
+              while (next < own.length) await this.tx(own[next++].signature);
+            };
+            await Promise.all(Array.from({ length: Math.min(TX_POOL, own.length) }, worker));
+          }
           for (const s of own) {
             const t = await this.tx(s.signature);
             const keys: string[] = (t.tx?.transaction?.message?.accountKeys ?? []).map((k: any) => (typeof k === "string" ? k : k.pubkey));
@@ -344,6 +354,19 @@ export class Fetchers {
       const decimals = (await this.mint(mint)).info?.decimals ?? 9;
       const moves: Movement[] = [];
       const missing: string[] = [];
+      // Read the transactions a few at a time (the RPC gate keeps the rate under the public limit):
+      // one after another, each waits out a full round trip and a long history takes several times longer.
+      // `tx` is memoised, so the ordered pass below finds every answer already read.
+      {
+        let next = 0;
+        const worker = async () => {
+          while (next < use.length) {
+            const s = use[next++];
+            await this.tx(s.signature);
+          }
+        };
+        await Promise.all(Array.from({ length: Math.min(TX_POOL, use.length) }, worker));
+      }
       for (const s of use) {
         let t = await this.tx(s.signature);
         for (let attempt = 1; !t.tx?.meta && attempt <= 3; attempt++) {
