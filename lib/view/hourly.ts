@@ -29,11 +29,11 @@ export function hourlyLine(hb: AwakeInfo | null): string {
   const h = hb.lastHourly && typeof hb.lastHourly === "object" ? hb.lastHourly : null;
   if (h?.at) {
     const start = h.startedAt ?? (h.ms ? new Date(Date.parse(h.at) - h.ms).toISOString() : null);
-    const what = [h.filings != null ? `${h.filings} filings read` : "", h.reruled != null ? `${h.reruled} re-ruled` : "", h.sealId ? `sealed as ${h.sealId}` : ""].filter(Boolean).join(", ");
+    const what = [h.reruled != null ? `${h.reruled} re-ruled` : h.filings != null ? `${h.filings} filings` : "", (h as any).skipped != null ? `${(h as any).skipped} unchanged` : "", (h as any).carried ? `${(h as any).carried} carried over` : "", h.sealId ? `sealed as ${h.sealId}` : ""].filter(Boolean).join(", ");
     parts.push(`Last hourly run ${start ? hhmm(start) + " to " : "ended "}${hhmm(h.at)}${what ? `: ${what}` : ""}${h.error ? ` (ended with an error: ${h.error})` : ""}.`);
   }
   if (hb.hourlyRunning?.startedAt) parts.push(`An hourly run started at ${hhmm(hb.hourlyRunning.startedAt)}${hb.hourlyRunning.minutesLeft != null ? `, about ${hb.hourlyRunning.minutesLeft} min left` : ""}.`);
-  if (!h?.at && !hb.hourlyRunning) parts.push("Each hourly run re-reads every filing and seals what changed; none has completed since the worker last started.");
+  if (!h?.at && !hb.hourlyRunning) parts.push("Each hourly run re-rules every filing whose rulings are older than 2 h or on older rules, and seals what changed; none has completed since the worker last started.");
   if (hb.nextHourly && !hb.hourlyRunning) parts.push(`Next at ${hhmm(hb.nextHourly)}${h?.ms ? `; the last took ${mins(h.ms)}` : ""}.`);
   return parts.join(" ");
 }

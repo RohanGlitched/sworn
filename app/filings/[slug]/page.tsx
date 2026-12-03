@@ -73,7 +73,9 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
       .findIndex((r) => r.meta.slug === slug) + 1;
 
   // the gated rulings, in document order (a withheld one reads only "Under review (N-…)")
-  const order = v.doc.order.filter((id) => v.rulings[id]);
+  // rulings with no claim in the filing (the Coingecko supply check, C-102) follow the filing's own claims
+  const inDoc = new Set(v.doc.order);
+  const order = [...v.doc.order, ...Object.keys(v.rulings).filter((id) => !inDoc.has(id))].filter((id) => v.rulings[id]);
   const set = order.map((id) => v.rulings[id]!) as Ruling[];
   const counts = set.reduce((acc, r) => ((acc[r.verdict] = (acc[r.verdict] ?? 0) + 1), acc), {} as Partial<Record<Verdict, number>>);
   const explainN = set.filter((r) => r.explanationRequested && r.verdict !== "under_review").length;

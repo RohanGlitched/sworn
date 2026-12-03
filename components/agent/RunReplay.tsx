@@ -97,8 +97,7 @@ export function RunReplay({ initial, options }: { initial: BenchFiling; options:
           <I name="caret" />
         </label>
         <span className="ag-meta">
-          {f.rulings.length} rulings, {total} calls, {f.model}
-          {f.inputTokens ? `, ${f.inputTokens.toLocaleString("en-US")} tokens in` : ""}
+          {f.rulings.length} rulings, {total} calls, claims read once by {f.model}
           {f.struck ? `, ${f.struck} struck by the guard` : ""}
         </span>
         <button type="button" className="btn btn-sm btn-ghost ag-play" onClick={start} aria-pressed={!!play}>

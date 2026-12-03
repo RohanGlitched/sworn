@@ -101,7 +101,7 @@ export default async function AccuracyPage() {
               <b>Every ruling is on the current version of its rule.</b>
             )}
           </p>
-          <div className="tbl-wrap">
+          <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Table">
             <table className="tbl">
               <thead>
                 <tr>
@@ -188,7 +188,7 @@ export default async function AccuracyPage() {
                 On a set of claims labelled by hand before the first model run, the reader found <b>{fmtInt(ev.totals.found)} of {fmtInt(ev.totals.labelled)}</b>{recall !== null ? ` (${recall}%)` : ""}. A claim it misses is never ruled: that is a gap in coverage, not a wrong ruling. {ev.note ? "" : ""}
               </p>
               {Array.isArray(ev.filings) ? (
-                <div className="tbl-wrap">
+                <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Table">
                   <table className="tbl">
                     <thead>
                       <tr>

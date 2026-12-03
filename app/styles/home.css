@@ -3342,3 +3342,8 @@ a.vcard:hover {
     display: none;
   }
 }
+.bd-runs li a,
+.bd-msg a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

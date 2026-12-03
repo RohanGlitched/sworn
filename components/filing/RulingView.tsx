@@ -161,7 +161,10 @@ export function RulingView({ it, ctx, first }: { it: RulingItem; ctx: RulingCtx;
           </span>
         ) : null}
         {it.group.length > 1 ? <span className="chip">{it.group.length} claims, one ruling</span> : null}
-        <span className="fl-r-when">Checked {fmtDateTimeUtc(r.checkedAt)}</span>
+        <span className="fl-r-when">
+          Checked {fmtDateTimeUtc(r.checkedAt)}
+          {r.cgAsOf ? `, Coingecko as of ${fmtTimeUtc(r.cgAsOf)}` : ""}
+        </span>
       </div>
 
       {lag ? (
@@ -352,6 +355,22 @@ export function RulingView({ it, ctx, first }: { it: RulingItem; ctx: RulingCtx;
                             </>
                           ) : null}
                         </dl>
+                        {e.manifest?.length ? (
+                          <details className="fl-manifest">
+                            <summary>
+                              {e.manifest.length} page{e.manifest.length === 1 ? "" : "s"} over {new Set(e.manifest.map((m) => m.window)).size} window{new Set(e.manifest.map((m) => m.window)).size === 1 ? "" : "s"}, hashed
+                            </summary>
+                            <ul>
+                              {e.manifest.map((m, k) => (
+                                <li key={k}>
+                                  <span>{m.window}, page {m.page}</span>
+                                  <span className="num">{fmtInt(m.rows)} rows</span>
+                                  <span className="mono">{m.sha256 ? short(m.sha256, 6) : "no body"}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        ) : null}
                         {e.excerpt ? (
                           <figure className="code fl-excerpt">
                             <figcaption className="code-bar">Excerpt of the response{e.sha256 ? " the hash covers" : ""}</figcaption>

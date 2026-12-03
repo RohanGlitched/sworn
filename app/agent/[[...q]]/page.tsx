@@ -161,25 +161,27 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
               <div>
                 <dt>Next hourly run</dt>
                 <dd>{hb?.nextHourly ? fmtTimeUtc(hb.nextHourly).replace(/:\d\d UTC$/, "") : "None"}</dd>
-                <span>UTC, re-rules every claim</span>
+                <dd className="sub"><span>UTC, re-rules every claim</span></dd>
               </div>
               <div>
                 <dt>Next daily sweep</dt>
                 <dd>{hb?.nextDaily ? fmtTimeUtc(hb.nextDaily).replace(/:\d\d UTC$/, "") : "None"}</dd>
-                <span>UTC, looks for new filings</span>
+                <dd className="sub"><span>UTC, looks for new filings</span></dd>
               </div>
               <div>
                 <dt>Coingecko credits this month</dt>
                 <dd>{fmtInt(used)}</dd>
-                <span className="ag-meter" aria-label={`${fmtInt(used)} of ${fmtInt(share)}`}>
-                  <i style={{ width: `${Math.min(100, (used / share) * 100).toFixed(1)}%` }} />
-                </span>
-                <span>of a {fmtInt(share)} cap</span>
+                <dd className="sub">
+                  <span className="ag-meter" role="img" aria-label={`${fmtInt(used)} of ${fmtInt(share)}`}>
+                    <i style={{ width: `${Math.min(100, (used / share) * 100).toFixed(1)}%` }} />
+                  </span>
+                  <span>of a {fmtInt(share)} cap</span>
+                </dd>
               </div>
               <div>
                 <dt>Log entries on {d ? fmtDate(d) : "record"}</dt>
                 <dd>{fmtInt(all.length)}</dd>
-                <span>{fmtInt(dayCost.calls)} calls, cache hits not counted</span>
+                <dd className="sub"><span>{fmtInt(dayCost.calls)} calls, cache hits not counted</span></dd>
               </div>
             </dl>
           </div>
@@ -373,7 +375,7 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
               Across {stats.days.length} day{stats.days.length === 1 ? "" : "s"} of log: {fmtInt(stats.rows.reduce((s, r) => s + r.calls, 0))} calls, {fmtInt(stats.credits)} Coingecko credits, {fmtInt(stats.tokens.i + stats.tokens.o)} model tokens. Last heartbeat {hb?.at ? fmtDateTimeUtc(hb.at) : "none yet"}.
             </p>
           </div>
-          <div className="tbl-wrap">
+          <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Calls by endpoint">
             <table className="tbl ag-calltbl">
               <thead>
                 <tr>

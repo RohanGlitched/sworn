@@ -1175,3 +1175,28 @@
   max-width: 100%;
   white-space: normal;
 }
+.fl-manifest {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--tx-3);
+}
+.fl-manifest summary {
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+.fl-manifest ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 240px;
+  overflow: auto;
+}
+.fl-manifest li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}

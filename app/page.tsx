@@ -569,7 +569,7 @@ export default async function Home() {
                   <Copy text={curl} label="Copy curl" />
                 </span>
               </div>
-              <pre>
+              <pre tabIndex={0}>
                 <span className="c-p">$ </span>
                 <span className="c-k">{curl}</span>
                 {"\n\n"}
