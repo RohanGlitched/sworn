@@ -26,7 +26,7 @@ grep -E "$KEYS" "$APP/.env.local" > "$DROP/env" || true
 tar -czf "$DROP/keys.tgz" -C "$HOME/.long-tail/sworn" notary-devnet.json demo
 [ -f "$APP/data/state/cache/coingecko.json" ] && tar -czf "$DROP/cache.tgz" -C "$APP/data/state" cache
 cp "$APP/data/public/demo/token.json" "$DROP/token.json"
-tr -d "" < "$APP/deploy/vm/remote-setup.sh" > "$DROP/remote-setup.sh"
+sed 's/$//' "$APP/deploy/vm/remote-setup.sh" > "$DROP/remote-setup.sh"
 gcloud compute ssh "$VM" "${G[@]}" --command "mkdir -p /tmp/sworn-drop && chmod 700 /tmp/sworn-drop"
 gcloud compute scp "${G[@]}" "$DROP/env" "$DROP/keys.tgz" "$DROP/token.json" "$DROP/remote-setup.sh" $( [ -f "$DROP/cache.tgz" ] && echo "$DROP/cache.tgz" ) "$VM:/tmp/sworn-drop/"
 gcloud compute ssh "$VM" "${G[@]}" --command "bash /tmp/sworn-drop/remote-setup.sh $SHA"

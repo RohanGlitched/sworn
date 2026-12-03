@@ -218,3 +218,23 @@ describe("honest Holds (R4)", () => {
     expect(r.headline).toMatch(/no purchases seen/);
   });
 });
+
+describe("S-101 a stated ceiling above the chain (no recorded burn)", () => {
+  const S101 = (cl: Claim) => {
+    const x = ctxFor([cl], { balances: {}, supply: 1_000_000_000 }, meta({ cluster: "mainnet-beta" }));
+    (x.fx as any).cgCoin = async () => ({ ok: false, exhibit: { source: "coingecko", label: "coin", at: "2026-12-02T00:00:00Z" } });
+    (x.fx as any).allSignatures = async () => ({ sigs: [], complete: true, exhibit: null });
+    return x;
+  };
+  const c = claim("s1", "total_supply", { amount: 1_250_000_000 }, "The total supply is 1,250,000,000 tokens.", "7");
+  it("is not Holds: an overstated figure can't be told from a cap, so it is Can't check, and never says 'burned'", async () => {
+    const r = await routeClaim(c).run(c, S101(c));
+    expect(r.verdict).not.toBe("holds");
+    expect(r.headline).not.toMatch(/burned/);
+  });
+  it("an exact figure still holds", async () => {
+    const e = claim("s2", "total_supply", { amount: 1_000_000_000 }, "The total supply is 1,000,000,000 tokens.", "7");
+    const r = await routeClaim(e).run(e, S101(e));
+    expect(r.verdict).toBe("holds");
+  });
+});

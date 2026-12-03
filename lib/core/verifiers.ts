@@ -240,6 +240,12 @@ const S101: VerifierDef = {
           delta,
         };
       }
+      // A ceiling holds when the shortfall is explained: by recorded burns, or because the filing says
+      // the mint is not the whole supply. A figure that merely sits above the chain (a claim that
+      // overstates it, a launch figure nothing on chain can confirm) is not confirmed: Can't check.
+      const burned = burns.reduce((x, b) => x + b.amount, 0);
+      if (!multi && burned < -gap * 0.95)
+        return cant(`${fmt(chain)} on chain, ${fmtCompact(-gap)} below the stated amount`, said, [...ex, ...burns.flatMap((b) => b.exhibits)], `Chain supply is ${fmt(chain)} ${T(ctx)} at slot ${fmtInt(m.info.slot)}: ${fmt(-gap)} below the stated amount. ${burns.length ? `Recorded burns account for ${fmt(burned)} of it` : "No burn in the wallets Sworn reads accounts for it"}, so the stated figure is not confirmed by the chain and is not ruled a difference either: a cap or launch figure above today's supply can't be told from an overstated one.${lagNote}`);
       const cause = multi
         ? `This Solana mint is not the whole supply: the filing names other chains${ctx.context?.multichain ? ` (${ctx.context.multichain.note})` : ""}, so the gap is not all burns`
         : noMint
@@ -247,7 +253,7 @@ const S101: VerifierDef = {
           : "A mint authority exists, so the supply is not fixed going forward";
       return draft("holds", {
         ...base,
-        headline: multi ? `${fmtCompact(chain)} on this mint, below the ceiling` : `${fmt(chain)} on chain, ${fmtCompact(-gap)} ${noMint ? "burned" : "below"}`,
+        headline: multi ? `${fmtCompact(chain)} on this mint, below the ceiling` : `${fmt(chain)} on chain, ${fmtCompact(-gap)} ${noMint ? "burned" : "below"}`, // reached only when recorded burns explain the gap, or the filing names other chains
         said,
         shows: `Chain supply is ${fmt(chain)} ${T(ctx)} at slot ${fmtInt(m.info.slot)}: ${fmt(-gap)} below the stated amount. ${cause}.${lagNote}`,
         note: "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
