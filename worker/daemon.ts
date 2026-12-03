@@ -332,7 +332,7 @@ async function main() {
     outputs: `hourly at :05 UTC in its own process (next ${hourlyAt.toISOString()}), daily sweep 03:30 UTC, heartbeat 60 s, demo requests every 3 s, declared wallets on mainnet every 2 min`,
   });
   // A slot missed while the service was down or stuck is made up at once, not at the next :05.
-  const missed = !state.hourlyRunning && (!state.lastHourly || Date.parse(state.lastHourly.startedAt) < lastSlot());
+  const missed = !state.hourlyRunning && (!state.lastHourly || !(Date.parse(state.lastHourly.startedAt ?? state.lastHourly.at) >= lastSlot()));
   if (missed && Date.now() - lastSlot() > 5 * 60_000) setTimeout(() => hourly("trigger: catch-up (the scheduled run did not start)").catch(() => {}), 20_000);
   const tok = await demoToken();
   if (tok && demoKeysPresent()) {
