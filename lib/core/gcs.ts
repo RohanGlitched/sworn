@@ -87,12 +87,14 @@ export class GcsStore implements Store {
   }
 
   /** Text and generation, or null when missing. */
+  // No `cache: "no-store"` on reads: in Next it would turn every page that reads the store into a
+  // per-request render. Plain fetch is not cached either, so ISR pages re-read on each revalidation.
   async readWithGen(area: Area, key: string): Promise<{ text: string; gen: string } | null> {
     const n = this.name(area, key);
     const ttl = this.opts.cacheMs ?? 0;
     const c = this.cache.get(n);
     if (ttl && c && Date.now() - c.at < ttl) return c.text === null ? null : { text: c.text, gen: c.gen ?? "0" };
-    const r = await fetch(`${this.base}/${encodeURIComponent(n)}?alt=media`, { headers: await this.auth(), cache: "no-store", signal: AbortSignal.timeout(15_000) });
+    const r = await fetch(`${this.base}/${encodeURIComponent(n)}?alt=media`, { headers: await this.auth(), signal: AbortSignal.timeout(15_000) });
     if (r.status === 404) {
       if (ttl) this.cache.set(n, { at: Date.now(), text: null });
       return null;
@@ -161,7 +163,7 @@ export class GcsStore implements Store {
     do {
       const q = new URLSearchParams({ prefix: p, maxResults: "1000", fields: "items(name),nextPageToken" });
       if (pageToken) q.set("pageToken", pageToken);
-      const r = await fetch(`${this.base}?${q}`, { headers: await this.auth(), cache: "no-store", signal: AbortSignal.timeout(15_000) });
+      const r = await fetch(`${this.base}?${q}`, { headers: await this.auth(), signal: AbortSignal.timeout(15_000) });
       if (!r.ok) throw new Error(`GCS list ${p}: HTTP ${r.status}`);
       const j: any = await r.json();
       out.push(...(j.items ?? []).map((i: any) => String(i.name).slice(area.length + 1)));
