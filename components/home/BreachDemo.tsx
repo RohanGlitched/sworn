@@ -38,7 +38,7 @@ export function BreachDemo({ initial, amount }: { initial: DemoRun[]; amount: st
   }, [load]);
   useEffect(() => {
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(load, active ? 3000 : 45_000);
+    timer.current = setTimeout(load, active ? 5000 : 45_000);
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };

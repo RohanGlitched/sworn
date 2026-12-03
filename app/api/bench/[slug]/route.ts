@@ -1,4 +1,9 @@
 import { benchFiling } from "@/app/_lib/site";
+import { getRegister } from "@/lib/server/data";
+
+export async function generateStaticParams() {
+  return (await getRegister()).rows.map((r) => ({ slug: r.meta.slug }));
+}
 
 export const revalidate = 300;
 
