@@ -128,6 +128,32 @@ export function guardClaims(meta: FilingMeta, blocks: Block[], rawIn: RawClaim[]
     if (["mint_address", "declared_wallet", "declared_address", "wallet_lock"].includes(r.type) && addrs.length === 0)
       checks.push({ rule: "G3 address is a valid Solana address written in the quote", ok: false, note: "no address given for an address claim" });
 
+    // 9. free-text labels (role, controller, counterparty, row labels) must be words of the quote
+    //    or of its section heading, and at most 80 characters. A role picks the rule threshold
+    //    (W-201) and the circulating set (C-102), so a role the filing never wrote must strike.
+    const headingText = blocks.find((b) => b.kind === "h3" && b.section === section)?.text ?? "";
+    // the quote, its section heading and the table row or paragraph it sits in (a role is often a sibling cell)
+    const holder = answers.find((b) => compact(b.text).includes(q))?.text ?? "";
+    const labelText = [quote, ...(parts ?? []), v.against?.quote ?? "", headingText, holder].join(" ");
+    for (const f of ["role", "controller", "counterparty"] as const) {
+      const val = v[f];
+      if (typeof val !== "string" || !val) continue;
+      // supply_at_launch's role is a fixed vocabulary the prompt asks for ("initial float" / "initial circulating")
+      if (r.type === "supply_at_launch" && f === "role" && /^initial (float|circulating)$/i.test(val.trim())) continue;
+      const cut = capLabel(val);
+      if (cut !== val) (v as any)[f] = cut;
+      const miss = wordsNotIn(cut, labelText);
+      checks.push({ rule: "G9 a label is written in the quote", ok: miss.length === 0, note: miss.length ? `${f} "${cut}" uses ${miss.slice(0, 3).join(", ")}, which the quote does not say` : undefined });
+    }
+    if (v.rows) {
+      for (const row of v.rows) {
+        if (typeof row.label !== "string") continue;
+        row.label = capLabel(row.label);
+        const miss = wordsNotIn(row.label, labelText);
+        if (miss.length) checks.push({ rule: "G9 a label is written in the quote", ok: false, note: `row label "${row.label}" uses ${miss.slice(0, 3).join(", ")}, which the quote does not say` });
+      }
+    }
+
     // 5. type sanity: the quote must say what the type claims, and token amounts must not be money
     const need = TYPE_WORDS[r.type];
     const heading = blocks.find((b) => b.kind === "h3" && b.section === section)?.text ?? "";
@@ -310,4 +336,23 @@ export function postGuard(kept: Claim[]): { kept: Claim[]; struck: Claim[] } {
     out.push(c);
   }
   return { kept: out, struck };
+}
+
+/** A label is at most 80 characters, cut at a word boundary. */
+export const LABEL_MAX = 80;
+export function capLabel(x: string): string {
+  const t = x.replace(/\s+/g, " ").trim();
+  if (t.length <= LABEL_MAX) return t;
+  const cut = t.slice(0, LABEL_MAX);
+  return cut.slice(0, Math.max(cut.lastIndexOf(" "), 20)).trim();
+}
+
+const STOP = new Set(["the", "and", "of", "for", "to", "a", "an", "in", "on", "by", "or", "&"]);
+const stem = (w: string) => w.replace(/(ies|es|s)$/, "").slice(0, 6);
+
+/** Words of a label that appear nowhere in the text (case, plurals and punctuation ignored). */
+export function wordsNotIn(label: string, text: string): string[] {
+  const have = new Set((normalize(text).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).map(stem));
+  const joined = normalize(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  return (normalize(label).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => !STOP.has(w) && !have.has(stem(w)) && !joined.includes(w));
 }

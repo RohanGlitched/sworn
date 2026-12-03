@@ -21,6 +21,7 @@ export function normalize(s: string): string {
     .replace(/[“”]/g, '"')
     .replace(/[–—−]/g, "-")
     .replace(/ /g, " ")
+    .replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, "") // zero-width characters hide text from readers, not from models
     .replace(/\*\*|__|`/g, "")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)")
     .replace(/\s+/g, " ")
@@ -54,7 +55,8 @@ export function parseHeader(md: string): Partial<FilingMeta> {
 }
 
 export function parseBlocks(md: string): Block[] {
-  const body = md.replace(/<!--[\s\S]*?-->/, "");
+  // the first comment is the header; any later HTML comment is hidden text a reader never sees but a model would
+  const body = md.replace(/<!--[\s\S]*?-->/, "").replace(/<!--[\s\S]*?(-->|$)/g, "");
   const lines = body.split(/\r?\n/);
   const blocks: Block[] = [];
   let section: string | null = null;
