@@ -59,7 +59,8 @@ export function xText(n: Pick<Notice, "id" | "issuer" | "section" | "kind" | "fi
 
 interface Withdrawal {
   id: string;
-  reason: string;
+  /** Omitted for a notice already withdrawn whose recorded reason stays private (state/notices.json). */
+  reason?: string;
 }
 
 function withdrawals(): Withdrawal[] {
@@ -190,13 +191,24 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
   }
   // Withdrawals: a reviewer's decision (filings/withdrawals.json), or the ruling no longer stands.
   // A demonstration breach that was put back is "cured", not withdrawn.
-  const explicit = new Map(withdrawals().map((w) => [w.id, w.reason]));
+  const explicit = new Map(withdrawals().filter((w) => !!w.reason).map((w) => [w.id, w.reason as string]));
   const current = new Map<string, Ruling>();
   for (const meta of metas) {
     const set = await readFull(meta.filingId);
     for (const r of set?.rulings ?? []) current.set(meta.filingId + "|" + r.claimId, r);
   }
   const withdrawn: Notice[] = [];
+  // A correction to a recorded reason (filings/withdrawals.json): the old withdrawal seal is kept
+  // and the withdrawal is sealed again with the corrected reason.
+  for (const n of out) {
+    const want = explicit.get(n.id);
+    if (!closed(n) || n.status !== "withdrawn" || want === undefined || n.withdrawnReason === want) continue;
+    if (n.withdrawalSeal?.tx) n.priorWithdrawalSeals = [...(n.priorWithdrawalSeals ?? []), n.withdrawalSeal];
+    n.withdrawalSeal = null;
+    n.withdrawnReason = want;
+    n.reasonCorrectedAt = now;
+    await log({ actor: "crier", action: `corrected the recorded reason of notice ${n.id}`, reason: "reviewer decision (filings/withdrawals.json)", subject: n.claimId, outputs: "the withdrawal will be sealed again with the corrected reason" });
+  }
   for (const n of out) {
     if (closed(n)) continue;
     if (opts.only && !opts.only.includes(n.slug)) continue;
@@ -205,10 +217,17 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
     const nowR = current.get(n.filingId + "|" + n.claimId);
     const cured = nowR && /^Cured/.test(nowR.headline) ? `Cured: ${nowR.shows}` : null;
     const gone = n.claimKey && !live.has(n.claimKey + "|" + n.kind);
-    const reason =
-      explicit.get(n.id) ??
-      (newer ? `Superseded by ${newer.id} for the same claim.` : null) ??
-      (gone ? cured ?? "The ruling this notice rested on no longer stands after a re-run under the current rules; see the ruling page for what the chain shows now." : null);
+    // A real notice is withdrawn only by a person (filings/withdrawals.json). A run that no longer
+    // finds its ruling (a failed read, a cap, a rule change) never withdraws it: it is flagged for
+    // a hand check and stays as it is. Only demonstration notices cure or supersede by rule.
+    if (!n.demo && !explicit.has(n.id)) {
+      if (gone && !n.ruleMoved) {
+        n.ruleMoved = now;
+        await log({ actor: "crier", action: `notice ${n.id} no longer matches a current ruling; held open for a hand check`, reason: "rule: no automatic withdrawal of a real notice", subject: n.claimId });
+      }
+      continue;
+    }
+    const reason = explicit.get(n.id) ?? (newer ? `Superseded by ${newer.id} for the same claim.` : null) ?? (gone ? cured ?? "The ruling this notice rested on no longer stands after a re-run under the current rules; see the ruling page for what the chain shows now." : null);
     if (!reason) continue;
     n.status = n.demo && cured && !explicit.has(n.id) && !newer ? "cured" : "withdrawn";
     n.withdrawnAt = now;
@@ -219,7 +238,7 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
       action: `${n.status === "cured" ? "marked cured" : "withdrew"} notice ${n.id}`,
       reason: explicit.has(n.id) ? "reviewer decision (filings/withdrawals.json)" : n.status === "cured" ? "rule: a demonstration breach that was put back is cured" : "rule: a notice is withdrawn when its ruling no longer stands",
       subject: n.claimId,
-      outputs: reason,
+      outputs: n.demo ? reason : "(reason kept private: the notice was never checked by hand)",
     });
   }
   // Every notice names the filing's author as the filing does, and keeps post text only while it

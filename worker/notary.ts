@@ -17,11 +17,20 @@ export function notaryCluster(): "devnet" {
   return "devnet";
 }
 
+/**
+ * The notary signs only when NOTARY_ENABLED=1 (set on the worker VM). A key file lying around on
+ * a developer machine, or a clone following the README's keyless path, never signs by default.
+ */
+export function notaryEnabled(): boolean {
+  return process.env.NOTARY_ENABLED === "1";
+}
+
 export function notaryKeyPath(): string {
   return process.env.NOTARY_KEYPAIR_PATH || path.join(os.homedir(), ".long-tail", "sworn", "notary-devnet.json");
 }
 
 export function loadNotary(): Keypair {
+  if (!notaryEnabled()) throw new Error("The notary is disabled: set NOTARY_ENABLED=1 to sign devnet memos.");
   const p = notaryKeyPath();
   if (!existsSync(p)) {
     mkdirSync(path.dirname(p), { recursive: true });
@@ -52,6 +61,7 @@ export async function ensureFunded(kp: Keypair, conn = connection()) {
 }
 
 export async function sendMemo(memo: string): Promise<{ tx: string; slot: number; signer: string; fee: number }> {
+  if (!notaryEnabled()) throw new Error("The notary is disabled: set NOTARY_ENABLED=1 to sign devnet memos.");
   const conn = connection();
   const kp = loadNotary();
   const bal = await ensureFunded(kp, conn);
@@ -113,9 +123,13 @@ export async function sealChanged() {
     await log({ actor: "notary", action: "nothing to seal", reason: "notary.batch: no ruling's content changed since the last seal", outputs: `root ${root.slice(0, 16)}… already sealed in ${last.tx}` });
   } else {
     const id = await sealIdFor(root);
-    const memo = `sworn:v1:root:${root}:${leaves.length}:${id.slice(2)}`;
+    // chained: each root memo names the root of the seal before it (first 16 hex), so a seal cannot be
+    // dropped or reordered unnoticed. The first seal of a chain has no prev.
+    const prev = last?.root && last.root !== root ? `:prev:${last.root.slice(0, 16)}` : "";
+    const memo = `sworn:v1:root:${root}:${leaves.length}:${id.slice(2)}${prev}`;
     seal = { id, root, count: leaves.length, leaves: leaves.map(({ claimId, rulingHash }) => ({ claimId, rulingHash })), memo, cluster: "devnet", at: new Date().toISOString() };
     try {
+      if (!notaryEnabled()) throw new Error("notary disabled (NOTARY_ENABLED is not 1): nothing was signed");
       const r = await sendMemo(memo);
       seal.tx = r.tx;
       seal.slot = r.slot;
@@ -125,7 +139,7 @@ export async function sealChanged() {
       seal.error = (e as Error).message;
       await log({ actor: "notary", action: "seal failed; publishing unsealed, will retry next hour", reason: "notary.batch", outputs: seal.error.slice(0, 200) });
     }
-    await store.writeJSON("public", `seals/${seal.id}.json`, seal);
+    if (notaryEnabled()) await store.writeJSON("public", `seals/${seal.id}.json`, seal);
   }
   // publish: staged sets go live with the seal; live sets get the new seal reference. Every set
   // goes out through the publication gate (a ruling that asks for an explanation shows only
@@ -136,7 +150,7 @@ export async function sealChanged() {
     s.seal = seal.tx ? { sealId: seal.id, tx: seal.tx, cluster: "devnet", root } : null;
     await publishSet(s, { history: wasStaged, gate });
   }
-  if (seal.tx || !last?.tx) await store.writeJSON("public", "seals/latest.json", seal);
+  if (notaryEnabled() && (seal.tx || !last?.tx)) await store.writeJSON("public", "seals/latest.json", seal);
   if (staged.size) await store.writeJSON("state", "staged/index.json", []);
   return seal;
 }
@@ -146,6 +160,7 @@ export async function sealChanged() {
  * A withdrawal is sealed the same way: sworn:v1:withdraw:<id>:<sha256(reason)>.
  */
 export async function sealNotice(n: Notice, kind: "notice" | "withdraw" = "notice") {
+  if (!notaryEnabled()) return null;
   const { createHash } = await import("node:crypto");
   const memo = kind === "notice" ? `sworn:v1:notice:${n.id}:${n.rulingHash}` : `sworn:v1:withdraw:${n.id}:${createHash("sha256").update(n.withdrawnReason ?? "").digest("hex").slice(0, 32)}`;
   try {

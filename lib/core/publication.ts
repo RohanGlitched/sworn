@@ -12,6 +12,9 @@ import { zeroCounts } from "./types";
 /** claimId -> notice id, for every real notice that is open and not yet checked by hand. */
 export type GateMap = Map<string, string>;
 
+/** The marker for a withheld ruling that has no public notice number: "held for hand-check". */
+export const HELD = "held for hand-check";
+
 export function gateMap(realNotices: Notice[] | null | undefined, sets: Pick<RulingSet, "rulings">[] = []): GateMap {
   const m: GateMap = new Map();
   const checked = new Set<string>();
@@ -28,7 +31,7 @@ export function gateMap(realNotices: Notice[] | null | undefined, sets: Pick<Rul
   // before its notice is filed: nothing reaches a public page ahead of the hand check.
   for (const set of sets)
     for (const r of set.rulings)
-      if (asksExplanation(r) && !checked.has(r.claimId) && !m.has(r.claimId)) m.set(r.claimId, "a notice being filed");
+      if (asksExplanation(r) && !checked.has(r.claimId) && !m.has(r.claimId)) m.set(r.claimId, HELD);
   return m;
 }
 
@@ -43,12 +46,15 @@ export function withheldRuling(r: Ruling, notice: string): Ruling {
     claimId: r.claimId,
     filingId: r.filingId,
     slug: r.slug,
-    rule: r.rule,
-    ruleVersion: r.ruleVersion,
+    // no rule code and no rule version: either would say what the finding is about
+    rule: "",
+    ruleVersion: 0,
     verdict: "under_review",
     headline: notice.startsWith("N-") ? `Under review (${notice})` : "Under review",
     said: "",
-    shows: `${notice.startsWith("N-") ? `Notice ${notice}` : "A notice on this claim"} is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.`,
+    shows: notice.startsWith("N-")
+      ? `Notice ${notice} is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.`
+      : "Held for hand-check. What it says is published only after a hand check and, if a notice follows, 48 hours' notice to the issuer.",
     explanationRequested: false,
     exhibits: [],
     checkedAt: r.checkedAt,

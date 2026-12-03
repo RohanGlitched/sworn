@@ -772,8 +772,16 @@ export async function walletStory(h: Holding, ctx: VerifyCtx, supply: number | n
     balAtFiling,
     total: hist.total,
     exhibits: hist.exhibits,
+    /** The number of signature-list reads that succeeded (status 200). */
+    sigReads: hist.exhibits.filter((e) => /getSignaturesForAddress/.test(e.method ?? "") && (e.status === undefined || e.status === 200)).length,
   };
 }
+/**
+ * May an empty or quiet history be read as "no movements"? Only when every read completed: not
+ * capped, not incomplete, and at least one signature list was actually read. A failed read (a 429,
+ * an empty body) or a capped walk is never a negative fact.
+ */
+export const historyComplete = (st: { capped: boolean; incomplete: boolean; sigReads: number; exhibits: Exhibit[] }) => !st.capped && !st.incomplete && st.exhibits.length > 0 && st.sigReads > 0;
 type Story = Awaited<ReturnType<typeof walletStory>>;
 
 /** A Coingecko transfers row with no receiver is a burn (the endpoint returns `to_address: ""`). */
@@ -931,6 +939,9 @@ async function closedAddress(addr: string, role: string, said: string, h: Holdin
   const net = ctx.meta.cluster === "devnet" ? "devnet" : "mainnet";
   const sg = await ctx.fx.allSignatures(addr);
   const ex: Exhibit[] = [...h.exhibits, sg.exhibit];
+  // an empty list from a failed read is not "no history": only a completed read of an empty list is
+  if (!sg.sigs.length && (!sg.complete || !sg.exhibit || (sg.exhibit.status !== undefined && sg.exhibit.status !== 200)))
+    return cant("Can't check (read failed)", said, ex, `There is no account at ${short(addr, 6)} on Solana ${net}, but the address's transaction history could not be read, so whether it ever existed is not ruled. The next run reads it again.`);
   if (!sg.sigs.length)
     return draft("differs", { headline: "No account at this address", said, shows: `There is no account at ${short(addr, 6)} on Solana ${net}, and the address has no transaction history: nothing was ever recorded there.`, exhibits: ex });
   const ok = sg.sigs.filter((s) => !s.err);
@@ -1173,6 +1184,8 @@ const W201: VerifierDef = {
     const nowWord = h.balance > 0 ? `${fmt(h.balance)} ${T(ctx)} (negligible)` : `0 ${T(ctx)}`;
     // No stated amount: a pool or program address often keeps its tokens in vaults it doesn't own,
     // so an empty history is not ruled a difference.
+    if (!st.rows.length && !historyComplete(st))
+      return cant("Can't check (read failed)", said, ex, `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)}, but its transaction history could not be read in full${st.issues.length ? ` (${st.issues.join("; ")})` : " (a read failed or was capped)"}. A failed or partial read is never taken as "no movements", so no ruling is made; the next run reads it again.`);
     if (!st.rows.length && !c.values.amount)
       return cant(`Never held ${T(ctx)} directly`, said, ex, `The wallet holds ${nowWord} at slot ${fmtInt(h.slot)} and its token accounts show no ${T(ctx)} movements. The filing labels it "${role}" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.`);
     if (!st.rows.length)
@@ -1413,6 +1426,8 @@ const W202: VerifierDef = {
       const locked = c.values.amount ?? null;
       const bal = h.balance ?? 0;
       const net = locked !== null ? Math.max(0, locked - bal) : outs.reduce((s2, x) => s2 - x.change, 0);
+      if (!outs.length && (hist.missing?.length || !ex.some((e) => /getSignaturesForAddress/.test(e.method ?? "") && (e.status === undefined || e.status === 200))))
+        return cant("Can't check (read failed)", said, ex, `The wallet's token history on Solana ${ctx.meta.cluster ?? "mainnet"} could not be read in full, so "no outflows" is not ruled. The next run reads it again.`);
       if (!outs.length) return draft("holds", { headline: `No outflows since ${fmtDate(from)}`, said, shows: `The wallet's token history on Solana ${ctx.meta.cluster ?? "mainnet"} shows no outgoing ${T(ctx)} since ${fmtDate(from)}; it holds ${fmt(bal)} ${T(ctx)}.`, exhibits: ex, slot: h.slot, tolerance: "zero outflows" });
       const last = outs[outs.length - 1];
       if (locked !== null && net <= locked * 1e-9) {
@@ -1450,6 +1465,8 @@ const W202: VerifierDef = {
       return cant("Transfer history not read in full", said, t.exhibits.slice(0, 3), `Coingecko lists no outgoing ${T(ctx)} transfers in the ${(t as any).windowsRead ?? 0} of ${t.windows} monthly windows read in full; the page budget stopped the walk before the rest, so a quiet lock is not ruled Holds.${burnNote}`);
     if (rows.length === 0 && burnRows.length)
       return { verdict: "changed", explanationRequested: false, headline: `${fmtCompact(burnedTotal)} ${T(ctx)} burned from the lock`, said, shows: `Coingecko lists no outgoing ${T(ctx)} transfers to anyone between ${fmtDate(from)} and ${fmtDate(to)} (${t.windows} windows).${burnNote}`, exhibits: t.exhibits.slice(0, 3), tolerance: "zero outflows (burns counted apart)", note: "Burned tokens left supply; nobody received them. Nothing is asked of the issuer." } as Draft;
+    if (rows.length === 0 && (!t.ok || !t.exhibits.length))
+      return cant("Can't check (read failed)", said, t.exhibits.slice(0, 1), `Coingecko's transfer list for the wallet was not read in full, so "no outflows" is not ruled. The next run reads it again.`);
     if (rows.length === 0)
       return draft("holds", { headline: `No outflows since ${fmtDate(from)}`, said, shows: `Coingecko lists no outgoing ${T(ctx)} transfers from the wallet between ${fmtDate(from)} and ${fmtDate(to)} (${t.windows} windows).`, exhibits: t.exhibits.slice(0, 3), tolerance: "zero outflows" });
     const total = rows.reduce((s: number, x: any) => s + Number(x.amount), 0);
@@ -1518,6 +1535,8 @@ const W205: VerifierDef = {
         return draft("holds", { headline: "Not deployed, as the filing says", said, shows: `There is no account at ${short(addr, 6)} on Solana ${net} at slot ${fmtInt(a.r.slot)}, which is what the filing states.`, exhibits: okEx(a.exhibit, tb.exhibit), slot: a.r.slot, class: "identity" } as Draft);
       // A closed account is not a missing one: read the address's history first.
       const sg = await ctx.fx.allSignatures(addr);
+      if (!sg.sigs.length && (!sg.complete || !sg.exhibit || (sg.exhibit.status !== undefined && sg.exhibit.status !== 200)))
+        return cant("Can't check (read failed)", said, okEx(a.exhibit, tb.exhibit, sg.exhibit), `There is no account at ${short(addr, 6)} on Solana ${net} at slot ${fmtInt(a.r.slot)}, but the address's transaction history could not be read, so it is not ruled missing. The next run reads it again.`);
       if (sg.sigs.length) {
         const at = (x: { blockTime: number | null }) => new Date((x.blockTime ?? 0) * 1000).toISOString();
         const lastS = sg.sigs[sg.sigs.length - 1];

@@ -12,10 +12,11 @@ git -C "$APP" branch -r --contains "$SHA" | grep -q . || { echo "HEAD $SHA is no
 DROP="$(mktemp -d)"
 trap 'find "$DROP" -type f -delete; rmdir "$DROP"' EXIT
 # env for the VM: names this worker needs, values from the app's .env.local, plus VM settings
-KEYS='^(COINGECKO_API_KEY|COINGECKO_BASE|COINGECKO_PLAN|SOLANA_RPC_URL|NOTARY_CLUSTER|NOTARY_RPC_URL|VERTEX_LOCATION|GEMINI_MODEL|GCP_PROJECT_ID|GCS_BUCKET|SITE_URL|CG_MONTHLY_SHARE)='
+KEYS='^(COINGECKO_API_KEY|COINGECKO_BASE|COINGECKO_PLAN|SOLANA_RPC_URL|NOTARY_CLUSTER|NOTARY_RPC_URL|NOTARY_ENABLED|VERTEX_LOCATION|GEMINI_MODEL|GCP_PROJECT_ID|GCS_BUCKET|SITE_URL|CG_MONTHLY_SHARE)='
 grep -E "$KEYS" "$APP/.env.local" > "$DROP/env" || true
 {
   echo "STORE_DRIVER=gcs"
+  echo "NOTARY_ENABLED=1"
   echo "CG_CACHE_MIN_TTL_MS=${CG_CACHE_MIN_TTL_MS:-43200000}"
   echo "SWORN_HOST_LABEL=$VM"
   grep -q '^SITE_URL=' "$DROP/env" || echo "SITE_URL=https://sworn-three.vercel.app"

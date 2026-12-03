@@ -12,6 +12,7 @@ import { datedCommitments, periodEnd } from "../lib/extract/commitments";
 import { isCgBurn, refineAsOf } from "../lib/core/verifiers";
 import { gateMap, gateSet, scrubText } from "../lib/core/publication";
 import { consistencyPass } from "../lib/core/consistency";
+import { SYN, syntheticCreate } from "./helpers/synthetic";
 import type { Notice, Ruling, RulingSet } from "../lib/core/types";
 
 const tx = (sig: string) => JSON.parse(readFileSync(path.join(__dirname, "..", "fixtures", "tx", `${sig}.json`), "utf8"));
@@ -19,7 +20,6 @@ const CLOUD = "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu";
 const NEW_DISTRIBUTOR = "3MPC72mLJEMNN5fk9THn8opv4UHmR6PaT6o8qe9AMN5Ran9x81D8Q1jD28etytApQLRB6SHNDSCrFfn3ZhHe7XM2";
 const FUND_DISTRIBUTOR = "3Livt4fSTjx6wDqNdSj4kc8uEGQctkrPgX3NHkNpHUnsWMCX9NBzkepDpeNCcMs9xFidgTxMxS3xpkiMnuGtdmF1";
 const FUND_MAGNA = "4EqhEAbkPmkzJ9nLcLnLsF5ioTaYsDg1mA6ihFr4BmBMnHQgTjroCTT1AWTnTTfDbbLkQRb4fPVbZ1mXpoSzVfEh";
-const STRM_CREATE = "synCreateSig";
 const COMMUNITY_OPS = "DW5VgWAyTiPt8NN5S61NWiKEzVizVWuTtZjJeUovVcmb";
 const DISTRIBUTOR = "A9Z2mcWvZ1qg4ZLUEpgD4BxeeWSx7WyQzkbXy1eRpUpC";
 const TEAM_COLD_VAULT = "DEnpgmzoAGKXjRCGoLTALm91XMAw88q6npDHPRAmMQj1";
@@ -96,12 +96,12 @@ describe("a transaction that burns and sends is two legs", () => {
 
 describe("Streamflow parties", () => {
   it("sender, recipient, escrow and treasury by account index", () => {
-    const op = streamflowOps(tx(STRM_CREATE)).find((o) => o.op === "Create");
+    const op = streamflowOps(syntheticCreate()).find((o) => o.op === "Create");
     const p = streamflowParties(op)!;
-    expect(p.sender).toBeTruthy();
-    expect(p.recipient).toBeTruthy();
-    expect(p.escrow).toBe("SynEscrowTa");
-    expect(p.treasury).toBeTruthy();
+    expect(p.sender).toBe(SYN.sender);
+    expect(p.recipient).toBe(SYN.recipient);
+    expect(p.escrow).toBe(SYN.escrow);
+    expect(p.treasury).toBe(SYN.treasury);
   });
 });
 
@@ -163,7 +163,7 @@ describe("the publication gate", () => {
     const set = { filingId: "f", rulings: [R("a-c1", "differs"), R("a-c2", "holds"), R("a-c3", "changed", { explanationRequested: true }), R("a-c4", "changed")] } as unknown as RulingSet;
     const g = gateMap([notice("a-c1", "pending")], [set]);
     expect(g.get("a-c1")).toBe("N-0042");
-    expect(g.get("a-c3")).toBe("a notice being filed");
+    expect(g.get("a-c3")).toBe("held for hand-check");
     expect(g.has("a-c2")).toBe(false);
     expect(g.has("a-c4")).toBe(false);
     const pub = gateSet(set, g);
@@ -182,9 +182,9 @@ describe("the publication gate", () => {
     expect(gateSet(set, g).rulings[0].verdict).toBe("differs");
   });
   it("scrubs a withheld finding out of a log line", () => {
-    const w = [{ claimId: "acme-c7", headline: "0 ACM since 3 Mar 2026; 12M left" }];
-    expect(scrubText("acme-c7: Holds → Differs (W-201); acme-c8: Holds", w)).toBe("acme-c7 (withheld: under review); acme-c8: Holds");
-    expect(scrubText("ruled: 0 ACM since 3 Mar 2026; 12M left", w)).toBe("ruled: (withheld: under review)");
+    const w = [{ claimId: "x-c7", headline: "0 TST since 3 Mar 2026; 12M left" }];
+    expect(scrubText("x-c7: Holds → Differs (W-201); x-c8: Holds", w)).toBe("x-c7 (withheld: under review); x-c8: Holds");
+    expect(scrubText("ruled: 0 TST since 3 Mar 2026; 12M left", w)).toBe("ruled: (withheld: under review)");
   });
 });
 

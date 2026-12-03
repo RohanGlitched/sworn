@@ -126,7 +126,7 @@ describe("notices", () => {
     authoredBy: "Issuer",
   };
   it("builds the post from fields: finding first, at most 270 characters, no tags", () => {
-    const t = xText(base, "declared Foundation Wallet HLks...c8Fo", "https://sworn-three.vercel.app");
+    const t = xText(base, "declared Foundation Wallet AbCd...WxYz", "https://sworn-three.vercel.app");
     expect(t.length).toBeLessThanOrEqual(270);
     expect(t).toContain(base.finding!);
     expect(t).toContain("written by the issuer");

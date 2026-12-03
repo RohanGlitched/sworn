@@ -13,7 +13,7 @@ import type { Claim, FilingMeta, Ruling, RulingSet } from "../core/types";
 import type { FilingContext } from "../core/verifiers";
 import { getFiling } from "./data";
 import { DeadlineError, withDeadline } from "../core/deadline";
-import { asksExplanation, withheldRuling } from "../core/publication";
+import { asksExplanation, HELD, withheldRuling } from "../core/publication";
 
 export const HERO_SLUG = "jito";
 /** The six claims the landing sheet checks live (SPEC §6.7): a truthful mix. */
@@ -134,7 +134,7 @@ export async function* runClaims(slug: string, claimIds: string[]): AsyncGenerat
       // The publication gate applies to a fresh result as it does to a stored one: a finding that
       // asks the issuer for an explanation is not shown until its notice is checked by hand.
       if (asksExplanation(r)) {
-        yield { claimId: id, ruling: withheldRuling(r, "a notice being filed"), live: false, reason: "Under review: a finding on this claim is published only after a hand check and 48 hours' notice to the issuer." };
+        yield { claimId: id, ruling: withheldRuling(r, HELD), live: false, reason: "Under review: a finding on this claim is published only after a hand check and 48 hours' notice to the issuer." };
         continue;
       }
       yield { claimId: id, ruling: r, live: true };

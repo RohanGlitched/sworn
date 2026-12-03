@@ -10,6 +10,7 @@ Type=simple
 User=__USER__
 WorkingDirectory=__DIR__
 Environment=NODE_ENV=production
+Environment=NOTARY_ENABLED=1
 Environment=NODE_OPTIONS=--max-old-space-size=900
 ExecStart=/usr/bin/node __DIR__/node_modules/tsx/dist/cli.mjs worker/daemon.ts
 Restart=always

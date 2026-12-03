@@ -27,7 +27,7 @@ function stub(f: Fix): any {
     tokenBalance: async (owner: string) => ({ bal: { total: f.balances[owner] ?? 0, slot: 1, accounts: [{ pubkey: owner + "-ata" }] }, exhibit: ex("balance " + owner) }),
     cgBalances: async () => ({ ok: false, exhibit: ex("cg") }),
     mint: async () => ({ info: { supply: f.supply ?? 1_000_000_000, decimals: 6, mintAuthority: null, freezeAuthority: null, slot: 1 }, exhibit: ex("mint") }),
-    history: async (holder: string) => ({ moves: (f.moves?.[holder] ?? []).map((m) => ({ ...m, slot: 1 })), exhibits: [ex("history")], capped: false, total: f.moves?.[holder]?.length ?? 0 }),
+    history: async (holder: string) => ({ moves: (f.moves?.[holder] ?? []).map((m) => ({ ...m, slot: 1 })), exhibits: [{ ...ex("history"), method: "getSignaturesForAddress", status: 200 }], capped: false, total: f.moves?.[holder]?.length ?? 0 }),
     cgTransfersAll: async () => ({ ok: true, rows: [], exhibits: [], pages: 1, windows: 1, capped: false }),
   };
 }

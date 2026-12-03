@@ -30,10 +30,10 @@ describe("the committed data is the gated projection", () => {
     expect(bad).toEqual([]);
   });
   it("the log keeps no verdict word for a withheld claim", () => {
-    const e = { at: "", runId: "r", actor: "crier", action: "filed notice N-0042", reason: "A-301 ruled doesnt add up; notices are filed", subject: "acme-c5" } as any;
-    const s = scrubEntry(e, [{ claimId: "acme-c5", headline: "x", notice: "N-0042", slug: "acme" }]);
+    const e = { at: "", runId: "r", actor: "crier", action: "filed notice N-0042", reason: "A-301 ruled doesnt add up; notices are filed", subject: "x-c5" } as any;
+    const s = scrubEntry(e, [{ claimId: "x-c5", headline: "x", notice: "N-0042", slug: "x" }]);
     expect(s.reason).not.toMatch(/doesnt add up/);
-    const x = scrubEntry({ ...e, actor: "examiner", action: "ruled 12 claims", subject: "acme", reason: "t", outputs: "3 Holds, 1 Differs, 1 Doesn't add up, 7 Can't check · 9 large holders" } as any, [{ claimId: "acme-c5", headline: "x", notice: "N-0042", slug: "acme" }]);
+    const x = scrubEntry({ ...e, actor: "examiner", action: "ruled 12 claims", subject: "x", reason: "t", outputs: "3 Holds, 1 Differs, 1 Doesn't add up, 7 Can't check · 9 large holders" } as any, [{ claimId: "x-c5", headline: "x", notice: "N-0042", slug: "x" }]);
     expect(x.outputs).toBe("3 Holds, 7 Can't check · 9 large holders");
   });
 });

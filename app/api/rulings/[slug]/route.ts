@@ -15,6 +15,11 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
   const leaves = seal?.leaves.map((l) => l.rulingHash) ?? [];
   const rulings = f.rulings.rulings.map((r) => {
     const i = r.rulingHash ? leaves.indexOf(r.rulingHash) : -1;
+    // a withheld row carries no rule code and no rule version: either would say what the finding is about
+    if (r.verdict === "under_review") {
+      const { rule: _rule, ruleVersion: _rv, ...rest } = r as any;
+      return { ...rest, proof: i >= 0 ? { sealId: seal!.id, index: i, steps: merkleProof(leaves, i) } : null };
+    }
     return { ...r, proof: i >= 0 ? { sealId: seal!.id, index: i, steps: merkleProof(leaves, i) } : null };
   });
   return Response.json(
