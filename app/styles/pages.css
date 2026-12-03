@@ -305,12 +305,27 @@ select {
 
 /* ---------- a filing ---------- */
 .fl-sum {
+  /* a slip of the same paper as the filing, in its own inks */
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --fg-3: var(--ink-3);
+  --line: var(--ink-line);
+  --v-holds: var(--blue);
+  --v-differs: var(--red);
+  --v-dau: var(--violet);
+  --v-changed: var(--graphite);
+  --v-cant: #7a5c00;
+  --v-review: #3f4b5b;
   display: grid;
   gap: 10px;
   padding: 18px 20px;
-  border-radius: 6px;
-  background: var(--room-raise);
-  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--paper-edge), 0 8px 22px -14px rgba(0, 0, 0, 0.55);
+}
+.fl-sum .soft {
+  color: var(--ink-2);
 }
 .fl-sum p {
   margin: 0;
@@ -354,6 +369,11 @@ select {
 }
 .sched-t {
   overflow-wrap: anywhere;
+}
+.sched-x {
+  font-weight: 700;
+  color: var(--fg-3);
+  white-space: nowrap;
 }
 .doc-wrap {
   scroll-margin-top: calc(var(--nav-h) + 16px);

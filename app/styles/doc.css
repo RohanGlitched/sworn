@@ -64,11 +64,12 @@
   column-gap: var(--gap);
 }
 .ruled .bg {
+  /* one sheet under the text and its margin, as on the hero: the rulings are written on the paper */
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
-  width: calc(100% - var(--margin-w) - var(--gap));
+  width: 100%;
   background: var(--paper);
   border-radius: 2px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 40px 80px -36px rgba(0, 0, 0, 0.8), 0 8px 18px -8px rgba(0, 0, 0, 0.45);
@@ -83,6 +84,19 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(900px 600px at 15% 0%, rgba(255, 250, 235, 0.3), rgba(255, 250, 235, 0) 70%);
+}
+.ruled .bg::before {
+  /* the margin rule: two thin red lines down the sheet, centred in the gap before the rulings */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(var(--margin-w) + var(--gap) / 2 - 2px);
+  width: 4px;
+  border-left: 1px solid rgba(179, 35, 47, 0.38);
+  border-right: 1px solid rgba(179, 35, 47, 0.38);
+  pointer-events: none;
+  z-index: 1;
 }
 .ruled .bg-carbon {
   display: none;
@@ -122,12 +136,26 @@
   padding-bottom: clamp(28px, 4vw, 48px);
 }
 .ruled .marg {
+  /* the margin is on the sheet: the sheet's own inks */
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --fg-3: var(--ink-3);
+  --line: var(--ink-line);
+  --line-2: rgba(27, 33, 48, 0.4);
+  --v-holds: var(--blue);
+  --v-differs: var(--red);
+  --v-dau: var(--violet);
+  --v-changed: var(--graphite);
+  --v-cant: #7a5c00;
+  --v-review: #3f4b5b;
+  --focus: #1f4fd1;
   position: relative;
-  z-index: 1;
+  z-index: 2;
   min-width: 0;
   grid-column: 2;
   grid-row: var(--r) / span var(--span, 1);
-  padding-top: 4px;
+  padding: 4px 28px 0 0;
+  color: var(--ink);
 }
 @media (min-width: 1021px) {
   /* the margin hangs from its row and never sets the row's height; RuledDoc stacks overlaps */
@@ -152,6 +180,8 @@
 
 .block {
   margin: 0 0 12px;
+  /* the filing quotes raw links and addresses in its prose; they wrap rather than push the page sideways */
+  overflow-wrap: break-word;
 }
 .block.h2 {
   font: 600 14px/1.3 var(--f-sans);
@@ -338,25 +368,22 @@ details.collapsed > summary .soft {
 }
 
 /* exhibit tabs hanging off the sheet's right edge */
+/* exhibit tabs: clipped over the margin rule, level with the top of their ruling */
 .extab {
   position: absolute;
   top: 0;
-  right: -30px;
-  width: 30px;
-  min-height: 44px;
+  left: calc(-1 * var(--gap) / 2 - 22px);
+  width: 44px;
+  height: 44px;
   border: 0;
   padding: 0;
   background: var(--paper-2);
   color: var(--ink);
   font: 700 14px/1 var(--f-sans);
-  border-radius: 0 6px 6px 0;
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 4px -1px rgba(27, 33, 48, 0.35);
   cursor: pointer;
-  transform: translateX(-6px);
-  transition: transform 0.2s var(--ease);
   z-index: 2;
-}
-.extab.out {
-  transform: translateX(0);
 }
 .extab.t-holds {
   background: color-mix(in srgb, var(--blue) 22%, var(--paper));
@@ -398,6 +425,43 @@ details.collapsed > summary .soft {
 }
 .ruling.landed .leader {
   transform: scaleX(1);
+}
+.ruling .times {
+  font: 800 15px/1 var(--f-sans);
+  font-stretch: 80%;
+  color: var(--fg-2);
+}
+.ruling .opens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+.ruling a.open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+  font: 600 13.5px/1.3 var(--f-sans);
+  text-underline-offset: 3px;
+}
+.claim.r-under_review {
+  text-decoration-color: var(--v-review, #3f4b5b);
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1px;
+}
+.ag {
+  white-space: nowrap;
+}
+.ag + .ag::before {
+  content: " ";
+  white-space: normal;
+}
+a.xlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--ink);
+  text-underline-offset: 3px;
 }
 .ruling .head {
   display: flex;
@@ -483,6 +547,9 @@ details.collapsed > summary .soft {
   }
   .ruled .bg {
     width: 100%;
+  }
+  .ruled .bg::before {
+    display: none;
   }
   .ruled .text {
     padding: 0 18px;

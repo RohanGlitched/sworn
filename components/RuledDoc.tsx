@@ -4,7 +4,9 @@ import type { Ruling } from "@/lib/core/types";
 import type { Chunk, DocBlock, DocModel, Seg } from "@/lib/view/doc";
 import { ExhibitPanel, type ClaimLite } from "./ExhibitPanel";
 import { Stamp } from "./Stamp";
-import { dedupeLink, rowClause } from "@/lib/view/ui";
+import Link from "next/link";
+import { addrGroups, dedupeLink, explorerLabel, rowClause } from "@/lib/view/ui";
+import { mergeGroups } from "@/lib/view/merge";
 
 export type SlotState = "pending" | "landing" | "landed";
 
@@ -74,15 +76,28 @@ function BlockView(props: { b: DocBlock; rulings: RuledDocProps["rulings"]; hot:
           if (c.every((s) => !s.text.trim())) return null;
           const head = b.heads?.[i] ?? "";
           const text = dedupeLink(c.map((s) => s.text).join("").trim());
-          const isAddr = !!cid && /address/i.test(head);
+          const isAddr = /address/i.test(head) && /^[1-9A-HJ-NP-Za-km-z\s]{32,60}$/.test(text);
+          // an explorer link is never shown chunked: a label, with the whole URL in href and title
+          const url = /^https?:\/\//.test(text) ? text.split(/\s+\(/)[0].replace(/\s+/g, "") : null;
+          const groups = isAddr ? addrGroups(text).map((g, k) => (
+            <span key={k} className="ag">
+              {g}
+            </span>
+          )) : null;
           return (
             <div key={i} className="kv">
               <span className="k">{head}</span>
               <span className="v">
-                {isAddr ? (
+                {url ? (
+                  <a className="xlink" href={url} title={url} target="_blank" rel="noopener noreferrer">
+                    {explorerLabel(url)}
+                  </a>
+                ) : isAddr && cid ? (
                   <span className={`claim addr${v === "holds" ? " r-holds" : ""}${props.hot === cid ? " is-hot" : ""}`} {...hover}>
-                    {text}
+                    {groups}
                   </span>
+                ) : isAddr ? (
+                  <span className="addr">{groups}</span>
                 ) : (
                   text
                 )}
@@ -118,7 +133,7 @@ function BlockView(props: { b: DocBlock; rulings: RuledDocProps["rulings"]; hot:
   );
 }
 
-function MarginRuling({ id, claim, ruling, letter, state, notNow, hot, setHot, open, compact }: { id: string; claim?: ClaimLite; ruling?: Ruling; letter?: string; state: SlotState; notNow?: string; hot: boolean; setHot: (id: string | null) => void; open: (id: string) => void; compact?: boolean }) {
+function MarginRuling({ id, claim, ruling, letter, state, notNow, hot, setHot, open, compact, also, letters }: { id: string; claim?: ClaimLite; ruling?: Ruling; letter?: string; state: SlotState; notNow?: string; hot: boolean; setHot: (id: string | null) => void; open: (id: string) => void; compact?: boolean; also?: string[]; letters: Record<string, string> }) {
   if (!ruling || state === "pending") {
     return (
       <div className="ruling pending" aria-busy="true">
@@ -132,20 +147,58 @@ function MarginRuling({ id, claim, ruling, letter, state, notNow, hot, setHot, o
       </div>
     );
   }
+  if (ruling.verdict === "under_review") {
+    // withheld while its notice is under review: the notice number, nothing else
+    const n = ruling.withheld?.notice;
+    return (
+      <div className={`ruling v-under_review landed${hot ? " is-hot" : ""}`} onMouseEnter={() => setHot(id)} onMouseLeave={() => setHot(null)}>
+        <div className="head">
+          <span className="sect">{sectLabel(claim)}</span>
+          <Stamp verdict="under_review" id={id} />
+        </div>
+        {n ? (
+          <Link className="open" href={`/notices/${n}`}>
+            Notice {n}
+          </Link>
+        ) : null}
+        <div className="detail tiny">Published after a hand check and 48 hours&apos; notice to the issuer.</div>
+      </div>
+    );
+  }
+  const n = also?.length ?? 1;
   const detail = ruling.shows.length > 190 ? ruling.shows.slice(0, 187).replace(/\s+\S*$/, "") + "…" : ruling.shows;
   return (
-    <div className={`ruling v-${ruling.verdict}${state === "landed" ? " landed" : " landing"}${hot ? " is-hot" : ""}`} onMouseEnter={() => setHot(id)} onMouseLeave={() => setHot(null)}>
-      <span className="leader" aria-hidden="true" />
+    <div className={`ruling v-${ruling.verdict}${state === "landed" ? " landed" : " landing"}${hot ? " is-hot" : ""}`} data-ruling={id} onMouseEnter={() => setHot(id)} onMouseLeave={() => setHot(null)}>
+      {letter ? (
+        <button type="button" tabIndex={-1} aria-hidden="true" className={`extab out t-${ruling.verdict}${hot ? " is-hot" : ""}`} onClick={() => open(id)}>
+          {letter}
+        </button>
+      ) : (
+        <span className="leader" aria-hidden="true" />
+      )}
       <div className="head">
-        <span className="sect">{sectLabel(claim)}</span>
+        <span className="sect">{n > 1 ? `${sectLabel(claim)} and ${n - 1} more` : sectLabel(claim)}</span>
         <Stamp verdict={ruling.verdict} id={id} notNow={!!notNow} />
+        {n > 1 ? <span className="times">×{n}</span> : null}
       </div>
       <div className="headline">{ruling.headline}</div>
       {!compact && detail !== ruling.headline && <div className="detail">{detail}</div>}
       {notNow && <div className="detail tiny">{notNow}</div>}
-      <button type="button" className="open" onFocus={() => setHot(id)} onBlur={() => setHot(null)} onClick={() => open(id)}>
-        {letter ? `Exhibit ${letter}, ${ruling.exhibits.length} call${ruling.exhibits.length === 1 ? "" : "s"}` : "Why it can't be checked"}
-      </button>
+      {n > 1 ? (
+        <div className="opens">
+          {also!.map((x) =>
+            letters[x] ? (
+              <button key={x} type="button" className="open" onClick={() => open(x)}>
+                Exhibit {letters[x]}
+              </button>
+            ) : null,
+          )}
+        </div>
+      ) : (
+        <button type="button" className="open" onFocus={() => setHot(id)} onBlur={() => setHot(null)} onClick={() => open(id)}>
+          {letter ? `Exhibit ${letter}, ${ruling.exhibits.length} call${ruling.exhibits.length === 1 ? "" : "s"}` : "Why it can't be checked"}
+        </button>
+      )}
     </div>
   );
 }
@@ -166,7 +219,11 @@ function groupTemplates(blocks: DocBlock[]): (DocBlock | DocBlock[])[] {
 export function RuledDoc(p: RuledDocProps) {
   const [hot, setHot] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
-  const open = useCallback((id: string) => setOpenId(id), []);
+  // a withheld ruling has no exhibits to open
+  const open = useCallback((id: string) => {
+    if (p.rulings[id]?.verdict !== "under_review") setOpenId(id);
+  }, [p.rulings]);
+  const merged = mergeGroups(p.doc.order, p.rulings, p.claims);
   const close = useCallback(() => setOpenId(null), []);
   const chunks = p.doc.chunks;
 
@@ -237,7 +294,7 @@ export function RuledDoc(p: RuledDocProps) {
         {p.caption}
       </div>
       {placed.map(({ c, r, span, hideMobile }) => (
-        <ChunkView key={c.key} c={c} r={r} span={span} hideMobile={hideMobile} p={p} hot={hot} setHot={setHot} open={open} />
+        <ChunkView key={c.key} c={c} r={r} span={span} hideMobile={hideMobile} p={p} hot={hot} setHot={setHot} open={open} merged={merged} />
       ))}
       {p.mobileMore && (
         <div className="text mobile-only" style={{ ["--r" as any]: lastRow }}>
@@ -264,7 +321,7 @@ export function RuledDoc(p: RuledDocProps) {
   );
 }
 
-function ChunkView({ c, r, span, hideMobile, p, hot, setHot, open }: { c: Chunk; r: number; span: number; hideMobile: boolean; p: RuledDocProps; hot: string | null; setHot: (id: string | null) => void; open: (id: string) => void }) {
+function ChunkView({ c, r, span, hideMobile, p, hot, setHot, open, merged }: { c: Chunk; r: number; span: number; hideMobile: boolean; p: RuledDocProps; hot: string | null; setHot: (id: string | null) => void; open: (id: string) => void; merged: ReturnType<typeof mergeGroups> }) {
   const body = (
     <>
       {c.elided && (
@@ -284,27 +341,8 @@ function ChunkView({ c, r, span, hideMobile, p, hot, setHot, open }: { c: Chunk;
       )}
     </>
   );
-  // a tab only for a ruling with exhibits to open: a blank tab reads as a missing letter
-  const tabs = c.claimIds.filter((id) => p.letters[id]).map((id, i) => {
-    const ru = p.rulings[id];
-    const st = p.states?.[id] ?? "landed";
-    const landed = ru && st !== "pending";
-    return (
-      <button
-        key={id}
-        type="button"
-        tabIndex={-1}
-        aria-hidden="true"
-        className={`extab${landed ? " out t-" + ru!.verdict : ""}${hot === id ? " is-hot" : ""}`}
-        style={{ top: i * 50 }}
-        onMouseEnter={() => setHot(id)}
-        onMouseLeave={() => setHot(null)}
-        onClick={() => landed && open(id)}
-      >
-        {landed ? p.letters[id] ?? "" : ""}
-      </button>
-    );
-  });
+  // the exhibit tab now hangs from its own ruling in the margin (MarginRuling), pinned to its top
+  const margIds = c.claimIds.filter((id) => !merged.follower.has(id));
   return (
     <>
       <div className={`text${hideMobile ? " mobile-hide" : ""}`} style={{ ["--r" as any]: r }}>
@@ -322,16 +360,13 @@ function ChunkView({ c, r, span, hideMobile, p, hot, setHot, open }: { c: Chunk;
             {body}
           </details>
         ) : (
-          <>
-            {tabs}
-            {body}
-          </>
+          body
         )}
       </div>
-      {c.claimIds.length > 0 && (
+      {margIds.length > 0 && (
         <div className={`marg${hideMobile ? " mobile-hide" : ""}`} style={{ ["--r" as any]: r, ["--span" as any]: span }}>
-          {c.claimIds.map((id) => (
-            <MarginRuling key={id} id={id} claim={p.claims[id]} ruling={p.rulings[id]} letter={p.letters[id]} state={p.states?.[id] ?? "landed"} notNow={p.notNow?.[id]} hot={hot === id} setHot={setHot} open={open} compact={p.compact} />
+          {margIds.map((id) => (
+            <MarginRuling key={id} id={id} claim={p.claims[id]} ruling={p.rulings[id]} letter={p.letters[id]} state={p.states?.[id] ?? "landed"} notNow={p.notNow?.[id]} hot={hot === id || !!merged.lead[id]?.includes(hot ?? "")} setHot={setHot} open={open} compact={p.compact} also={merged.lead[id]} letters={p.letters} />
           ))}
         </div>
       )}

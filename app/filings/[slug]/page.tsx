@@ -12,16 +12,21 @@ import { fmtDateLong, fmtDateTimeUtc, fmtInt, fmtUsd } from "@/lib/core/numbers"
 import { VERDICT_LONG, explorerAccount, short, writtenBy } from "@/lib/view/ui";
 import { STANDING_DISCLAIMER, type Verdict } from "@/lib/core/types";
 import { SEVERITY } from "@/app/_lib/site";
+import { mergeGroups } from "@/lib/view/merge";
+import { ReplyHow } from "@/components/ReplyHow";
 
-export const dynamic = "force-dynamic";
+// stored rulings change at most hourly; pages are rebuilt in the background
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return (await getRegister()).rows.map((r) => ({ slug: r.meta.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const v = await filingView(slug);
   if (!v) return { title: "Filing not found" };
-  // a filing with a notice still under review is kept out of search results until the hand check
-  const review = (await getNotices()).some((n) => n.slug === slug && n.underReview);
-  return { title: `${v.meta.issuer} (${v.meta.ticker}) ruling`, description: `Every claim in the ${v.meta.issuer} Token Transparency Filing of ${fmtDateLong(v.meta.filedDate)}, ruled against Coingecko and Solana.`, robots: review ? { index: false, follow: true } : undefined };
+  return { title: `${v.meta.issuer} (${v.meta.ticker}) ruling`, description: `Each claim the reader found in the ${v.meta.issuer} Token Transparency Filing of ${fmtDateLong(v.meta.filedDate)}, ruled against Coingecko and Solana.` };
 }
 
 
@@ -32,19 +37,12 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
   const [seal, notices, history, reg] = await Promise.all([sealLite(), getNotices(), getHistory(v.meta.filingId), getRegister()]);
   const set = v.rulings ? Object.values(v.rulings).filter(Boolean) : [];
   const counts = (v.claims && set.reduce((m, r) => ((m[r!.verdict] = (m[r!.verdict] ?? 0) + 1), m), {} as Record<Verdict, number>)) || {};
-  const identity = set.filter((r) => r!.verdict === "holds" && r!.class === "identity").length;
-  const existence = set.filter((r) => r!.class === "existence").length;
-  const parts = (Object.entries(counts) as [Verdict, number][])
-    .sort((a, b) => b[1] - a[1])
-    .map(([k, n]) => {
-      if (k === "holds") return n - identity > 0 ? `${n - identity} ${VERDICT_LONG[k]}` : "";
-      if (k === "cant_check") return n - existence > 0 ? `${n - existence} ${VERDICT_LONG[k]}` : "";
-      return `${n} ${VERDICT_LONG[k]}`;
-    })
-    .filter(Boolean);
-  if (identity) parts.push(`${identity} identity check${identity === 1 ? "" : "s"} confirmed`);
-  if (existence) parts.push(`${existence} address${existence === 1 ? "" : "es"} exist (role not checked)`);
-  const summary = parts.join(", ");
+  // one count per verdict, the same figures as the stamps below and the register (identity checks are Holds)
+  const ORDER: Verdict[] = ["differs", "breached", "doesnt_add_up", "under_review", "changed", "holds", "cant_check"];
+  const summary = ORDER.filter((k) => counts[k]).map((k) => `${counts[k]} ${VERDICT_LONG[k]}`).join(", ");
+  const explainN = set.filter((r) => r!.explanationRequested && r!.verdict !== "under_review").length;
+  const reviewN = counts.under_review ?? 0;
+  const changedN = counts.changed ?? 0;
   const no = reg.rows
     .slice()
     .sort((a, b) => (a.meta.filedDate < b.meta.filedDate ? -1 : 1))
@@ -89,7 +87,9 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
     .map((id) => ({ id, r: v.rulings[id], c: v.claims[id] }))
     .filter((x) => x.r)
     .sort((a, b) => SEVERITY[a.r!.verdict] - SEVERITY[b.r!.verdict] || v.doc.order.indexOf(a.id) - v.doc.order.indexOf(b.id));
-  const toExplain = schedule.filter((x) => SEVERITY[x.r!.verdict] <= 2).length;
+  // identical rulings in one section print once, ×N
+  const groups = mergeGroups(v.doc.order, v.rulings, v.claims);
+  const scheduleRows = schedule.filter((x) => !groups.follower.has(x.id));
 
   return (
     <>
@@ -106,7 +106,14 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
               <p className="lede">
                 {m.demo ? "Sworn's own demonstration filing on Solana devnet, outside the register's counts. " : ""}
                 Every claim in the Token Transparency filing of {fmtDateLong(m.filedDate)}, ruled against Coingecko and Solana.{" "}
-                {toExplain ? `${toExplain} need${toExplain === 1 ? "s" : ""} an explanation from the issuer.` : "Nothing in it needs an explanation."}
+                {[
+                  explainN ? `${explainN} ${explainN === 1 ? "ruling asks" : "rulings ask"} the issuer for an explanation.` : "",
+                  reviewN ? `${reviewN} ${reviewN === 1 ? "ruling is" : "rulings are"} under review, published after a hand check and 48 hours' notice to the issuer.` : "",
+                  changedN ? `${changedN} changed since filing, with nothing asked.` : "",
+                  !explainN && !reviewN ? "Nothing in it asks the issuer for an explanation." : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
               </p>
               <div className="actions" style={{ marginTop: 18 }}>
                 <a className="btn btn-paper" href="#doc">
@@ -138,15 +145,21 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
               </h2>
               <p className="small soft">Most serious first. Each links to its place in the filing and its exhibits.</p>
               <ol className="sched-list">
-                {schedule.map(({ id, r, c }) => (
-                  <li key={id}>
-                    <a href={`#${id}`} className={`sched-row v-${r!.verdict}`}>
-                      <span className="sched-s">§{c?.section}</span>
-                      <Stamp verdict={r!.verdict} id={id} small />
-                      <span className="sched-t">{r!.headline}</span>
-                    </a>
-                  </li>
-                ))}
+                {scheduleRows.map(({ id, r, c }) => {
+                  const n = groups.lead[id]?.length ?? 1;
+                  return (
+                    <li key={id}>
+                      <a href={`#${id}`} className={`sched-row v-${r!.verdict}`}>
+                        <span className="sched-s">§{c?.section}</span>
+                        <Stamp verdict={r!.verdict} id={id} small />
+                        <span className="sched-t">
+                          {r!.verdict === "under_review" ? `Notice ${r!.withheld?.notice ?? ""}, under review` : r!.headline}
+                          {n > 1 ? <b className="sched-x"> ×{n}</b> : null}
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
               </ol>
             </section>
           )}
@@ -192,7 +205,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
                 const failed = c.guard.checks.filter((k) => !k.ok);
                 return (
                   <li key={c.id} style={{ padding: "12px 0" }}>
-                    <div className="typed" style={{ fontSize: 14, lineHeight: "21px" }}>
+                    <div className="typed" style={{ fontSize: 14, lineHeight: "21px", overflowWrap: "anywhere" }}>
                       <s>{c.quote.length > 160 ? c.quote.slice(0, 157) + "…" : c.quote}</s>
                     </div>
                     <div className="tiny soft">
@@ -290,9 +303,10 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
               <ul className="docket fl-list">
                 {mine.map((n) => (
                   <li key={n.id} style={{ padding: "12px 0", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-                    {n.underReview ? <span className="pill">Under review</span> : n.status === "withdrawn" || n.status === "cured" ? <span className="pill">{n.status === "cured" ? "Cured" : "Withdrawn"}</span> : <Stamp verdict={n.kind} id={n.claimId} small />}
-                    <Link href={`/notices/${n.id}`}>
-                      Notice {n.id}, §{n.section}
+                    {n.underReview ? <Stamp verdict="under_review" id={n.id} small /> : n.status === "withdrawn" || n.status === "cured" ? <span className="pill">{n.status === "cured" ? "Cured" : "Withdrawn"}</span> : <Stamp verdict={n.kind} id={n.claimId} small />}
+                    <Link href={`/notices/${n.id}`} className="fl-nlink">
+                      Notice {n.id}
+                      {n.underReview ? ", under review" : n.section ? `, §${n.section}` : ""}
                     </Link>
                     <span className="small soft">{n.underReview ? "Published after a hand check and 48 hours' notice to the issuer." : n.shows.length > 120 ? n.shows.slice(0, 117) + "…" : n.shows}</span>
                   </li>
@@ -305,7 +319,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
             )}
             <h3 style={{ marginTop: 28 }}>Replies from the issuer</h3>
             <p className="small soft">
-              None yet. A reply desk, with the issuer&apos;s reply shown next to its notice, is planned and not built. Until then an issuer can write to Sworn, and any correction is logged in public. <Link href="/about#reply">How Sworn asks issuers to explain</Link>.
+              None yet. <ReplyHow /> <Link href="/about#reply">How Sworn asks issuers to explain</Link>.
             </p>
           </div>
           <div>
