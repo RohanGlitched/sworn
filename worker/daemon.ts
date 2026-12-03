@@ -13,7 +13,7 @@ import { spawn } from "node:child_process";
 import { flushAccounting, inJobContext, jobRunId, log, runId, store } from "./context";
 import { hourlyAlarm, lastSlot, type Alarm } from "./daemon-alarm";
 import { checkDeadline, DeadlineError, withDeadline } from "../lib/core/deadline";
-import { demoKeysPresent, demoToken, reExamineLock, slot, stageAndCure, runs, warmLock } from "./demo";
+import { demoKeysPresent, demoToken, reactToChange, slot, stageAndCure, runs, warmLock } from "./demo";
 import { AccountWatcher } from "./watcher";
 import { MainnetWatcher, type WatchTarget } from "./mainwatch";
 import type { DemoRequest } from "../lib/core/demo";
@@ -228,7 +228,6 @@ async function pollRequests() {
     const run = await stageAndCure({
       trigger: "trigger: request from /demo (Stage the breach)",
       requestedAt: next.at,
-      waitForChange: (ms) => watcher!.waitForChange(ms),
       onStep: async (r) => {
         const q2 = (await store.readJSON<DemoRequest[]>("state", "demo/requests.json")) ?? [];
         const me = q2.find((x) => x.id === next.id);
@@ -364,12 +363,17 @@ async function main() {
   const tok = await demoToken();
   if (tok && demoKeysPresent()) {
     watcher = new AccountWatcher(tok.wallets.team.tokenAccount, (src) => {
-      // A change nobody staged: rule it anyway.
-      job("watcher", async () => {
-        const r = await reExamineLock(`trigger: watcher (team token account changed, seen by ${src})`);
-        await flushAccounting({ lastJob: "watcher", lastTrigger: `trigger: watcher (team token account changed, seen by ${src})` });
+      // Every change of the lock's token account, staged or not, is handled here: the staged demo only sends
+      // the transactions and reads what this reaction recorded (worker/demo.ts reactToChange).
+      const trigger = `trigger: watcher (team token account changed, seen by ${src})`;
+      const react = async () => {
+        const r = await reactToChange(src, trigger);
+        await flushAccounting({ lastJob: "watcher", lastTrigger: trigger });
         return r;
-      }).catch(() => {});
+      };
+      // a staged run holds the demo lane while it waits for this reaction, so the reaction runs beside it
+      if (lanes.demo.current) inJobContext(jobRunId("watcher"), react).catch(() => {});
+      else job("watcher", react).catch(() => {});
     });
     await watcher.start().catch(async (e) => {
       watcher = null;

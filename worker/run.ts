@@ -35,14 +35,14 @@ async function main() {
         // Measure: N staged breaches with cures, on the watcher, on this machine's clock.
         const n = Number(target ?? 1);
         const cure = Number((rest.find((x) => x.startsWith("--cure-ms=")) ?? "--cure-ms=20000").split("=")[1]);
-        const { demoToken, stageAndCure } = await import("./demo");
+        const { demoToken, stageAndCure, reactToChange } = await import("./demo");
         const { AccountWatcher } = await import("./watcher");
         const tok = await demoToken();
         if (!tok) throw new Error("no demo token");
-        const w = new AccountWatcher(tok.wallets.team.tokenAccount, () => {});
+        const w = new AccountWatcher(tok.wallets.team.tokenAccount, (src) => void reactToChange(src, "trigger: watcher (team token account changed, CLI latency bench)"));
         await w.start();
         for (let i = 0; i < n; i++) {
-          const r = await stageAndCure({ trigger: `trigger: manual (CLI latency bench ${i + 1}/${n})`, waitForChange: (ms) => w.waitForChange(ms), bench: { cureAfterMs: cure } });
+          const r = await stageAndCure({ trigger: `trigger: manual (CLI latency bench ${i + 1}/${n})`, bench: { cureAfterMs: cure } });
           console.log(r.id, r.verdict, r.noticeId, r.ms, r.cureVerdict, r.error ?? "");
         }
         await w.stop();

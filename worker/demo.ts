@@ -152,14 +152,92 @@ async function saveNotice(n: Notice) {
   await writeNotices(true, all);
 }
 
+/** What the watcher did about one change of the lock's token account (one entry per change it saw). */
+export interface WatchEvent {
+  seq: number;
+  src: string;
+  detectedAt: string;
+  ruledAt?: string;
+  verdict?: string;
+  noticeId?: string;
+  noticeAt?: string;
+  notice?: Notice;
+  sealTx?: string;
+  sealedAt?: string;
+  withdrawnSeals?: { id: string; tx?: string }[];
+  done: boolean;
+  error?: string;
+}
+const bus: WatchEvent[] = [];
+let busWaiters: (() => void)[] = [];
+export const watchMark = () => (bus.length ? bus[bus.length - 1].seq + 1 : 1);
+
+/**
+ * The watcher's reaction to a change of the lock's token account: re-rule the lock claim, file the
+ * notice, seal it (or seal the withdrawal when the tokens are back). This is the only code that does
+ * it: a change nobody staged and the demonstration's own breach take exactly this path, started by the
+ * AccountWatcher's callback in the daemon. stageAndCure only sends the transactions and reads this log.
+ */
+export async function reactToChange(src: string, trigger: string): Promise<WatchEvent> {
+  const ev: WatchEvent = { seq: watchMark(), src, detectedAt: new Date().toISOString(), done: false };
+  bus.push(ev);
+  if (bus.length > 50) bus.splice(0, bus.length - 50);
+  const wake = () => {
+    const w = busWaiters;
+    busWaiters = [];
+    w.forEach((f) => f());
+  };
+  try {
+    const ex = await reExamineLock(trigger);
+    ev.ruledAt = new Date().toISOString();
+    ev.verdict = ex.verdict;
+    if (ex.notice) {
+      ev.noticeId = ex.notice.id;
+      ev.noticeAt = new Date().toISOString();
+      ev.notice = ex.notice;
+      const seal = await sealAndSave(ex.notice, "notice");
+      ev.sealTx = seal?.tx;
+      ev.sealedAt = new Date().toISOString();
+    }
+    ev.withdrawnSeals = [];
+    for (const w of ex.withdrawn ?? []) {
+      const s = await sealAndSave(w, "withdraw");
+      ev.withdrawnSeals.push({ id: w.id, tx: s?.tx });
+    }
+  } catch (e) {
+    ev.error = (e as Error).message.slice(0, 200);
+  }
+  ev.done = true;
+  wake();
+  return ev;
+}
+
+/** The first finished watcher event at or after `mark` (null after the timeout). */
+async function nextWatchEvent(mark: number, timeoutMs: number): Promise<WatchEvent | null> {
+  const end = Date.now() + timeoutMs;
+  for (;;) {
+    const ev = bus.find((e) => e.seq >= mark && e.done);
+    if (ev) return ev;
+    const left = end - Date.now();
+    if (left <= 0) return null;
+    await new Promise<void>((r) => {
+      const t = setTimeout(r, Math.min(left, 5_000));
+      busWaiters.push(() => {
+        clearTimeout(t);
+        r();
+      });
+    });
+  }
+}
+
 /**
  * Stage one breach and wait for the watcher to rule it, then cure. `waitForChange` is the
- * watcher's promise for the team token account's next change (subscription or poll).
+ * The stager only sends the transactions; the AccountWatcher callback (reactToChange) does the ruling,
+ * the notice and the seal, and the timings here are read from what it recorded.
  */
 export async function stageAndCure(opts: {
   trigger: string;
   requestedAt?: string;
-  waitForChange: (timeoutMs: number) => Promise<"subscription" | "poll" | null>;
   onStep?: (run: DemoRun) => Promise<void> | void;
   /** Bench mode (CLI only): skip the public slot rule and cure sooner. */
   bench?: { cureAfterMs: number };
@@ -174,27 +252,27 @@ export async function stageAndCure(opts: {
     await opts.onStep?.(run);
   };
   try {
-    // 1. stage
-    const seen = opts.waitForChange(90_000);
+    // 1. stage: send the breach; the watcher (not this function) sees the change and reacts
+    const mark = watchMark();
     const t = await transfer("team", "exchange", tok);
     Object.assign(run, { stageTx: t.sig, sentAt: t.sentAt, confirmedAt: t.confirmedAt });
     await log({ actor: "watcher", action: "staged a breach of the demonstration lock", reason: `${opts.trigger} · demonstration on Sworn's own devnet token`, subject: "sworn-demo", outputs: `${STAGE_AMOUNT.toLocaleString("en-US")} EXHBT team → exchange, tx ${t.sig}` });
     await step();
-    const how = await seen;
-    run.detectedAt = new Date().toISOString();
-    run.detectedBy = how ?? "poll";
-    // 2. rule, file, seal
-    const ex = await reExamineLock("trigger: watcher (team token account changed)");
-    run.ruledAt = new Date().toISOString();
-    run.verdict = ex.verdict;
-    if (ex.notice) {
-      run.noticeId = ex.notice.id;
-      run.noticeAt = new Date().toISOString();
-      const seal = await sealAndSave(ex.notice, "notice");
-      run.sealTx = seal?.tx;
-      run.sealedAt = new Date().toISOString();
-      ex.notice.latency = { txAt: run.confirmedAt, detectedAt: run.detectedAt, ruledAt: run.ruledAt, noticeAt: run.noticeAt, sealedAt: run.sealedAt, ms: new Date(run.sealedAt).getTime() - new Date(run.confirmedAt!).getTime() };
-      await saveNotice(ex.notice);
+    // 2. read what the watcher did
+    const ev = await nextWatchEvent(mark, 120_000);
+    if (!ev) throw new Error("the watcher did not react within 120 s");
+    if (ev.error) throw new Error("the watcher's reaction failed: " + ev.error);
+    run.detectedAt = ev.detectedAt;
+    run.detectedBy = (ev.src as DemoRun["detectedBy"]) ?? "poll";
+    run.ruledAt = ev.ruledAt;
+    run.verdict = ev.verdict;
+    if (ev.notice) {
+      run.noticeId = ev.noticeId;
+      run.noticeAt = ev.noticeAt;
+      run.sealTx = ev.sealTx;
+      run.sealedAt = ev.sealedAt;
+      ev.notice.latency = { txAt: run.confirmedAt, detectedAt: run.detectedAt, ruledAt: run.ruledAt, noticeAt: run.noticeAt, sealedAt: run.sealedAt, ms: new Date(run.sealedAt!).getTime() - new Date(run.confirmedAt!).getTime() };
+      await saveNotice(ev.notice);
     }
     const t0 = new Date(run.confirmedAt!).getTime();
     run.ms = {
@@ -206,20 +284,17 @@ export async function stageAndCure(opts: {
     await step();
     // 3. cure after two minutes
     await new Promise((r) => setTimeout(r, opts.bench?.cureAfterMs ?? CURE_AFTER_MS));
-    const seen2 = opts.waitForChange(90_000);
+    const mark2 = watchMark();
     const c = await transfer("exchange", "team", tok);
     run.cureTx = c.sig;
     run.curedAt = c.confirmedAt;
     await log({ actor: "watcher", action: "cured the staged breach", reason: "demo: the tokens go back two minutes after staging", subject: "sworn-demo", outputs: `${STAGE_AMOUNT.toLocaleString("en-US")} EXHBT exchange → team, tx ${c.sig}` });
-    await seen2;
-    run.ms.cureDetect = Math.max(0, Date.now() - new Date(c.confirmedAt).getTime());
-    const ex2 = await reExamineLock("trigger: watcher (team token account changed)");
-    run.cureRuledAt = new Date().toISOString();
-    run.cureVerdict = ex2.verdict;
-    for (const w of ex2.withdrawn ?? []) {
-      const s = await sealAndSave(w, "withdraw");
-      if (w.id === run.noticeId) run.withdrawalSealTx = s?.tx;
-    }
+    const ev2 = await nextWatchEvent(mark2, 120_000);
+    if (!ev2) throw new Error("the watcher did not react to the cure within 120 s");
+    run.ms.cureDetect = Math.max(0, new Date(ev2.detectedAt).getTime() - new Date(c.confirmedAt).getTime());
+    run.cureRuledAt = ev2.ruledAt;
+    run.cureVerdict = ev2.verdict;
+    run.withdrawalSealTx = ev2.withdrawnSeals?.find((w) => w.id === run.noticeId)?.tx;
     await step();
   } catch (e) {
     run.error = (e as Error).message.slice(0, 300);
