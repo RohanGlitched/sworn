@@ -84,6 +84,7 @@ export default async function RegisterPage() {
   return (
     <>
       <PageHead
+        variant="inline"
         title="The register"
         lede={
           <>

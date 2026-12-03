@@ -18,6 +18,8 @@ export interface InboxRow {
   line: string;
   at: string;
   rule: string;
+  /** other notices on the same filing, folded into this row while they are all under review */
+  more?: InboxRow[];
 }
 
 type Key = "all" | "review" | "open" | "answered" | "closed" | "demo";
@@ -77,7 +79,17 @@ export function NoticeInbox({ rows, replyNote }: { rows: InboxRow[]; replyNote: 
   const groups = useMemo(() => {
     const keep = on === "all" ? rows : on === "answered" ? [] : rows.filter((r) => r.group === on);
     return GROUPS.map((g) => {
-      const items = keep.filter((r) => r.group === g.g);
+      let items = keep.filter((r) => r.group === g.g);
+      if (g.g === "review") {
+        // one row per filing: four rows with the same sentence say nothing the heading doesn't
+        const by = new Map<string, InboxRow>();
+        for (const r of items) {
+          const k = by.get(r.issuer);
+          if (k) (k.more ??= []).push(r);
+          else by.set(r.issuer, { ...r });
+        }
+        items = [...by.values()].map((r) => (r.more?.length ? { ...r, line: `${r.more.length + 1} notices on this filing` } : { ...r, line: "Details withheld until the hand check" }));
+      }
       const cap = g.g === "demo" && on !== "demo" && !allDemo ? 3 : Infinity;
       return { ...g, items: items.slice(0, cap), hidden: Math.max(0, items.length - cap) };
     }).filter((g) => g.items.length);
@@ -159,6 +171,19 @@ export function NoticeInbox({ rows, replyNote }: { rows: InboxRow[]; replyNote: 
                         {new Date(r.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}
                       </time>
                     </Link>
+                    {r.more?.length ? (
+                      <p className="nt-also">
+                        Also under review:{" "}
+                        {r.more.map((m, j) => (
+                          <span key={m.id}>
+                            {j ? ", " : ""}
+                            <Link className="ln mono" href={`/notices/${m.id}`}>
+                              {m.id}
+                            </Link>
+                          </span>
+                        ))}
+                      </p>
+                    ) : null}
                   </li>
                 );
               })}

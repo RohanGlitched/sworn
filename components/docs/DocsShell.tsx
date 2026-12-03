@@ -21,6 +21,8 @@ interface Hit {
   el: HTMLElement;
   target: string;
   snip: [string, string, string];
+  /** how many identical rows were folded into this hit */
+  n?: number;
 }
 
 /** One searchable piece of prose: a paragraph, a list item, a definition, or a table row named by its table. */
@@ -185,7 +187,19 @@ export function DocsShell({ sections, children }: { sections: DocSection[]; chil
       out.push({ key: `${u.section}-${out.length}`, title: meta?.title ?? u.section, label: meta?.label, where: u.where, el: u.el, target: u.target, snip, score });
     }
     out.sort((a, b) => b.score - a.score);
-    return { hits: out.slice(0, 8), total: out.length };
+    // rows that read the same (a rule table that repeats one tolerance) are one result with a count
+    const seen = new Map<string, Hit & { score: number }>();
+    const uniq: (Hit & { score: number })[] = [];
+    for (const h of out) {
+      const k = `${h.title}|${h.where}|${h.snip.join("")}`;
+      const first = seen.get(k);
+      if (first) first.n = (first.n ?? 1) + 1;
+      else {
+        seen.set(k, h);
+        uniq.push(h);
+      }
+    }
+    return { hits: uniq.slice(0, 8), total: uniq.length };
   }, [q, index, sections]);
 
   useEffect(() => setSel(0), [q]);
@@ -308,6 +322,7 @@ export function DocsShell({ sections, children }: { sections: DocSection[]; chil
                           {h.snip[0]}
                           <mark>{h.snip[1]}</mark>
                           {h.snip[2]}
+                          {h.n ? <em className="dx-hit-n"> {h.n} matches</em> : null}
                         </span>
                       </a>
                     </li>

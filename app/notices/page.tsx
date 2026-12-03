@@ -57,6 +57,8 @@ export default async function NoticesPage() {
   return (
     <>
       <PageHead
+        variant="ledger"
+        kicker="Notice docket"
         title="Notices"
         lede="A notice is filed when a ruling asks the issuer for an explanation. It compares the filing with public data; it does not accuse anyone, and its wording comes from a fixed template, never from the model."
         side={

@@ -238,7 +238,7 @@
   justify-content: flex-end;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
-  color: var(--tx-5);
+  color: var(--tx-4);
 }
 .dx-nn svg {
   width: 13px;
@@ -1485,4 +1485,19 @@ html.dx-lock {
   .dx-found {
     animation: none;
   }
+}
+
+.dx-hit-n {
+  font-style: normal;
+  color: var(--tx-3);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* light theme: the pastel verdict colours are too pale for 11 px text, so darken the label only */
+:root[data-theme="light"] .dx-m.m-get {
+  color: color-mix(in srgb, var(--v-holds) 62%, #000);
+}
+:root[data-theme="light"] .dx-m.m-post {
+  color: color-mix(in srgb, var(--v-changed) 55%, #000);
 }

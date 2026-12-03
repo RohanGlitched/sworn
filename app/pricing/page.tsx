@@ -27,6 +27,8 @@ export default async function PricingPage() {
   return (
     <>
       <PageHead
+        variant="center"
+        kicker="Plans"
         title="Pricing"
         lede="Reading the register costs nothing and needs no account. The paid plans are planned and not on sale; they are priced here so the way Sworn would earn its keep is in the open."
       />

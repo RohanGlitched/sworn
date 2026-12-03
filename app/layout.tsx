@@ -7,6 +7,7 @@ import "./styles/register.css";
 import "./styles/filing.css";
 import "./styles/pages.css";
 import "./styles/docs.css";
+import "./styles/touch.css";
 import { Nav } from "@/components/ui/Nav";
 import { Footer } from "@/components/ui/Footer";
 import { Palette } from "@/components/ui/Palette";

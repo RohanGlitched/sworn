@@ -126,7 +126,17 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
   return (
     <>
       <PageHead
+        variant="feature"
+        kicker="Agent console"
         title="The agent at work"
+        aside={
+          hb?.lastHourly?.ms ? (
+            <>
+              <b>{Math.max(1, Math.round(hb.lastHourly.ms / 60000))} min</b>
+              <span>for the last full pass{hb.lastHourly.filings ? ` over ${hb.lastHourly.filings} filings` : ""}; each hour's run starts at five past</span>
+            </>
+          ) : undefined
+        }
         lede="Sworn's agent runs on its own worker: it reads filings, rules each claim it finds and seals the result. Its last run on one filing is below, call by call, then the log of every job with the reason it ran. Reasons are rule text, never model output."
         side={
           <>

@@ -1,0 +1,91 @@
+/* Touch targets: on phones and any coarse pointer every control has a 44 px hit area. Small text
+   links and Copy buttons keep their look and grow an invisible padding instead. Loaded last. */
+@media (max-width: 640px), (pointer: coarse) {
+  body .btn,
+  body .btn-sm,
+  body .announce {
+    height: auto;
+    min-height: 44px;
+  }
+  body .seg button,
+  body .seg a,
+  body .pg-filters a,
+  body .pg-filters button,
+  body .rg-grp-h,
+  body .ag-pick select,
+  body .rg-search input,
+  body .rg-sort select,
+  body .rg-search,
+  body .rg-sort,
+  body .ag-calls > summary {
+    min-height: 44px;
+  }
+  body .foot-cols a,
+  body .foot-status {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  body .marks a,
+  body .trust a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  body .tlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* an invisible hit area for compact controls and short links in dense rows */
+  body .btn-xs,
+  body .ph-crumb a,
+  body .dx-crumb a,
+  body .nd-crumb a,
+  body .ab-sec dd a,
+  body .bd-step .b a,
+  body .fl-rail-sec a,
+  body dd a,
+  body .bd-runs a,
+  body .ab-limits a,
+  body .s a {
+    position: relative;
+  }
+  body .btn-xs::after,
+  body .ph-crumb a::after,
+  body .dx-crumb a::after,
+  body .nd-crumb a::after,
+  body .bd-step .b a::after,
+  body .s a::after,
+  body dd a::after,
+  body .bd-runs a::after,
+  body .ab-limits a::after {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
+  }
+  body .bd-step .b a::after,
+  body .ph-crumb a::after,
+  body .dx-crumb a::after,
+  body .nd-crumb a::after,
+  body .ab-limits a::after,
+  body .bd-runs a::after,
+  body .s a::after {
+    inset: -15px -6px;
+  }
+  body .btn-xs::after {
+    inset: -9px -4px;
+  }
+  body .ab-toc a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  body .vcard-f .ln,
+  body .nt-also .ln {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+  }
+}

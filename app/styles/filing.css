@@ -1050,3 +1050,13 @@
     height: 44px;
   }
 }
+
+.fl-open {
+  border-left: 2px solid var(--v-review);
+  padding-left: 12px;
+  color: var(--tx-2);
+}
+.fl-open b {
+  color: var(--tx);
+  font-weight: 560;
+}

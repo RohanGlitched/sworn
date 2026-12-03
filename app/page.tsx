@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Hero } from "@/components/home/Hero";
 import { AgentFeature } from "@/components/home/AgentFeature";
+import { Journey } from "@/components/home/Journey";
 import { BreachDemo } from "@/components/home/BreachDemo";
 import { VerifySeal } from "@/components/ui/VerifySeal";
 import { Copy } from "@/components/ui/Copy";
@@ -9,7 +10,7 @@ import { Attribution } from "@/components/ui/Attribution";
 import { I, type IconName } from "@/components/ui/Icons";
 import { Pill, Tile, V } from "@/components/ui/verdict";
 import { coingeckoDepth, declaredWallets, demoFacts, heroWindow, pipelineFor, verdictCards } from "@/app/_lib/home";
-import { siteFacts, SITE_URL } from "@/app/_lib/site";
+import { RULE_TITLES, siteFacts, SITE_URL } from "@/app/_lib/site";
 import { TIERS } from "@/app/_lib/tiers";
 import { getEval, getHeartbeat } from "@/lib/server/data";
 import { contactEmail } from "@/lib/core/notices";
@@ -32,6 +33,21 @@ const MEANS: Record<Exclude<Verdict, "under_review">, string> = {
   cant_check: "Nothing public can settle it, so the ruling says so and says why. It never guesses.",
 };
 const SHOWN: Exclude<Verdict, "under_review">[] = ["holds", "differs", "breached", "changed", "doesnt_add_up", "cant_check"];
+
+// What sets off the two verdicts that have no published example today. The rule codes and titles are the
+// register's own (RULE_TITLES); nothing here is a ruling, and none of it comes from a case under review.
+const TRIGGERS: Partial<Record<Verdict, { flow: [string, string, string]; text: string; rules: string[] }>> = {
+  differs: {
+    flow: ["The filing says a number or an address", "The chain or Coingecko shows another", "The gap is past the rule's tolerance"],
+    text: "Tolerances are set per rule, down to an exact match for addresses. The ruling asks the issuer to explain; it never says why the gap exists.",
+    rules: ["S-101", "S-102", "W-201", "W-205"],
+  },
+  doesnt_add_up: {
+    flow: ["The filing gives a total and its parts", "The parts are summed, no chain needed", "They miss by more than 1 token or 0.001%"],
+    text: "Only the filing's own figures are used. The issuer is asked to explain, and the ruling shows the recomputed sum next to the stated one.",
+    rules: ["A-301", "A-302", "A-303", "W-204"],
+  },
+};
 
 const AUDIENCES: { icon: IconName; who: string; asks: string; gets: string; href: string; link: string }[] = [
   { icon: "list", who: "Exchange listing teams", asks: "Is what this token's filing said at listing still true today?", gets: "A ruling for each claim the reader found, rechecked by the agent, with a notice when a ruling asks the issuer to explain.", href: "/register", link: "Browse the register" },
@@ -113,6 +129,8 @@ export default async function Home() {
         </div>
       </section>
 
+      {f ? <Journey f={f} seal={w.seal} /> : null}
+
       {f ? (
         <AgentFeature
           issuer={f.issuer}
@@ -161,7 +179,7 @@ export default async function Home() {
             <h2 className="h-section" id="ver-h">
               How a ruling is decided
             </h2>
-            <p className="lede">Each claim gets exactly one of six verdicts from a fixed, versioned rule. The model only reads the filing; code decides every ruling. Each card is a real published ruling.</p>
+            <p className="lede">Each claim gets exactly one of six verdicts from a fixed, versioned rule. The model only reads the filing; code decides every ruling. Each card with a quote is a real published ruling; a card with none shows what would trigger that verdict.</p>
           </div>
           <div className="vgrid">
             {SHOWN.map((v) => {
@@ -171,7 +189,7 @@ export default async function Home() {
                 <>
                   <div className="vcard-h">
                     <Pill v={v} lg />
-                    <span className="n">{x?.demo ? "demonstration" : `${fmt(n)} on the register`}</span>
+                    <span className="n">{x?.demo ? "demonstration" : x ? `${fmt(n)} on the register` : "none published yet"}</span>
                   </div>
                   <div className="vcard-b">
                     <p className="def">{MEANS[v]}</p>
@@ -184,11 +202,23 @@ export default async function Home() {
                         </span>
                       </div>
                     ) : (
-                      <p className="none">
-                        {facts.counts.under_review
-                          ? "No published example today. Rulings like this ask the issuer to explain, so each stays under review until a person has checked it and the issuer has had 48 hours' notice."
-                          : "No ruling on the register has this verdict today."}
-                      </p>
+                      <div className="trig">
+                        <div className="trig-k">What triggers it</div>
+                        <ol className="trig-flow">
+                          {(TRIGGERS[v]?.flow ?? []).map((t) => (
+                            <li key={t}>{t}</li>
+                          ))}
+                        </ol>
+                        <p className="trig-p">{TRIGGERS[v]?.text}</p>
+                        <ul className="trig-rules" aria-label="Rules that can give this verdict">
+                          {(TRIGGERS[v]?.rules ?? []).map((c) => (
+                            <li key={c}>
+                              <span className="chip">{c}</span>
+                              {RULE_TITLES[c]}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     )}
                   </div>
                   <div className="vcard-f">
@@ -202,7 +232,9 @@ export default async function Home() {
                       </>
                     ) : (
                       <span className="who">
-                        <Pill v="under_review" label={`${fmt(facts.counts.under_review ?? 0)} under review`} />
+                        <Link className="ln" href="/docs#verifiers">
+                          Every rule and its tolerance
+                        </Link>
                       </span>
                     )}
                   </div>
@@ -231,7 +263,7 @@ export default async function Home() {
       {/* Coingecko depth */}
       <section className="sec" id="coingecko" aria-labelledby="cg-h">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="sec-head stack">
             <h2 className="h-section" id="cg-h">
               Built on Coingecko, call by call
             </h2>
@@ -317,7 +349,7 @@ export default async function Home() {
       {w.seal ? (
         <section className="sec" id="verify" aria-labelledby="vf-h">
           <div className="wrap">
-            <div className="sec-head">
+            <div className="sec-head center">
               <h2 className="h-section" id="vf-h">
                 Verify it yourself
               </h2>
@@ -454,7 +486,7 @@ export default async function Home() {
       {/* pricing */}
       <section className="sec" id="pricing" aria-labelledby="price-h">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="sec-head stack">
             <h2 className="h-section" id="price-h">
               Free to read. Paid tools later.
             </h2>

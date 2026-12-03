@@ -319,13 +319,14 @@ export type ChapterData = NonNullable<Awaited<ReturnType<typeof chapterData>>>;
 
 /** One real example per verdict, preferring the clearest ones the register has. */
 export async function verdictExamples() {
-  // a preferred example is used only while it still has that verdict; a withheld ruling never has one
+  // a preferred example is used only while it still has that verdict; a withheld ruling never has one,
+  // and no filing with a ruling under review is used as an example at all
   const prefer: Record<string, [string, string][]> = {
-    holds: [["marinade", "marinade-c05"], ["jito", "jito-c08"]],
-    differs: [["jito", "withheld-claim"]],
+    holds: [["marinade", "marinade-c05"]],
+    differs: [],
     changed: [["marinade", "marinade-c01"], ["cloud", "cloud-c06"]],
-    doesnt_add_up: [["raydium", "withheld-claim"], ["jito", "withheld-claim"]],
-    cant_check: [["jito", "jito-c09"]],
+    doesnt_add_up: [],
+    cant_check: [["marinade", "marinade-c03"], ["cloud", "withheld-claim"]],
   };
   const reg = await getRegister();
   const out: { verdict: Verdict; issuer: string; ticker: string; slug: string; claimId: string; sect: string; quote: string; headline: string; rule: string; calls: number }[] = [];
@@ -341,7 +342,7 @@ export async function verdictExamples() {
     }
     if (!hit)
       for (const row of reg.rows) {
-        if (!row.counts?.[v]) continue;
+        if (!row.counts?.[v] || row.counts.under_review) continue; // a filing with a ruling under review is never a worked example
         const f = await getFiling(row.meta.slug);
         const r = f?.rulings?.rulings.find((x) => x.verdict === v);
         if (f && r) {

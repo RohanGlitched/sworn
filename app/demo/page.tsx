@@ -65,6 +65,15 @@ export default async function DemoPage() {
   return (
     <>
       <PageHead
+        variant="feature"
+        aside={
+          lat?.seal ? (
+            <>
+              <b>{(lat.seal.median / 1000).toFixed(1)} s</b>
+              <span>median from a breach to a sealed notice, over {lat.runs} runs</span>
+            </>
+          ) : undefined
+        }
         crumb={[{ href: "/", label: "Home" }, { label: "Demonstration" }]}
         title="Watch a breach get caught"
         lede="Real breaches can't be summoned on demand. So Sworn writes its own filing for its own token on Solana devnet, breaks a promise in it, and you watch the agent notice. Nothing here is a real issuer, and it never enters the register's counts."

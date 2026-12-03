@@ -177,7 +177,7 @@ export function RulingView({ it, ctx, first }: { it: RulingItem; ctx: RulingCtx;
           </span>
           <div>
             <b>Under review{notice ? ` (${notice})` : ""}</b>
-            <p>What this ruling found is published only after a person has checked it by hand and the issuer has had 48 hours&apos; notice.{it.proof ? " Its hash is already in the seal, so the ruling can't change quietly before then." : ""}</p>
+            <p>What this ruling found is published only after a person has checked it by hand and the issuer has had 48 hours&apos; notice.{it.proof ? " A commitment to it is already in the seal; its wording is not yet revealed." : ""}</p>
             {notice ? (
               <Link className="tlink" href={`/notices/${notice}`}>
                 Notice {notice}

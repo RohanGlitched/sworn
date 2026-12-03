@@ -94,6 +94,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
   };
   const struck = v.claimsFile?.struck ?? [];
   const mine = notices.filter((n) => n.slug === slug);
+  const openN = mine.filter((n) => !n.demo && (n.underReview || (n.status ?? "open") === "open")).sort((a, b) => a.id.localeCompare(b.id));
   const findings = v.ruleSet?.findings;
   const inSeal = items.filter((x) => x.proof).length;
   const tally = row ? rowTally(row) : "";
@@ -501,6 +502,11 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
               <p className="fl-card-p">
                 Each ruling on this page is hashed, and the hashes of every ruling on the register form one Merkle tree. Its root goes into a memo on Solana devnet. Your browser can recompute this filing&apos;s hashes and the root, and read the memo, without trusting Sworn&apos;s servers.
               </p>
+              {openN.length ? (
+                <p className="fl-card-p fl-open">
+                  <b>Not final.</b> {openN.length === 1 ? `Notice ${openN[0].id} on this filing is` : `Notices ${openN.map((n) => n.id).join(", ")} on this filing are`} still open. Until {openN.length === 1 ? "it is" : "they are"} answered or closed, these rulings are Sworn&apos;s reading of the record at the time shown. A seal shows a ruling has not changed since; it does not make the ruling right.
+                </p>
+              ) : null}
               {seal ? (
                 <dl className="kv">
                   <dt>Seal</dt>

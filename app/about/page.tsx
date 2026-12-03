@@ -45,6 +45,8 @@ export default async function AboutPage() {
   return (
     <>
       <PageHead
+        variant="center"
+        kicker="About"
         title="Why Sworn exists"
         lede="Token issuers now publish standard disclosures. The publisher checks that every question has an answer. Sworn adds an independent, automated comparison of the answers with public chain and market data, claim by claim, with the evidence attached."
       />

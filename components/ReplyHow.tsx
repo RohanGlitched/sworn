@@ -1,4 +1,4 @@
-import { CONTACT_URL, contactEmail } from "@/lib/core/notices";
+import { ISSUER_REPLY_LABEL, contactEmail, issuerReplyUrl } from "@/lib/core/notices";
 
 // One notice policy everywhere: replies are free, by GitHub issue (or email when one is set),
 // and are published next to the notice they answer. Client components pass `mail` from the server.
@@ -6,7 +6,7 @@ export function ReplyHow({ lead = "A reply is free.", mail }: { lead?: string; m
   const m = mail === undefined ? contactEmail() : mail;
   return (
     <>
-      {lead} Write on <a href={CONTACT_URL}>the project&apos;s GitHub issues</a>
+      {lead} Reply through the public form: <a href={issuerReplyUrl()}>{ISSUER_REPLY_LABEL}</a>
       {m ? (
         <>
           {" "}or to <a href={`mailto:${m}`}>{m}</a>
