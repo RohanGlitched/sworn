@@ -220,17 +220,36 @@ describe("honest Holds (R4)", () => {
 });
 
 describe("S-101 a stated ceiling above the chain (no recorded burn)", () => {
-  const S101 = (cl: Claim) => {
-    const x = ctxFor([cl], { balances: {}, supply: 1_000_000_000 }, meta({ cluster: "mainnet-beta" }));
+  const S101 = (cl: Claim, authority: string | null = null, supply = 1_000_000_000) => {
+    const x = ctxFor([cl], { balances: {}, supply }, meta({ cluster: "mainnet-beta" }));
+    (x.fx as any).mint = async () => ({ info: { supply, decimals: 6, mintAuthority: authority, freezeAuthority: null, slot: 1 }, exhibit: { source: "rpc", label: "mint", at: "2026-12-02T00:00:00Z" } });
     (x.fx as any).cgCoin = async () => ({ ok: false, exhibit: { source: "coingecko", label: "coin", at: "2026-12-02T00:00:00Z" } });
     (x.fx as any).allSignatures = async () => ({ sigs: [], complete: true, exhibit: null });
     return x;
   };
-  const c = claim("s1", "total_supply", { amount: 1_250_000_000 }, "The total supply is 1,250,000,000 tokens.", "7");
-  it("is not Holds: an overstated figure can't be told from a cap, so it is Can't check, and never says 'burned'", async () => {
+  const launched = (n: number) => claim("s1", "total_supply", { amount: n }, `The token launched with a maximum supply of ${n.toLocaleString("en-US")} tokens.`, "7");
+  it("mint authority null, figure above the chain, no burn explains it: Changed, never 'burned', no explanation asked", async () => {
+    const c = launched(1_250_000_000);
     const r = await routeClaim(c).run(c, S101(c));
-    expect(r.verdict).not.toBe("holds");
+    expect(r.verdict).toBe("changed");
+    expect(r.explanationRequested).toBe(false);
     expect(r.headline).not.toMatch(/burned/);
+    expect(r.exhibits.length).toBeGreaterThan(0);
+  });
+  it("mint authority live: the figure may be a cap on future mints, Can't check", async () => {
+    const c = launched(1_250_000_000);
+    const r = await routeClaim(c).run(c, S101(c, "AUTH11111111111111111111111111111111111111"));
+    expect(r.verdict).toBe("cant_check");
+  });
+  it("mint authority live but the filing calls the figure circulating supply: Changed", async () => {
+    const c = claim("s3", "total_supply", { amount: 1_250_000_000 }, "The maximum circulating supply is 1,250,000,000 tokens.", "7");
+    const r = await routeClaim(c).run(c, S101(c, "AUTH11111111111111111111111111111111111111"));
+    expect(r.verdict).toBe("changed");
+  });
+  it("within 0.05% of the chain it holds", async () => {
+    const c = launched(1_000_400_000);
+    const r = await routeClaim(c).run(c, S101(c));
+    expect(r.verdict).toBe("holds");
   });
   it("an exact figure still holds", async () => {
     const e = claim("s2", "total_supply", { amount: 1_000_000_000 }, "The total supply is 1,000,000,000 tokens.", "7");
