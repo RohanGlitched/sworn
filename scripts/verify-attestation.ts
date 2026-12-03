@@ -10,6 +10,7 @@ const pub = path.join(process.cwd(), "data", "public");
 const seal: Seal = JSON.parse(readFileSync(path.join(pub, "seals", "latest.json"), "utf8"));
 const leaves = new Set(seal.leaves.map((l) => l.rulingHash));
 
+let withheldN = 0;
 let ok = 0;
 let bad = 0;
 let evOk = 0;
@@ -29,6 +30,10 @@ for (const f of readdirSync(path.join(pub, "rulings")).filter((x) => inRegister.
         console.log("evidence root differs", r.claimId);
       }
     }
+    if ((r as any).withheld) {
+      withheldN++; // shown as "under review": the sealed leaf is of the full ruling, which is published after the hand check
+      continue;
+    }
     const h = hashRulingObject(r as any);
     if (h === r.rulingHash && leaves.has(h)) ok++;
     else {
@@ -38,7 +43,7 @@ for (const f of readdirSync(path.join(pub, "rulings")).filter((x) => inRegister.
   }
 }
 const root = merkleRoot(seal.leaves.map((l) => l.rulingHash));
-console.log(`${ok} rulings hash to a seal leaf, ${bad} do not.`);
+console.log(`${ok} rulings hash to a seal leaf, ${bad} do not; ${withheldN} are under review (sealed, published after the hand check).`);
 console.log(`${evOk} rulings: evidence root recomputed from their exhibits' hashes and matches; ${evBad} do not; ${evNone} are older rulings with no evidence root.`);
 console.log(`root recomputed ${root === seal.root ? "matches" : "DOES NOT match"} ${seal.root}`);
 
