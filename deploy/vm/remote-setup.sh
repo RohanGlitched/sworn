@@ -6,6 +6,15 @@ DIR="$HOME/sworn"
 REPO="https://github.com/RohanGlitched/sworn.git"
 if [ ! -d "$DIR/.git" ]; then git clone --quiet "$REPO" "$DIR"; fi
 cd "$DIR"
+# The VM has 2 GB and no swap, and runs two daemons: npm ci beside a running worker has hung it
+# (3 Dec 2026). A 2 GB swap file keeps a memory spike from freezing the machine, and the worker is
+# stopped while its dependencies install.
+if ! swapon --show 2>/dev/null | grep -q .; then
+  if [ ! -f /swapfile ]; then sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile >/dev/null; fi
+  sudo swapon /swapfile 2>/dev/null || true
+  grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
+fi
+sudo systemctl stop sworn-worker 2>/dev/null || true
 git fetch --quiet origin
 git checkout --quiet --force "$SHA"
 npm ci --no-audit --no-fund --loglevel=error
