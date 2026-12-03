@@ -1,5 +1,9 @@
-import { getFiling, getSeal } from "@/lib/server/data";
+import { getFiling, getRegister, getSeal } from "@/lib/server/data";
 import { merkleProof } from "@/lib/core/hash";
+
+export async function generateStaticParams() {
+  return (await getRegister()).rows.map((r) => ({ slug: r.meta.slug }));
+}
 
 export const revalidate = 60;
 

@@ -92,7 +92,9 @@ export default async function Home() {
     siteOrigin(),
     heroData(kase),
   ]);
-  const latency = await getStore().readJSON<any>("public", "demo/latency.json").catch(() => null);
+  const rawLatency = await getStore().readJSON<any>("public", "demo/latency.json").catch(() => null);
+  // the worker's machine name is not published
+  const latency = rawLatency?.host ? { ...rawLatency, host: "worker" } : rawLatency;
   const awake: AwakeInfo | null = hb ? { at: hb.at ?? null, current: hb.current ?? null, lastHourly: hb.lastHourly ?? null, hourlyRunning: hb.hourlyRunning ?? null, nextHourly: hb.nextHourly ?? null } : null;
   const steps = await Promise.all(PIPE.map(async (s) => ({ ...s, last: await lastEntryOf(s.actor) })));
 
