@@ -42,7 +42,8 @@ export function DemoLive({ initialLatency = null }: { initialLatency?: Status["l
   }, [load]);
   useEffect(() => {
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(load, active ? 2500 : 30_000);
+    // the status API is cached at the edge for 15 s, so a staged run is polled every 5 s and an idle page every 30 s
+    timer.current = setTimeout(load, active ? 5000 : 30_000);
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
