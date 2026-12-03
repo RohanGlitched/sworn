@@ -21,7 +21,12 @@ export async function hourlyRun(only?: string[], trigger = process.env.SWORN_TRI
   await sealChanged();
   await writeRegister();
   const { fileNotices } = await import("./crier");
-  await fileNotices({ trigger });
+  const notices = await fileNotices({ trigger });
   await sealNotices();
-  return { filings };
+  // the notices just filed give withheld rulings their numbers; the register is rebuilt on the gated sets
+  const { regateAll } = await import("./publish");
+  const g = await regateAll();
+  await writeRegister();
+  const seal = await store.readJSON<{ id: string }>("public", "seals/latest.json");
+  return { filings, sealId: seal?.id ?? null, noticesAdded: notices.added.length, withheld: g.withheld };
 }

@@ -12,15 +12,30 @@ import { zeroCounts } from "./types";
 /** claimId -> notice id, for every real notice that is open and not yet checked by hand. */
 export type GateMap = Map<string, string>;
 
-export function gateMap(realNotices: Notice[] | null | undefined): GateMap {
+export function gateMap(realNotices: Notice[] | null | undefined, sets: Pick<RulingSet, "rulings">[] = []): GateMap {
   const m: GateMap = new Map();
+  const checked = new Set<string>();
   for (const n of realNotices ?? []) {
     if (n.demo) continue;
     if ((n.status ?? "open") !== "open") continue;
-    if (n.review === "checked") continue;
+    if (n.review === "checked") {
+      if (n.claimId) checked.add(n.claimId);
+      continue;
+    }
     if (n.claimId) m.set(n.claimId, n.id);
   }
+  // A ruling that asks the issuer for an explanation is withheld from the moment it is made, even
+  // before its notice is filed: nothing reaches a public page ahead of the hand check.
+  for (const set of sets)
+    for (const r of set.rulings)
+      if (asksExplanation(r) && !checked.has(r.claimId) && !m.has(r.claimId)) m.set(r.claimId, "a notice being filed");
   return m;
+}
+
+/** Does this ruling ask the issuer for an explanation (and so file a notice)? */
+export function asksExplanation(r: Pick<Ruling, "verdict" | "explanationRequested">): boolean {
+  if (r.verdict === "differs" || r.verdict === "breached" || r.verdict === "doesnt_add_up") return true;
+  return r.verdict === "changed" && !!r.explanationRequested;
 }
 
 export function withheldRuling(r: Ruling, notice: string): Ruling {
@@ -31,14 +46,14 @@ export function withheldRuling(r: Ruling, notice: string): Ruling {
     rule: r.rule,
     ruleVersion: r.ruleVersion,
     verdict: "under_review",
-    headline: `Under review (${notice})`,
+    headline: notice.startsWith("N-") ? `Under review (${notice})` : "Under review",
     said: "",
-    shows: `Notice ${notice} is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.`,
+    shows: `${notice.startsWith("N-") ? `Notice ${notice}` : "A notice on this claim"} is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.`,
     explanationRequested: false,
     exhibits: [],
     checkedAt: r.checkedAt,
     rulingHash: r.rulingHash,
-    withheld: { notice },
+    withheld: { notice: notice.startsWith("N-") ? notice : "" },
   };
 }
 

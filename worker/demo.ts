@@ -114,7 +114,8 @@ export const reExamineLock: Examine = async (trigger) => {
   if (!lock) throw new Error("demo lock claim missing");
   const { examineFiling } = await import("./examiner");
   await examineFiling("sworn-demo", { fresh: true, only: [lock.id], trigger });
-  const set = await store.readJSON<RulingSet>("public", `rulings/${meta.filingId}.json`);
+  const { readFull } = await import("./publish");
+  const set = await readFull(meta.filingId);
   const r = set?.rulings.find((x) => x.claimId === lock.id);
   const { fileNotices } = await import("./crier");
   const res = await fileNotices({ only: ["sworn-demo"], trigger });

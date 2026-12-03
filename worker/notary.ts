@@ -7,6 +7,7 @@ import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, Transaction, Transact
 import { merkleRoot } from "../lib/core/hash";
 import type { FilingMeta, Notice, RulingSet, Seal } from "../lib/core/types";
 import { log, store, totals } from "./context";
+import { currentGate, publishSet, readFull } from "./publish";
 
 export const MEMO_PROGRAM = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
 
@@ -68,6 +69,20 @@ export async function sendMemo(memo: string): Promise<{ tx: string; slot: number
 }
 
 /**
+ * One seal id per root: S-<epoch hour> for the first root sealed in an hour, S-<epoch hour>-2,
+ * -3 … for later roots in the same hour. An id never names two roots.
+ */
+export async function sealIdFor(root: string, now = Date.now()): Promise<string> {
+  const epochHour = Math.floor(now / 3600_000);
+  for (let n = 1; n < 100; n++) {
+    const id = n === 1 ? `S-${epochHour}` : `S-${epochHour}-${n}`;
+    const s = await store.readJSON<Seal>("public", `seals/${id}.json`);
+    if (!s || s.root === root) return id;
+  }
+  return `S-${epochHour}-${root.slice(0, 8)}`;
+}
+
+/**
  * Seal the register and publish it in one step. The run's rulings wait in the state area
  * (staged) while the memo is sent; once it confirms, each staged set goes live with the seal,
  * so a published ruling is always a leaf of the published seal. If the memo fails, the sets are
@@ -80,7 +95,7 @@ export async function sealChanged() {
   const sets: { set: RulingSet; staged: boolean }[] = [];
   for (const m of index) {
     const st = staged.has(m.filingId) ? await store.readJSON<RulingSet>("state", `staged/rulings/${m.filingId}.json`) : null;
-    const s = st ?? (await store.readJSON<RulingSet>("public", `rulings/${m.filingId}.json`));
+    const s = st ?? (await readFull(m.filingId));
     if (!s) continue;
     sets.push({ set: s, staged: !!st });
     for (const r of s.rulings) if (r.rulingHash) leaves.push({ claimId: r.claimId, rulingHash: r.rulingHash, filingId: m.filingId });
@@ -93,9 +108,9 @@ export async function sealChanged() {
     seal = last;
     await log({ actor: "notary", action: "nothing to seal", reason: "notary.batch: no ruling's content changed since the last seal", outputs: `root ${root.slice(0, 16)}… already sealed in ${last.tx}` });
   } else {
-    const epochHour = Math.floor(Date.now() / 3600_000);
-    const memo = `sworn:v1:root:${root}:${leaves.length}:${epochHour}`;
-    seal = { id: `S-${epochHour}`, root, count: leaves.length, leaves: leaves.map(({ claimId, rulingHash }) => ({ claimId, rulingHash })), memo, cluster: "devnet", at: new Date().toISOString() };
+    const id = await sealIdFor(root);
+    const memo = `sworn:v1:root:${root}:${leaves.length}:${id.slice(2)}`;
+    seal = { id, root, count: leaves.length, leaves: leaves.map(({ claimId, rulingHash }) => ({ claimId, rulingHash })), memo, cluster: "devnet", at: new Date().toISOString() };
     try {
       const r = await sendMemo(memo);
       seal.tx = r.tx;
@@ -108,15 +123,14 @@ export async function sealChanged() {
     }
     await store.writeJSON("public", `seals/${seal.id}.json`, seal);
   }
-  // publish: staged sets go live with the seal; live sets get the new seal reference
+  // publish: staged sets go live with the seal; live sets get the new seal reference. Every set
+  // goes out through the publication gate (a ruling that asks for an explanation shows only
+  // "Under review" until its notice is checked by hand).
+  const gate = await currentGate(sets.map((x) => x.set));
   for (const { set: s, staged: wasStaged } of sets) {
-    if (wasStaged) {
-      const prev = await store.readJSON<RulingSet>("public", `rulings/${s.filingId}.json`);
-      if (prev) await store.writeJSON("public", `rulings/history/${s.filingId}/${prev.ruledAt.replace(/[:.]/g, "-")}.json`, { ruledAt: prev.ruledAt, verdicts: prev.rulings.map((r) => [r.claimId, r.verdict, r.rulingHash]) });
-    }
     if (!wasStaged && !seal.tx) continue;
     s.seal = seal.tx ? { sealId: seal.id, tx: seal.tx, cluster: "devnet", root } : null;
-    await store.writeJSON("public", `rulings/${s.filingId}.json`, s);
+    await publishSet(s, { history: wasStaged, gate });
   }
   if (seal.tx || !last?.tx) await store.writeJSON("public", "seals/latest.json", seal);
   if (staged.size) await store.writeJSON("state", "staged/index.json", []);

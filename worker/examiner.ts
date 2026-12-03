@@ -5,15 +5,17 @@ import { hashRulingObject } from "../lib/core/hash";
 import { cg, cgPaths } from "../lib/core/cg";
 import { Fetchers } from "../lib/core/fetchers";
 import { REGISTRY } from "../lib/core/registry";
-import { declaredOwners, routeClaim, type FilingContext, type VerifyCtx } from "../lib/core/verifiers";
+import { declaredOwners, holdingOf, routeClaim, type FilingContext, type VerifyCtx } from "../lib/core/verifiers";
+import { fmt, fmtCompact, fmtUsd } from "../lib/core/numbers";
 import { short, SYSTEM_PROGRAM, SQUADS_V4_PROGRAM } from "../lib/core/rpc";
 import { squadsVault } from "../lib/core/fetchers";
-import { VERDICT_WORD, type Claim, type FilingMeta, type Findings, type Ruling, type RulingSet, type Verdict } from "../lib/core/types";
+import { VERDICT_WORD, zeroCounts, type Claim, type FilingMeta, type Findings, type Ruling, type RulingSet, type Verdict } from "../lib/core/types";
 import { filingAnswerText, tgeDateFrom, type Block } from "../lib/core/filing";
 import { postGuard } from "../lib/extract/guard";
 import { consistencyPass } from "../lib/core/consistency";
 import type { ClaimsFile } from "./reader";
 import { log, runId, store } from "./context";
+import { publishSet, readFull } from "./publish";
 
 export const DEVNET_RPC = () => process.env.DEMO_RPC_URL || process.env.NOTARY_RPC_URL || "https://api.devnet.solana.com";
 
@@ -87,7 +89,7 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
     await store.writeJSON("public", `claims/${meta.filingId}.json`, claimsFile);
     await log({ actor: "guard", action: `struck ${g8.struck.length} claim${g8.struck.length === 1 ? "" : "s"} under G8`, reason: "G8: a schedule must state an amount, cliff or length; one statement is ruled once", subject: slug, outputs: g8.struck.map((c) => c.id).join(", ") });
   }
-  const prev = (opts.stage ? await store.readJSON<RulingSet>("state", `staged/rulings/${meta.filingId}.json`) : null) ?? (await store.readJSON<RulingSet>("public", `rulings/${meta.filingId}.json`));
+  const prev = (opts.stage ? await store.readJSON<RulingSet>("state", `staged/rulings/${meta.filingId}.json`) : null) ?? (await readFull(meta.filingId));
   const fx = fetchersFor(meta, opts.fresh);
   const ctx: VerifyCtx = {
     meta,
@@ -101,7 +103,6 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
   };
 
   const byId = new Map<string, Ruling>();
-  const changes: string[] = [];
   // Wallet claims first: their histories find the burns the supply rules then use.
   const order = [...claimsFile.kept].sort((a, b) => Number(b.type === "declared_wallet") - Number(a.type === "declared_wallet"));
   for (const c of order) {
@@ -121,13 +122,18 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
         ? { ...last, error: "Not checked at this run: a source failed. Showing the ruling from " + last.checkedAt + "." }
         : { claimId: c.id, filingId: meta.filingId, slug, rule: v.code, ruleVersion: v.version, verdict: "cant_check", headline: "Not checked at this run", said: c.quote, shows: "A source failed during this run; the ruling will be made at the next run.", explanationRequested: false, exhibits: [], checkedAt: new Date().toISOString(), error: (e as Error).message };
     }
-    const before = prev?.rulings.find((x) => x.claimId === c.id);
-    if (before && before.verdict !== r.verdict) changes.push(`${c.id}: ${VERDICT_WORD[before.verdict]} → ${VERDICT_WORD[r.verdict]} (${v.code})`);
     byId.set(c.id, r);
   }
   const rulings: Ruling[] = claimsFile.kept.map((c) => byId.get(c.id)).filter(Boolean) as Ruling[];
   // Rulings on one filing may not contradict each other about the same tokens.
-  const cons = consistencyPass(rulings);
+  const addrs = new Map(claimsFile.kept.filter((c) => c.values.address).map((c) => [c.id, c.values.address!] as [string, string]));
+  const cons = consistencyPass(rulings, addrs);
+  // verdict changes are diffed after the consistency pass, so a re-ruling by the pass is logged too
+  const changes: string[] = [];
+  for (const r of rulings) {
+    const before = prev?.rulings.find((x) => x.claimId === r.claimId);
+    if (before && before.verdict !== r.verdict) changes.push(`${r.claimId}: ${VERDICT_WORD[before.verdict]} → ${VERDICT_WORD[r.verdict]} (${r.rule})`);
+  }
   if (cons.issues.length) await log({ actor: "examiner", action: `consistency pass: ${cons.issues.length} issue${cons.issues.length === 1 ? "" : "s"} fixed`, reason: "rule: rulings on the same filing may not contradict each other", subject: slug, outputs: cons.issues.join(" · ").slice(0, 900) });
   for (const r of rulings) if (!r.decidedBy) r.decidedBy = decidedByOf(r);
   // exhibit letters: one real sequence per ruling page
@@ -135,7 +141,7 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
   for (const r of rulings) for (const e of r.exhibits) e.letter = letters(n++);
   for (const r of rulings) r.rulingHash = hashRuling(r);
 
-  const counts = { holds: 0, differs: 0, breached: 0, changed: 0, doesnt_add_up: 0, cant_check: 0 } as Record<Verdict, number>;
+  const counts = zeroCounts();
   for (const r of rulings) counts[r.verdict]++;
   const mint = await fx.mint(meta.mint);
   const findings = meta.demo ? undefined : await findingsFor(ctx, claimsFile.kept).catch(() => undefined);
@@ -159,8 +165,7 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
     const ids = await stagedIds();
     if (!ids.includes(meta.filingId)) await store.writeJSON("state", STAGED, [...ids, meta.filingId]);
   } else {
-    if (prev) await store.writeJSON("public", `rulings/history/${meta.filingId}/${prev.ruledAt.replace(/[:.]/g, "-")}.json`, { ruledAt: prev.ruledAt, verdicts: prev.rulings.map((r) => [r.claimId, r.verdict, r.rulingHash]) });
-    await store.writeJSON("public", `rulings/${meta.filingId}.json`, set);
+    await publishSet(set, { history: true });
   }
   if (mint.info) await store.writeJSON("public", `snapshots/${meta.mint}/${new Date().toISOString().slice(0, 10)}.json`, { at: new Date().toISOString(), slot: mint.info.slot, supply: mint.info.supply, mintAuthority: mint.info.mintAuthority, freezeAuthority: mint.info.freezeAuthority, label: "Sworn's own daily snapshot" });
 
@@ -186,11 +191,19 @@ export function classCounts(rulings: Ruling[]) {
   return c;
 }
 
+/** Declared wallets whose tokens a data provider would count as not circulating. */
+const NOT_CIRCULATING = /team|investor|contributor|advisor|treasury|reserve|foundation|lock|vest|ecosystem|community|dao|grant|unissued|unallocated|cold|insider/i;
+const CIRCULATING = /liquidity|market ?mak|\bmm\b|buy ?-?back|exchange|pool|airdrop distributor|hot wallet/i;
+
 /**
  * Findings decided by Coingecko that are not claims of the filing:
  *  - top_holders: large holders the filing doesn't name (an explanation is requested only for
  *    plain wallets of 1% or more with no Coingecko label; program-owned accounts are pools or vaults)
- *  - supply_breakdown: the wallets the filing declares vs the non-circulating wallets Coingecko lists.
+ *  - the declared wallets with their balances now (token accounts, Squads vaults and owners each
+ *    resolved the way W-201 resolves them), beside Coingecko's supply breakdown when it has one
+ *  - C-102: Coingecko's implied non-circulating supply (total − circulating) against the on-chain
+ *    sum of the wallets the filing declares as locked, team, treasury or reserve
+ *  - Coingecko's total supply against the chain's (a data-quality note for Coingecko)
  */
 async function findingsFor(ctx: VerifyCtx, claims: Claim[]): Promise<Findings> {
   const out: Findings = {};
@@ -213,25 +226,75 @@ async function findingsFor(ctx: VerifyCtx, claims: Claim[]): Promise<Findings> {
     }
     out.topHolders = { at: top.exhibit.at, exhibit: { ...top.exhibit, label: "Top holders (Coingecko)" }, undeclared, declaredInTop, checked: Math.min(20, holders.length) };
   }
+  // Every declared wallet, balance resolved like W-201 (a token account, a Squads vault, an owner).
+  const seen = new Set<string>();
+  const wallets = claims.filter((c) => (c.type === "declared_wallet" || c.type === "wallet_lock") && c.values.address && c.values.address !== ctx.meta.mint && !seen.has(c.values.address) && seen.add(c.values.address));
+  const rows: { address: string; role: string; balance: number | null; counts: boolean }[] = [];
+  for (const w of wallets) {
+    const h = await holdingOf(w.values.address!, ctx).catch(() => null);
+    const role = w.values.role ?? w.subject ?? "declared wallet";
+    rows.push({ address: w.values.address!, role, balance: h ? h.balance : null, counts: NOT_CIRCULATING.test(role) && !CIRCULATING.test(role) });
+  }
+  const coin = await ctx.fx.cgCoin(ctx.meta.coingeckoId);
+  const md = coin.data?.market_data;
+  const cgTotal = md?.total_supply != null ? Number(md.total_supply) : null;
+  const cgCirc = md?.circulating_supply != null ? Number(md.circulating_supply) : null;
+  const implied = cgTotal !== null && cgCirc !== null ? cgTotal - cgCirc : null;
   const sb = await ctx.fx.cgSupply(ctx.meta.coingeckoId);
-  const wallets = claims.filter((c) => c.type === "declared_wallet" && c.values.address && c.values.address !== ctx.meta.mint);
-  if (sb.ok && wallets.length) {
-    const rows: { address: string; role: string; balance: number | null }[] = [];
-    for (const w of wallets) {
-      const a = await ctx.fx.account(w.values.address!);
-      const holder = a.owner === SQUADS_V4_PROGRAM ? squadsVault(w.values.address!, 0) : w.values.address!;
-      const tb = await ctx.fx.tokenBalance(holder, ctx.meta.mint);
-      rows.push({ address: w.values.address!, role: w.values.role ?? "declared wallet", balance: tb.bal?.total ?? null });
-    }
-    const d = sb.data ?? {};
+  if (rows.length) {
+    const d = sb.ok ? sb.data ?? {} : {};
     out.supplyBreakdown = {
-      at: sb.exhibit.at,
-      exhibit: { ...sb.exhibit, label: "Supply breakdown (Coingecko)" },
+      at: (sb.ok ? sb.exhibit : coin.exhibit).at,
+      exhibit: sb.ok ? { ...sb.exhibit, label: "Supply breakdown (Coingecko)" } : { ...coin.exhibit, label: "Coin record (Coingecko): total and circulating supply" },
       cgWallets: Array.isArray(d.non_circulating_wallets) ? d.non_circulating_wallets.length : 0,
-      declared: rows,
+      declared: rows.map(({ address, role, balance }) => ({ address, role, balance })),
       cgNonCirculating: d.supply_data?.non_circulating_supply ?? null,
       declaredSum: rows.reduce((s, r) => s + (r.balance ?? 0), 0),
+      cgCirculating: cgCirc,
+      cgTotal,
+      impliedNonCirculating: implied,
     };
+  }
+  // C-102
+  const counted = rows.filter((r) => r.counts);
+  if (counted.length && coin.ok) {
+    const sum = counted.reduce((s, r) => s + (r.balance ?? 0), 0);
+    const unread = counted.filter((r) => r.balance === null).length;
+    const mint = await ctx.fx.mint(ctx.meta.mint);
+    const supply = mint.info?.supply ?? cgTotal;
+    const T = ctx.meta.ticker;
+    const exhibits = [{ ...coin.exhibit, label: "Coin record (Coingecko): total and circulating supply" }, mint.exhibit];
+    if (implied === null || !supply || unread) {
+      out.nonCirculating = { at: coin.exhibit.at, rule: "C-102", verdict: "cant_check", headline: implied === null ? "Coingecko gives no total or circulating supply" : "A declared wallet's balance can't be read now", shows: implied === null ? "Coingecko's coin record has no total or circulating supply for this token, so its non-circulating figure can't be implied." : `${unread} of the ${counted.length} declared wallets could not be read at this run.`, cgTotal, cgCirculating: cgCirc, impliedNonCirculating: implied, declaredSum: sum, wallets: counted.map(({ address, role, balance }) => ({ address, role, balance })), gap: null, gapPercentOfSupply: null, gapUsd: null, exhibits };
+    } else {
+      const gap = implied - sum;
+      const gapPct = (gap / supply) * 100;
+      const gapUsd = ctx.priceUsd ? Math.abs(gap) * ctx.priceUsd : null;
+      const differs = Math.abs(gapPct) > 2 && (gapUsd === null || gapUsd > 50_000);
+      const who = `${counted.length} wallet${counted.length === 1 ? "" : "s"} this filing declares as locked, team, treasury or reserve`;
+      out.nonCirculating = {
+        at: coin.exhibit.at,
+        rule: "C-102",
+        verdict: differs ? "differs" : "holds",
+        headline: differs ? `Coingecko implies ${fmtCompact(implied)} not circulating; declared wallets hold ${fmtCompact(sum)}` : `Coingecko's ${fmtCompact(implied)} not circulating matches the declared wallets' ${fmtCompact(sum)}`,
+        shows: `Coingecko lists ${fmt(cgTotal)} ${T} total and ${fmt(cgCirc)} circulating, so ${fmt(implied)} not circulating. The ${who} hold ${fmt(sum)} ${T} on chain now. The gap is ${fmt(Math.abs(gap))} ${T} (${Math.abs(gapPct).toFixed(2)}% of supply${gapUsd !== null ? `, about ${fmtUsd(gapUsd)}` : ""}). ${differs ? (gap > 0 ? "Coingecko counts more as not circulating than the declared wallets hold: tokens Coingecko treats as locked may sit in wallets the filing doesn't declare, or its figure is out of date." : "The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.") : "Within 2% of supply."}`,
+        cgTotal,
+        cgCirculating: cgCirc,
+        impliedNonCirculating: implied,
+        declaredSum: sum,
+        wallets: counted.map(({ address, role, balance }) => ({ address, role, balance })),
+        gap,
+        gapPercentOfSupply: gapPct,
+        gapUsd,
+        exhibits,
+      };
+    }
+  }
+  // Coingecko's total supply against the chain's
+  if (coin.ok) {
+    const mint = await ctx.fx.mint(ctx.meta.mint);
+    const chain = mint.info?.supply ?? null;
+    out.cgVsChain = { at: coin.exhibit.at, chainSupply: chain, cgTotal, cgCirculating: cgCirc, totalGapPercent: chain && cgTotal !== null ? ((cgTotal - chain) / chain) * 100 : null, exhibits: [{ ...coin.exhibit, label: "Coin record (Coingecko)" }, mint.exhibit] };
   }
   return out;
 }
@@ -240,7 +303,8 @@ export async function writeRegister() {
   const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
   const notices = (await store.readJSON<any[]>("public", "notices.json")) ?? [];
   const rows = [];
-  const providers = [];
+  const providers: any[] = [];
+  const feed: any[] = [];
   for (const m of index) {
     const set = await store.readJSON<RulingSet & { classes?: Record<string, number> }>("public", `rulings/${m.filingId}.json`);
     const claims = await store.readJSON<ClaimsFile>("public", `claims/${m.filingId}.json`);
@@ -259,10 +323,46 @@ export async function writeRegister() {
       supplyNow: set?.supplyNow ?? null,
     });
     const sb = set?.findings?.supplyBreakdown;
-    if (sb) providers.push({ slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId, cgWallets: sb.cgWallets, cgNonCirculating: sb.cgNonCirculating, declared: sb.declared, declaredSum: sb.declaredSum, at: sb.at, filedDate: m.filedDate });
+    const nc = set?.findings?.nonCirculating;
+    if (sb)
+      providers.push({
+        slug: m.slug,
+        issuer: m.issuer,
+        ticker: m.ticker,
+        coingeckoId: m.coingeckoId,
+        filedDate: m.filedDate,
+        at: sb.at,
+        declared: sb.declared,
+        declaredSum: sb.declaredSum,
+        cgTotal: sb.cgTotal ?? null,
+        cgCirculating: sb.cgCirculating ?? null,
+        impliedNonCirculating: sb.impliedNonCirculating ?? null,
+        cgBreakdownWallets: sb.cgWallets,
+        cgBreakdownNonCirculating: sb.cgNonCirculating,
+        c102: nc ? { verdict: nc.verdict, declaredNonCirculating: nc.declaredSum, gap: nc.gap, gapPercentOfSupply: nc.gapPercentOfSupply, gapUsd: nc.gapUsd } : null,
+      });
+    const vs = set?.findings?.cgVsChain;
+    if (nc?.verdict === "differs") feed.push({ kind: "non_circulating", slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId, rule: "C-102", at: nc.at, headline: nc.headline, detail: nc.shows, coingecko: nc.impliedNonCirculating, chain: nc.declaredSum, gapPercentOfSupply: nc.gapPercentOfSupply, gapUsd: nc.gapUsd, exhibits: nc.exhibits.map((e) => ({ label: e.label, url: e.url, method: e.method, at: e.at, sha256: e.sha256 })) });
+    if (vs && vs.totalGapPercent !== null && Math.abs(vs.totalGapPercent) > 1)
+      feed.push({ kind: "total_supply", slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId, at: vs.at, headline: `Coingecko total supply ${fmtCompact(vs.cgTotal)} vs ${fmtCompact(vs.chainSupply)} on chain`, detail: `Coingecko's total_supply is ${fmt(vs.cgTotal)} ${m.ticker}; the mint's supply on Solana mainnet is ${fmt(vs.chainSupply)} (${vs.totalGapPercent > 0 ? "+" : ""}${vs.totalGapPercent.toFixed(2)}%). Burns or mints the aggregator has not picked up are the usual cause.`, coingecko: vs.cgTotal, chain: vs.chainSupply, gapPercentOfSupply: vs.totalGapPercent, gapUsd: set?.priceUsd && vs.cgTotal !== null && vs.chainSupply !== null ? Math.abs(vs.cgTotal - vs.chainSupply) * set.priceUsd : null, exhibits: vs.exhibits.map((e) => ({ label: e.label, url: e.url, method: e.method, at: e.at, sha256: e.sha256 })) });
+    for (const r of set?.rulings ?? [])
+      if (r.rule === "S-102" && r.verdict !== "under_review" && /Coingecko's market cap ÷ price/.test(r.shows) && r.delta?.percent !== undefined && Math.abs(r.delta.percent) > 2)
+        feed.push({ kind: "circulating_history", slug: m.slug, issuer: m.issuer, ticker: m.ticker, coingeckoId: m.coingeckoId, at: r.checkedAt, claimId: r.claimId, headline: r.headline, detail: r.shows, coingecko: null, chain: null, gapPercentOfSupply: r.delta.percent, gapUsd: r.delta.usd ?? null, exhibits: r.exhibits.map((e) => ({ label: e.label, url: e.url, method: e.method, at: e.at, sha256: e.sha256 })) });
   }
+  const seal = await store.readJSON<any>("public", "seals/latest.json");
   await store.writeJSON("public", "register.json", { at: new Date().toISOString(), rows });
-  await store.writeJSON("public", "declared-wallets.json", { at: new Date().toISOString(), note: "Wallets each filing declares, with balances read from Solana mainnet, next to the non-circulating wallets Coingecko's /coins/{id}/supply_breakdown lists.", rows: providers });
+  await store.writeJSON("public", "declared-wallets.json", {
+    at: new Date().toISOString(),
+    note: "Every wallet each filing declares, with its balance read from Solana mainnet now (token accounts, Squads vaults and owners resolved), beside Coingecko's total and circulating supply and, where Coingecko publishes one, its supply breakdown. c102 compares Coingecko's implied non-circulating supply with the declared locked, team, treasury and reserve wallets.",
+    coverage: { filings: providers.length, withCgBreakdown: providers.filter((p: any) => p.cgBreakdownWallets > 0 || (p.cgBreakdownNonCirculating ?? 0) > 0).length },
+    rows: providers,
+  });
+  await store.writeJSON("public", "coingecko-discrepancies.json", {
+    at: new Date().toISOString(),
+    note: "Where Coingecko's figures and the Solana chain (or the declared wallets read on chain) disagree, with the calls that show it. A data-quality feed for Coingecko: none of these is a finding about the issuer.",
+    seal: seal ? { id: seal.id, root: seal.root, tx: seal.tx, cluster: seal.cluster } : null,
+    rows: feed,
+  });
 }
 
 export { short };

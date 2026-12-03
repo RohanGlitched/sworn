@@ -2,6 +2,8 @@
 // template built from fields (code, not model). Notices about real issuers start "pending"
 // and may leave the register only after a hand check AND 48 h after the issuer was told
 // (postable() in lib/core/types). A notice is never deleted: it is withdrawn, with a reason.
+import { readFull } from "./publish";
+import { asksExplanation } from "../lib/core/publication";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -67,10 +69,7 @@ function withdrawals(): Withdrawal[] {
 
 /** A ruling needs a notice when it asks for an explanation (a burn recorded after filing does not). */
 export function needsNotice(r: Ruling): Notice["kind"] | null {
-  const k = KIND[r.verdict];
-  if (!k) return null;
-  if (k === "changed" && !r.explanationRequested) return null;
-  return k;
+  return asksExplanation(r) ? KIND[r.verdict] ?? null : null;
 }
 
 /** Read one partition of notices: the real ones (full record, state) or the demonstration ones. */
@@ -118,7 +117,7 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
   const subjects = new Map<string, string>();
   for (const meta of metas) {
     if (opts.only && !opts.only.includes(meta.slug)) continue;
-    const set = await store.readJSON<RulingSet>("public", `rulings/${meta.filingId}.json`);
+    const set = await readFull(meta.filingId);
     if (!set) continue;
     const claims = await store.readJSON<{ kept: Claim[] }>("public", `claims/${meta.filingId}.json`);
     for (const r of set.rulings) {
@@ -192,7 +191,7 @@ export async function fileNotices(opts: { siteUrl?: string; trigger?: string; on
   const explicit = new Map(withdrawals().map((w) => [w.id, w.reason]));
   const current = new Map<string, Ruling>();
   for (const meta of metas) {
-    const set = await store.readJSON<RulingSet>("public", `rulings/${meta.filingId}.json`);
+    const set = await readFull(meta.filingId);
     for (const r of set?.rulings ?? []) current.set(meta.filingId + "|" + r.claimId, r);
   }
   const withdrawn: Notice[] = [];
