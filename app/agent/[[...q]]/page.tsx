@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Bench } from "@/components/bench/Bench";
-import { Attribution } from "@/components/Attribution";
-import { Awake } from "@/components/Awake";
-import { Docket } from "@/components/Docket";
+import { PageHead } from "@/components/ui/PageHead";
+import { Attribution } from "@/components/ui/Attribution";
+import { I } from "@/components/ui/Icons";
+import { Beat } from "@/components/agent/Beat";
+import { RunReplay } from "@/components/agent/RunReplay";
 import { benchFiling } from "@/app/_lib/site";
 import { heroCase } from "@/app/_lib/hero";
 import { getHealth, getHeartbeat, getLog, getLogDays, getRegister } from "@/lib/server/data";
@@ -16,7 +17,7 @@ import type { LogEntry } from "@/lib/core/types";
 //   /agent                         latest day, everything, newest runs
 //   /agent/<day>[/<actor>|all[/p<n>]]   a day, one part of the agent, a page of runs
 //   /agent/<day>/run/<runId>        one whole run
-// The bench's filing (?f=slug) is picked up in the browser, so it never makes the page dynamic.
+// The replay's filing (?f=slug) is picked up in the browser, so it never makes the page dynamic.
 export const revalidate = 120;
 export async function generateStaticParams() {
   return [{ q: [] as string[] }];
@@ -30,7 +31,7 @@ const ACTORS: { a: LogEntry["actor"]; who: string; what: string }[] = [
   { a: "examiner", who: "Examiner", what: "rules each claim" },
   { a: "crier", who: "Crier", what: "files notices" },
   { a: "notary", who: "Notary", what: "seals on Solana devnet" },
-  { a: "watcher", who: "Watcher", what: "follows the demonstration lock" },
+  { a: "watcher", who: "Watcher", what: "follows declared wallets and the demonstration lock" },
   { a: "scheduler", who: "Scheduler", what: "runs the timetable" },
 ];
 const WHO = Object.fromEntries(ACTORS.map((x) => [x.a, x.who]));
@@ -54,18 +55,21 @@ function logHref(day: string | undefined, latest: string | undefined, actor: str
   return `/agent/${day ?? latest}/${actor ?? "all"}${page > 1 ? `/p${page}` : ""}#log`;
 }
 
-// who or what started a run, in plain words
+// what started a run, as the run's title
 const starter = (reason: string, actor: string) => {
   const r = reason.replace(/^trigger: /, "");
-  if (/^schedule \(hourly\)/.test(r)) return "the hourly schedule";
-  if (/^schedule \(daily\)|daily 03/.test(r)) return "the daily sweep";
-  if (/^service start/.test(r)) return "the worker, on start";
-  if (/^watcher \(/.test(r)) return "the watcher, when the demonstration lock moved";
-  if (/^watcher/.test(r)) return "the watcher";
-  if (/^manual/.test(r)) return "started by hand";
-  if (/^(request|site|api)/.test(r)) return "a request from the site";
-  return `the ${(WHO[actor] ?? actor).toLowerCase()}`;
+  if (/^schedule \(hourly\)/.test(r)) return "Hourly run";
+  if (/^schedule \(daily\)|daily 03/.test(r)) return "Daily sweep for new filings";
+  if (/^service start/.test(r)) return "Worker start";
+  if (/^watcher \(/.test(r)) return "Watcher: the demonstration lock moved";
+  if (/^watcher/.test(r)) return "Watcher: a declared wallet moved";
+  if (/^manual/.test(r)) return "Started by hand";
+  if (/^(request|site|api)/.test(r)) return "A request from the site";
+  return `${WHO[actor] ?? actor} job`;
 };
+
+const KIND: Record<string, string> = { coingecko: "Coingecko", "solana-rpc": "RPC", vertex: "Model", fs: "Store" };
+const CALLS_SHOWN = 12;
 
 export default async function AgentPage({ params }: { params: Promise<{ q?: string[] }> }) {
   const { q: seg = [] } = await params;
@@ -81,19 +85,24 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
   const pageParam = second !== "run" && third ? (/^p\d{1,3}$/.test(third) ? third.slice(1) : notFound()) : undefined;
   // log subjects are filing slugs; show the issuer's name
   const names: Record<string, string> = Object.fromEntries(reg.rows.map((r) => [r.meta.slug, r.meta.demo ? `${r.meta.issuer} (demonstration)` : r.meta.issuer]));
+  const options = reg.rows.filter((r) => r.counts).map((r) => ({ slug: r.meta.slug, issuer: names[r.meta.slug] }));
   const d = day && days.includes(day) ? day : days[0];
   const all = d ? await getLog(d) : [];
   const indexed = all.map((e, i) => ({ e, i }));
   const list = actor ? indexed.filter((x) => x.e.actor === actor) : indexed;
   // group by run, newest run first
   const runs: { id: string; at: string; items: typeof list }[] = [];
+  const byId = new Map<string, (typeof runs)[number]>();
   for (const x of list) {
-    let g = runs.find((r) => r.id === x.e.runId);
-    if (!g) runs.push((g = { id: x.e.runId, at: x.e.at, items: [] }));
+    let g = byId.get(x.e.runId);
+    if (!g) {
+      g = { id: x.e.runId, at: x.e.at, items: [] };
+      byId.set(g.id, g);
+      runs.push(g);
+    }
     g.items.push(x);
   }
   runs.sort((a, b) => (a.at < b.at ? 1 : -1));
-  // a page of runs at a time; a linked entry (#e-N) opens on the page that holds it
   const PER = 8;
   const pages = Math.max(1, Math.ceil(runs.length / PER));
   const want = Number(pageParam);
@@ -103,7 +112,7 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
   if (Number(pageParam) > pages) notFound();
   const shown = one ? [one] : runs.slice((pg - 1) * PER, pg * PER);
   // a long run shows its newest entries; the whole run is one link away
-  const CAP = one ? Infinity : 30;
+  const CAP = one ? Infinity : 24;
   const runHref = (id: string) => `/agent/${d}/run/${encodeURIComponent(id)}#log`;
   const pageHref = (n: number) => logHref(d, days[0], actor, n);
   const dayCost = all.reduce(
@@ -111,206 +120,275 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
     { credits: 0, inT: 0, outT: 0, lamports: 0, calls: 0 },
   );
   const q = (a?: string) => logHref(d, days[0], a, 1);
+  const share = health.creditsMonthlyShare ?? 60000;
+  const used = health.creditsMonth ?? 0;
 
   return (
     <>
-      <section className="page-top">
+      <PageHead
+        title="The agent at work"
+        lede="Sworn's agent runs on its own worker: it reads filings, rules each claim it finds and seals the result. Its last run on one filing is below, call by call, then the log of every job with the reason it ran. Reasons are rule text, never model output."
+        side={
+          <>
+            <Link className="btn btn-sm btn-ghost" href="#log">
+              <I name="log" />
+              Read the log
+            </Link>
+            <Link className="btn btn-sm btn-ghost" href="/docs">
+              <I name="book" />
+              How it works
+            </Link>
+          </>
+        }
+      />
+
+      <section className="pg-band">
         <div className="wrap">
-          <div className="pg-head solo">
-            <div>
-              <h1>The agent at work</h1>
-              <p className="lede">
-                Below is the worker&apos;s last recorded run on one filing, replayed call by call. Under it is the log of everything the agent did, with the reason it acted. Reasons are rule text, never model output.
-              </p>
+          <div className="ag-top">
+            <Beat initial={hb as never} names={names} />
+            <dl className="ag-tiles">
+              <div>
+                <dt>Next hourly run</dt>
+                <dd>{hb?.nextHourly ? fmtTimeUtc(hb.nextHourly).replace(/:\d\d UTC$/, "") : "None"}</dd>
+                <span>UTC, re-reads every filing</span>
+              </div>
+              <div>
+                <dt>Next daily sweep</dt>
+                <dd>{hb?.nextDaily ? fmtTimeUtc(hb.nextDaily).replace(/:\d\d UTC$/, "") : "None"}</dd>
+                <span>UTC, looks for new filings</span>
+              </div>
+              <div>
+                <dt>Coingecko credits this month</dt>
+                <dd>{fmtInt(used)}</dd>
+                <span className="ag-meter" aria-label={`${fmtInt(used)} of ${fmtInt(share)}`}>
+                  <i style={{ width: `${Math.min(100, (used / share) * 100).toFixed(1)}%` }} />
+                </span>
+                <span>of a {fmtInt(share)} cap</span>
+              </div>
+              <div>
+                <dt>Log entries on {d ? fmtDate(d) : "record"}</dt>
+                <dd>{fmtInt(all.length)}</dd>
+                <span>{fmtInt(dayCost.calls)} calls, cache hits not counted</span>
+              </div>
+            </dl>
+          </div>
+          {bench ? (
+            <div className="ag-replay-wrap" id="replay">
+              <div className="pg-h3">
+                <h2>The last run on one filing</h2>
+                <p>Each ruling with the calls behind it and their recorded times. Pick another filing, or replay the run.</p>
+              </div>
+              <RunReplay initial={bench} options={options} />
+              <Attribution />
             </div>
-          </div>
-          <Docket
-            className="pg-docket"
-            head="The timetable"
-            items={[
-              { n: hb?.nextHourly ? fmtTimeUtc(hb.nextHourly).replace(/:\d\d UTC$/, "") : "none", label: hb?.nextHourly ? "UTC, next hourly run" : "hourly run scheduled" },
-              { n: hb?.nextDaily ? fmtTimeUtc(hb.nextDaily).replace(/:\d\d UTC$/, "") : "none", label: hb?.nextDaily ? "UTC, next daily sweep" : "daily sweep scheduled" },
-              { n: fmtInt(health.creditsMonth ?? 0), label: `of ${fmtInt(health.creditsMonthlyShare ?? 60000)} Coingecko credits used this month` },
-            ]}
-          />
-          <div className="agent-awake">
-            <Awake initial={hb ? { at: hb.at ?? null, current: hb.current ?? null, lastHourly: hb.lastHourly ?? null, hourlyRunning: hb.hourlyRunning ?? null, nextHourly: hb.nextHourly ?? null } : null} />
-          </div>
-        </div>
-        {bench && (
-          <div className="wrap wrap-wide" id="bench">
-            <Bench initial={bench} />
-          </div>
-        )}
-        <div className="wrap">
-          <div className="bench-after">
-            <Attribution />
-            {bench && (
-              <Link className="textlink" href={`/filings/${bench.slug}`}>
-                Read the {bench.issuer} ruling in full
-              </Link>
-            )}
-          </div>
+          ) : null}
         </div>
       </section>
 
-      <section className="sec" id="log" aria-labelledby="log-h">
+      <section className="pg-sec" id="log" aria-labelledby="log-h">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="pg-h2">
             <h2 id="log-h">What the agent did and why</h2>
-            <p className="lede">
-              {d ? `${fmtInt(all.length)} entries on ${fmtDate(d)}, grouped by run. ${fmtInt(dayCost.calls)} calls made that day (cache hits not counted), ${fmtInt(dayCost.credits)} Coingecko credits, ${fmtInt(dayCost.inT + dayCost.outT)} model tokens and ${fmtInt(dayCost.lamports)} lamports in devnet fees.` : "No entries yet."}
+            <p>
+              {d
+                ? `${fmtInt(all.length)} entries on ${fmtDate(d)}, grouped by run. ${fmtInt(dayCost.calls)} calls that day, ${fmtInt(dayCost.credits)} Coingecko credits, ${fmtInt(dayCost.inT + dayCost.outT)} model tokens and ${fmtInt(dayCost.lamports)} lamports in devnet fees.`
+                : "No entries yet."}
             </p>
           </div>
-          <nav className="reg-chips" aria-label="Show one part of the agent">
-            <Link href={q()} className="chip" aria-pressed={!actor} aria-current={!actor ? "page" : undefined}>
-              Everything <span className="faint">{all.length}</span>
-            </Link>
-            {ACTORS.map((x) => {
-              const n = all.filter((e) => e.actor === x.a).length;
-              return n ? (
-                <Link key={x.a} href={q(x.a)} className="chip" aria-pressed={actor === x.a} aria-current={actor === x.a ? "page" : undefined} title={x.what}>
-                  {x.who} <span className="faint">{n}</span>
-                </Link>
-              ) : null;
-            })}
-          </nav>
 
-          <div className="runs">
-            {runs.length === 0 && <p className="soft">No entries for this part of the agent on {fmtDate(d)}. Every entry carries its trigger: a schedule, the watcher, a request from the site, or a run started by hand.</p>}
+          <div className="ag-bar">
+            <nav className="pg-filters" aria-label="Show one part of the agent">
+              <Link href={q()} aria-current={!actor ? "page" : undefined}>
+                Everything <em>{all.length}</em>
+              </Link>
+              {ACTORS.map((x) => {
+                const n = all.filter((e) => e.actor === x.a).length;
+                return n ? (
+                  <Link key={x.a} href={q(x.a)} aria-current={actor === x.a ? "page" : undefined} title={x.what}>
+                    {x.who} <em>{n}</em>
+                  </Link>
+                ) : null;
+              })}
+            </nav>
+            {days.length > 1 ? (
+              <nav className="pg-filters ag-days" aria-label="Days on record">
+                {days.slice(0, 7).map((x) => (
+                  <Link key={x} href={logHref(x, days[0], actor, 1)} aria-current={x === d ? "page" : undefined}>
+                    {fmtDate(x).replace(/ \d{4}$/, "")}
+                  </Link>
+                ))}
+              </nav>
+            ) : null}
+          </div>
+
+          {one ? (
+            <p className="ag-one">
+              <Link className="tlink" href={pageHref(1)}>
+                <I name="arrow" /> Every run of {fmtDate(d)}
+              </Link>
+              <span>One whole run, {one.items.length} entries.</span>
+            </p>
+          ) : null}
+
+          <div className="panel ag-runs">
+            {runs.length === 0 ? (
+              <div className="empty">
+                <b>Nothing from this part of the agent on {fmtDate(d)}</b>
+                Every entry carries its trigger: a schedule, the watcher, a request from the site, or a run started by hand.
+              </div>
+            ) : null}
             {shown.map((r, k) => {
               const calls = r.items.reduce((s, x) => s + (x.e.calls?.filter((c) => !c.cached).length ?? 0), 0);
+              const credits = r.items.reduce((s, x) => s + (x.e.cost?.credits ?? 0), 0);
               // the run is labelled by what started it: a watcher trigger anywhere in it wins over the scheduler's own entries
               const trig = r.items.find((x) => /^trigger: watcher/.test(x.e.reason)) ?? r.items.find((x) => /^trigger: /.test(x.e.reason)) ?? r.items[0];
               const first = trig.e;
+              const who = [...new Set(r.items.map((x) => x.e.actor))];
               return (
-                <details key={r.id} className="run" open={!!one || (pg === 1 && k < 2)}>
+                <details key={r.id} className="ag-run" open={!!one || (pg === 1 && k < 2)}>
                   <summary>
-                    <span className="run-t">
-                      Run started {fmtTimeUtc(r.at)} ({starter(first.reason, first.actor)})
+                    <I name="chev" className="ag-chev" />
+                    <span className="ag-rt mono">{r.at.slice(11, 16)}</span>
+                    <span className="ag-rs">
+                      <b>{starter(first.reason, first.actor)}</b>
+                      <span className="ag-who">{who.map((a) => WHO[a] ?? a).join(", ")}</span>
                     </span>
-                    <span className="small soft">
-                      {r.items.length} entr{r.items.length === 1 ? "y" : "ies"}, {fmtInt(calls)} call{calls === 1 ? "" : "s"}
+                    <span className="ag-rm">
+                      {r.items.length} entr{r.items.length === 1 ? "y" : "ies"}
+                      {calls ? (
+                        <span>
+                          {fmtInt(calls)} call{calls === 1 ? "" : "s"}
+                          {credits ? `, ${fmtInt(credits)} credit${credits === 1 ? "" : "s"}` : ""}
+                        </span>
+                      ) : null}
                     </span>
                   </summary>
-                  <ol className="run-list">
+                  <ol className="ag-entries">
                     {r.items
                       .slice()
                       .reverse()
                       .slice(0, CAP)
-                      .map(({ e, i }) => (
-                        <li key={i} id={`e-${i}`} className={`le a-${e.actor}`}>
-                          <span className="le-time tiny">{e.at.slice(11, 19)}</span>
-                          <div className="le-body">
-                            <p>
-                              <b>{WHO[e.actor] ?? e.actor}</b> {e.action}
-                              {e.subject ? <span className="soft">, {names[e.subject] ?? e.subject}</span> : null}.
-                            </p>
-                            <p className="small soft">Why: {why(e.reason)}.</p>
-                            {e.outputs && <p className="small">Result: {e.outputs}</p>}
-                            {(e.calls?.length || e.cost?.credits || e.cost?.inputTokens) && (
-                              <details className="le-calls">
-                                <summary className="small">
-                                  {e.calls?.length ?? 0} call{e.calls?.length === 1 ? "" : "s"}
-                                  {e.cost?.credits ? `, ${e.cost.credits} credit${e.cost.credits === 1 ? "" : "s"}` : ""}
-                                  {e.cost?.inputTokens ? `, ${fmtInt(e.cost.inputTokens)} + ${fmtInt(e.cost.outputTokens ?? 0)} tokens` : ""}
-                                  {e.cost?.lamports ? `, ${fmtInt(e.cost.lamports)} lamports` : ""}
-                                </summary>
-                                <ul>
-                                  {(e.calls ?? []).slice(0, 40).map((c, j) => (
-                                    <li key={j}>
-                                      <code className="code">
-                                        {c.kind === "coingecko" ? "Coingecko " : c.kind === "solana-rpc" ? "RPC " : c.kind === "vertex" ? "Model " : ""}
-                                        {c.what}
-                                      </code>
-                                      <span className="tiny soft">
-                                        {c.cached ? "cache" : c.status ?? ""} {typeof c.ms === "number" ? `${fmtInt(c.ms)} ms` : ""}
-                                      </span>
-                                    </li>
-                                  ))}
-                                  {(e.calls?.length ?? 0) > 40 ? <li className="tiny soft">and {fmtInt(e.calls!.length - 40)} more in the raw log</li> : null}
-                                </ul>
-                              </details>
-                            )}
-                          </div>
-                        </li>
-                      ))}
+                      .map(({ e, i }) => {
+                        const live = (e.calls ?? []).filter((c) => !c.cached).length;
+                        return (
+                          <li key={i} id={`e-${i}`} className="ag-e">
+                            <span className="ag-et mono">{e.at.slice(11, 19)}</span>
+                            <span className={`ag-actor a-${e.actor}`}>{WHO[e.actor] ?? e.actor}</span>
+                            <div className="ag-eb">
+                              <p className="ag-what">
+                                {e.action}
+                                {e.subject ? <span>, {names[e.subject] ?? e.subject}</span> : null}
+                              </p>
+                              <p className="ag-why">Why: {why(e.reason)}</p>
+                              {e.outputs ? <p className="ag-out">{e.outputs}</p> : null}
+                              {e.calls?.length || e.cost?.credits || e.cost?.inputTokens ? (
+                                <details className="ag-calls">
+                                  <summary>
+                                    {e.calls?.length ?? 0} call{e.calls?.length === 1 ? "" : "s"}
+                                    {e.calls?.length && live !== e.calls.length ? ` (${e.calls.length - live} from cache)` : ""}
+                                    {e.cost?.credits ? `, ${e.cost.credits} credit${e.cost.credits === 1 ? "" : "s"}` : ""}
+                                    {e.cost?.inputTokens ? `, ${fmtInt(e.cost.inputTokens)} + ${fmtInt(e.cost.outputTokens ?? 0)} tokens` : ""}
+                                    {e.cost?.lamports ? `, ${fmtInt(e.cost.lamports)} lamports` : ""}
+                                  </summary>
+                                  {e.calls?.length ? (
+                                    <ul className="ag-ct">
+                                      {e.calls.slice(0, one ? 200 : CALLS_SHOWN).map((c, j) => (
+                                        <li key={j}>
+                                          <span className={`k k-${c.kind}`}>{KIND[c.kind] ?? c.kind}</span>
+                                          <code>{c.what}</code>
+                                          <span className="st">{c.cached ? "cache" : (c.status ?? "")}</span>
+                                          <span className="ms">{typeof c.ms === "number" ? `${fmtInt(c.ms)} ms` : ""}</span>
+                                        </li>
+                                      ))}
+                                      {e.calls.length > (one ? 200 : CALLS_SHOWN) ? (
+                                        <li className="more">
+                                          {one ? (
+                                            `and ${fmtInt(e.calls.length - 200)} more in the raw log`
+                                          ) : (
+                                            <Link href={runHref(r.id)}>and {fmtInt(e.calls.length - CALLS_SHOWN)} more in the whole run</Link>
+                                          )}
+                                        </li>
+                                      ) : null}
+                                    </ul>
+                                  ) : null}
+                                </details>
+                              ) : null}
+                            </div>
+                          </li>
+                        );
+                      })}
                   </ol>
-                  {r.items.length > CAP ? (
-                    <p className="small run-more">
-                      The newest {CAP} of {r.items.length} entries. <Link href={runHref(r.id)}>Show the whole run</Link>
-                    </p>
-                  ) : null}
+                  <div className="ag-run-foot">
+                    <span className="mono">{r.id}</span>
+                    {r.items.length > CAP ? <span>The newest {CAP} of {r.items.length} entries.</span> : null}
+                    {!one ? (
+                      <Link className="tlink" href={runHref(r.id)}>
+                        Open the whole run <I name="arrow" />
+                      </Link>
+                    ) : null}
+                  </div>
                 </details>
               );
             })}
-            {one ? (
-              <p className="small">
-                <Link href={pageHref(1)}>Back to every run of {fmtDate(d)}</Link>
-              </p>
-            ) : null}
-            {!one && pages > 1 && (
-              <nav className="run-pages" aria-label="Pages of runs">
-                <span className="small soft">
-                  Runs {(pg - 1) * PER + 1} to {Math.min(runs.length, pg * PER)} of {runs.length} on {fmtDate(d)}
-                </span>
-                <span className="run-pages-links">
-                  {pg > 1 ? (
-                    <Link className="btn btn-sm" href={pageHref(pg - 1)}>
-                      Newer runs
-                    </Link>
-                  ) : null}
-                  {pg < pages ? (
-                    <Link className="btn btn-sm" href={pageHref(pg + 1)}>
-                      Older runs
-                    </Link>
-                  ) : null}
-                </span>
-              </nav>
-            )}
           </div>
+
+          {!one && pages > 1 ? (
+            <nav className="pg-pager" aria-label="Pages of runs">
+              <span>
+                Runs {(pg - 1) * PER + 1} to {Math.min(runs.length, pg * PER)} of {runs.length} on {fmtDate(d)}
+              </span>
+              <span className="pg-pager-l">
+                {pg > 1 ? (
+                  <Link className="btn btn-sm btn-ghost" href={pageHref(pg - 1)}>
+                    Newer runs
+                  </Link>
+                ) : null}
+                {pg < pages ? (
+                  <Link className="btn btn-sm btn-ghost" href={pageHref(pg + 1)}>
+                    Older runs
+                  </Link>
+                ) : null}
+              </span>
+            </nav>
+          ) : null}
         </div>
       </section>
 
-      <section className="sec">
-        <div className="wrap split">
-          <div>
-            <h2>Days on record</h2>
-            <ul className="docket fl-list">
-              {days.slice(0, 10).map((x) => (
-                <li key={x}>
-                  <Link href={logHref(x, days[0], undefined, 1)}>{fmtDate(x)}</Link>
-                  {x === d ? <span className="soft small"> (shown)</span> : null}
-                </li>
-              ))}
-            </ul>
-            <p className="small soft">The raw log is plain JSON lines, one file per UTC day, published with the register. Last heartbeat {hb?.at ? fmtDateTimeUtc(hb.at) : "none yet"}.</p>
+      <section className="pg-sec" aria-labelledby="calls-h">
+        <div className="wrap">
+          <div className="pg-h2">
+            <h2 id="calls-h">Every call so far</h2>
+            <p>
+              Across {stats.days.length} day{stats.days.length === 1 ? "" : "s"} of log: {fmtInt(stats.rows.reduce((s, r) => s + r.calls, 0))} calls, {fmtInt(stats.credits)} Coingecko credits, {fmtInt(stats.tokens.i + stats.tokens.o)} model tokens. Last heartbeat {hb?.at ? fmtDateTimeUtc(hb.at) : "none yet"}.
+            </p>
           </div>
-          <div>
-            <h2>Every call so far</h2>
-            <div className="table-scroll">
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th>Source and endpoint</th>
-                    <th className="r">Calls</th>
-                    <th className="r">Cache hits</th>
+          <div className="tbl-wrap">
+            <table className="tbl ag-calltbl">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Endpoint or method</th>
+                  <th className="n">Calls</th>
+                  <th className="n">Cache hits</th>
+                  <th className="n">Credits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stats.rows.map((r) => (
+                  <tr key={r.kind + r.endpoint}>
+                    <td>{KIND[r.kind] ?? r.kind}</td>
+                    <td>
+                      <code>{r.endpoint}</code>
+                    </td>
+                    <td className="n">{fmtInt(r.calls)}</td>
+                    <td className="n">{fmtInt(r.cached)}</td>
+                    <td className="n">{r.credits ? fmtInt(r.credits) : ""}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {stats.rows.map((r) => (
-                    <tr key={r.kind + r.endpoint}>
-                      <td className="code" style={{ fontSize: 12.5 }}>
-                        {r.kind === "coingecko" ? "Coingecko " : r.kind === "solana-rpc" ? "RPC " : "Model "}
-                        {r.endpoint}
-                      </td>
-                      <td className="r num">{fmtInt(r.calls)}</td>
-                      <td className="r num">{fmtInt(r.cached)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="pg-attrib">
             <Attribution />
           </div>
         </div>

@@ -1,26 +1,26 @@
 import Link from "next/link";
+import { I } from "@/components/ui/Icons";
+import { PaletteHint } from "@/components/pages/PaletteHint";
 
 export default function NotFound() {
   return (
-    <section className="page-top nf">
-      <div className="wrap">
-        <div className="paper pad nf-sheet">
-          <p className="nf-stamp stamp v-changed big" style={{ ["--rot" as string]: "-4deg" }}>
-            Not on file
-          </p>
-          <h1>Nothing is filed at this address</h1>
-          <p className="soft">There is no filing, notice or page here. It may have moved, or the link may be mistyped. The register lists every filing Sworn has ruled.</p>
-          <div className="actions" style={{ marginTop: 22 }}>
-            <Link href="/register" className="btn btn-paper">
-              Open the register
-            </Link>
-            <Link href="/notices" className="btn">
-              Read the notices
-            </Link>
-            <Link href="/" className="btn">
-              Go to the home page
-            </Link>
-          </div>
+    <section className="nf">
+      <div className="wrap nf-in">
+        <span className="nf-code">404</span>
+        <h1 className="h-page">This page isn&apos;t on the register</h1>
+        <p className="lede">There is no filing, notice or page at this address. It may have moved, or the link may be mistyped. The register lists every filing Sworn has ruled.</p>
+        <PaletteHint />
+        <div className="nf-links">
+          <Link className="btn btn-primary" href="/register">
+            Open the register
+          </Link>
+          <Link className="btn btn-ghost" href="/notices">
+            Read the notices
+          </Link>
+          <Link className="btn btn-ghost" href="/">
+            <I name="arrow" />
+            Home
+          </Link>
         </div>
       </div>
     </section>
