@@ -3,18 +3,18 @@ import type { Metadata } from "next";
 import { RegisterList, type RegRow } from "@/components/RegisterList";
 import { Attribution } from "@/components/Attribution";
 import { getDiscovered, getRegister } from "@/lib/server/data";
-import { siteFacts } from "@/app/_lib/site";
+import { rowTally, siteFacts } from "@/app/_lib/site";
 import { fmtDateTimeUtc, fmtInt, fmtTimeUtc } from "@/lib/core/numbers";
 import { Docket } from "@/components/Docket";
 import { ago } from "@/lib/view/ui";
 
-export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "The register", description: "Every Solana Token Transparency Filing, ruled claim by claim against Coingecko and the chain." };
+export const revalidate = 120;
+export const metadata: Metadata = { title: "The register", description: "Every Solana Token Transparency Filing, with each claim the reader found ruled against Coingecko and the chain." };
 
 export default async function RegisterPage() {
   const [reg, disc, facts] = await Promise.all([getRegister(), getDiscovered(), siteFacts()]);
   const live = facts.openNotices;
-  const explain = facts.openNotices.length;
+  const explain = facts.explain;
   const rows: RegRow[] = reg.rows
     .filter((r) => !r.meta.demo)
     .sort((a, b) => (a.meta.filedDate < b.meta.filedDate ? -1 : 1))
@@ -32,9 +32,12 @@ export default async function RegisterPage() {
       ruledAt: r.ruledAt,
       hasWallets: r.hasWallets,
       openNotices: live.filter((n) => n.slug === r.meta.slug).length,
+      reviewNotices: live.filter((n) => n.slug === r.meta.slug && n.underReview).length,
       struck: r.struck,
       classes: r.classes ?? null,
       undeclaredHolders: r.undeclaredHolders ?? 0,
+      explain: r.explain ?? 0,
+      tally: rowTally(r),
     }));
   return (
     <>
@@ -44,7 +47,7 @@ export default async function RegisterPage() {
             <div>
               <h1>The register</h1>
               <p className="lede">
-                Every Solana Token Transparency filing, with each of its claims ruled against Coingecko and Solana mainnet. One mark per claim. Large holders a filing doesn&apos;t name are listed on its own page, as context.
+                Every Solana Token Transparency filing, with each claim the reader found in it (70% recall on a hand-labelled set) ruled against Coingecko and Solana mainnet. One mark per claim. Large holders a filing doesn&apos;t name are listed on its own page, as context.
               </p>
             </div>
           </div>
@@ -54,9 +57,11 @@ export default async function RegisterPage() {
             items={[
               { n: fmtInt(rows.length), label: "filings" },
               { n: fmtInt(facts.claims), label: "claims ruled" },
-              { n: fmtInt(explain), label: "need an explanation", tone: "find" },
-              { n: fmtInt(facts.counts.changed), label: "changed since filing" },
-              { n: fmtInt(live.length), label: live.length === 1 ? "open notice" : "open notices", href: "/notices", tone: "find" },
+              { n: fmtInt(facts.counts.holds), label: "hold" },
+              { n: fmtInt(explain), label: "ask for an explanation", tone: "find" },
+              { n: fmtInt(facts.counts.under_review ?? 0), label: "under review" },
+              { n: fmtInt(facts.counts.changed), label: "changed since filing, nothing asked" },
+              { n: fmtInt(live.length), label: `open notice${live.length === 1 ? "" : "s"}${live.length && live.every((n) => n.underReview) ? ", all under review" : ""}`, href: "/notices" },
             ]}
           />
           <RegisterList rows={rows} />
