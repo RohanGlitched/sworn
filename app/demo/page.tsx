@@ -17,7 +17,7 @@ interface DemoToken {
 }
 const WALLET_NAME: Record<string, string> = { treasury: "Treasury", team: "Team vesting (locked to 30 June 2027)", mm: "Market-maker loan", reserve: "Reserve", exchange: "Exchange (receives the staged transfer)" };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export const metadata: Metadata = { title: "Demonstration filing", description: "How Sworn stages and catches a breach on its own labelled devnet token." };
 
 export default async function DemoPage() {
