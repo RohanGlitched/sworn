@@ -10,7 +10,7 @@ export const V: Record<Verdict, { n: string; c: string }> = {
   changed: { n: "Changed since filing", c: "var(--v-changed)" },
   doesnt_add_up: { n: "Doesn't add up", c: "var(--v-dau)" },
   cant_check: { n: "Can't check", c: "var(--v-cant)" },
-  under_review: { n: "Under review", c: "var(--v-review)" },
+  under_review: { n: "Held for hand-check", c: "var(--v-review)" },
 };
 /** Severity order: what needs attention first. */
 export const ORDER: Verdict[] = ["differs", "breached", "under_review", "doesnt_add_up", "changed", "holds", "cant_check"];

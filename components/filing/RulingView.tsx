@@ -17,6 +17,8 @@ export interface RulingCtx {
   sourceUrl: string;
   cluster?: string;
   seal: { id: string; at: string; tx?: string; cluster: string; root: string } | null;
+  /** the version of each rule the examiner runs today */
+  current?: Record<string, number>;
 }
 
 export interface RulingItem {
@@ -95,7 +97,7 @@ function events(it: RulingItem, ctx: RulingCtx): Ev[] {
     when: fmtDateTimeUtc(r.checkedAt),
     icon: "gavel",
     tone: r.verdict === "holds" ? "ok" : "find",
-    title: `Ruled by ${r.rule}, version ${r.ruleVersion}`,
+    title: `Ruled by ${r.rule}, version ${r.ruleVersion}${lagOf(r, ctx) ? `; current is version ${ctx.current![r.rule]}` : ""}`,
     sub: r.slot ? `At slot ${fmtInt(r.slot)}` : undefined,
   });
   if (it.proof && ctx.seal)
@@ -136,10 +138,12 @@ function moveEvent(row: TimelineRow, ctx: RulingCtx): Ev {
   };
 }
 
+const lagOf = (r: Ruling, ctx: RulingCtx) => !!ctx.current?.[r.rule] && r.ruleVersion < ctx.current[r.rule];
+
 export function RulingView({ it, ctx, first }: { it: RulingItem; ctx: RulingCtx; first?: boolean }) {
   const { r } = it;
   const held = r.verdict === "under_review";
-  const notice = r.withheld?.notice ?? r.headline.match(/N-\d{4}/)?.[0] ?? "";
+  const lag = lagOf(r, ctx);
   const title = RULE_TITLES[r.rule] ?? r.rule;
   return (
     <article className={`fl-r${first ? " on" : ""}`} id={it.id} data-rid={it.id} aria-labelledby={`h-${it.id}`}>
@@ -160,6 +164,16 @@ export function RulingView({ it, ctx, first }: { it: RulingItem; ctx: RulingCtx;
         <span className="fl-r-when">Checked {fmtDateTimeUtc(r.checkedAt)}</span>
       </div>
 
+      {lag ? (
+        <p className="fl-lag" role="note">
+          <I name="clock" />
+          <span>
+            Ruled under {r.rule} v{r.ruleVersion}, current v{ctx.current![r.rule]}, re-ruling queued. The next hourly run applies the current rule; this ruling stays as it was until then.
+          </span>
+        </p>
+      ) : null}
+      {held ? null : (
+        <>
       <h2 className={`fl-q${it.quote.length > 170 ? " long" : ""}`} id={`h-${it.id}`}>
         &ldquo;{it.quote.length > 420 ? it.quote.slice(0, 417).replace(/\s+\S*$/, "") + " …" : it.quote}&rdquo;
       </h2>
@@ -170,23 +184,18 @@ export function RulingView({ it, ctx, first }: { it: RulingItem; ctx: RulingCtx;
         </span>
       </p>
 
+        </>
+      )}
       {held ? (
         <div className="fl-held">
           <span className="ic" aria-hidden="true">
             <I name="clock" />
           </span>
           <div>
-            <b>Under review{notice ? ` (${notice})` : ""}</b>
-            <p>What this ruling found is published only after a person has checked it by hand and the issuer has had 48 hours&apos; notice.{it.proof ? " A commitment to it is already in the seal; its wording is not yet revealed." : ""}</p>
-            {notice ? (
-              <Link className="tlink" href={`/notices/${notice}`}>
-                Notice {notice}
-                <I name="arrow" />
-              </Link>
-            ) : null}
+            <b>Held for hand-check</b>
+            <p>A claim in this filing is held until a person has checked it by hand and the issuer has had 48 hours&apos; notice.</p>
           </div>
-        </div>
-      ) : (
+        </div>      ) : (
         <>
           <div className="fl-find">
             <div className="fl-find-h">

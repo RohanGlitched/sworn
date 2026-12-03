@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 function groupOf(counts: Record<Verdict, number> | null, explain: number): Group {
   if (!counts) return "unruled";
   if (explain > 0) return "explain";
-  if ((counts.under_review ?? 0) > 0) return "review";
   if (counts.changed > 0) return "changed";
+  if ((counts.under_review ?? 0) > 0) return "review";
   return "clean";
 }
 
@@ -36,7 +36,7 @@ export default async function RegisterPage() {
       const set = r.counts ? await getRulings(r.meta.filingId) : null;
       // the gated rulings: a withheld one carries only "Under review (N-…)"
       const top = (set?.rulings ?? [])
-        .slice()
+        .filter((x) => x.verdict !== "under_review")
         .sort((a, b) => SEVERITY[a.verdict] - SEVERITY[b.verdict])
         .slice(0, 4)
         .map((x) => ({ id: x.claimId, rule: x.rule, ruleTitle: RULE_TITLES[x.rule] ?? x.rule, verdict: x.verdict, headline: x.headline }));
@@ -59,7 +59,7 @@ export default async function RegisterPage() {
         changed: r.counts?.changed ?? 0,
         ruledAt: r.ruledAt,
         hasWallets: r.hasWallets,
-        openNotices: live.filter((n) => n.slug === r.meta.slug).length,
+        openNotices: live.filter((n) => n.slug === r.meta.slug && !n.underReview).length,
         reviewNotices: live.filter((n) => n.slug === r.meta.slug && n.underReview).length,
         struck: r.struck,
         tally: rowTally(r),
@@ -71,15 +71,16 @@ export default async function RegisterPage() {
     }),
   );
 
+  const published = live.filter((n) => !n.underReview).length;
   const stats: { n: number; label: string; c?: string; href?: string }[] = [
     { n: items.length, label: "filings" },
     { n: facts.claims, label: "claims ruled" },
+    { n: facts.counts.changed, label: "changed since filing", c: V.changed.c },
     { n: facts.counts.holds, label: "hold", c: V.holds.c },
     { n: facts.explain, label: "ask to explain", c: V.differs.c },
-    { n: facts.counts.under_review ?? 0, label: "under review", c: V.under_review.c },
-    { n: facts.counts.changed, label: "changed since filing", c: V.changed.c },
-    { n: live.length, label: live.length === 1 ? "open notice" : "open notices", href: "/notices" },
-  ];
+    { n: facts.counts.under_review ?? 0, label: "held for hand-check", c: V.under_review.c },
+    { n: published, label: published === 1 ? "published notice" : "published notices", href: "/notices" },
+  ].filter((s) => s.n > 0 || s.label === "filings");
 
   return (
     <>

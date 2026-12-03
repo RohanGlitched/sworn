@@ -3220,3 +3220,8 @@ a.vcard:hover {
 .jr-scene > .jsc {
   height: 100%;
 }
+
+.bd-yours b {
+  color: var(--tx-1);
+  font-weight: 600;
+}

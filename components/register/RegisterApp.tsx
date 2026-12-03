@@ -29,7 +29,7 @@ function short(r: RegItem): { v: Verdict; t: string } | null {
     const v: Verdict = c.differs ? "differs" : c.breached ? "breached" : "doesnt_add_up";
     return { v, t: `${r.explain} to explain` };
   }
-  if (r.review) return { v: "under_review", t: `${r.review} under review` };
+  if (r.review) return { v: "under_review", t: `${r.review} held for hand-check` };
   if (r.changed) return { v: "changed", t: `${r.changed} changed` };
   return null;
 }
@@ -41,7 +41,7 @@ export function RegisterApp({ items, runAt, runAgo }: { items: RegItem[]; runAt:
   const [on, setOn] = useState<Verdict[]>([]);
   const [wallets, setWallets] = useState(false);
   const [sort, setSort] = useState<Sort>("attention");
-  const [shut, setShut] = useState<Group[]>([]);
+  const [shut, setShut] = useState<Group[]>(["review"]);
   const [sel, setSel] = useState<string | null>(null);
   const [peek, setPeek] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -158,9 +158,9 @@ export function RegisterApp({ items, runAt, runAgo }: { items: RegItem[]; runAt:
             <button type="button" aria-pressed={status === "all"} onClick={() => setStatus("all")}>
               All <em>{statusN.all}</em>
             </button>
-            {GROUPS.filter((g) => g.k !== "unruled" || statusN.unruled).map((g) => (
+            {GROUPS.filter((g) => statusN[g.k] > 0 || status === g.k).map((g) => (
               <button key={g.k} type="button" aria-pressed={status === g.k} onClick={() => setStatus(status === g.k ? "all" : g.k)}>
-                {g.k === "explain" ? "To explain" : g.k === "changed" ? "Changed" : g.label} <em>{statusN[g.k]}</em>
+                {g.k === "explain" ? "To explain" : g.k === "changed" ? "Changed" : g.k === "review" ? "Held" : g.label} <em>{statusN[g.k]}</em>
               </button>
             ))}
           </div>
@@ -192,6 +192,7 @@ export function RegisterApp({ items, runAt, runAgo }: { items: RegItem[]; runAt:
           {CHIPS.map((v) => {
             const n = items.filter((r) => (r.counts?.[v] ?? 0) > 0).length;
             const pressed = on.includes(v);
+            if (!n && !pressed) return null;
             return (
               <button key={v} type="button" className="rg-chip" aria-pressed={pressed} disabled={!n && !pressed} onClick={() => setOn((x) => (pressed ? x.filter((y) => y !== v) : [...x, v]))} aria-label={`${V[v].n}: ${n} filing${n === 1 ? "" : "s"}`}>
                 <Dot v={v} />
@@ -394,7 +395,7 @@ function Detail({ r, runAt }: { r: RegItem; runAt: string }) {
         <dt>Checked</dt>
         <dd>{r.ruledAt ? fmtDateTimeUtc(r.ruledAt) : `Not yet; last run ${fmtDateTimeUtc(runAt)}`}</dd>
         <dt>Notices</dt>
-        <dd>{r.openNotices ? (r.reviewNotices === r.openNotices ? `${r.openNotices} under review` : `${r.openNotices} open`) : "None open"}</dd>
+        <dd>{r.openNotices ? `${r.openNotices} published` : r.reviewNotices ? "Held for hand-check" : "None"}</dd>
         <dt>Wallets</dt>
         <dd>{r.hasWallets ? "Declared, watched between runs" : "None declared"}</dd>
         <dt>Struck</dt>

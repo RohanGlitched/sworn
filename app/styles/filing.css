@@ -1060,3 +1060,118 @@
   color: var(--tx);
   font-weight: 560;
 }
+
+/* rule-version lag, the held-claims row, the struck groups, and the filing as written */
+.fl-lag {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--v-changed) 30%, var(--line));
+  background: color-mix(in srgb, var(--v-changed) 7%, var(--bg-1));
+  font-size: 13px;
+  color: var(--tx-2);
+  max-width: 760px;
+}
+.fl-lag svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--v-changed);
+}
+.fl-nav-held {
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--tx-3);
+}
+.fl-nav-held summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.fl-nav-held summary::-webkit-details-marker {
+  display: none;
+}
+.fl-nav-held p {
+  margin: 0;
+  padding: 0 14px 12px;
+  font-size: 12.5px;
+  color: var(--tx-3);
+}
+.fl-struck li b {
+  font-weight: 560;
+  color: var(--tx-1);
+}
+.fl-struck li s {
+  display: block;
+  margin-top: 4px;
+  color: var(--tx-3);
+}
+.fl-struck li s em {
+  font-style: normal;
+  color: var(--tx-4);
+}
+.af {
+  max-height: 560px;
+  overflow: auto;
+  margin-top: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-2, var(--bg-1));
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--tx-2);
+}
+.af p {
+  margin: 0 0 10px;
+  max-width: 760px;
+}
+.af-h {
+  margin: 22px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tx-1);
+}
+.af-h2 {
+  margin: 16px 0 6px;
+  font-size: 13.5px;
+  font-weight: 560;
+  color: var(--tx-1);
+}
+.af-row {
+  font-size: 13px;
+  color: var(--tx-3);
+  font-variant-numeric: tabular-nums;
+}
+.af-m {
+  color: var(--tx-1);
+  text-decoration: underline;
+  text-decoration-color: var(--c);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  border-radius: 3px;
+  padding: 1px 2px;
+}
+.af-m:hover,
+.af-m:focus-visible {
+  background: color-mix(in srgb, var(--c) 22%, transparent);
+}
+@media (max-width: 640px) {
+  .af {
+    padding: 14px 16px;
+    max-height: 440px;
+  }
+}
+.fl-meta .chip {
+  max-width: 100%;
+  white-space: normal;
+}

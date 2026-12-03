@@ -8,6 +8,8 @@ import { fmtDate, fmtDateLong, fmtDateTimeUtc, fmtInt, fmtUsd } from "@/lib/core
 import { explorerAccount, explorerTx, short } from "@/lib/view/ui";
 import { STANDING_DISCLAIMER, type Ruling, type Verdict } from "@/lib/core/types";
 import { rowTally } from "@/app/_lib/site";
+import { CURRENT_RULE } from "@/app/_lib/rules";
+import { AsFiled, type AfClaim } from "@/components/filing/AsFiled";
 import { mergeGroups } from "@/lib/view/merge";
 import { ReplyHow } from "@/components/ReplyHow";
 import { Attribution } from "@/components/ui/Attribution";
@@ -30,6 +32,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const v = await filingView(slug);
   if (!v) return { title: "Filing not found" };
   return { title: `${v.meta.issuer} (${v.meta.ticker}) ruling`, description: `Each claim the reader found in the ${v.meta.issuer} Token Transparency Filing of ${fmtDateLong(v.meta.filedDate)}, ruled against Coingecko and Solana.` };
+}
+
+/** Identical consecutive runs fold to one row: the newest, with how many and since when. */
+function collapseRuns<T extends { ruledAt: string; verdicts: unknown[] }>(hist: T[]): { h: T; same: number; from: string }[] {
+  const sig = (h: T) => JSON.stringify(h.verdicts.map((x) => (x as unknown[])[1]));
+  const out: { h: T; same: number; from: string }[] = [];
+  for (const h of hist) {
+    const last = out[out.length - 1];
+    if (last && sig(last.h) === sig(h)) {
+      last.same++;
+      if (h.ruledAt < last.from) last.from = h.ruledAt;
+    } else out.push({ h, same: 1, from: h.ruledAt });
+  }
+  return out;
+}
+
+function struckGroups<T extends { id: string; guard: { checks: { ok: boolean; note?: string; rule: string }[] } }>(struck: T[]): { reason: string; items: T[] }[] {
+  const m = new Map<string, T[]>();
+  for (const c of struck) {
+    const reason = c.guard.checks.filter((k) => !k.ok).map((k) => k.note || k.rule).join("; ") || "no reason recorded";
+    m.set(reason, [...(m.get(reason) ?? []), c]);
+  }
+  return [...m].map(([reason, items]) => ({ reason, items })).sort((a, b) => b.items.length - a.items.length);
 }
 
 const sectOf = (c?: { section?: string | null; sub?: string | null } | null) => (c?.section ? `§${c.section}${c.sub ? (c.sub.startsWith("(") ? c.sub : `(${c.sub})`) : ""}` : "");
@@ -59,7 +84,10 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
   for (const [lead, all] of Object.entries(groups.lead)) for (const id of all) alias[id] = lead;
 
   const leaves = seal?.leaves.map((l) => l.rulingHash) ?? [];
-  const items: RulingItem[] = leads.map((id) => {
+  // a claim held for hand-check appears only as a count: no quote, section, headline or notice id leaves this page
+  const publicLeads = leads.filter((id) => v.rulings[id]!.verdict !== "under_review");
+  const heldN = order.filter((id) => v.rulings[id]!.verdict === "under_review").length;
+  const items: RulingItem[] = publicLeads.map((id) => {
     const r = v.rulings[id]!;
     const c = v.claims[id];
     const at = r.rulingHash ? leaves.indexOf(r.rulingHash) : -1;
@@ -73,11 +101,11 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
     };
   });
   // the list groups claims by verdict, most serious first
-  const navGroups = ORDER.map((vd) => ({
+  const navGroups = ORDER.filter((vd) => vd !== "under_review").map((vd) => ({
     v: vd,
     items: items
       .filter((x) => x.r.verdict === vd)
-      .map((x): NavItem => ({ id: x.id, verdict: vd, rule: x.r.rule, sect: x.sect, headline: vd === "under_review" ? `Under review (${x.r.withheld?.notice ?? ""})` : x.r.headline, n: x.group.length })),
+      .map((x): NavItem => ({ id: x.id, verdict: vd, rule: x.r.rule, sect: x.sect, headline: x.r.headline, n: x.group.length })),
   })).filter((g) => g.items.length);
   const shownOrder = navGroups.flatMap((g) => g.items.map((x) => x.id));
   const sortedItems = shownOrder.map((id) => items.find((x) => x.id === id)!);
@@ -91,6 +119,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
     sourceUrl: m.sourceUrl,
     cluster: m.cluster,
     seal: seal ? { id: seal.id, at: seal.at, tx: seal.tx, cluster: seal.cluster, root: seal.root } : null,
+    current: CURRENT_RULE,
   };
   const struck = v.claimsFile?.struck ?? [];
   const mine = notices.filter((n) => n.slug === slug);
@@ -98,11 +127,18 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
   const findings = v.ruleSet?.findings;
   const inSeal = items.filter((x) => x.proof).length;
   const tally = row ? rowTally(row) : "";
-  const ruledAt = row?.ruledAt ?? v.ruleSet?.ruledAt ?? null;
+  // the oldest time any claim here was ruled: the filing is only as fresh as its stalest ruling
+  const times = set.map((r) => Date.parse(r.checkedAt)).filter((x) => !Number.isNaN(x));
+  const ruledAt = times.length ? new Date(Math.min(...times)).toISOString() : (row?.ruledAt ?? v.ruleSet?.ruledAt ?? null);
+  const newest = times.length ? new Date(Math.max(...times)).toISOString() : null;
+  const behind = set.filter((r) => r.verdict !== "under_review" && CURRENT_RULE[r.rule] && r.ruleVersion < CURRENT_RULE[r.rule]).length;
+  const afClaims: AfClaim[] = order
+    .filter((id) => v.rulings[id]!.verdict !== "under_review" && v.claims[id]?.quote)
+    .map((id) => ({ id: alias[id] ?? id, quote: v.claims[id]!.quote, verdict: v.rulings[id]!.verdict }));
 
   const lede = [
     explainN ? `${explainN} ${explainN === 1 ? "ruling asks" : "rulings ask"} the issuer to explain.` : "",
-    reviewN ? `${reviewN} ${reviewN === 1 ? "ruling is" : "rulings are"} under review, published after a hand check and 48 hours' notice to the issuer.` : "",
+    reviewN ? `${reviewN} ${reviewN === 1 ? "claim is" : "claims are"} held for a hand check, published after 48 hours' notice to the issuer.` : "",
     counts.changed ? `${counts.changed} changed since filing, with nothing asked.` : "",
     !explainN && !reviewN ? "Nothing in it asks the issuer for an explanation." : "",
   ]
@@ -163,7 +199,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
             {ruledAt ? (
               <span className="chip">
                 <I name="clock" />
-                Checked {fmtDateTimeUtc(ruledAt)}
+                {newest && ruledAt && Date.parse(newest) - Date.parse(ruledAt) > 30 * 60_000 ? `Checked ${fmtDateTimeUtc(ruledAt)} to ${fmtDateTimeUtc(newest)}` : `Checked ${fmtDateTimeUtc(ruledAt)}`}
               </span>
             ) : null}
           </div>
@@ -173,7 +209,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
       <section className="fl-body">
         <div className="wrap fl-grid">
           {sortedItems.length ? (
-            <IssueShell groups={navGroups} alias={alias} total={order.length}>
+            <IssueShell groups={navGroups} alias={alias} total={order.length} held={heldN}>
               {sortedItems.map((it, i) => (
                 <RulingView key={it.id} it={it} ctx={ctx} first={i === 0} />
               ))}
@@ -250,8 +286,14 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
             <div className="fl-rail-sec">
               <h2>This run</h2>
               <dl className="kv">
-                <dt>Checked</dt>
+                <dt>Oldest check</dt>
                 <dd className="wrap-ok">{ruledAt ? fmtDateTimeUtc(ruledAt) : "Not yet"}</dd>
+                {behind ? (
+                  <>
+                    <dt>Rules</dt>
+                    <dd className="wrap-ok">{behind} {behind === 1 ? "ruling is" : "rulings are"} behind the current rules, re-ruling queued</dd>
+                  </>
+                ) : null}
                 {v.ruleSet?.runId ? (
                   <>
                     <dt>Run</dt>
@@ -303,6 +345,24 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
+      {v.blocks?.length ? (
+        <section className="fl-sec" id="as-filed">
+          <div className="wrap">
+            <div className="fl-card">
+              <div className="fl-card-h">
+                <I name="doc" />
+                <h2>As filed</h2>
+                <span className="n">{afClaims.length} marked</span>
+              </div>
+              <p className="fl-card-p">
+                {m.issuer}&apos;s filing as written. Each claim the reader found and Sworn has ruled is underlined in its verdict colour; select one to open its ruling. The sentences are the issuer&apos;s, unedited.
+              </p>
+              <AsFiled blocks={v.blocks} claims={afClaims} issuer={m.issuer} />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section className="fl-sec">
         <div className="wrap fl-two">
           <div className="fl-card">
@@ -349,17 +409,18 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
             </p>
             {history.length ? (
               <ul className="fl-hist">
-                {history.slice(0, 8).map((h) => {
+                {collapseRuns(history).slice(0, 8).map(({ h, same, from }) => {
                   const marks = h.verdicts.map((x) => x[1] as Verdict);
                   const c = marks.reduce((a, x) => ((a[x] = (a[x] ?? 0) + 1), a), {} as Partial<Record<Verdict, number>>);
                   return (
                     <li key={h.ruledAt}>
-                      <span className="w num">{fmtDateTimeUtc(h.ruledAt)}</span>
+                      <span className="w num">{same > 1 ? `${fmtDateTimeUtc(from)} to ${fmtDateTimeUtc(h.ruledAt)}` : fmtDateTimeUtc(h.ruledAt)}</span>
                       <Strip marks={marks} max={16} />
                       <span className="c">
                         {ORDER.filter((k) => c[k] && k !== "holds" && k !== "cant_check")
-                          .map((k) => `${c[k]} ${V[k].n.toLowerCase()}`)
+                          .map((k) => (k === "under_review" ? `${c[k]} held for hand-check` : `${c[k]} ${V[k].n.toLowerCase()}`))
                           .join(", ") || `${c.holds ?? 0} hold`}
+                        {same > 1 ? `, same in ${same} runs` : ""}
                       </span>
                     </li>
                   );
@@ -473,17 +534,19 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
                 </div>
                 <p className="fl-card-p">The reader proposed these claims and the guard threw them out, because the quote, a number or an address isn&apos;t in the filing as written. They are never ruled.</p>
                 <ul className="fl-struck">
-                  {struck.map((c) => {
-                    const failed = c.guard.checks.filter((k) => !k.ok);
-                    return (
-                      <li key={c.id}>
-                        <s>{c.quote.length > 180 ? c.quote.slice(0, 177) + "…" : c.quote}</s>
-                        <span>
-                          {sectOf(c)} read as {c.type.replace(/_/g, " ")}. Struck: {failed.map((k) => k.note || k.rule).join("; ")}
-                        </span>
-                      </li>
-                    );
-                  })}
+                  {struckGroups(struck).map((g) => (
+                    <li key={g.reason}>
+                      <span>
+                        <b>{g.items.length === 1 ? "1 claim" : `${g.items.length} claims`}</b>: {g.reason}
+                      </span>
+                      {g.items.slice(0, 3).map((c) => (
+                        <s key={c.id}>
+                          {c.quote.length > 140 ? c.quote.slice(0, 137) + "…" : c.quote} <em>{sectOf(c)}</em>
+                        </s>
+                      ))}
+                      {g.items.length > 3 ? <span className="faint">and {g.items.length - 3} more, in the JSON</span> : null}
+                    </li>
+                  ))}
                 </ul>
               </div>
             ) : null}

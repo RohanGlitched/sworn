@@ -15,7 +15,7 @@ export interface NavItem {
   n: number;
 }
 
-export function IssueShell({ groups, alias, children, total }: { groups: { v: Verdict; items: NavItem[] }[]; alias: Record<string, string>; children: ReactNode; total: number }) {
+export function IssueShell({ groups, alias, children, total, held = 0 }: { groups: { v: Verdict; items: NavItem[] }[]; alias: Record<string, string>; children: ReactNode; total: number; held?: number }) {
   const ids = groups.flatMap((g) => g.items.map((x) => x.id));
   const [sel, setSel] = useState<string>(ids[0] ?? "");
   const main = useRef<HTMLDivElement>(null);
@@ -119,6 +119,17 @@ export function IssueShell({ groups, alias, children, total }: { groups: { v: Ve
             </ul>
           </div>
         ))}
+        {held ? (
+          <details className="fl-nav-held">
+            <summary>
+              <Dot v="under_review" />
+              <span>
+                {held} {held === 1 ? "claim" : "claims"} held for hand-check
+              </span>
+            </summary>
+            <p>Published after a hand check and 48 hours&apos; notice to the issuer. Until then only the count is shown; a commitment to each is already in the seal.</p>
+          </details>
+        ) : null}
         <p className="fl-nav-k" aria-hidden="true">
           <kbd>j</kbd>
           <kbd>k</kbd> next and previous claim
