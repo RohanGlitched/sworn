@@ -1,0 +1,2527 @@
+[
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Project & Team",
+  "id": "b0000",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "1",
+  "sub": null,
+  "text": "1. Description of Project",
+  "id": "b0001",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "Instructions: Provide a concise narrative that clearly states each of (a)-(e) below.",
+  "id": "b0002",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(a) Problem the project solves - The problem the project is solving.",
+  "depth": 0,
+  "id": "b0003",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(b) Operational priorities - Provide a high-level description of how the project expects to support ongoing development and operations over time.",
+  "depth": 0,
+  "id": "b0004",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(c) High-level project overview - How the project works at a high level.",
+  "depth": 0,
+  "id": "b0005",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(d) Primary token functions - The primary functions of the token (e.g. gov participation).",
+  "depth": 0,
+  "id": "b0006",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(e) Control surface reliance - If any, briefly describe the anticipated or possible evolution of the protocol's governance/control model.",
+  "depth": 0,
+  "id": "b0007",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(a)",
+  "text": "(a) Problem the project solves",
+  "id": "b0008",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(a)",
+  "text": "Zebec addresses the inefficiency of batch-settlement payroll and payments - specifically, the lag between labor performed and compensation received, and the friction costs of cross-border value transfer. The project builds infrastructure for continuous, programmable money flows across payroll, card, and disbursement products for both traditional-finance and crypto-native enterprises.",
+  "id": "b0009",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(a)",
+  "text": "(Source: Zebec Vision & Mission (https://zebec.io/about), MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0010",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(b)",
+  "text": "(b) Operational priorities",
+  "id": "b0011",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(b)",
+  "text": "Zebec's current development priorities center on crypto-native payments and card products, stablecoin payroll via USDC and real-world-asset integrations, programmable payment streaming for enterprise and developer clients, SuperApp rollout as a unified product layer, and continued ZBCN adoption through platform fees, governance-approved buybacks, staking mechanics, and DAO governance participation.",
+  "id": "b0012",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(b)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics), How ZBCN Powers the Zebec SuperApp: The Ecosystem Flywheel (https://zebec.io/blog/how-zbcn-powers-the-zebec-superapp), $ZBCN: Buyback Program 2024 (https://zebec.io/blog/zbcn-buyback-program))",
+  "id": "b0013",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(c)",
+  "text": "(c) High-level project overview",
+  "id": "b0014",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(c)",
+  "text": "Zebec Holdings operates as a decentralized infrastructure network for crypto-native payments, card products, stablecoin payroll, and programmable payment streaming. The SuperApp functions as a unified product layer integrating payroll, payments, cards, staking, and multi-chain connectivity. The network is native to Solana and has expanded to Base, BNB Chain, NEAR, and Ethereum. Zebec also operates the Nautilus Chain, a purpose-built modular L3 EVM chain for streaming payments.",
+  "id": "b0015",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(c)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Zebec Vision & Mission (https://zebec.io/about), How ZBCN Powers the Zebec SuperApp: The Ecosystem Flywheel (https://zebec.io/blog/how-zbcn-powers-the-zebec-superapp))",
+  "id": "b0016",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(d)",
+  "text": "(d) Primary token functions",
+  "id": "b0017",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(d)",
+  "text": "ZBCN is the governance and utility token of Zebec Network. Its primary functions are: governance participation via Zebec DAO on Solana Realms, payroll and product-fee settlement (institutional clients pay service fees in ZBCN), staking for up to 15% APY, fee reductions, VIP-tier benefits including premium product access, governance-approved buybacks and burns funded by product revenues, and real-world card spending across 150+ supported tokens.",
+  "id": "b0018",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(d)",
+  "text": "(Source: Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics), MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0019",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(e)",
+  "text": "(e) Control surface reliance",
+  "id": "b0020",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(e)",
+  "text": "Zebec operates a hybrid governance model combining off-chain community consultation with on-chain voting on Solana Realms. Proposal creation requires 0.5% of ZBCN. Voting requires a staked position described in Zebec's materials as \"5% of ZBCN token held.\" Zebec Improvement Proposals (ZIPs) run for 24-hour to 7-day periods and pass by simple majority. Passed proposals with on-chain execution components are automatically triggered where applicable. The DAO approved the token buyback program by vote in late 2024.",
+  "id": "b0021",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(e)",
+  "text": "(Source: Zebec DAO Governance Moves to Solana: A More Convenient and Logical Approach (https://medium.com/zebec-protocol/zebec-dao-governance-moves-to-solana-a-more-convenient-and-logical-approach-cedb0b26b04f), Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics))",
+  "id": "b0022",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "2",
+  "sub": null,
+  "text": "2. Known Project Team",
+  "id": "b0023",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "2",
+  "sub": null,
+  "text": "Instructions: For each existing entity: Labs/DevCo (e.g., Founder, CEO, CTO, COO), Foundation (e.g., President, Executive Director, CFO, COO), and DAO / onchain governance leadership (if applicable) list the: (a) full names, (b) official titles, (c) and prior experience of key team members. For any non-existent entity, explicitly mention it does not exist. External links may be included but they will not factor into the score.",
+  "id": "b0024",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Entity | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Entity",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0025",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Sam Thapaliya | Labs | Founder | Founded Zebec Protocol in 2021; co-founder of ASMI; B.A. Computer Science and Information Management from Menlo College; angel investor across DeFi and crypto protocols.",
+  "cells": [
+   "Sam Thapaliya",
+   "Labs",
+   "Founder",
+   "Founded Zebec Protocol in 2021; co-founder of ASMI; B.A. Computer Science and Information Management from Menlo College; angel investor across DeFi and crypto protocols."
+  ],
+  "id": "b0026",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Simon Babakhani | Labs | CEO (co-founder) | 10+ years of leadership in private equity and advisory at Breyer Capital, Parthenon, and Oliver Wyman. Previously held the COO title at Zebec; transitioned to CEO role per team page as of 2025.",
+  "cells": [
+   "Simon Babakhani",
+   "Labs",
+   "CEO (co-founder)",
+   "10+ years of leadership in private equity and advisory at Breyer Capital, Parthenon, and Oliver Wyman. Previously held the COO title at Zebec; transitioned to CEO role per team page as of 2025."
+  ],
+  "id": "b0027",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Elena Solovyov | Labs | CMO | Leadership roles across Fortune 100 companies, startups, and global policy groups.",
+  "cells": [
+   "Elena Solovyov",
+   "Labs",
+   "CMO",
+   "Leadership roles across Fortune 100 companies, startups, and global policy groups."
+  ],
+  "id": "b0028",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Neal Padhye | Labs | Head of M&A and Capital Markets | Investment banking experience at Apollo, BlackArch, and Northlane; Duke University graduate.",
+  "cells": [
+   "Neal Padhye",
+   "Labs",
+   "Head of M&A and Capital Markets",
+   "Investment banking experience at Apollo, BlackArch, and Northlane; Duke University graduate."
+  ],
+  "id": "b0029",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Parth Shah | Labs | Director, Corporate Development | University of Central Florida graduate with experience in fintech, HCM, blockchain payments, and M&A.",
+  "cells": [
+   "Parth Shah",
+   "Labs",
+   "Director, Corporate Development",
+   "University of Central Florida graduate with experience in fintech, HCM, blockchain payments, and M&A."
+  ],
+  "id": "b0030",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Blockworks note: No named Foundation management roster has been identified in the public source set. The MiCA White Paper identifies Zebec Foundation Company (Reg No: 385618, Grand Cayman) as the parent holding entity for Zebec Holdings and states that the Foundation does not conduct operational business activities. No officers, directors, or named supervisors of the Foundation entity are publicly disclosed. No named DAO or on-chain governance leadership roster has been identified in the public source set. Zebec DAO governance operates through Solana Realms without a disclosed formal leadership structure separate from the broader contributor community.<br>(Source: Zebec DAO Governance Moves to Solana: A More Convenient and Logical Approach (https://medium.com/zebec-protocol/zebec-dao-governance-moves-to-solana-a-more-convenient-and-logical-approach-cedb0b26b04f), MiCA White Paper (https://zebec.io/whitepaper), Zebec Team (https://zebec.io/team), Sam Thapaliya - IQ.wiki (https://iq.wiki/wiki/sam-thapaliya), Simon Babakhani - LinkedIn (https://www.linkedin.com/in/simonbabakhani/))",
+  "cells": [
+   "Blockworks note: No named Foundation management roster has been identified in the public source set. The MiCA White Paper identifies Zebec Foundation Company (Reg No: 385618, Grand Cayman) as the parent holding entity for Zebec Holdings and states that the Foundation does not conduct operational business activities. No officers, directors, or named supervisors of the Foundation entity are publicly disclosed. No named DAO or on-chain governance leadership roster has been identified in the public source set. Zebec DAO governance operates through Solana Realms without a disclosed formal leadership structure separate from the broader contributor community.<br>(Source: Zebec DAO Governance Moves to Solana: A More Convenient and Logical Approach (https://medium.com/zebec-protocol/zebec-dao-governance-moves-to-solana-a-more-convenient-and-logical-approach-cedb0b26b04f), MiCA White Paper (https://zebec.io/whitepaper), Zebec Team (https://zebec.io/team), Sam Thapaliya - IQ.wiki (https://iq.wiki/wiki/sam-thapaliya), Simon Babakhani - LinkedIn (https://www.linkedin.com/in/simonbabakhani/))",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0031",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "3",
+  "sub": null,
+  "text": "3. DAO Structure",
+  "id": "b0032",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": null,
+  "text": "Instructions: Provide a structured description of the DAO's governance, powers, and economic rights. If a DAO does not exist, state so. Address the lettered items below. Even if there is no DAO, there must be an answer to (d).",
+  "id": "b0033",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(a) IP ownership & control - State what IP the DAO owns or controls (e.g., codebases/repos, trademarks/brands). Note any license if relevant.",
+  "depth": 0,
+  "id": "b0034",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(b) Contract/admin powers - List onchain or administrative authorities and limits: pause/upgrade roles (e.g., multisig pause), governance-executor authorities, and the method of authority for each (e.g., veto, majority, super-majority).",
+  "depth": 0,
+  "id": "b0035",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(c) Locked-token rights (conditional) - If locking/staking for additional rights exists, explain the additional rights and what tokenholders can and cannot decide. If no locking mechanism exists, leave absent.",
+  "depth": 0,
+  "id": "b0036",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(d) Value accrual & holder rights - If any, describe the current rights of tokenholders over revenue distribution and the treasury.",
+  "depth": 0,
+  "id": "b0037",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(e) Dissolution authority - State who can dissolve/wind up the DAO and by what mechanism (e.g., onchain vote threshold, board resolution of a legal wrapper).",
+  "depth": 0,
+  "id": "b0038",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(a)",
+  "text": "(a) IP ownership & control",
+  "id": "b0039",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(a)",
+  "text": "No public disclosure identifies what intellectual property (codebases, repositories, trademarks, or brands) the Zebec DAO owns or controls, or what license applies to the protocol's code.",
+  "id": "b0040",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(a)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0041",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(b)",
+  "text": "(b) Contract/admin powers",
+  "id": "b0042",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Zebec DAO governance runs on Solana Governance Realms. ZBCN is the governance token. Proposal creation requires 0.5% of ZBCN supply. Voting requires a staked position described as \"5% of ZBCN token held.\" ZIPs run for 24-hour to 7-day voting periods and pass by simple majority. Passed proposals with on-chain execution components are automatically triggered on-chain where applicable. The public record does not disclose specific pause, upgrade, treasury-multisig, or admin authorities held by the DAO separate from its general proposal-and-vote mechanism.",
+  "id": "b0043",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "(Source: Zebec DAO Governance Moves to Solana: A More Convenient and Logical Approach (https://medium.com/zebec-protocol/zebec-dao-governance-moves-to-solana-a-more-convenient-and-logical-approach-cedb0b26b04f), Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics))",
+  "id": "b0044",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(c)",
+  "text": "(c) Locked-token rights (conditional)",
+  "id": "b0045",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(c)",
+  "text": "ZBCN staking earns up to 15% APY. Staking is required for DAO governance participation and proposal submission. Stakers also receive fee reductions and VIP-tier benefits including airdrops, premium product access, and exclusive partner incentives. Staking transitioned to the Zebec SuperApp in January 2026.",
+  "id": "b0046",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(c)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics))",
+  "id": "b0047",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(d)",
+  "text": "(d) Value accrual & holder rights",
+  "id": "b0048",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "The MiCA White Paper states that ZBCN holders are not entitled to dividends, ownership rights, or claims against any legal entity, and that no specific rights or obligations are attached to holding ZBCN beyond those in the protocol and applicable law. The governance-approved buyback program uses product revenues from payroll fees, card volume, and partner contracts to purchase ZBCN from the open market and burn it, reducing circulating supply. Governance participation is gated by staking. The DAO approved the buyback program by vote in late 2024.",
+  "id": "b0049",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics), $ZBCN: Buyback Program 2024 (https://zebec.io/blog/zbcn-buyback-program))",
+  "id": "b0050",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(e)",
+  "text": "(e) Dissolution authority",
+  "id": "b0051",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(e)",
+  "text": "No public disclosure identifies who can dissolve or wind up the Zebec DAO, or by what mechanism.",
+  "id": "b0052",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(e)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0053",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(e)",
+  "text": "Blockworks note: Zebec operates a DAO with on-chain governance via Solana Realms. The governing token is ZBCN.",
+  "id": "b0054",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "4",
+  "sub": null,
+  "text": "4. Primary Foundation",
+  "id": "b0055",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": null,
+  "text": "Instructions: For the Primary Foundation do the following independently. If an entity does not exist, state that explicitly. Items (a)-(f) apply only if that entity exists; state explicitly that the entity doesn't exist.",
+  "id": "b0056",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": null,
+  "text": "Definitions: The primary Foundation and DevCo can be explained as those entities which are directly involved in the issuance of the native token at launch.",
+  "id": "b0057",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0058",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls (repos/code, trademarks/brand; license optional) and an explanation of any subsidiary entities.",
+  "depth": 0,
+  "id": "b0059",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe the current powers over DAO governance, treasury actions, protocol-controlled resources (e.g. revenue), token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0060",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(d) Powers over DevCo - Explain whether the foundation can exert direct or indirect influence over decision-making of the DevCo.",
+  "depth": 0,
+  "id": "b0061",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities and the method/threshold for each (e.g., veto/majority/super-majority; \"3/5 multisig\").",
+  "depth": 0,
+  "id": "b0062",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe any current governance-approved, contractual, or programmatic mechanisms, if any, by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions may be directed to this entity, its equityholders, contributors, or other participants. If no such mechanism currently exists, state that explicitly. Do not discuss hypothetical future dividends, repurchases, or distributions unless formally adopted.",
+  "depth": 0,
+  "id": "b0063",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0064",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(a)",
+  "text": "Zebec Foundation Company is a Cayman Islands foundation company (Reg No: 385618). Under the Cayman Islands Foundation Companies Act 2017, a foundation company is a body corporate with separate legal personality that may exist without members and cannot pay dividends to members.",
+  "id": "b0065",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(a)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0066",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0067",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(b)",
+  "text": "No public disclosure identifies what intellectual property, codebases, trademarks, or brands the Foundation owns or controls, or what subsidiary entities sit beneath it.",
+  "id": "b0068",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(b)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0069",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0070",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(c)",
+  "text": "No public disclosure details what authority, if any, the Zebec Foundation Company holds over DAO governance, treasury actions, protocol-controlled resources, token administration, or reward parameters.",
+  "id": "b0071",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(c)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0072",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(d)",
+  "text": "(d) Powers over DevCo",
+  "id": "b0073",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(d)",
+  "text": "No public disclosure details whether or how the Foundation can exert direct or indirect influence over the decision-making of Zebec Holdings.",
+  "id": "b0074",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(d)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0075",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0076",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(e)",
+  "text": "No public disclosure details pause, upgrade, governance-executor, or multisig authorities held by the Foundation.",
+  "id": "b0077",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(e)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0078",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0079",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(f)",
+  "text": "No public disclosure identifies any governance-approved, contractual, or programmatic mechanism by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions are directed to the Foundation, its equityholders, or contributors.",
+  "id": "b0080",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(f)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0081",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(f)",
+  "text": "Blockworks note: The primary foundation entity is Zebec Foundation Company, a Cayman Islands foundation company, Registration No. 385618. The MiCA White Paper identifies it as the parent holding entity for Zebec Holdings and states it does not conduct operational business activities.",
+  "id": "b0082",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "5",
+  "sub": null,
+  "text": "5. Primary Dev Co",
+  "id": "b0083",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": null,
+  "text": "Instructions: For the Primary DevCo do the following independently. If an entity does not exist, state that explicitly. Items (a)-(f) apply only if that entity exists; state explicitly that the entity doesn't exist.",
+  "id": "b0084",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": null,
+  "text": "Definitions: The primary Foundation and DevCo can be explained as those entities which are directly involved in the issuance of the native token at launch.",
+  "id": "b0085",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0086",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls (repos/code, trademarks/brand; license optional) and an explanation of any subsidiary entities.",
+  "depth": 0,
+  "id": "b0087",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe the current powers over DAO governance, treasury actions, protocol-controlled resources (e.g. revenue), token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0088",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(d) Powers over Foundation - Explain whether the DevCo can exert direct or indirect influence over decision-making of the Foundation.",
+  "depth": 0,
+  "id": "b0089",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities and the method/threshold for each (e.g., veto/majority/super-majority; \"3/5 multisig\").",
+  "depth": 0,
+  "id": "b0090",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe any current governance-approved, contractual, or programmatic mechanisms, if any, by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions may be directed to this entity, its equityholders, contributors, or other participants. If no such mechanism currently exists, state that explicitly. Do not discuss hypothetical future dividends, repurchases, or distributions unless formally adopted.",
+  "depth": 0,
+  "id": "b0091",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0092",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(a)",
+  "text": "Zebec Holdings is a Cayman Islands company, Company No. 385619, registered at Grand Cayman. It is the entity seeking admission to trading under the MiCA White Paper.",
+  "id": "b0093",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(a)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0094",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0095",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(b)",
+  "text": "No public disclosure identifies what intellectual property, codebases, trademarks, or brands Zebec Holdings owns or controls, or what subsidiary entities sit beneath it.",
+  "id": "b0096",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(b)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0097",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0098",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(c)",
+  "text": "No public disclosure details what authority, if any, Zebec Holdings holds over DAO governance, treasury actions, protocol-controlled resources, token administration, or reward parameters.",
+  "id": "b0099",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(c)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0100",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(d)",
+  "text": "(d) Powers over Foundation",
+  "id": "b0101",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(d)",
+  "text": "No public disclosure details whether or how Zebec Holdings can exert direct or indirect influence over the decision-making of Zebec Foundation Company.",
+  "id": "b0102",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(d)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0103",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0104",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(e)",
+  "text": "No public disclosure details pause, upgrade, governance-executor, or multisig authorities held by Zebec Holdings.",
+  "id": "b0105",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(e)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0106",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0107",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(f)",
+  "text": "No public disclosure identifies any governance-approved, contractual, or programmatic mechanism by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions are directed to Zebec Holdings, its equityholders, contributors, or other participants.",
+  "id": "b0108",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(f)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0109",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(f)",
+  "text": "Blockworks note: The primary DevCo is Zebec Holdings, Company No. 385619, registered in the Cayman Islands with a Grand Cayman address. The MiCA White Paper identifies Zebec Holdings as the entity seeking admission to trading and describes its business as crypto-native payments and cards, stablecoin payroll, and programmable payment streaming infrastructure.",
+  "id": "b0110",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Supply & Allocations",
+  "id": "b0111",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "6",
+  "sub": null,
+  "text": "6. Initial Allocation",
+  "id": "b0112",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": null,
+  "text": "Instructions: Disclose launch and initial supply details in a single initial allocation schedule covering the token's launch.",
+  "id": "b0113",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(a) Launch supply totals - The total number of tokens issued at launch, the total number of tokens locked at launch or the total number of tokens unlocked at launch.",
+  "depth": 0,
+  "id": "b0114",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(b) Recipient categories & use of funds - The recipient categories with brief explanations as to how the category will use the tokens so an auditor can distinguish each bucket.",
+  "depth": 0,
+  "id": "b0115",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(c) Initial price per token (if applicable) - The initial price per token at TGE. If the token launched via a liquidity bootstrapping mechanism, auction, or other price-discovery process rather than a fixed offering price, describe that mechanism and the final market set price instead. If no fixed price was set, state so.",
+  "depth": 0,
+  "id": "b0116",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(d) Ticker / market symbol - The ticker/market symbol.",
+  "depth": 0,
+  "id": "b0117",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(e) Total supply & supply regime - The total supply and whether the supply is fixed (if not explain inflation rate or deflation rate).",
+  "depth": 0,
+  "id": "b0118",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(f) Initial vesting / release schedules - The initial vesting/release schedules (identify which categories/recipients are subject to vesting and the high-level timing logic).",
+  "depth": 0,
+  "id": "b0119",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(a)",
+  "text": "(a) Launch supply totals",
+  "id": "b0120",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(a)",
+  "text": "The original ZBC token was minted on 2022-03-15 with a total supply of 10,000,000,000 ZBC. In April-May 2024, ZBC migrated to ZBCN on a 1:10 basis with no new supply introduced in the swap, establishing a fixed maximum supply of 100,000,000,000 ZBCN. As of March 2026, all scheduled vesting has completed and the full 100,000,000,000 ZBCN supply is in circulation. The final token unlock event occurred on March 16, 2026.",
+  "id": "b0121",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(a)",
+  "text": "(Source: The Launch of ZBC (https://medium.com/zebec-protocol/the-launch-of-zbc-utility-and-governance-token-of-zebec-protocol-4342f5094327), ZBC to ZBCN Migration Guide (https://zebec.io/blog/zbc-to-zbcn-migration-guide), MiCA White Paper (https://zebec.io/whitepaper), Tokenomist (https://tokenomist.ai/zebec-network), Phemex - ZBCN Guide 2026 (https://phemex.com/academy/what-is-zebec-network-zbcn-token))",
+  "id": "b0122",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(b)",
+  "text": "(b) Recipient categories & use of funds",
+  "id": "b0123",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(b)",
+  "text": "The allocation schedule is as follows:",
+  "id": "b0124",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Community & Rewards",
+  "depth": 0,
+  "id": "b0125",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Allocation: 50.00%",
+  "depth": 1,
+  "id": "b0126",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Ecosystem incentives, governance participation rewards, ZePIN program, developer grants, and community-driven contributions",
+  "depth": 1,
+  "id": "b0127",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Contributors",
+  "depth": 0,
+  "id": "b0128",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Allocation: 20.00%",
+  "depth": 1,
+  "id": "b0129",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Compensation for team members and advisors building and maintaining the protocol",
+  "depth": 1,
+  "id": "b0130",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Private Round",
+  "depth": 0,
+  "id": "b0131",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Allocation: 11.00% (formerly disclosed as 10.97%)",
+  "depth": 1,
+  "id": "b0132",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Institutional and venture investor capital support",
+  "depth": 1,
+  "id": "b0133",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Seed Round",
+  "depth": 0,
+  "id": "b0134",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Allocation: 9.00% (formerly disclosed as 9.28%)",
+  "depth": 1,
+  "id": "b0135",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Early-stage investor capital support",
+  "depth": 1,
+  "id": "b0136",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Public Sale",
+  "depth": 0,
+  "id": "b0137",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Allocation: 6.00% (formerly disclosed as 5.74%)",
+  "depth": 1,
+  "id": "b0138",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Public token sale conducted via Republic",
+  "depth": 1,
+  "id": "b0139",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Market Making",
+  "depth": 0,
+  "id": "b0140",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Allocation: 4.00%",
+  "depth": 1,
+  "id": "b0141",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Liquidity support through market makers and liquidity providers",
+  "depth": 1,
+  "id": "b0142",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(b)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Tokenomist (https://tokenomist.ai/zebec-network), The Launch of ZBC (https://medium.com/zebec-protocol/the-launch-of-zbc-utility-and-governance-token-of-zebec-protocol-4342f5094327))",
+  "id": "b0143",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(c)",
+  "text": "(c) Initial price per token (if applicable)",
+  "id": "b0144",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(c)",
+  "text": "No fixed per-token price was set at launch. The public sale was conducted via Republic at a fully diluted valuation described as less than $200M at the time of the ZBC launch in March 2022. The token began trading on ZBCN markets on approximately April 14, 2024 at an initial market price of approximately $0.0025.",
+  "id": "b0145",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(c)",
+  "text": "(Source: The Launch of ZBC (https://medium.com/zebec-protocol/the-launch-of-zbc-utility-and-governance-token-of-zebec-protocol-4342f5094327), LetsExchange - ZBCN Price History (https://letsexchange.io/blog/zebec-network-zbcn-price-prediction-2025-2034/))",
+  "id": "b0146",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(d)",
+  "text": "(d) Ticker / market symbol",
+  "id": "b0147",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(d)",
+  "text": "The current ticker is ZBCN. It replaced ZBC following the 1:10 migration completed between April 10 and May 10, 2024.",
+  "id": "b0148",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(d)",
+  "text": "(Source: Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics), ZBC to ZBCN Migration Guide (https://zebec.io/blog/zbc-to-zbcn-migration-guide))",
+  "id": "b0149",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(e)",
+  "text": "(e) Total supply & supply regime",
+  "id": "b0150",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(e)",
+  "text": "ZBCN has a fixed maximum supply of 100,000,000,000 tokens. The mint authority was permanently revoked upon reaching the cap. All scheduled vesting completed in March 2026, at which point the full supply entered circulation. The supply regime is now deflationary: Zebec conducts ongoing buybacks and burns funded by product revenues including payroll fees, card volume, and partnership contracts. Monthly card-volume burns are capped at a ZBCN equivalent of $500,000 per month.",
+  "id": "b0151",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(e)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics), $ZBCN: Buyback Program 2024 (https://zebec.io/blog/zbcn-buyback-program), Phemex - ZBCN Guide 2026 (https://phemex.com/academy/what-is-zebec-network-zbcn-token))",
+  "id": "b0152",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(f)",
+  "text": "(f) Initial vesting / release schedules",
+  "id": "b0153",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(f)",
+  "text": "The complete vesting schedule, as disclosed in the MiCA White Paper and confirmed by on-chain tracking data, is as follows:",
+  "id": "b0154",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Category: Seed Round (9%)",
+  "depth": 0,
+  "id": "b0155",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Cliff: 6 months from TGE (Sept 2022)",
+  "depth": 1,
+  "id": "b0156",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Vesting Period: 3 years linear (completed March 2026)",
+  "depth": 1,
+  "id": "b0157",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Category: Private Round (11%)",
+  "depth": 0,
+  "id": "b0158",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Cliff: 6 months from TGE (Sept 2022)",
+  "depth": 1,
+  "id": "b0159",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Vesting Period: 3 years linear (completed March 2026)",
+  "depth": 1,
+  "id": "b0160",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Category: Public Sale (6%)",
+  "depth": 0,
+  "id": "b0161",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Cliff: Variable: 165M tokens fully unlocked at TGE; remainder locked 6 months and 12 months",
+  "depth": 1,
+  "id": "b0162",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Vesting Period: Concluded within 12 months of TGE",
+  "depth": 1,
+  "id": "b0163",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Category: Market Making (4%)",
+  "depth": 0,
+  "id": "b0164",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Cliff: None disclosed",
+  "depth": 1,
+  "id": "b0165",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Vesting Period: 3 years linear",
+  "depth": 1,
+  "id": "b0166",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Category: Contributors (20%)",
+  "depth": 0,
+  "id": "b0167",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Cliff: 6 months from TGE (Sept 2022)",
+  "depth": 1,
+  "id": "b0168",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Vesting Period: 3 years linear (completed March 2026)",
+  "depth": 1,
+  "id": "b0169",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Category: Community & Rewards (50%)",
+  "depth": 0,
+  "id": "b0170",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Cliff: None disclosed",
+  "depth": 1,
+  "id": "b0171",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Vesting Period: 4 years linear (completed March 2026)",
+  "depth": 1,
+  "id": "b0172",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(f)",
+  "text": "All scheduled unlock events completed on or before March 16, 2026.",
+  "id": "b0173",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(f)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics), Tokenomist (https://tokenomist.ai/zebec-network), DropsTab (https://dropstab.com/coins/zebec-network/vesting))",
+  "id": "b0174",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "7",
+  "sub": null,
+  "text": "7. Airdrop Process",
+  "id": "b0175",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Instructions: Address each of the following sub-items based on the project's airdrop status. If a sub-item does not apply to the project's situation, state that explicitly.",
+  "id": "b0176",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(a) Planned but not yet executed airdrop - If the project has planned but not yet airdropped, commit to publishing a recipient wallet list in a public channel and provide it to Blockworks quarterly until the initial TGE airdrop is fully completed. Additionally, generally state the possible target user segments (e.g., \"stakers of X,\" \"Aave users\") and the allocation method (e.g., proportional to ve-balance or net position).",
+  "depth": 0,
+  "id": "b0177",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(b) Executed airdrop - If the project has already airdropped, point to a per-address source such as CSV/TSV/JSON files, a Dune table, a full Merkle dump, GitHub repo files embedding per-address allocations, or RPC endpoints that expose claim/amount data; explorer links alone do not count. Additionally, clearly state covered user segments (e.g., \"stakers of X,\" \"Aave users\") and the allocation method (e.g., proportional to ve-balance or net position).",
+  "depth": 0,
+  "id": "b0178",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(c) No airdrop planned or conducted - If the project does not plan to conduct an airdrop for TGE and has never conducted one, state so plainly (e.g., \"We have never conducted an airdrop to date and do not plan to execute one\").",
+  "depth": 0,
+  "id": "b0179",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "Planned but not yet executed airdrop: Not applicable. Zebec completed its TGE and executed its airdrop distributions in 2024. There is no pending or unexecuted initial TGE airdrop for which a forward-looking recipient wallet list commitment would apply.",
+  "depth": 0,
+  "id": "b0180",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "Executed airdrop: Zebec has conducted airdrops. In 2024, Zebec distributed over $2 million in airdrops and rewards as part of the ZBCN token launch and ecosystem activation, alongside concurrently launched buyback and staking programs.",
+  "depth": 0,
+  "id": "b0181",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Covered user segments: ZBCN holders and ecosystem participants.",
+  "id": "b0182",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Allocation method: Not disclosed. Zebec has not published the eligibility criteria, snapshot dates, or weighting formula used to size individual allocations.",
+  "id": "b0183",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Per-address source: None. Zebec has not published a CSV/TSV/JSON allocation file, a Dune table, a full Merkle dump, a GitHub repository embedding per-address allocations, or an RPC endpoint exposing claim/amount data for the 2024 distribution. The only public documentation of the distribution is an aggregate dollar figure disclosed in a company blog post.",
+  "id": "b0184",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Source: Zebec in 2024: A Breakthrough Year (https://zebec.io/blog/zebec-in-2024-a-breakthrough-year)",
+  "id": "b0185",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "No airdrop planned or conducted: Not applicable. Zebec has conducted airdrop distributions, as described in (b).",
+  "depth": 0,
+  "id": "b0186",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Blockworks note: Sub-item (b) is disclosed but incomplete against the framework standard. The aggregate distribution value is public; the per-address allocation data is not. Explorer-level tracing of ZBCN distribution transactions is possible but does not satisfy the per-address source requirement as defined. Blockworks has requested that Zebec provide a per-address allocation file or an equivalent machine-readable source covering the 2024 distribution.",
+  "id": "b0187",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Transactions & Market Structures",
+  "id": "b0188",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "8",
+  "sub": null,
+  "text": "8. Market Maker Agreements & Deals",
+  "id": "b0189",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of market-making arrangements that affect token liquidity. If the project has no agreements or deals with market makers, state that explicitly; doing so earns full credit. For each market maker, include in a table:",
+  "id": "b0190",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(a) Market maker's name - the market maker's name;",
+  "depth": 0,
+  "id": "b0191",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(b) Token allocation or loaned amount - the token allocation or loaned amount as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0192",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(c) Duration/term of agreement - the duration/term of the agreement; and, where applicable,",
+  "depth": 0,
+  "id": "b0193",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(d) Name of agreement structure - label the financial vehicle being used in the agreement (i.e. loan, option/call, retainer model) without describing trading strategy or expected outcomes.",
+  "depth": 0,
+  "id": "b0194",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "If the project has no agreements or deals with market makers, state that explicitly; doing so earns full credit. If no native tokens were loaned or allocated to market makers, state that explicitly; cash/fiat retainers or fees are not required for this item.",
+  "id": "b0195",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "Blockworks note: The public record confirms that 4% of total ZBCN supply (4,000,000,000 ZBCN) was allocated to market making and liquidity providers at launch. Named market maker counterparties, specific token-loan amounts by market maker, agreement durations, and agreement structures (loan, option, or retainer) are not publicly disclosed.",
+  "id": "b0196",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "(Source: The Launch of ZBC (https://medium.com/zebec-protocol/the-launch-of-zbc-utility-and-governance-token-of-zebec-protocol-4342f5094327), MiCA White Paper (https://zebec.io/whitepaper))",
+  "id": "b0197",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "9",
+  "sub": null,
+  "text": "9. CEX / DEX Agreements & Deals",
+  "id": "b0198",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of centralized or decentralized exchange listings that affect token liquidity. For each listing, include in a table:",
+  "id": "b0199",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(a) Exchange name / DEX pool - the exchange name (and, for DEX, the specific pool/pair);",
+  "depth": 0,
+  "id": "b0200",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(b) Token allocation for listing - the token allocation supplied or committed for listing as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0201",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(c) Term Duration - the duration/term of any listing lockups, liquidity, or incentive programs; and, where applicable,",
+  "depth": 0,
+  "id": "b0202",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(d) Native-token listing fees - whether any listing fees were paid in native tokens, with amounts (tokens or % of supply), recipients, and any vesting or lock terms tied to the partnership.",
+  "depth": 0,
+  "id": "b0203",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "If the project has no agreements or deals with CEX or DEX, state that explicitly; doing so earns full credit; cash/fiat fee amounts are not required for this item.",
+  "id": "b0204",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "Blockworks note: ZBCN is currently listed on 20+ centralized and decentralized exchanges following the migration from ZBC, which commenced April 10, 2024. The token swap process coordinated automatic migration for holders on participating exchanges. Listing allocations, lock terms, and any native-token listing fees paid to exchange counterparties are not publicly disclosed.",
+  "id": "b0205",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "(Source: ZBC to ZBCN Migration Guide (https://zebec.io/blog/zbc-to-zbcn-migration-guide), ZBCN Token & Zebec Governance (https://zebec.io/governance), Zebec in 2024: A Breakthrough Year (https://zebec.io/blog/zebec-in-2024-a-breakthrough-year))",
+  "id": "b0206",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Financial Disclosures & Risks",
+  "id": "b0207",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "10",
+  "sub": null,
+  "text": "10. Prior Token Sales & Fundraising",
+  "id": "b0208",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "Instructions: Disclose all prior token sales by the Project - including fundraising rounds, any material OTC sales to investors, and any discounted market-maker sales. For each sale, provide:",
+  "id": "b0209",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(a) Series Name",
+  "depth": 0,
+  "id": "b0210",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(b) Early-Stage Investment Instrument used (i.e. SAFT, STAMP, SAFE, SAFE+Token Warrant, etc.)",
+  "depth": 0,
+  "id": "b0211",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(c) Date of sale (at least month & year)",
+  "depth": 0,
+  "id": "b0212",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(d) Number of tokens sold (or % of total supply)",
+  "depth": 0,
+  "id": "b0213",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(e) Vesting schedule",
+  "depth": 0,
+  "id": "b0214",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "If no prior sales occurred, state that explicitly (e.g., \"No prior fundraising, OTC, or discounted MM sales have occurred.\").",
+  "id": "b0215",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Series Name: Seed Round",
+  "depth": 0,
+  "id": "b0216",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Date Of Sale: November 2021",
+  "depth": 1,
+  "id": "b0217",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Number of tokens sold: 9% of total supply (9,000,000,000 ZBCN equivalent); no per-investor token count publicly disclosed",
+  "depth": 1,
+  "id": "b0218",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Vesting Schedule: 6-month cliff from TGE (September 2022), 3-year linear vest; fully unlocked as of March 2026",
+  "depth": 1,
+  "id": "b0219",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Series Name: Series A",
+  "depth": 0,
+  "id": "b0220",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Date Of Sale: January-February 2022",
+  "depth": 1,
+  "id": "b0221",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Number of tokens sold: Included in the 11% Private Round allocation (11,000,000,000 ZBCN equivalent); led by Solana Ventures and Distributed Global, with Alameda Research, Circle, Coinbase, GoldenTree Asset Management, and Lightspeed Venture Partners participating; no per-investor token count publicly disclosed",
+  "depth": 1,
+  "id": "b0222",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Vesting Schedule: 6-month cliff from TGE (September 2022), 3-year linear vest; fully unlocked as of March 2026",
+  "depth": 1,
+  "id": "b0223",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Series Name: Public Sale via Republic",
+  "depth": 0,
+  "id": "b0224",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Date Of Sale: March 2022 (TGE)",
+  "depth": 1,
+  "id": "b0225",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Number of tokens sold: 6% of total supply (6,000,000,000 ZBCN equivalent); 165 million ZBC (1,650,000,000 ZBCN equivalent) fully unlocked at TGE; remainder locked 6 and 12 months",
+  "depth": 1,
+  "id": "b0226",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Vesting Schedule: Variable: TGE unlock plus 6-month and 12-month lockup tranches; fully unlocked",
+  "depth": 1,
+  "id": "b0227",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "Blockworks note: Zebec has conducted the following fundraising rounds, totaling $35 million in disclosed investment:",
+  "id": "b0228",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "Total disclosed investment: $35 million across seed, Series A, and public sale rounds. Named investors include Circle, Coinbase Ventures, Solana Ventures, Breyer Capital, Republic Capital, Lightspeed Venture Partners, Distributed Global, Alameda Research, and GoldenTree Asset Management.",
+  "id": "b0229",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "(Source: Zebec Raises $6M in Seed Round Funding (https://www.prnewswire.com/news-releases/zebec-raises-6m-in-seed-round-funding), MiCA White Paper (https://zebec.io/whitepaper), The Launch of ZBC (https://medium.com/zebec-protocol/the-launch-of-zbc-utility-and-governance-token-of-zebec-protocol-4342f5094327), IQ.wiki - Zebec Network (https://iq.wiki/wiki/zebec-network), CoinMarketCap - ZBCN (https://coinmarketcap.com/currencies/zebec-network/), Crunchbase - Series A (https://www.crunchbase.com/funding_round/zebec-protocol-series-a--55129760))",
+  "id": "b0230",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "11",
+  "sub": null,
+  "text": "11. Previous Exploits Affecting The Native Token",
+  "id": "b0231",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "Instructions: If any, list prior exploits or incidents that directly affected the token, token supply, tokenholder balances, token contract, minting controls, burn mechanics, or custody of token supply. This question is not asking about general protocol, application, or smart contract exploits unless the incident directly affected the native token itself.",
+  "id": "b0232",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "If no prior incidents, state this explicitly (e.g., \"No exploits affecting tokenholders or protocol funds as of YYYY-MM-DD\").",
+  "id": "b0233",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(a) Date & component affected - Date (YYYY-MM or YYYY-MM-DD), chain(s)/component affected.",
+  "depth": 0,
+  "id": "b0234",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(b) Exploit vector summary - Plain-language summary of the exploit vector (what the hack was).",
+  "depth": 0,
+  "id": "b0235",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(c) Quantified impact - Quantified impact (assets/tokens affected or a clear \"no loss of funds\" statement).",
+  "depth": 0,
+  "id": "b0236",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(d) Remediation/response taken - Remediation/response taken (patches, upgrades, governance actions, compensation).",
+  "depth": 0,
+  "id": "b0237",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(e) Current status - Current status (resolved, in litigation, under investigation, refunded, etc.).",
+  "depth": 0,
+  "id": "b0238",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(f) References (optional) - References (optional): link(s) to post-mortem/advisory/PR.",
+  "depth": 0,
+  "id": "b0239",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(a)",
+  "text": "(a) Date & component affected",
+  "id": "b0240",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(a)",
+  "text": "2022-12-17; Raydium liquidity pool on Solana containing ZBC tokens.",
+  "id": "b0241",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(a)",
+  "text": "(Source: Zebec Protocol is Unaffected by Raydium Hack (https://medium.com/zebec-protocol/zebec-protocol-is-unaffected-by-raydium-hack))",
+  "id": "b0242",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(b)",
+  "text": "(b) Exploit vector summary",
+  "id": "b0243",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(b)",
+  "text": "Attackers exploited a vulnerability in Raydium's smart contracts, not in Zebec's own code or contracts. The attack drained liquidity from multiple Raydium pools. ZBC held in Zebec's Raydium liquidity pool was among the assets affected.",
+  "id": "b0244",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(b)",
+  "text": "(Source: Zebec Protocol is Unaffected by Raydium Hack (https://medium.com/zebec-protocol/zebec-protocol-is-unaffected-by-raydium-hack))",
+  "id": "b0245",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(c)",
+  "text": "(c) Quantified impact",
+  "id": "b0246",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(c)",
+  "text": "Over $2 million in ZBC was drained from Zebec's liquidity pool on Raydium. No Zebec community member lost tokens held outside that liquidity pool. Zebec Protocol's own contracts were not affected.",
+  "id": "b0247",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(c)",
+  "text": "(Source: Zebec Protocol is Unaffected by Raydium Hack (https://medium.com/zebec-protocol/zebec-protocol-is-unaffected-by-raydium-hack))",
+  "id": "b0248",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(d)",
+  "text": "(d) Remediation/response taken",
+  "id": "b0249",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(d)",
+  "text": "Zebec removed ZBC from Raydium following the exploit to prevent further token exposure to the compromised venue.",
+  "id": "b0250",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(d)",
+  "text": "(Source: Zebec Protocol is Unaffected by Raydium Hack (https://medium.com/zebec-protocol/zebec-protocol-is-unaffected-by-raydium-hack))",
+  "id": "b0251",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(e)",
+  "text": "(e) Current status",
+  "id": "b0252",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(e)",
+  "text": "Resolved. Zebec's public disclosure states the protocol was unaffected. No ongoing litigation, investigation, or compensation program has been identified in the public record related to this incident.",
+  "id": "b0253",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(e)",
+  "text": "(Source: Zebec Protocol is Unaffected by Raydium Hack (https://medium.com/zebec-protocol/zebec-protocol-is-unaffected-by-raydium-hack))",
+  "id": "b0254",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(e)",
+  "text": "Blockworks note: One external incident affecting Zebec-related liquidity has been identified. No exploits affecting Zebec's own smart contracts, dApp, or user balances have been identified.",
+  "id": "b0255",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "12",
+  "sub": null,
+  "text": "12. Material Risk Factors (Regulation, Technology, Token Economics)",
+  "id": "b0256",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "Instructions: Describe material risk factors across the three categories below. Each category includes prompts to address at a minimum.",
+  "id": "b0257",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(a) Regulatory, Legal & Tax Risks - Describe how evolving laws and regulations could affect the project by answering, at a minimum, questions like:",
+  "depth": 0,
+  "id": "b0258",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Impact of Regulatory Change on TGE and Listings: (If applicable) How could evolving or conflicting laws and regulations affect your ability to complete the TGE, deliver tokens to purchasers, and list or maintain the token on trading venues in key jurisdictions?",
+  "depth": 0,
+  "id": "b0259",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Entity-Level Regulatory Impact: (If applicable) How could regulatory or legal changes impact your core entities (Foundation, DevCo, DAO, affiliated service providers), including enforcement actions, licensing requirements, or forced changes to structure or operations?",
+  "depth": 0,
+  "id": "b0260",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Tokenholder Tax Treatment: (If applicable) What uncertainties exist around how tokenholders may be taxed, and make clear that tokenholders are responsible for understanding their own tax obligations?",
+  "depth": 0,
+  "id": "b0261",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Jurisdictional & User Access Restrictions: (If applicable) If the project restricts access for certain jurisdictions or user types (e.g., U.S. persons, sanctioned countries, retail vs. professional), what are those restrictions and what risks do they create for users and for the project?",
+  "depth": 0,
+  "id": "b0262",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(b) Protocol, Technology & Security Risks - Describe risks to network and contract reliability, correctness, and safety by answering, at a minimum, questions like:",
+  "depth": 0,
+  "id": "b0263",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Bugs and Design Flaws: (If applicable) What bugs, design flaws, or implementation errors could exist in your core protocol code, smart contracts, and any bridges, rollups, or oracles that you depend on, and how could these lead to loss of funds or disruption of the protocol?",
+  "depth": 0,
+  "id": "b0264",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Security Measures & Their Limitations: (If applicable) What security measures have you taken (audits, formal verification, bug bounties), and what types of failures might these measures still fail to detect or prevent?",
+  "depth": 0,
+  "id": "b0265",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(c) Token Economics, Unlocks & Incentive Risks - Describe how the token's economic design and supply schedule could affect holders by answering, at a minimum, questions like:",
+  "depth": 0,
+  "id": "b0266",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Critical Economic Assumptions: (If applicable) Which economic assumptions (e.g., staking yields, fee revenue, liquidity incentives, MEV capture, demand for blockspace) are critical for protocol security, utility, and governance, and what happens if those assumptions fail?",
+  "depth": 0,
+  "id": "b0267",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Governance Control over Monetary Policy & Rewards: (If applicable) To what extent can governance change monetary policy, fee parameters, or reward allocations (e.g., inflation rate, treasury flows, incentive programs), and how could such changes adversely affect tokenholders?",
+  "depth": 0,
+  "id": "b0268",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "12",
+  "sub": "(a)",
+  "text": "(a) Regulatory, Legal & Tax Risks",
+  "id": "b0269",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(a)",
+  "text": "ZBCN may lose value in part or in full, may not always be transferable, and may not be liquid at any given time. ZBCN is not covered by any investor-compensation or deposit-guarantee scheme. The Zebec SuperApp terms confirm that not all services are available in all jurisdictions and that availability depends on regulatory permissions, licensing status, third-party partner availability, and operational constraints.",
+  "id": "b0270",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(a)",
+  "text": "The organizational structure - a Cayman Islands foundation company as parent holding entity, a Cayman Islands operating company seeking EU/EEA trading admission, and a Solana-native DAO - means that changes in listing requirements, licensing expectations, or enforcement activity in any relevant jurisdiction could require structural or operational adjustments. Tokenholders are responsible for determining their own tax treatment of ZBCN. Tax treatment varies by jurisdiction and circumstance, and no representations are made by Zebec as to the tax characterization of ZBCN in any jurisdiction.",
+  "id": "b0271",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(a)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Superapp Terms & Conditions (https://zebec.io/terms))",
+  "id": "b0272",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "12",
+  "sub": "(b)",
+  "text": "(b) Protocol, Technology & Security Risks",
+  "id": "b0273",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(b)",
+  "text": "Zebec does not operate its own base blockchain and depends on Solana Layer 1 for the core of its network operations, which means network reliability, validator performance, and third-party infrastructure conditions are part of Zebec's operational risk surface. The SuperApp is delivered as a SaaS platform integrating wallets, card issuers, payment processors, custodians, blockchain networks, validators, and banking partners. Risks include market volatility, irreversible transactions, smart-contract vulnerabilities, network congestion, regulatory change, and broader technological failures. Zebec is generally non-custodial unless a module-specific term states otherwise, which means users bear wallet-control and integration-layer risks for their own holdings. The 2022 Raydium incident demonstrates that external liquidity venues can create loss or disruption risk for ZBCN holders even when Zebec's own protocol is unaffected.",
+  "id": "b0274",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(b)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Superapp Terms & Conditions (https://zebec.io/terms), Zebec Protocol is Unaffected by Raydium Hack (https://medium.com/zebec-protocol/zebec-protocol-is-unaffected-by-raydium-hack))",
+  "id": "b0275",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "12",
+  "sub": "(c)",
+  "text": "(c) Token Economics, Unlocks & Incentive Risks",
+  "id": "b0276",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(c)",
+  "text": "ZBCN has a fixed maximum supply of 100,000,000,000 tokens. All scheduled vesting completed in March 2026. The supply regime is now permanently deflationary, dependent on buyback-and-burn volumes tied to product revenues from payroll fees, card activity, and partnership contracts. Buyback volumes will decrease or cease if product adoption stagnates or revenues decline. The large Community and Rewards allocation (50% of supply) means that a substantial portion of the outstanding supply was directed toward incentive programs, and governance decisions can alter how those incentives are structured over time. Governance and proposal rights are gated by staking requirements, meaning governance outcomes are weighted toward larger ZBCN holders. Changes to staking requirements or governance thresholds require DAO approval.",
+  "id": "b0277",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(c)",
+  "text": "(Source: MiCA White Paper (https://zebec.io/whitepaper), Zebec Network (ZBCN) Tokenomics (https://zebec.io/blog/zebec-network-zbcn-tokenomics), $ZBCN: Buyback Program 2024 (https://zebec.io/blog/zbcn-buyback-program), How ZBCN Powers the Zebec SuperApp: The Ecosystem Flywheel (https://zebec.io/blog/how-zbcn-powers-the-zebec-superapp), Zebec DAO Governance Moves to Solana: A More Convenient and Logical Approach (https://medium.com/zebec-protocol/zebec-dao-governance-moves-to-solana-a-more-convenient-and-logical-approach-cedb0b26b04f))",
+  "id": "b0278",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Addresses and Deployments",
+  "id": "b0279",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "13",
+  "sub": null,
+  "text": "13. [Optional] Token Addresses and Deployments",
+  "id": "b0280",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Instructions: Identify to the best of your ability the token's current deployments across chains, including project-issued deployments, project-endorsed representations, and, if possible, documented third-party wrapped or bridged representations.",
+  "id": "b0281",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "For each entry, provide:",
+  "id": "b0282",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Token Contract Address or Chain-Specific Asset Identifier",
+  "depth": 0,
+  "id": "b0283",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Chain",
+  "depth": 0,
+  "id": "b0284",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Deployment Type: Protocol-level asset / Direct token issuance / Wrapped or bridged representation",
+  "depth": 0,
+  "id": "b0285",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Project Relationship: Native-token / Project-endorsed / Endorsed third-party / Third-party, endorsement not established / Explicitly unsupported",
+  "depth": 0,
+  "id": "b0286",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Supporting Source: Link to supporting source",
+  "depth": 0,
+  "id": "b0287",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Multiple entries on the same chain are permitted.",
+  "id": "b0288",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Definition: A protocol-level asset is an asset whose balances and transfers are handled directly by the blockchain's core rules, rather than by a token smart contract. For protocol-level assets without a token contract address, enter \"No contract address\" and identify the asset and chain.",
+  "id": "b0289",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "13",
+  "sub": null,
+  "text": "Token Contract Address or Onchain Asset Identifier | Chain | Deployment Type | Project Relationship | Supporting Source",
+  "cells": [
+   "Token Contract Address or Onchain Asset Identifier",
+   "Chain",
+   "Deployment Type",
+   "Project Relationship",
+   "Supporting Source"
+  ],
+  "id": "b0290",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "13",
+  "sub": null,
+  "text": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU | Solana | Direct token issuance | native-token | https://solscan.io/token/ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+  "cells": [
+   "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+   "Solana",
+   "Direct token issuance",
+   "native-token",
+   "https://solscan.io/token/ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU"
+  ],
+  "id": "b0291",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": "attribution",
+  "sub": null,
+  "text": "Attribution",
+  "id": "b0292",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "attribution",
+  "sub": null,
+  "text": "This Token Transparency Filing is provided for general informational purposes only and does not verify or warrant the accuracy of individual answers.",
+  "id": "b0293",
+  "template": true
+ }
+]

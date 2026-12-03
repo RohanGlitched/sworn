@@ -1,0 +1,931 @@
+{
+ "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+ "slug": "jurassic-finance",
+ "extractedAt": "2026-12-02T11:36:11.143Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 15451,
+ "outputTokens": 2602,
+ "responseSha256": "f348160cec2de7c2a43cb1eea17e43d109e41b8449dc75ebbe5d9befefe218c5",
+ "kept": [
+  {
+   "id": "jurassic-finance-c01",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "$RAWR mint 4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta (SPL Token program, 6 decimals): freeze authority is null.",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c02",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "$RAWR mint 4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta (SPL Token program, 6 decimals): freeze authority is null.",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c04",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Deaton SPV multisig 3CTD3Z4oDerJZpRq1oDPMw8VWJQ4WtKT1BMh9g5K2bMT (Squads v4): config authority is none (autonomous).",
+   "type": "declared_address",
+   "subject": "Deaton SPV multisig",
+   "values": {
+    "address": "3CTD3Z4oDerJZpRq1oDPMw8VWJQ4WtKT1BMh9g5K2bMT",
+    "role": "Deaton SPV multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c05",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "DAO account: 6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1, which also hosts the futarchy AMM RAWR/USDC pool.",
+   "type": "declared_address",
+   "subject": "DAO account",
+   "values": {
+    "address": "6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1",
+    "role": "DAO account"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c06",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5 is the DAO treasury vault and the $RAWR mint authority.",
+   "type": "declared_wallet",
+   "subject": "DAO treasury vault",
+   "values": {
+    "address": "Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5",
+    "role": "DAO treasury vault"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c07",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5 is the DAO treasury vault and the $RAWR mint authority.",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "held"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c08",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Two member keys may disburse up to 8,000 USDC per calendar month from the treasury without a proposal: 6sw2PeeG3EYTZSiq7k34f8i1e1XSx9ALKxP4NKcxPZWj and cbVkAwpX9pMEc6T3XqX2SUFbUmr8CLagVJc3CFsNgNW.",
+   "type": "declared_wallet",
+   "subject": "member key",
+   "values": {
+    "address": "6sw2PeeG3EYTZSiq7k34f8i1e1XSx9ALKxP4NKcxPZWj",
+    "role": "member key"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c09",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Two member keys may disburse up to 8,000 USDC per calendar month from the treasury without a proposal: 6sw2PeeG3EYTZSiq7k34f8i1e1XSx9ALKxP4NKcxPZWj and cbVkAwpX9pMEc6T3XqX2SUFbUmr8CLagVJc3CFsNgNW.",
+   "type": "declared_wallet",
+   "subject": "member key",
+   "values": {
+    "address": "cbVkAwpX9pMEc6T3XqX2SUFbUmr8CLagVJc3CFsNgNW",
+    "role": "member key"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c10",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Launch authority LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt (launch address F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG, launch signer 34R49TZ4c4HDdPaQKnECrR8kFn9H3n98A8zFHNEKdwCJ): none continuing.",
+   "type": "declared_address",
+   "subject": "Launch authority",
+   "values": {
+    "address": "LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt",
+    "role": "Launch authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c11",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Launch authority LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt (launch address F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG, launch signer 34R49TZ4c4HDdPaQKnECrR8kFn9H3n98A8zFHNEKdwCJ): none continuing.",
+   "type": "declared_address",
+   "subject": "launch address",
+   "values": {
+    "address": "F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG",
+    "role": "launch address"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c12",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Launch authority LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt (launch address F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG, launch signer 34R49TZ4c4HDdPaQKnECrR8kFn9H3n98A8zFHNEKdwCJ): none continuing.",
+   "type": "declared_address",
+   "subject": "launch signer",
+   "values": {
+    "address": "34R49TZ4c4HDdPaQKnECrR8kFn9H3n98A8zFHNEKdwCJ",
+    "role": "launch signer"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c14",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "$RAWR Token Mint | SPL mint, 6 decimals; supply 25,798,472.812981 | Solana | 4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 25798472.812981
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c15",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "$TRCH1 Token Mint (Deaton the Triceratops) | Specimen token, 9 decimals; supply 999,786.794924550 | Solana | DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 999786.79492455
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c16",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "$TRCH1 mint DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB: freeze authority revoked.",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c17",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "JurassicFi token-sale (launchpad) program 9Nw7vbXaMHhUgtTqKqFZmqEjErPZ4tis6D1o3t4W9adW: none at present. As of 2026-11-02 no program is deployed at this id on Solana mainnet, so no upgrade authority exists. Under SB-01, Solbound must hand all program authorities over to the project on acceptance. Ir",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "9Nw7vbXaMHhUgtTqKqFZmqEjErPZ4tis6D1o3t4W9adW",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c18",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "One proposal has been decided to date: RAWR-001 \"Establish Legal Structure for First SPV\" (8M93PPtyJFthyy8MyiQ5ayxrg2KG7LwemoTEYo7ikc5j, created 1 June 2026, passed).",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "8M93PPtyJFthyy8MyiQ5ayxrg2KG7LwemoTEYo7ikc5j",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c19",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Holdings on 2026-11-02: 93,000.01 USDC and the RAWR/USDC Meteora DAMM v2 position NFT 85QbV1KLqXXCVRt3GeVezJ2zPDToKEnhetijpNSmCkWU.",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "85QbV1KLqXXCVRt3GeVezJ2zPDToKEnhetijpNSmCkWU",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c20",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "7",
+   "sub": null,
+   "quote": " market, so treated as Conditional. Source: https://www.futard.io/launch/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG | 5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G",
+   "type": "declared_address",
+   "subject": "RAWR · 2026-05-15",
+   "values": {
+    "address": "5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G",
+    "role": "RAWR · 2026-05-15"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c21",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "AO RAWR/USDC LP Position | Holds position NFT 85QbV1KLqXXCVRt3GeVezJ2zPDToKEnhetijpNSmCkWU for Meteora DAMM v2 position 8bq2SUUMhyWwhaDSZGN4Dma9fVEP9ETeaf4svhQFGMqS in pool 5M3oyx... | Solana | G9zPUA3CVemNvDwiWjm2pJzArqhfGGfofCsiAJXSXsyH | Held by the DAO treasury vault Dv5ax...; futarchy governanc",
+   "type": "declared_address",
+   "subject": "DAO RAWR/USDC LP Position · Solana",
+   "values": {
+    "address": "8bq2SUUMhyWwhaDSZGN4Dma9fVEP9ETeaf4svhQFGMqS",
+    "role": "DAO RAWR/USDC LP Position · Solana"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c22",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "KEnhetijpNSmCkWU for Meteora DAMM v2 position 8bq2SUUMhyWwhaDSZGN4Dma9fVEP9ETeaf4svhQFGMqS in pool 5M3oyx... | Solana | G9zPUA3CVemNvDwiWjm2pJzArqhfGGfofCsiAJXSXsyH | Held by the DAO treasury vault Dv5ax...; futarchy governance | https://solscan.io/account/G9zPUA3CVemNvDwiWjm2pJzArqhfGGfofCsiAJXSXsy",
+   "type": "declared_address",
+   "subject": "DAO RAWR/USDC LP Position · Holds position NFT 85QbV1KLqXXCVRt3GeVezJ2zPDToKEnhetijpNSmCkWU for Meteora DAMM v2 position 8bq2SUUMhyWwhaDSZGN4Dma9fVEP9ETeaf4svhQFGMqS in pool 5M3oyx...",
+   "values": {
+    "address": "G9zPUA3CVemNvDwiWjm2pJzArqhfGGfofCsiAJXSXsyH",
+    "role": "DAO RAWR/USDC LP Position · Holds position NFT 85QbV1KLqXXCVRt3GeVezJ2zPDToKEnhetijpNSmCkWU for Meteora DAMM v2 position 8bq2SUUMhyWwhaDSZGN4Dma9fVEP9ETeaf4svhQFGMqS in pool 5M3oyx..."
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c23",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "e specimen purchase price; holds the two TRCH1/USDC LP positions, 28,143.443052 USDC and 30.077826028 $TRCH1 | Solana | 6Dw1xBGXChPeS69hovvYMF2nmRxgdoA711TKuuAbN5rV | Squads v4 multisig 3CTD3Z4oDerJZpRq1oDPMw8VWJQ4WtKT1BMh9g5K2bMT; 3 approvals required | https://solscan.io/account/6Dw1xBGXChPeS69hov",
+   "type": "declared_address",
+   "subject": "Operations Squads Wallet · Wallet of Deaton the Triceratops; paid the specimen purchase price; holds the two TRCH1/USDC LP positions, 28,143.443052 USDC and 30.077826028 $TRCH1",
+   "values": {
+    "address": "6Dw1xBGXChPeS69hovvYMF2nmRxgdoA711TKuuAbN5rV",
+    "role": "Operations Squads Wallet · Wallet of Deaton the Triceratops; paid the specimen purchase price; holds the two TRCH1/USDC LP positions, 28,143.443052 USDC and 30.077826028 $TRCH1"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c24",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) | Holds position NFT CJJ6ewCwHbZcZaXmy3pC42DgD2WSgcH496PWffEzBiXu for Meteora DAMM v2 position GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn ($36,466) | Solana | 5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87BS4MN",
+   "type": "declared_address",
+   "subject": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Solana",
+   "values": {
+    "address": "CJJ6ewCwHbZcZaXmy3pC42DgD2WSgcH496PWffEzBiXu",
+    "role": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Solana"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c25",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "tion 1 (Meteora DAMM v2) | Holds position NFT CJJ6ewCwHbZcZaXmy3pC42DgD2WSgcH496PWffEzBiXu for Meteora DAMM v2 position GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn ($36,466) | Solana | 5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87BS4MNM | Held by the De",
+   "type": "declared_address",
+   "subject": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Solana",
+   "values": {
+    "address": "GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX",
+    "role": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Solana"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c26",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "wHbZcZaXmy3pC42DgD2WSgcH496PWffEzBiXu for Meteora DAMM v2 position GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn ($36,466) | Solana | 5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87BS4MNM | Held by the Deaton SPV Squads vault 6Dw1...; 3 approvals required |",
+   "type": "declared_address",
+   "subject": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Solana",
+   "values": {
+    "address": "3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn",
+    "role": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Solana"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c27",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": " GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn ($36,466) | Solana | 5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87BS4MNM | Held by the Deaton SPV Squads vault 6Dw1...; 3 approvals required | https://solscan.io/account/5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87",
+   "type": "declared_address",
+   "subject": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Holds position NFT CJJ6ewCwHbZcZaXmy3pC42DgD2WSgcH496PWffEzBiXu for Meteora DAMM v2 position GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn ($36,466)",
+   "values": {
+    "address": "5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87BS4MNM",
+    "role": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Holds position NFT CJJ6ewCwHbZcZaXmy3pC42DgD2WSgcH496PWffEzBiXu for Meteora DAMM v2 position GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn ($36,466)"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c28",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "TRCH1/USDC LP Position 2 (Omnipair) | Holds 658.929054361 LP tokens (mint 9toh7Pm3wBdBQNbqrFvqSSzoG9nnXixYifDyMZ71omLP), about 96% of the 685.801830303 LP supply of Omnipair pair CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7 ($25,454) | Solana | si5mHQRjijbtmPEWXfFVd849YtGhAWKScSoeJbedGW5 | Held by t",
+   "type": "declared_address",
+   "subject": "TRCH1/USDC LP Position 2 (Omnipair) · Solana",
+   "values": {
+    "address": "9toh7Pm3wBdBQNbqrFvqSSzoG9nnXixYifDyMZ71omLP",
+    "role": "TRCH1/USDC LP Position 2 (Omnipair) · Solana"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c29",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "P tokens (mint 9toh7Pm3wBdBQNbqrFvqSSzoG9nnXixYifDyMZ71omLP), about 96% of the 685.801830303 LP supply of Omnipair pair CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7 ($25,454) | Solana | si5mHQRjijbtmPEWXfFVd849YtGhAWKScSoeJbedGW5 | Held by the Deaton SPV Squads vault 6Dw1...; 3 approvals required | ",
+   "type": "declared_address",
+   "subject": "TRCH1/USDC LP Position 2 (Omnipair) · Solana",
+   "values": {
+    "address": "CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7",
+    "role": "TRCH1/USDC LP Position 2 (Omnipair) · Solana"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c30",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "t 96% of the 685.801830303 LP supply of Omnipair pair CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7 ($25,454) | Solana | si5mHQRjijbtmPEWXfFVd849YtGhAWKScSoeJbedGW5 | Held by the Deaton SPV Squads vault 6Dw1...; 3 approvals required | https://solscan.io/account/si5mHQRjijbtmPEWXfFVd849YtGhAWKScSoeJbe",
+   "type": "declared_address",
+   "subject": "TRCH1/USDC LP Position 2 (Omnipair) · Holds 658.929054361 LP tokens (mint 9toh7Pm3wBdBQNbqrFvqSSzoG9nnXixYifDyMZ71omLP), about 96% of the 685.801830303 LP supply of Omnipair pair CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7 ($25,454)",
+   "values": {
+    "address": "si5mHQRjijbtmPEWXfFVd849YtGhAWKScSoeJbedGW5",
+    "role": "TRCH1/USDC LP Position 2 (Omnipair) · Holds 658.929054361 LP tokens (mint 9toh7Pm3wBdBQNbqrFvqSSzoG9nnXixYifDyMZ71omLP), about 96% of the 685.801830303 LP supply of Omnipair pair CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7 ($25,454)"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c31",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "ICO Escrow Base Vault | Launch program vault for $RAWR | Solana | 6sdvY46WgZS1U8idcyyr7fvE5sSAJS6XyhJ9Hxg1amCF | MetaDAO launch program; claims sent by participants | https://solscan.io/account/6sdvY46WgZS1U8idcyyr7fvE5sSAJS6XyhJ9Hxg1amCF",
+   "type": "declared_address",
+   "subject": "ICO Escrow Base Vault · Launch program vault for $RAWR",
+   "values": {
+    "address": "6sdvY46WgZS1U8idcyyr7fvE5sSAJS6XyhJ9Hxg1amCF",
+    "role": "ICO Escrow Base Vault · Launch program vault for $RAWR"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c32",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "ult | Launch program vault for USDC; unconverted contributions claimable by participants (not project funds) | Solana | DdotyKC42NfFvLkYegyrAcTPHWKAN11dqiPYAfa7CKsa | MetaDAO launch program; no party can refuse a claim | https://solscan.io/account/DdotyKC42NfFvLkYegyrAcTPHWKAN11dqiPYAfa7CKsa",
+   "type": "declared_address",
+   "subject": "ICO Escrow Quote Vault · Launch program vault for USDC; unconverted contributions claimable by participants (not project funds)",
+   "values": {
+    "address": "DdotyKC42NfFvLkYegyrAcTPHWKAN11dqiPYAfa7CKsa",
+    "role": "ICO Escrow Quote Vault · Launch program vault for USDC; unconverted contributions claimable by participants (not project funds)"
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "jurassic-finance-c03",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "$TRCH1 mint DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB: freeze authority revoked.",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as jurassic-finance-c02"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jurassic-finance-c13",
+   "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
+   "slug": "jurassic-finance",
+   "section": "7",
+   "sub": null,
+   "quote": "RAWR | 2026-05-15 | ICO Participants | Public / Sale | 0.3875968992248060 | 10000000 | 1 | 10000000 | 0 | 0 | 0 | 0 | No",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "ICO Participants",
+      "amount": 10000000,
+      "percent": 38.7596899224806
+     },
+     {
+      "label": "Performance Package",
+      "amount": 12900000,
+      "percent": 50
+     },
+     {
+      "label": "Futarchy AMM Liquidity",
+      "amount": 2000000,
+      "percent": 7.75193798449612
+     },
+     {
+      "label": "Meteora Single-Sided Liquidity",
+      "amount": 900000,
+      "percent": 3.48837209302326
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Performance Package\" amount = 12900000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Performance Package\" percent = 50 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Futarchy AMM Liquidity\" amount = 2000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Futarchy AMM Liquidity\" percent = 7.75193798449612 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Single-Sided Liquidity\" amount = 900000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Single-Sided Liquidity\" percent = 3.48837209302326 is not in the quote"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 15,
+  "kept": 13,
+  "struck": 2,
+  "sweep": 17
+ }
+}

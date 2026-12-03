@@ -1,0 +1,751 @@
+{
+ "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+ "slug": "umbra",
+ "ruledAt": "2026-12-03T07:10:41.209Z",
+ "runId": "run-20261203T070509Z",
+ "counts": {
+  "holds": 5,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 2,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 1,
+  "identity": 4,
+  "existence": 0,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "umbra-c01",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "rule": "W-205",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T07:10:39.629Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Deployed program",
+   "said": "Futarchic Mechanism Smart Contract: FUTARE…YfUxKq.",
+   "shows": "FUTARE…YfUxKq is a deployed, executable program; its upgrade authority is 6awyHM…Msb4sf.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 122,
+     "at": "2026-12-03T07:10:39.233Z",
+     "slot": 476882170,
+     "sha256": "4bd2d52f5c69f6c64cca36056281ac2ca4a8b7cf8c27bf4be0a8cd4e2acb93e9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476882170},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":547}\n",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Program data account (upgrade authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "CRg8Tgn3N6StCd7fy8hrWodXVZUX4qNiJkcTRa2CRq1T",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 261,
+     "at": "2026-12-03T07:10:39.612Z",
+     "slot": 476882171,
+     "sha256": "5341862dccff1543f719b7469b1a5e5c5cc94fcfb4b7f1cb3241298c430f1720",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476882171},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAULAPAAAAAABAAAAAAAAAAPgRFwAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAkNoUAAAAAACQ2hQAAAAAAAAQAAAAAAAAAQAAAAYAAACw2xQAAAAAALDbFAAAAAAAsNsUAAAAAAAgtAAAAAAAACC0AAAAAAAAABAAAAAAAAABAAAABAAAAJCQFQAAAAAAkJAVAAAAAACQkBUAAAAAABCBAQAAAAAAEIEBAAAAAAAAEAAAAAAAAAIAAAAGAAAA0I8VAAAAAADQjxUAAAAAANCPFQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvzcAAAAAAAB7Gjj/AAAAAGtaSv8AAAAAa0pI…",
+     "cached": false,
+     "letter": "F"
+    }
+   ],
+   "slot": 476882170,
+   "tolerance": "exact",
+   "class": "identity",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "e5d566a52bd0a94894cb33949b91bd0254a0e8351ef11a56b481b12e69ae4db6"
+  },
+  {
+   "claimId": "umbra-c02",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "rule": "W-205",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T07:10:39.629Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Deployed program",
+   "said": "Futarchic Mechanism smart contract: FUTARE…YfUxKq.",
+   "shows": "FUTARE…YfUxKq is a deployed, executable program; its upgrade authority is 6awyHM…Msb4sf.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 122,
+     "at": "2026-12-03T07:10:39.233Z",
+     "slot": 476882170,
+     "sha256": "4bd2d52f5c69f6c64cca36056281ac2ca4a8b7cf8c27bf4be0a8cd4e2acb93e9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476882170},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":547}\n",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Program data account (upgrade authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "CRg8Tgn3N6StCd7fy8hrWodXVZUX4qNiJkcTRa2CRq1T",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 261,
+     "at": "2026-12-03T07:10:39.612Z",
+     "slot": 476882171,
+     "sha256": "5341862dccff1543f719b7469b1a5e5c5cc94fcfb4b7f1cb3241298c430f1720",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476882171},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAULAPAAAAAABAAAAAAAAAAPgRFwAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAkNoUAAAAAACQ2hQAAAAAAAAQAAAAAAAAAQAAAAYAAACw2xQAAAAAALDbFAAAAAAAsNsUAAAAAAAgtAAAAAAAACC0AAAAAAAAABAAAAAAAAABAAAABAAAAJCQFQAAAAAAkJAVAAAAAACQkBUAAAAAABCBAQAAAAAAEIEBAAAAAAAAEAAAAAAAAAIAAAAGAAAA0I8VAAAAAADQjxUAAAAAANCPFQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvzcAAAAAAAB7Gjj/AAAAAGtaSv8AAAAAa0pI…",
+     "cached": false,
+     "letter": "F"
+    }
+   ],
+   "slot": 476882170,
+   "tolerance": "exact",
+   "class": "identity",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "cd9e8cd55d8132ebf9ff1540412943cd96d2400a48040e935c3aef35b467dc21"
+  },
+  {
+   "claimId": "umbra-c03",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "rule": "W-205",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T07:10:39.629Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Deployed program",
+   "said": "Futarchic Mechanism Solana smart contracts: FUTARE…YfUxKq.",
+   "shows": "FUTARE…YfUxKq is a deployed, executable program; its upgrade authority is 6awyHM…Msb4sf.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 122,
+     "at": "2026-12-03T07:10:39.233Z",
+     "slot": 476882170,
+     "sha256": "4bd2d52f5c69f6c64cca36056281ac2ca4a8b7cf8c27bf4be0a8cd4e2acb93e9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476882170},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":547}\n",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Program data account (upgrade authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "CRg8Tgn3N6StCd7fy8hrWodXVZUX4qNiJkcTRa2CRq1T",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 261,
+     "at": "2026-12-03T07:10:39.612Z",
+     "slot": 476882171,
+     "sha256": "5341862dccff1543f719b7469b1a5e5c5cc94fcfb4b7f1cb3241298c430f1720",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476882171},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAULAPAAAAAABAAAAAAAAAAPgRFwAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAkNoUAAAAAACQ2hQAAAAAAAAQAAAAAAAAAQAAAAYAAACw2xQAAAAAALDbFAAAAAAAsNsUAAAAAAAgtAAAAAAAACC0AAAAAAAAABAAAAAAAAABAAAABAAAAJCQFQAAAAAAkJAVAAAAAACQkBUAAAAAABCBAQAAAAAAEIEBAAAAAAAAEAAAAAAAAAIAAAAGAAAA0I8VAAAAAADQjxUAAAAAANCPFQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvzcAAAAAAAB7Gjj/AAAAAGtaSv8AAAAAa0pI…",
+     "cached": false,
+     "letter": "F"
+    }
+   ],
+   "slot": 476882170,
+   "tolerance": "exact",
+   "class": "identity",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "7cc1322bea9d51eb5b0d34fc11fbef7cf360f89f867e914097c47454b8c6889c"
+  },
+  {
+   "claimId": "umbra-c04",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:10:39.796Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 27,344,353.21 UMBRA on chain",
+   "said": "The token's mint on Solana is PRVT6T…sgmeta.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to umbra, slot 476,882,169.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 46,
+     "at": "2026-12-03T07:10:39.110Z",
+     "slot": 476882169,
+     "sha256": "61da097479730ebdcb812f75be5c8908c9362b4a0a66a733adcdf2a7280cf0d6",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476882169},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"6VsC8PuKkXm5xo54c2vbrAaSfQipkpGHqNuKTxXFySx6\",\"supply\":\"27344353214951\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":80678836462,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":546}\n",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta/info",
+     "status": 200,
+     "ms": 167,
+     "at": "2026-12-03T07:10:39.796Z",
+     "sha256": "d9d6cb089e0d6cc635238f7c21fde9b3d36cab5c7f9f12054fc8443d7e31b758",
+     "excerpt": "{\"data\":{\"id\":\"solana_PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"name\":\"Umbra\",\"symbol\":\"UMBRA\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/69818/large/UMBRA-200.png?1791900539\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/69818/thumb/UMBRA-200.png?1791900539\",\"small\":\"https://coin-images.coingecko.com/coins/images/69818/small/UMBRA-200.png?1791900539\",\"large\":\"https://coin-images.coingecko.com/coins/images/69818/large/UMBRA-200.png?1791900539\"},\"banner_image…",
+     "cached": false,
+     "letter": "J"
+    }
+   ],
+   "slot": 476882169,
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "65f5d86a44c30404d7f6f07232bf0a88d2fdc2504ad4a0eb5a285121147f56a3"
+  },
+  {
+   "claimId": "umbra-c05",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:10:39.797Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No freeze authority",
+   "said": "There is no freeze authority.",
+   "shows": "No freeze authority on the mint at slot 476,882,169. Coingecko token info agrees (freeze_authority: null).",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 46,
+     "at": "2026-12-03T07:10:39.110Z",
+     "slot": 476882169,
+     "sha256": "61da097479730ebdcb812f75be5c8908c9362b4a0a66a733adcdf2a7280cf0d6",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476882169},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"6VsC8PuKkXm5xo54c2vbrAaSfQipkpGHqNuKTxXFySx6\",\"supply\":\"27344353214951\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":80678836462,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":546}\n",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta/info",
+     "status": 200,
+     "ms": 167,
+     "at": "2026-12-03T07:10:39.796Z",
+     "sha256": "d9d6cb089e0d6cc635238f7c21fde9b3d36cab5c7f9f12054fc8443d7e31b758",
+     "excerpt": "{\"data\":{\"id\":\"solana_PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"name\":\"Umbra\",\"symbol\":\"UMBRA\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/69818/large/UMBRA-200.png?1791900539\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/69818/thumb/UMBRA-200.png?1791900539\",\"small\":\"https://coin-images.coingecko.com/coins/images/69818/small/UMBRA-200.png?1791900539\",\"large\":\"https://coin-images.coingecko.com/coins/images/69818/large/UMBRA-200.png?1791900539\"},\"banner_image…",
+     "cached": false,
+     "letter": "J"
+    }
+   ],
+   "slot": 476882169,
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "b51eb0a775ee44b27ff0206b2a81a9ef2f0410f3a9ab71aadcbc983a06b5601c"
+  },
+  {
+   "claimId": "umbra-c06",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "rule": "S-104",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:10:39.797Z",
+   "verdict": "cant_check",
+   "explanationRequested": false,
+   "headline": "10.02M implied on 14 Oct 2025",
+   "said": "Initial circulating supply was 10,687,500 UMBRA.",
+   "shows": "Coingecko's market cap ÷ price on 14 Oct 2025 implies 10,021,364.47 UMBRA circulating (-6.2% vs stated).",
+   "note": "Launch-day market caps are often incomplete on aggregators, so a gap here is not ruled as a difference.",
+   "tolerance": "5%",
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin history on 2025-10-14",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/umbra/history?date=14-10-2025&localization=false",
+     "status": 200,
+     "ms": 516,
+     "at": "2026-12-02T12:19:56.393Z",
+     "sha256": "ea917ee345d021141170314d486d3d4891957007fa2cf4403188003ce0cdb888",
+     "excerpt": "{\"id\":\"umbra\",\"symbol\":\"umbra\",\"name\":\"Umbra\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/69818/thumb/UMBRA-200.png?1791900539\",\"small\":\"https://coin-images.coingecko.com/coins/images/69818/small/UMBRA-200.png?1791900539\"},\"market_data\":{\"current_price\":{\"usd\":1.5128052468110496,\"aed\":5.55577726891358,\"ars\":2053.6332738265237,\"aud\":2.329901616718633,\"bdt\":184.30925671513427,\"bhd\":0.5703563213474552,\"bmd\":1.5128052468110496,\"brl\":8.294711168264985,\"cad\":2.124479305059409,\"chf\":1.2125829943604098,\"clp\":1454.335324021802,\"cny\":10.799916656984085,\"czk\":31.70293523341337,\"dkk\":…",
+     "cached": true,
+     "letter": "K"
+    }
+   ],
+   "decidedBy": [],
+   "rulingHash": "cdffec4639763b74e8df482688bc095e1b8e245ddbff7da0659b1805c37aa31e"
+  },
+  {
+   "claimId": "umbra-c07",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:10:39.233Z",
+   "verdict": "cant_check",
+   "headline": "Never held UMBRA directly",
+   "said": "Liquidity - AMM Pool 7dVr…fDte holds UMBRA for this role.",
+   "shows": "Never held UMBRA directly",
+   "note": "The wallet holds 0 UMBRA at slot 476,882,161 and its token accounts show no UMBRA movements. The filing labels it \"Liquidity - AMM Pool\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 44,
+     "at": "2026-12-03T07:10:37.234Z",
+     "slot": 476882160,
+     "sha256": "d88c78140907a32d618c2847b79655f0ca5d6f3c292be148a3f4bbf4a90c5bec",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476882160},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8630400,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":544}\n",
+     "cached": false,
+     "letter": "L"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte",
+      {
+       "mint": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 137,
+     "at": "2026-12-03T07:10:37.372Z",
+     "slot": 476882161,
+     "sha256": "d33b90a6f761c6324f321022add293257324b8099df4c930b6061bc09051d3d3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476882161,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":545}",
+     "cached": false,
+     "letter": "M"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte/balances?networks=solana",
+     "status": 200,
+     "ms": 1692,
+     "at": "2026-12-03T07:10:39.064Z",
+     "sha256": "d07be8b22946e3838de9621d0338ed4c1b03fff6f250659cd70ef6a4d3bc9a1e",
+     "excerpt": "{\"data\":{\"id\":\"7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte\",\"total_value_usd\":\"0.585768068049721\",\"total_holdings\":1,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"0.585768068049721\",\"holdings\":1,\"last_updated_at\":\"2026-12-03T07:09:59Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"8630400\",\"balance\":\"0.0086304\",\"price_usd\":\"67.8726441474\",\"value_usd\":\"0…",
+     "cached": false,
+     "letter": "N"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "at": "2026-12-03T07:10:39.110Z",
+     "excerpt": "0 transactions changed the balance",
+     "letter": "O"
+    }
+   ],
+   "decidedBy": [],
+   "rulingHash": "adbfe31070b82a0605be30b4bf01ec319809b546526832208fb8369ddfd3894f"
+  }
+ ],
+ "struck": [
+  {
+   "id": "umbra-c08",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "6",
+   "sub": null,
+   "quote": "UMBRA | 2025-10-14 | Community - ICO Public Sale | Public / Sale | 0.375 | 10687500 UMBRA | 2025-10-14 | Liquidity - AMM Pool | Liquidity | 0.175 | 4987500 UMBRA | 2025-10-14 | Krutarth Shah - CEO / Co-Founder | Insiders | 0.052 | 1482000 UMBRA | 2025-10-14 | Abbas Shaikh - COO | Insiders | 0.06 | 1710000 UMBRA | 2025-10-14 | Calisto Mathias - CTO / Co-Founder | Insiders | 0.05 | 1425000 UMBRA | 2025-10-14 | Pranay Bagde - CPO / Co-Founder | Insiders | 0.05 | 1425000 UMBRA | 2025-10-14 | Asim Shaikh - Core Team | Insiders | 0.01 | 285000 UMBRA | 2025-10-14 | Piyush Panpaliya - Core Team | Insiders | 0.01 | 285000 UMBRA | 2025-10-14 | Arnav Jindal - Core Team | Insiders | 0.005 | 142500 UMBRA | 2025-10-14 | Shivani Singh - Core Team | Insiders | 0.0025 | 71250 UMBRA | 2025-10-14 | Advisors - J Walker, K Bhatt, A Ramirez | Insiders | 0.021 | 598500 UMBRA | 2025-10-14 | Theia Research - Strategic Advisory | Insiders | 0.05 | 1425000 UMBRA | 2025-10-14 | BGlocal Impex Pvt Ltd - Strategic Advisor | Insiders | 0.04 | 1140000 UMBRA | 2025-10-14 | Team Reserve - Unallocated | Insiders | 0.0995 | 2835750",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Community - ICO Public Sale",
+      "amount": 10687500,
+      "percent": 37.5
+     },
+     {
+      "label": "Liquidity - AMM Pool",
+      "amount": 4987500,
+      "percent": 17.5
+     },
+     {
+      "label": "Krutarth Shah - CEO / Co-Founder",
+      "amount": 1482000,
+      "percent": 5.2
+     },
+     {
+      "label": "Abbas Shaikh - COO",
+      "amount": 1710000,
+      "percent": 6
+     },
+     {
+      "label": "Calisto Mathias - CTO / Co-Founder",
+      "amount": 1425000,
+      "percent": 5
+     },
+     {
+      "label": "Pranay Bagde - CPO / Co-Founder",
+      "amount": 1425000,
+      "percent": 5
+     },
+     {
+      "label": "Asim Shaikh - Core Team",
+      "amount": 285000,
+      "percent": 1
+     },
+     {
+      "label": "Piyush Panpaliya - Core Team",
+      "amount": 285000,
+      "percent": 1
+     },
+     {
+      "label": "Arnav Jindal - Core Team",
+      "amount": 142500,
+      "percent": 0.5
+     },
+     {
+      "label": "Shivani Singh - Core Team",
+      "amount": 71250,
+      "percent": 0.25
+     },
+     {
+      "label": "Advisors - J Walker, K Bhatt, A Ramirez",
+      "amount": 598500,
+      "percent": 2.1
+     },
+     {
+      "label": "Theia Research - Strategic Advisory",
+      "amount": 1425000,
+      "percent": 5
+     },
+     {
+      "label": "BGlocal Impex Pvt Ltd - Strategic Advisor",
+      "amount": 1140000,
+      "percent": 4
+     },
+     {
+      "label": "Team Reserve - Unallocated",
+      "amount": 2835750,
+      "percent": 9.95
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c09",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "9",
+   "sub": null,
+   "quote": "~1.29M $UMBRA currently in pool (~4.5% of 28.5M total supply)",
+   "type": "wallet_holding",
+   "subject": "Meteora (DEX) - UMBRA/USDC DAMM V2 pool",
+   "values": {
+    "role": "Meteora (DEX) - UMBRA/USDC DAMM V2 pool",
+    "total": 28500000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c10",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "13",
+   "sub": null,
+   "quote": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as umbra-c04"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.229096,
+ "supplyNow": 27344353.214951,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T07:10:39.949Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta/top_holders",
+    "status": 200,
+    "ms": 151,
+    "at": "2026-12-03T07:10:39.949Z",
+    "sha256": "309a0e23ec080801c969d453cb5bae9d410fb452816a38c5f80a0e97f8de5746",
+    "excerpt": "{\"data\":{\"id\":\"solana_PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T07:08:32.196Z\",\"holders\":[{\"rank\":1,\"address\":\"3kX3EWm9iPB6oxFS2NJ71L6v5wzFZ8rQMEG6HC8QHJtF\",\"label\":null,\"amount\":\"13500000.3\",\"percentage\":\"49.3703\",\"value\":\"3112421.1\"},{\"rank\":2,\"address\":\"BLkBSE96kQys7SrMioKxeMiVbeo4Ckk2Y4n1JphKxYnv\",\"label\":\"LP\",\"amount\":\"2295051.543848\",\"percentage\":\"8.3931\",\"value\":\"529123.46\"},{\"rank\":3,\"address\":\"7qRUKe5B663FVyMij1LAtpH51JvyzWwavTRqwMAD2G24\",\"label\":null,\"amount\":\"666657.001197\",\"percentage\":\"2.438\",\"value\":\"153697.58\"},{…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "3kX3EWm9iPB6oxFS2NJ71L6v5wzFZ8rQMEG6HC8QHJtF",
+     "label": null,
+     "amount": 13500000.3,
+     "percent": 49.3703,
+     "usd": 3112421.1,
+     "owner": "pbPPQH7jyKoSLu8QYs3rSY3YkDRXEBojKbTgnUg7NDS",
+     "ask": false
+    },
+    {
+     "rank": 2,
+     "address": "BLkBSE96kQys7SrMioKxeMiVbeo4Ckk2Y4n1JphKxYnv",
+     "label": "LP",
+     "amount": 2295051.543848,
+     "percent": 8.3931,
+     "usd": 529123.46,
+     "owner": "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+     "ask": false
+    },
+    {
+     "rank": 3,
+     "address": "7qRUKe5B663FVyMij1LAtpH51JvyzWwavTRqwMAD2G24",
+     "label": null,
+     "amount": 666657.001197,
+     "percent": 2.438,
+     "usd": 153697.58,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 4,
+     "address": "EorKDJFtb1B6utvav34wL5U1HqKaryeHgHbV9iyaU6p4",
+     "label": null,
+     "amount": 600134.078201,
+     "percent": 2.1947,
+     "usd": 138360.74,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 5,
+     "address": "6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf",
+     "label": null,
+     "amount": 573452.104071,
+     "percent": 2.0972,
+     "usd": 132209.21,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "23rNx16F46JMq58wK8AZH6PoicBdBiZWUAkSV1aFujMo",
+     "label": null,
+     "amount": 546890,
+     "percent": 2,
+     "usd": 126085.33,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 7,
+     "address": "6VsC8PuKkXm5xo54c2vbrAaSfQipkpGHqNuKTxXFySx6",
+     "label": null,
+     "amount": 427772.785474,
+     "percent": 1.5644,
+     "usd": 98622.89,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "2sjnjABJHPEZS8oVdp8nztPBUVUAT7uJawc8eQTMHTfa",
+     "label": null,
+     "amount": 414803.547884,
+     "percent": 1.517,
+     "usd": 95632.84,
+     "owner": null,
+     "ask": false
+    },
+    {
+     "rank": 9,
+     "address": "BMWuw8LruKaDZasyfokPyvmCUmeFxCNDffuivaZQouD",
+     "label": null,
+     "amount": 393820.943724,
+     "percent": 1.4402,
+     "usd": 90795.3,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "8Qw6nj28fdfp79HppTWexSyHMwJRQPhdZqxAiYT6GdzW",
+     "label": null,
+     "amount": 354093.691765,
+     "percent": 1.2949,
+     "usd": 81636.2,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "supplyBreakdown": {
+   "at": "2026-12-03T07:10:41.209Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Supply breakdown (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/coins/umbra/supply_breakdown",
+    "status": 200,
+    "ms": 252,
+    "at": "2026-12-03T07:10:41.209Z",
+    "sha256": "75fc268b620b14a60e4e5cb7540ec6748366d2659853680e5e171c3be92e71e8",
+    "excerpt": "{\"id\":\"umbra\",\"symbol\":\"umbra\",\"name\":\"Umbra\",\"supply_data\":{\"total_supply\":27344353.214951,\"circulating_supply\":13844417.0,\"outstanding_supply\":0.0,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-03T07:09:20.000Z\"},\"non_circulating_wallets\":[]}",
+    "cached": false
+   },
+   "cgWallets": 0,
+   "declared": [
+    {
+     "address": "7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte",
+     "role": "Liquidity - AMM Pool",
+     "balance": 0
+    }
+   ],
+   "cgNonCirculating": null,
+   "declaredSum": 0
+  }
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+ "slug": "the-syndicate",
+ "extractedAt": "2026-12-02T11:36:41.467Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 6539,
+ "outputTokens": 905,
+ "responseSha256": "85f5b3af392704b3695bb76b491d28bb70c4fceb8e991a25790703c0ae72fbf4",
+ "kept": [
+  {
+   "id": "the-syndicate-c02",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "section": "5",
+   "sub": "(e)",
+   "quote": "Trium's own operating funds are held in a 2-of-3 Squads multisig on Solana and a 2-of-3 Altitude account, with Timothy Williams, Jonathan Williams and Joseph Williams as signers",
+   "type": "multisig_threshold",
+   "subject": "operating funds",
+   "values": {
+    "m": 2,
+    "n": 3,
+    "role": "operating funds"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "the-syndicate-c04",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "section": "10",
+   "sub": null,
+   "quote": "Colosseum (existing investor) | SAFE | Jun 2026 | 1.4M GANG (5.0%) | 18-month lock from TGE",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 1400000,
+    "vestMonths": 18
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "the-syndicate-c01",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "section": "3",
+   "sub": "(c)",
+   "quote": "Locked team tokens (12.9M GANG) and the locked existing-investor allocation (1.4M GANG) carry no governance or economic rights beyond those of the token itself while locked",
+   "type": "wallet_lock",
+   "subject": "team",
+   "values": {
+    "role": "team"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "no address given for an address claim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "the-syndicate-c03",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "section": "6",
+   "sub": null,
+   "quote": "GANG | 2026-10-11 | MetaDAO ICO Backers | Public / Sale | 0.367647058823529 | 10000000 | 1 | 10000000 | 0 | 0 | 0 | 1 | No | Sold to backers in the MetaDAO ICO on 11 Oct 2026 raising US$600,000; fully unlocked at TGE.",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "MetaDAO ICO Backers",
+      "amount": 10000000,
+      "percent": 36.7647058823529
+     },
+     {
+      "label": "MetaDAO Pool Liquidity",
+      "amount": 2900000,
+      "percent": 10.6617647058824
+     },
+     {
+      "label": "Colosseum (Existing Investor)",
+      "amount": 1400000,
+      "percent": 5.14705882352941
+     },
+     {
+      "label": "Team (Performance-Locked)",
+      "amount": 12900000,
+      "percent": 47.4264705882353
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"MetaDAO Pool Liquidity\" amount = 2900000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"MetaDAO Pool Liquidity\" percent = 10.6617647058824 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Colosseum (Existing Investor)\" amount = 1400000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Colosseum (Existing Investor)\" percent = 5.14705882352941 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Team (Performance-Locked)\" amount = 12900000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Team (Performance-Locked)\" percent = 47.4264705882353 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "the-syndicate-c05",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "section": "10",
+   "sub": null,
+   "quote": "MetaDAO ICO | Public token sale via MetaDAO launchpad | 11 Oct 2026 | 10.0M GANG (36.8%), raising US$600,000 | Unlocked at TGE",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 10000000,
+    "vestMonths": 0
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "vestMonths = 0 is not in the quote"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 5,
+  "kept": 2,
+  "struck": 3,
+  "sweep": 0
+ }
+}

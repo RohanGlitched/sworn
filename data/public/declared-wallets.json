@@ -1,0 +1,443 @@
+{
+ "at": "2026-12-03T13:41:44.650Z",
+ "note": "Every wallet each filing declares, with its balance read from Solana mainnet now (token accounts, Squads vaults and owners resolved), beside Coingecko's total and circulating supply and, where Coingecko publishes one, its supply breakdown. c102 compares Coingecko's implied non-circulating supply with the declared locked, team, treasury and reserve wallets.",
+ "coverage": {
+  "filings": 12,
+  "withCgBreakdown": 1
+ },
+ "rows": [
+  {
+   "slug": "avici",
+   "issuer": "Avici",
+   "ticker": "AVICI",
+   "coingeckoId": "avici",
+   "filedDate": "2026-09-23",
+   "at": "2026-12-03T13:16:31.830Z",
+   "declared": [
+    {
+     "address": "5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g",
+     "role": "spending-limit authorised wallet",
+     "balance": 0
+    },
+    {
+     "address": "G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ",
+     "role": "spending-limit authorised wallet",
+     "balance": 0
+    }
+   ],
+   "declaredSum": 0,
+   "cgTotal": 12899498.711,
+   "cgCirculating": 12899498.71099,
+   "impliedNonCirculating": 0.000009998679161071777,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": null
+  },
+  {
+   "slug": "credible-finance",
+   "issuer": "Credible Finance",
+   "ticker": "CRED",
+   "coingeckoId": "credible-finance",
+   "filedDate": "2026-07-27",
+   "at": "2026-12-03T13:16:47.703Z",
+   "declared": [
+    {
+     "address": "DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL",
+     "role": "Prior Investors",
+     "balance": 5230709
+    },
+    {
+     "address": "5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr",
+     "role": "Team Performance Package",
+     "balance": 4532678
+    },
+    {
+     "address": "ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4",
+     "role": "Foundation Treasury",
+     "balance": 0
+    }
+   ],
+   "declaredSum": 9763387,
+   "cgTotal": 22663332.116272,
+   "cgCirculating": 22663332.116272,
+   "impliedNonCirculating": 0,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": {
+    "verdict": "differs",
+    "declaredNonCirculating": 9763387,
+    "gap": -9763387,
+    "gapPercentOfSupply": -43.08010379899082,
+    "gapUsd": 6333870.3922190005
+   }
+  },
+  {
+   "slug": "jito",
+   "issuer": "Jito",
+   "ticker": "JTO",
+   "coingeckoId": "jito-governance-token",
+   "filedDate": "2026-06-18",
+   "at": "2026-12-03T13:20:27.226Z",
+   "declared": [
+    {
+     "address": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
+     "role": "Foundation Wallet",
+     "balance": 0
+    },
+    {
+     "address": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "role": "DAO Treasury Wallet",
+     "balance": 210137692.10178795
+    }
+   ],
+   "declaredSum": 210137692.10178795,
+   "cgTotal": 1000000000,
+   "cgCirculating": 550830153.1,
+   "impliedNonCirculating": 449169846.9,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": {
+    "verdict": "cant_check",
+    "declaredNonCirculating": 210137692.10178795,
+    "gap": 239032154.79821202,
+    "gapPercentOfSupply": 24.246539513571765,
+    "gapUsd": 52380550.27386099
+   }
+  },
+  {
+   "slug": "jupiter",
+   "issuer": "Jupiter",
+   "ticker": "JUP",
+   "coingeckoId": "jupiter-exchange-solana",
+   "filedDate": "2025-08-19",
+   "at": "2026-12-03T12:54:48.378Z",
+   "declared": [
+    {
+     "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+     "role": "Jupiter Team Cold Wallet",
+     "balance": 1682700001.58308
+    },
+    {
+     "address": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+     "role": "Jupiter Team Hot Wallet",
+     "balance": 126376933.041118
+    },
+    {
+     "address": "8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
+     "role": "Jupiter Burn Multisig",
+     "balance": 377616.870494
+    },
+    {
+     "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+     "role": "Jupiter Community Cold Wallet",
+     "balance": 1700000000.10888
+    },
+    {
+     "address": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+     "role": "Jupiter Community Hot Wallet",
+     "balance": 173404950.752821
+    },
+    {
+     "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+     "role": "Jupiter Litterbox",
+     "balance": 196945396.110861
+    }
+   ],
+   "declaredSum": 3879804898.4672537,
+   "cgTotal": 6861485487.474983,
+   "cgCirculating": 3319369204.37,
+   "impliedNonCirculating": 3542116283.1049833,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": {
+    "verdict": "cant_check",
+    "declaredNonCirculating": 3382700001.6919603,
+    "gap": 159416281.413023,
+    "gapPercentOfSupply": 2.323349422369811,
+    "gapUsd": 35394081.04816361
+   }
+  },
+  {
+   "slug": "jurassic-finance",
+   "issuer": "Jurassic Finance",
+   "ticker": "RAWR",
+   "coingeckoId": "jurassic-finance",
+   "filedDate": "2026-11-24",
+   "at": "2026-12-03T07:06:55.283Z",
+   "declared": [
+    {
+     "address": "Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5",
+     "role": "DAO treasury vault",
+     "balance": 0
+    },
+    {
+     "address": "6sw2PeeG3EYTZSiq7k34f8i1e1XSx9ALKxP4NKcxPZWj",
+     "role": "member key",
+     "balance": 0
+    },
+    {
+     "address": "cbVkAwpX9pMEc6T3XqX2SUFbUmr8CLagVJc3CFsNgNW",
+     "role": "member key",
+     "balance": 0
+    }
+   ],
+   "declaredSum": 0,
+   "cgTotal": null,
+   "cgCirculating": null,
+   "impliedNonCirculating": null,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": null
+  },
+  {
+   "slug": "loyal",
+   "issuer": "Loyal",
+   "ticker": "LOYAL",
+   "coingeckoId": "loyal",
+   "filedDate": "2026-04-06",
+   "at": "2026-12-03T07:07:11.533Z",
+   "declared": [
+    {
+     "address": "AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE",
+     "role": "Main treasury / operational funds",
+     "balance": 7497197.866617
+    },
+    {
+     "address": "92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa",
+     "role": "Operating expenses / working capital",
+     "balance": 5218.306814
+    }
+   ],
+   "declaredSum": 7502416.173431,
+   "cgTotal": null,
+   "cgCirculating": null,
+   "impliedNonCirculating": null,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": null
+  },
+  {
+   "slug": "marinade",
+   "issuer": "Marinade",
+   "ticker": "MNDE",
+   "coingeckoId": "marinade",
+   "filedDate": "2025-08-19",
+   "at": "2026-12-03T07:07:56.315Z",
+   "declared": [
+    {
+     "address": "B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG",
+     "role": "DAO treasury",
+     "balance": 189716232.89287606
+    },
+    {
+     "address": "J5BEceL5z1EQ7JBqEFu4BfPN4PYCeQaW3GXrzXFfCzhs",
+     "role": "Council Budget",
+     "balance": 117197586.9546973
+    },
+    {
+     "address": "89SrbjbuNyqSqAALKBsKBqMSh463eLvzS4iVWCeArBgB",
+     "role": "Operational wallet",
+     "balance": 1005238.537806143
+    }
+   ],
+   "declaredSum": 307919058.3853795,
+   "cgTotal": null,
+   "cgCirculating": null,
+   "impliedNonCirculating": null,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": null
+  },
+  {
+   "slug": "metaplex",
+   "issuer": "Metaplex",
+   "ticker": "MPLX",
+   "coingeckoId": "metaplex",
+   "filedDate": "2026-06-18",
+   "at": "2026-12-03T07:08:43.632Z",
+   "declared": [
+    {
+     "address": "3uNC2hrieK6Gs3TNpwu4GfpotCpsM2EZDWpPo8NF7zEi",
+     "role": "Foundation operational treasury",
+     "balance": 0
+    },
+    {
+     "address": "AGwfHgAW1ti5GbuwFWvS4wyz2T9QJzshc6qLPdh3xxBa",
+     "role": "Foundation operational treasury",
+     "balance": 12021909.31
+    },
+    {
+     "address": "FEb4kxbKVzkCujXPC4FjQVGMFYYVxET5BkSHCCyxYUvs",
+     "role": "Foundation operational treasury",
+     "balance": 138632232.321067
+    },
+    {
+     "address": "7b7gWzTDSEGHneWsw38djfEs4Wy9Mw2EgywXYkfWydKy",
+     "role": "Foundation operational treasury",
+     "balance": 52300464.877
+    },
+    {
+     "address": "AFwiM4gkDcxuCp2Js2H3jKmC2PiYoah5P9eEFnnvX8f8",
+     "role": "Foundation Liquidity Operations including LP token for passive onchain liquidity deployment via Kamino",
+     "balance": 2194525.787397
+    },
+    {
+     "address": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k",
+     "role": "DAO treasury (TGE allocation)",
+     "balance": 160000023.102579
+    },
+    {
+     "address": "E7Hzc1cQwx5BgJa8hJGVuDF2G2f2penLrhiKU6nU53gK",
+     "role": "DAO treasury (includes MPLX bought back with protocol revenue)",
+     "balance": 146790702.024681
+    },
+    {
+     "address": "Ev9xK3bqFhhYn9Y1TjCEYx6pgLJQmtuCuEjLkduagbyj",
+     "role": "DAO treasury",
+     "balance": 4.513782
+    },
+    {
+     "address": "HPpxv47rkA25ydJQbqcQEUeuY1nK8eLMHNaSmRgoLmg6",
+     "role": "DAO Liquidity Operations including LP token for passive onchain liquidity deployment via Kamino",
+     "balance": 8802977.578577
+    }
+   ],
+   "declaredSum": 520742839.515083,
+   "cgTotal": null,
+   "cgCirculating": null,
+   "impliedNonCirculating": null,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": null
+  },
+  {
+   "slug": "raydium",
+   "issuer": "Raydium",
+   "ticker": "RAY",
+   "coingeckoId": "raydium",
+   "filedDate": "2025-08-19",
+   "at": "2026-12-03T06:50:19.239Z",
+   "declared": [
+    {
+     "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+     "role": "treasury",
+     "balance": 282662120.307711
+    },
+    {
+     "address": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+     "role": "buyback",
+     "balance": 89039915.871238
+    },
+    {
+     "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+     "role": "RAY Treasury",
+     "balance": 282662120.307711
+    }
+   ],
+   "declaredSum": 654364156.48666,
+   "cgTotal": null,
+   "cgCirculating": null,
+   "impliedNonCirculating": null,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": null
+  },
+  {
+   "slug": "cloud",
+   "issuer": "Sanctum",
+   "ticker": "CLOUD",
+   "coingeckoId": "sanctum-2",
+   "filedDate": "2025-08-19",
+   "at": "2026-12-03T07:10:17.899Z",
+   "declared": [
+    {
+     "address": "HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF",
+     "role": "Team Cold Multisig",
+     "balance": 0
+    },
+    {
+     "address": "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
+     "role": "Team Operations Multisig",
+     "balance": 86567265.83964926
+    },
+    {
+     "address": "BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
+     "role": "Community Cold Multisig",
+     "balance": 0
+    },
+    {
+     "address": "Ay1sXM9gG1ZFARXr1TowweUyhbZrj3BMcX5Zb4HgbcKr",
+     "role": "Community Operations Multisig",
+     "balance": 0
+    }
+   ],
+   "declaredSum": 86567265.83964926,
+   "cgTotal": null,
+   "cgCirculating": null,
+   "impliedNonCirculating": null,
+   "cgBreakdownWallets": 2,
+   "cgBreakdownNonCirculating": 241797431.2222222,
+   "c102": null
+  },
+  {
+   "slug": "streamflow",
+   "issuer": "Streamflow",
+   "ticker": "STREAM",
+   "coingeckoId": "streamflow",
+   "filedDate": "2026-01-26",
+   "at": "2026-12-03T13:10:52.925Z",
+   "declared": [
+    {
+     "address": "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+     "role": "Foundation reserve",
+     "balance": 0
+    },
+    {
+     "address": "AqGsNsKyUAP7AMjW8yL31HEqEYGATmRA9HTChiJqVnsh",
+     "role": "Ecosystem reserve locked",
+     "balance": 0
+    },
+    {
+     "address": "6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
+     "role": "Ecosystem reserve unlocked tokens",
+     "balance": 0
+    }
+   ],
+   "declaredSum": 0,
+   "cgTotal": 299998761.413938,
+   "cgCirculating": 160735155.169374,
+   "impliedNonCirculating": 139263606.244564,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": {
+    "verdict": "cant_check",
+    "declaredNonCirculating": 0,
+    "gap": 139263606.244564,
+    "gapPercentOfSupply": 46.42139373782555,
+    "gapUsd": 1214885.5659793282
+   }
+  },
+  {
+   "slug": "umbra",
+   "issuer": "Umbra",
+   "ticker": "UMBRA",
+   "coingeckoId": "umbra",
+   "filedDate": "2026-09-29",
+   "at": "2026-12-03T07:10:41.209Z",
+   "declared": [
+    {
+     "address": "7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte",
+     "role": "Liquidity - AMM Pool",
+     "balance": 0
+    }
+   ],
+   "declaredSum": 0,
+   "cgTotal": null,
+   "cgCirculating": null,
+   "impliedNonCirculating": null,
+   "cgBreakdownWallets": 0,
+   "cgBreakdownNonCirculating": null,
+   "c102": null
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
+ "slug": "helium",
+ "extractedAt": "2026-12-02T09:31:28.777Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v1",
+ "inputTokens": 16481,
+ "outputTokens": 819,
+ "responseSha256": "d8d8876887634006b420999d2e81633dbfcaa3f40636c0dfce93f19b88005315",
+ "kept": [
+  {
+   "id": "helium-c01",
+   "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
+   "slug": "helium",
+   "section": "1",
+   "sub": "(b)",
+   "quote": "It mints about 141 million HNT over 36 months into a Squads multisig vault administered by Nova Labs, Inc.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 141000000,
+    "vestMonths": 36
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "helium-c02",
+   "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
+   "slug": "helium",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "the upgrade authority of the helium_sub_daos, voter_stake_registry and lazy_distributor programs is the vault pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U of the Squads v4 multisig FXyzyVsmPRuZjbe97tsCpDqPAPPhBny4dr2hemo8XmL1, which requires 3 approvals from its 5 voting members",
+   "type": "multisig_threshold",
+   "subject": null,
+   "values": {
+    "address": "FXyzyVsmPRuZjbe97tsCpDqPAPPhBny4dr2hemo8XmL1",
+    "m": 3,
+    "n": 5
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "helium-c03",
+   "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
+   "slug": "helium",
+   "section": "6",
+   "sub": "(d)",
+   "quote": "HNT. Its Solana mint address is hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux.",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "withheld-claim",
+   "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
+   "slug": "helium",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "Onchain supply of the HNT mint was 194,024,144 HNT on 2026-10-06.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 194024144,
+    "asOf": "2026-10-06"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "helium-c07",
+   "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
+   "slug": "helium",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "26-10-06, the upgrade authority of the helium_sub_daos, voter_stake_registry and lazy_distributor programs is the vault pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U of the Squads v4 multisig FXyzyVsmPRuZjbe97tsCpDqPAPPhBny4dr2hemo8XmL1, which requires 3 approvals from its 5 voting members, has a sixt",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "helium-c08",
+   "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
+   "slug": "helium",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "(Source: Solana Explorer, helium_sub_daos Program (https://explorer.solana.com/address/hdaoVTCqhfHHo75XdAMxBKdUqvq1i5bF23sisBqVgGR), Solana Explorer, Upgrade Authority Multisig (https://explorer.solana.com/address/FXyzyVsmPRuZjbe97tsCpDqPAPPhBny4dr2hemo8XmL1), HIP 149 (https://github.com/helium/HIP/",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "hdaoVTCqhfHHo75XdAMxBKdUqvq1i5bF23sisBqVgGR",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "helium-c05",
+   "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
+   "slug": "helium",
+   "section": "11",
+   "sub": "(c)",
+   "quote": "About 4.8 million HNT, worth about $19 million to $20 million at the time, was misallocated",
+   "type": "holder_concentration",
+   "subject": null,
+   "values": {
+    "amount": 4800000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a holder concentration claim whose quote never says so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "helium-c06",
+   "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
+   "slug": "helium",
+   "section": "13",
+   "sub": null,
+   "quote": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as helium-c03"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 6,
+  "kept": 4,
+  "struck": 2,
+  "sweep": 2
+ }
+}

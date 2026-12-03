@@ -1,0 +1,158 @@
+{
+ "at": "2026-12-03T13:41:44.747Z",
+ "note": "Where Coingecko's figures and the Solana chain (or the declared wallets read on chain) disagree, with the calls that show it. A data-quality feed for Coingecko: none of these is a finding about the issuer.",
+ "seal": {
+  "id": "S-498973",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet"
+ },
+ "rows": [
+  {
+   "kind": "non_circulating",
+   "slug": "credible-finance",
+   "issuer": "Credible Finance",
+   "ticker": "CRED",
+   "coingeckoId": "credible-finance",
+   "rule": "C-102",
+   "at": "2026-12-03T12:05:33.899Z",
+   "headline": "Coingecko implies 0 not circulating; declared wallets hold 9.76M",
+   "detail": "Coingecko lists 22,663,332.12 CRED total and 22,663,332.12 circulating, so 0 not circulating. The 3 wallets this filing declares as locked, team, treasury or reserve hold 9,763,387 CRED on chain now. The gap is 9,763,387 CRED (43.08% of supply, about $6.33M). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
+   "coingecko": 0,
+   "chain": 9763387,
+   "gapPercentOfSupply": -43.08010379899082,
+   "gapUsd": 6333870.3922190005,
+   "exhibits": [
+    {
+     "label": "Coin record (Coingecko): total and circulating supply",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/credible-finance?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "at": "2026-12-03T12:05:33.899Z",
+     "sha256": "d407450e1aeb12267df41252f6c4679a648352dc830dba7c5bd1c41c36be0950"
+    },
+    {
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "method": "getAccountInfo",
+     "at": "2026-12-03T13:16:38.018Z",
+     "sha256": "7825d9c679119cccc5a31e48a6becba77f4ae3e1eec73d4e1e482db412b3eef6"
+    }
+   ]
+  },
+  {
+   "kind": "total_supply",
+   "slug": "gmt",
+   "issuer": "GMT",
+   "ticker": "GMT",
+   "coingeckoId": "stepn",
+   "at": "2026-12-03T13:17:11.122Z",
+   "headline": "Coingecko total supply 5.07B vs 1.58B on chain",
+   "detail": "Coingecko's total_supply is 5,073,850,155.1 GMT; the mint's supply on Solana mainnet is 1,575,307,962.96 (+222.09%). Burns or mints the aggregator has not picked up are the usual cause.",
+   "coingecko": 5073850155.102167,
+   "chain": 1575307962.958833,
+   "gapPercentOfSupply": 222.08623801863948,
+   "gapUsd": 17496349.4445965,
+   "exhibits": [
+    {
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/stepn?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "at": "2026-12-03T13:17:11.122Z",
+     "sha256": "5c09342e84bbcd9c623e723c9fde937466f1013d272dee9ccd481dc66c1d075a"
+    },
+    {
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "method": "getAccountInfo",
+     "at": "2026-12-03T13:17:10.861Z",
+     "sha256": "fac082014f552231c2bc5aa983e2f699e1a112f0735cf22fa4238ab1f920dbf0"
+    }
+   ]
+  },
+  {
+   "kind": "total_supply",
+   "slug": "jito",
+   "issuer": "Jito",
+   "ticker": "JTO",
+   "coingeckoId": "jito-governance-token",
+   "at": "2026-12-03T13:20:24.830Z",
+   "headline": "Coingecko total supply 1B vs 985.84M on chain",
+   "detail": "Coingecko's total_supply is 1,000,000,000 JTO; the mint's supply on Solana mainnet is 985,840,287.29 (+1.44%). Burns or mints the aggregator has not picked up are the usual cause.",
+   "coingecko": 1000000000,
+   "chain": 985840287.2888978,
+   "gapPercentOfSupply": 1.43630899382719,
+   "gapUsd": 3102902.804660102,
+   "exhibits": [
+    {
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/jito-governance-token?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "at": "2026-12-03T13:20:24.830Z",
+     "sha256": "68ec58058dee3a23596a640a388762be13b38ab22543c5b1b13c472196f3a40b"
+    },
+    {
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "method": "getAccountInfo",
+     "at": "2026-12-03T13:17:57.874Z",
+     "sha256": "739f500a0f0e022a4bd5fa9f0175f34f43666a6285e8b308e0a2fa0411c577b4"
+    }
+   ]
+  },
+  {
+   "kind": "total_supply",
+   "slug": "render",
+   "issuer": "Render",
+   "ticker": "RENDER",
+   "coingeckoId": "render-token",
+   "at": "2026-12-03T07:09:33.260Z",
+   "headline": "Coingecko total supply 562.71M vs 487.61M on chain",
+   "detail": "Coingecko's total_supply is 562,711,500.59 RENDER; the mint's supply on Solana mainnet is 487,612,660.07 (+15.40%). Burns or mints the aggregator has not picked up are the usual cause.",
+   "coingecko": 562711500.5921108,
+   "chain": 487612660.07259446,
+   "gapPercentOfSupply": 15.4013311525455,
+   "gapUsd": 93873550.64939536,
+   "exhibits": [
+    {
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/render-token?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "at": "2026-12-03T07:09:33.260Z",
+     "sha256": "61f1d81a8cdb2bed3164883d8a4bf0e3afaf0d180e25a1f1b970ac0dae4cc5a3"
+    },
+    {
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "method": "getAccountInfo",
+     "at": "2026-12-03T13:05:08.576Z",
+     "sha256": "5cd1bf22c63b0060e4bd7bf49800efc2d9aa80fb48c73ece6d13247c3b5193f7"
+    }
+   ]
+  },
+  {
+   "kind": "total_supply",
+   "slug": "tensor",
+   "issuer": "Tensor",
+   "ticker": "TNSR",
+   "coingeckoId": "tensor",
+   "at": "2026-12-03T13:10:54.849Z",
+   "headline": "Coingecko total supply 1B vs 783.79M on chain",
+   "detail": "Coingecko's total_supply is 1,000,000,000 TNSR; the mint's supply on Solana mainnet is 783,790,726.31 (+27.59%). Burns or mints the aggregator has not picked up are the usual cause.",
+   "coingecko": 1000000000,
+   "chain": 783790726.311533,
+   "gapPercentOfSupply": 27.58507678521963,
+   "gapUsd": 3904931.9090672974,
+   "exhibits": [
+    {
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/tensor?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "at": "2026-12-03T13:10:54.849Z",
+     "sha256": "c13e2f3c5f39ab267160c0cdd8bbd6a65e3e8346e706713c531717daeefe0449"
+    },
+    {
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "method": "getAccountInfo",
+     "at": "2026-12-03T13:10:54.548Z",
+     "sha256": "6131ff41b4a57b647fa5ced0be880b36ba5233e704fe829f7d4fecca3c981de1"
+    }
+   ]
+  }
+ ]
+}

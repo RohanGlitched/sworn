@@ -1,0 +1,665 @@
+{
+ "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+ "slug": "meteora",
+ "ruledAt": "2026-12-03T13:17:37.104Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 4,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 3,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 3,
+  "identity": 1,
+  "existence": 0,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "meteora-c01",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:17:34.239Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 60-month vest.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "65c379aea8dd9690fe43148b62aaa6c9887a4e1a13e031ab7b014a387428d253"
+  },
+  {
+   "claimId": "meteora-c04",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:17:34.465Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 48,
+     "at": "2026-12-03T13:17:34.287Z",
+     "slot": 476984669,
+     "sha256": "4c26fe278dd1002b91d93564815278dfcf55b71bced4e85fdde38e8e8f93c7f2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984669},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"997722835133767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3028978321,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":602}\n",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/meteora?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 177,
+     "at": "2026-12-03T13:17:34.464Z",
+     "sha256": "4f22c44284fee26bf63fb0e699ffdb5002207ca1d7f09195aae02b824f455f3b",
+     "excerpt": "{\"id\":\"meteora\",\"symbol\":\"met\",\"name\":\"Meteora\",\"web_slug\":\"meteora\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Launchpad\",\"Binance Alpha Spotlight\"]…",
+     "cached": false,
+     "letter": "B"
+    }
+   ],
+   "slot": 476984669,
+   "tolerance": "0.001%",
+   "headline": "997,722,835.13 on chain, 2.28M burned",
+   "said": "Supply is 1,000,000,000 MET.",
+   "shows": "Chain supply is 997,722,835.13 MET at slot 476,984,669: 2,277,164.87 below the stated amount. Minting is disabled, so supply has only fallen (burns).",
+   "note": "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
+   "delta": {
+    "tokens": -2277164.866232991,
+    "usd": -372384.77057508106,
+    "percent": -0.2277164866232991
+   },
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "8f6a14d30f89383d6e6bcaf532955431946944c762882857e764a5fddad35999",
+   "rulingHash": "6f7317d141167fb4436685608667afd6d9f03ca9e0e01f65ff7e9a95baa8573b"
+  },
+  {
+   "claimId": "meteora-c06",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "rule": "M-501",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:34.467Z",
+   "verdict": "cant_check",
+   "headline": "No loan wallet declared",
+   "said": "Tophash was lent 0.6% of supply, for 12 months.",
+   "shows": "No loan wallet declared",
+   "note": "0.6% of 1B = 6,000,000 MET.",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "arithmetic",
+     "label": "Loan size in tokens",
+     "at": "2026-12-03T13:17:34.213Z",
+     "excerpt": "0.6% of 1B = 6,000,000 MET.",
+     "letter": "C"
+    }
+   ],
+   "decidedBy": [],
+   "rulingHash": "96ccfad88174c909d8201d65b48212efd19594fbae391e4d230fd0a65bdc5d8c"
+  },
+  {
+   "claimId": "meteora-c07",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "rule": "M-501",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:34.467Z",
+   "verdict": "cant_check",
+   "headline": "No loan wallet declared",
+   "said": "Selini was lent 0.4% of supply, for 12 months.",
+   "shows": "No loan wallet declared",
+   "note": "0.4% of 1B = 4,000,000 MET.",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "arithmetic",
+     "label": "Loan size in tokens",
+     "at": "2026-12-03T13:17:34.213Z",
+     "excerpt": "0.4% of 1B = 4,000,000 MET.",
+     "letter": "D"
+    }
+   ],
+   "decidedBy": [],
+   "rulingHash": "d53a2d7902ea2e6663657702c0753e6e69608119f1ddea23a49707f6f449d092"
+  },
+  {
+   "claimId": "meteora-c08",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:34.607Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No mint authority",
+   "said": "There is no mint authority.",
+   "shows": "No mint authority on the mint at slot 476,984,669. Coingecko token info agrees (mint_authority: \"no\").",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 48,
+     "at": "2026-12-03T13:17:34.287Z",
+     "slot": 476984669,
+     "sha256": "4c26fe278dd1002b91d93564815278dfcf55b71bced4e85fdde38e8e8f93c7f2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984669},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"997722835133767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3028978321,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":602}\n",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL/info",
+     "status": 200,
+     "ms": 140,
+     "at": "2026-12-03T13:17:34.607Z",
+     "sha256": "b73611d10af3c3ee0e961e022e9f9495c4ff690acc85410ca6dee34cd08b43c8",
+     "excerpt": "{\"data\":{\"id\":\"solana_METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\",\"type\":\"token\",\"attributes\":{\"address\":\"METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\",\"name\":\"Meteora\",\"symbol\":\"MET\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/69110/large/meteora.png?1757517561\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/69110/thumb/meteora.png?1757517561\",\"small\":\"https://coin-images.coingecko.com/coins/images/69110/small/meteora.png?1757517561\",\"large\":\"https://coin-images.coingecko.com/coins/images/69110/large/meteora.png?1757517561\"},\"banner_image_url\":\"h…",
+     "cached": false,
+     "letter": "J"
+    }
+   ],
+   "slot": 476984669,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "c5c13273f3b8a58a321ea5bf1e696416caa67b940961b2fa7a394f6421e8947c",
+   "rulingHash": "6d943625f318cea27b93e64614ac7457c9e2f407a73e793ff04e667e38919d81"
+  },
+  {
+   "claimId": "meteora-c09",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:34.608Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No freeze authority",
+   "said": "There is no freeze authority.",
+   "shows": "No freeze authority on the mint at slot 476,984,669. Coingecko token info agrees (freeze_authority: \"no\").",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 48,
+     "at": "2026-12-03T13:17:34.287Z",
+     "slot": 476984669,
+     "sha256": "4c26fe278dd1002b91d93564815278dfcf55b71bced4e85fdde38e8e8f93c7f2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984669},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"997722835133767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3028978321,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":602}\n",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL/info",
+     "status": 200,
+     "ms": 140,
+     "at": "2026-12-03T13:17:34.607Z",
+     "sha256": "b73611d10af3c3ee0e961e022e9f9495c4ff690acc85410ca6dee34cd08b43c8",
+     "excerpt": "{\"data\":{\"id\":\"solana_METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\",\"type\":\"token\",\"attributes\":{\"address\":\"METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\",\"name\":\"Meteora\",\"symbol\":\"MET\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/69110/large/meteora.png?1757517561\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/69110/thumb/meteora.png?1757517561\",\"small\":\"https://coin-images.coingecko.com/coins/images/69110/small/meteora.png?1757517561\",\"large\":\"https://coin-images.coingecko.com/coins/images/69110/large/meteora.png?1757517561\"},\"banner_image_url\":\"h…",
+     "cached": false,
+     "letter": "J"
+    }
+   ],
+   "slot": 476984669,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "c5c13273f3b8a58a321ea5bf1e696416caa67b940961b2fa7a394f6421e8947c",
+   "rulingHash": "77f6ae06083c39e888f627ce8d0db6596c1b69102a294dc7475433ba6b5943a0"
+  },
+  {
+   "claimId": "meteora-c10",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:34.608Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 997,722,835.13 MET on chain",
+   "said": "The token's mint on Solana is METvsv…n6mWQL.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to meteora, slot 476,984,669.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 48,
+     "at": "2026-12-03T13:17:34.287Z",
+     "slot": 476984669,
+     "sha256": "4c26fe278dd1002b91d93564815278dfcf55b71bced4e85fdde38e8e8f93c7f2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984669},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"997722835133767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3028978321,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":602}\n",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL/info",
+     "status": 200,
+     "ms": 140,
+     "at": "2026-12-03T13:17:34.607Z",
+     "sha256": "b73611d10af3c3ee0e961e022e9f9495c4ff690acc85410ca6dee34cd08b43c8",
+     "excerpt": "{\"data\":{\"id\":\"solana_METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\",\"type\":\"token\",\"attributes\":{\"address\":\"METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\",\"name\":\"Meteora\",\"symbol\":\"MET\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/69110/large/meteora.png?1757517561\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/69110/thumb/meteora.png?1757517561\",\"small\":\"https://coin-images.coingecko.com/coins/images/69110/small/meteora.png?1757517561\",\"large\":\"https://coin-images.coingecko.com/coins/images/69110/large/meteora.png?1757517561\"},\"banner_image_url\":\"h…",
+     "cached": false,
+     "letter": "J"
+    }
+   ],
+   "slot": 476984669,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "c5c13273f3b8a58a321ea5bf1e696416caa67b940961b2fa7a394f6421e8947c",
+   "rulingHash": "eba81ca9f1cfc23f4681d5660abca166e2ae16d81debb3e0fc737ca9fc46994c"
+  }
+ ],
+ "struck": [
+  {
+   "id": "meteora-c02",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "6",
+   "sub": "a",
+   "quote": "Circulating $MET at TGE: 480,000,000 (48% of total supply)",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 480000000,
+    "percent": 48
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "the figure is a share of the total supply, not the supply itself"
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c03",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "6",
+   "sub": "a",
+   "quote": "Non-circulating $MET at TGE: 520,000,000 (52% of total supply)",
+   "type": "wallet_holding",
+   "subject": "Non-circulating",
+   "values": {
+    "role": "Non-circulating",
+    "total": 520000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c05",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "6",
+   "sub": "f",
+   "quote": "Bucket: Mercurial Stakeholders % of Total Supply: 15% % of Total Supply Unlocked at TGE: 15% Cliff(Months): 0 Vest(Months): 0",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Mercurial Stakeholders",
+      "percent": 15
+     },
+     {
+      "label": "Mercurial Reserve",
+      "percent": 5
+     },
+     {
+      "label": "LP Stimulus Plan",
+      "percent": 15
+     },
+     {
+      "label": "Launchpads & Launchpool Ecosystem",
+      "percent": 3
+     },
+     {
+      "label": "Off-Chain Contributions",
+      "percent": 2
+     },
+     {
+      "label": "Jupiter Stakers",
+      "percent": 3
+     },
+     {
+      "label": "M3M3 Plan",
+      "percent": 2
+     },
+     {
+      "label": "TGE Reserve",
+      "percent": 3
+     },
+     {
+      "label": "Team",
+      "percent": 18
+     },
+     {
+      "label": "Meteora Reserve",
+      "percent": 34
+     },
+     {
+      "label": "Total",
+      "percent": 100
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Mercurial Reserve\" percent = 5 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Launchpads & Launchpool Ecosystem\" percent = 3 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Off-Chain Contributions\" percent = 2 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Jupiter Stakers\" percent = 3 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"M3M3 Plan\" percent = 2 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"TGE Reserve\" percent = 3 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Team\" percent = 18 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Reserve\" percent = 34 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Total\" percent = 100 is not in the quote"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.16353,
+ "supplyNow": 997722835.133767,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:17:34.725Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL/top_holders",
+    "status": 200,
+    "ms": 116,
+    "at": "2026-12-03T13:17:34.725Z",
+    "sha256": "1f7827e7090dfd2b82730f150710619cadca9f281f0cdd922ffddd4b76d8e46c",
+    "excerpt": "{\"data\":{\"id\":\"solana_METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:16:38.192Z\",\"holders\":[{\"rank\":1,\"address\":\"DcHvzKHDpmBGxeRJh16K21EgeYuoLitZnk7MyDxSmr8N\",\"label\":null,\"amount\":\"278611111.111701\",\"percentage\":\"27.9247\",\"value\":\"43564029.97\"},{\"rank\":2,\"address\":\"HDXoxYngoXTziV7bGaPEXgUVRGsRuakagiKa9gA6rQzT\",\"label\":null,\"amount\":\"140000000.0\",\"percentage\":\"14.032\",\"value\":\"21890599.31\"},{\"rank\":3,\"address\":\"4bpqRsxyEmegayUrEN28FCqZwiCBSQhFkB7R4BxyTuGy\",\"label\":null,\"amount\":\"120938410.842449\",\"percentage\":\"12.1214\",\"value\":\"1…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "DcHvzKHDpmBGxeRJh16K21EgeYuoLitZnk7MyDxSmr8N",
+     "label": null,
+     "amount": 278611111.111701,
+     "percent": 27.9247,
+     "usd": 43564029.97,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 2,
+     "address": "HDXoxYngoXTziV7bGaPEXgUVRGsRuakagiKa9gA6rQzT",
+     "label": null,
+     "amount": 140000000,
+     "percent": 14.032,
+     "usd": 21890599.31,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 3,
+     "address": "4bpqRsxyEmegayUrEN28FCqZwiCBSQhFkB7R4BxyTuGy",
+     "label": null,
+     "amount": 120938410.842449,
+     "percent": 12.1214,
+     "usd": 18910102.09,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 4,
+     "address": "6HHtjZMR81LNAF5WFWE4xw72cybz3tPMQ3UJFy7FrvqH",
+     "label": null,
+     "amount": 107417483.728875,
+     "percent": 10.7663,
+     "usd": 16795950.68,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 5,
+     "address": "2WezJF7ykRXnmrWzYSPYkqbzUPZK6J8XSd16HPdhzdii",
+     "label": null,
+     "amount": 61388888.888886,
+     "percent": 6.1529,
+     "usd": 9598854.06,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "FzULv8pR9Rd7cyVKjVkzmJ1eqEmgwDnzjYyNUcEJtoG9",
+     "label": null,
+     "amount": 30940376.837159,
+     "percent": 3.1011,
+     "usd": 4837881.37,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 7,
+     "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+     "label": null,
+     "amount": 19884415.82,
+     "percent": 1.993,
+     "usd": 3109155.57,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "BbHG9GvPActFGogv3iNrpDAj4qpXr8t3jF16uGxXcKci",
+     "label": null,
+     "amount": 14965320.989285,
+     "percent": 1.4999,
+     "usd": 2339998.89,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 9,
+     "address": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+     "label": null,
+     "amount": 12904311.632596,
+     "percent": 1.2934,
+     "usd": 2017736.54,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "EUBiwQD2quF7v65saSpG4BxpEfaWLgvs4hwyUiMNxYGJ",
+     "label": null,
+     "amount": 10911749.981494,
+     "percent": 1.0937,
+     "usd": 1706176.76,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T13:17:34.464Z",
+   "chainSupply": 997722835.133767,
+   "cgTotal": 997722835.133767,
+   "cgCirculating": 571878850.88488,
+   "totalGapPercent": 0,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/meteora?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 177,
+     "at": "2026-12-03T13:17:34.464Z",
+     "sha256": "4f22c44284fee26bf63fb0e699ffdb5002207ca1d7f09195aae02b824f455f3b",
+     "excerpt": "{\"id\":\"meteora\",\"symbol\":\"met\",\"name\":\"Meteora\",\"web_slug\":\"meteora\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Launchpad\",\"Binance Alpha Spotlight\"]…",
+     "cached": false,
+     "letter": "B"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 48,
+     "at": "2026-12-03T13:17:34.287Z",
+     "slot": 476984669,
+     "sha256": "4c26fe278dd1002b91d93564815278dfcf55b71bced4e85fdde38e8e8f93c7f2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984669},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"997722835133767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3028978321,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":602}\n",
+     "cached": false,
+     "letter": "I"
+    }
+   ]
+  }
+ }
+}

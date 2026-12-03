@@ -1,0 +1,871 @@
+{
+ "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+ "slug": "metaplex",
+ "extractedAt": "2026-12-02T11:34:32.358Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 12004,
+ "outputTokens": 3560,
+ "responseSha256": "52979ab7dfaf40d08dc4213c37608ac117239c58cbb9843615351e22d39fa820",
+ "kept": [
+  {
+   "id": "metaplex-c02",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "4",
+   "sub": "(c)",
+   "quote": "The mint authority for $MPLX is currently held by the Metaplex DAO",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "held"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c03",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "7",
+   "sub": "(a)",
+   "quote": "1,000,000,000 $MPLX was issued at the time of TGE (September 19, 2022).",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 1000000000,
+    "asOf": "2022-09-19"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c05",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "7",
+   "sub": "(b)",
+   "quote": "Metaplex DAO - 160,000,000 (16%). Ecosystem initiatives and grants as approved by DAO vote Metaplex Foundation - 203,057,143 (20.3%). Development and engineering grants, and other contributions to the Metaplex ecosystem. Community Airdrops - 54,000,000 (5.4%). Airdrops to Metaplex users Founding Advisors - 33,400,000 (3.34%). Advisory & Consultancy Founding Partners - 31,000,000 (3.1%). Advisory & Consultancy Everstake - 100,000,000 (10%). Project Development & Engineering Metaplex Studios - 97,500,000 (9.75%). Project Development & Engineering Strategic Round - 102,042,857 (10.2%). Funding Creators & Early Supporters - 219,000,000 (21.9%). Funding",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Metaplex DAO",
+      "amount": 160000000,
+      "percent": 16
+     },
+     {
+      "label": "Metaplex Foundation",
+      "amount": 203057143,
+      "percent": 20.3
+     },
+     {
+      "label": "Community Airdrops",
+      "amount": 54000000,
+      "percent": 5.4
+     },
+     {
+      "label": "Founding Advisors",
+      "amount": 33400000,
+      "percent": 3.34
+     },
+     {
+      "label": "Founding Partners",
+      "amount": 31000000,
+      "percent": 3.1
+     },
+     {
+      "label": "Everstake",
+      "amount": 100000000,
+      "percent": 10
+     },
+     {
+      "label": "Metaplex Studios",
+      "amount": 97500000,
+      "percent": 9.75
+     },
+     {
+      "label": "Strategic Round",
+      "amount": 102042857,
+      "percent": 10.2
+     },
+     {
+      "label": "Creators & Early Supporters",
+      "amount": 219000000,
+      "percent": 21.9
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "withheld-claim",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "11",
+   "sub": null,
+   "quote": "Metaplex Foundation Treasury 1 | Foundation operational treasury | Sola na | 3uNC2hrieK6Gs3TNp wu4GfpotCpsM2EZD WpPo8NF7zEi",
+   "type": "declared_wallet",
+   "subject": "Foundation operational treasury",
+   "values": {
+    "address": "3uNC2hrieK6Gs3TNpwu4GfpotCpsM2EZDWpPo8NF7zEi",
+    "role": "Foundation operational treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   },
+   "writtenAs": {
+    "3uNC2hrieK6Gs3TNpwu4GfpotCpsM2EZDWpPo8NF7zEi": "3uNC2hrieK6Gs3TNpwu4GfpotCpsM2EZDWpPo8NF7zEi"
+   }
+  },
+  {
+   "id": "metaplex-c07",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "11",
+   "sub": null,
+   "quote": "Metaplex Foundation Treasury 2 | Foundation operational treasury | Sola na | AGwfHgAW1ti5Gbuw FWvS4wyz2T9QJzsh c6qLPdh3xxBa",
+   "type": "declared_wallet",
+   "subject": "Foundation operational treasury",
+   "values": {
+    "address": "AGwfHgAW1ti5GbuwFWvS4wyz2T9QJzshc6qLPdh3xxBa",
+    "role": "Foundation operational treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   },
+   "writtenAs": {
+    "AGwfHgAW1ti5GbuwFWvS4wyz2T9QJzshc6qLPdh3xxBa": "AGwfHgAW1ti5GbuwFWvS4wyz2T9QJzshc6qLPdh3xxBa"
+   }
+  },
+  {
+   "id": "metaplex-c08",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "11",
+   "sub": null,
+   "quote": "Metaplex Foundation Treasury 3 | Foundation operational treasury | Sola na | FEb4kxbKVzkCujXP C4FjQVGMFYYVxET 5BkSHCCyxYUvs",
+   "type": "declared_wallet",
+   "subject": "Foundation operational treasury",
+   "values": {
+    "address": "FEb4kxbKVzkCujXPC4FjQVGMFYYVxET5BkSHCCyxYUvs",
+    "role": "Foundation operational treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   },
+   "writtenAs": {
+    "FEb4kxbKVzkCujXPC4FjQVGMFYYVxET5BkSHCCyxYUvs": "FEb4kxbKVzkCujXPC4FjQVGMFYYVxET5BkSHCCyxYUvs"
+   }
+  },
+  {
+   "id": "metaplex-c09",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "11",
+   "sub": null,
+   "quote": "Metaplex Foundation Treasury 4 | Foundation operational treasury | Sola na | 7b7gWzTDSEGHne Wsw38djfEs4Wy9Mw 2EgywXYkfWydKy",
+   "type": "declared_wallet",
+   "subject": "Foundation operational treasury",
+   "values": {
+    "address": "7b7gWzTDSEGHneWsw38djfEs4Wy9Mw2EgywXYkfWydKy",
+    "role": "Foundation operational treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   },
+   "writtenAs": {
+    "7b7gWzTDSEGHneWsw38djfEs4Wy9Mw2EgywXYkfWydKy": "7b7gWzTDSEGHneWsw38djfEs4Wy9Mw2EgywXYkfWydKy"
+   }
+  },
+  {
+   "id": "metaplex-c10",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "11",
+   "sub": null,
+   "quote": "Metaplex Foundation Passive Liquidity Deploymen t | Foundation Liquidity Operations including LP token for passive onchain liquidity deployment via Kamino | Sola na | AFwiM4gkDcxuCp2Js 2H3jKmC2PiYoah5P9 eEFnnvX8f8",
+   "type": "declared_wallet",
+   "subject": "Foundation Liquidity Operations including LP token for passive onchain liquidity deployment via Kamino",
+   "values": {
+    "address": "AFwiM4gkDcxuCp2Js2H3jKmC2PiYoah5P9eEFnnvX8f8",
+    "role": "Foundation Liquidity Operations including LP token for passive onchain liquidity deployment via Kamino"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   },
+   "writtenAs": {
+    "AFwiM4gkDcxuCp2Js2H3jKmC2PiYoah5P9eEFnnvX8f8": "AFwiM4gkDcxuCp2Js2H3jKmC2PiYoah5P9eEFnnvX8f8"
+   }
+  },
+  {
+   "id": "metaplex-c11",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "11",
+   "sub": null,
+   "quote": "Metaplex DAO Treasury 1 | DAO treasury (TGE allocation) | Sola na | BHkk3RTd4Ue6JnqX pa9QHTXbn575ycR8 hxVmYx4E254k",
+   "type": "declared_wallet",
+   "subject": "DAO treasury (TGE allocation)",
+   "values": {
+    "address": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k",
+    "role": "DAO treasury (TGE allocation)"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   },
+   "writtenAs": {
+    "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k"
+   }
+  },
+  {
+   "id": "metaplex-c12",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "11",
+   "sub": null,
+   "quote": "Metaplex DAO Treasury 2 | DAO treasury (includes MPLX bought back with protocol revenue) | Sola na | E7Hzc1cQwx5BgJa8 hJGVuDF2G2f2penLr hiKU6nU53gK",
+   "type": "declared_wallet",
+   "subject": "DAO treasury (includes MPLX bought back with protocol revenue)",
+   "values": {
+    "address": "E7Hzc1cQwx5BgJa8hJGVuDF2G2f2penLrhiKU6nU53gK",
+    "role": "DAO treasury (includes MPLX bought back with protocol revenue)"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   },
+   "writtenAs": {
+    "E7Hzc1cQwx5BgJa8hJGVuDF2G2f2penLrhiKU6nU53gK": "E7Hzc1cQwx5BgJa8hJGVuDF2G2f2penLrhiKU6nU53gK"
+   }
+  },
+  {
+   "id": "metaplex-c13",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "11",
+   "sub": null,
+   "quote": "Metaplex DAO Treasury 3 | DAO treasury | Sola na | Ev9xK3bqFhhYn9Y1Tj CEYx6pgLJQmtuCuEjL kduagbyj",
+   "type": "declared_wallet",
+   "subject": "DAO treasury",
+   "values": {
+    "address": "Ev9xK3bqFhhYn9Y1TjCEYx6pgLJQmtuCuEjLkduagbyj",
+    "role": "DAO treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   },
+   "writtenAs": {
+    "Ev9xK3bqFhhYn9Y1TjCEYx6pgLJQmtuCuEjLkduagbyj": "Ev9xK3bqFhhYn9Y1TjCEYx6pgLJQmtuCuEjLkduagbyj"
+   }
+  },
+  {
+   "id": "metaplex-c14",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "11",
+   "sub": null,
+   "quote": "Metaplex DAO Passive Liquidity Deploymen t | DAO Liquidity Operations including LP token for passive onchain liquidity deployment via Kamino | Sola na | HPpxv47rkA25ydJQb qcQEUeuY1nK8eLM HNaSmRgoLmg6",
+   "type": "declared_wallet",
+   "subject": "DAO Liquidity Operations including LP token for passive onchain liquidity deployment via Kamino",
+   "values": {
+    "address": "HPpxv47rkA25ydJQbqcQEUeuY1nK8eLMHNaSmRgoLmg6",
+    "role": "DAO Liquidity Operations including LP token for passive onchain liquidity deployment via Kamino"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   },
+   "writtenAs": {
+    "HPpxv47rkA25ydJQbqcQEUeuY1nK8eLMHNaSmRgoLmg6": "HPpxv47rkA25ydJQbqcQEUeuY1nK8eLMHNaSmRgoLmg6"
+   }
+  },
+  {
+   "id": "metaplex-c15",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "12",
+   "sub": null,
+   "quote": "Token Allocation Committed: 5,000,000 $MPLX tokens (loaned)",
+   "type": "market_maker_loan",
+   "subject": "loaned",
+   "values": {
+    "amount": 5000000,
+    "role": "loaned"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c16",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "12",
+   "sub": null,
+   "quote": "Token Allocation Committed: 1,500,000 $MPLX tokens (loaned)",
+   "type": "market_maker_loan",
+   "subject": "loaned",
+   "values": {
+    "amount": 1500000,
+    "role": "loaned"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c22",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "19",
+   "sub": null,
+   "quote": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m | Solana | Direct token issuance",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c23",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "14",
+   "sub": null,
+   "quote": "dity (POL): Metaplex Foundation provides passive onchain liquidity through a Kamino vault (https://kamino.com/liquidity/CbCuhZpNqvR1w9Dq1ZeafUZWKprzzRmKbkaA178eNKej) underpinned by the MPLX-USDC pool on Orca (https://solscan.io/account/78QBVQz3EnpuzmY42LRcCkn7gSyuFEMmQn1m5bY1yHgw). The vault strateg",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "CbCuhZpNqvR1w9Dq1ZeafUZWKprzzRmKbkaA178eNKej",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c24",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "14",
+   "sub": null,
+   "quote": "ity/CbCuhZpNqvR1w9Dq1ZeafUZWKprzzRmKbkaA178eNKej) underpinned by the MPLX-USDC pool on Orca (https://solscan.io/account/78QBVQz3EnpuzmY42LRcCkn7gSyuFEMmQn1m5bY1yHgw). The vault strategy is managed by Kamino and may be rebalanced from",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "78QBVQz3EnpuzmY42LRcCkn7gSyuFEMmQn1m5bY1yHgw",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c25",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "14",
+   "sub": null,
+   "quote": "PLX. This is currently being provided as passive onchain liquidity through a Kamino vault (https://kamino.com/liquidity/8VqeQzBtVoF9wCmVpeWPx4ctZR7wKBKPmZL5L6i5QVrW) underpinned by the MPLX-SOL pool on Raydium (https://raydium.io/clmm/create-position/?ammId=BxRhW4q1wTRwJkJ1C4NR4yJCRL2uusoju4g1bVensp",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "8VqeQzBtVoF9wCmVpeWPx4ctZR7wKBKPmZL5L6i5QVrW",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c26",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "14",
+   "sub": null,
+   "quote": "WPx4ctZR7wKBKPmZL5L6i5QVrW) underpinned by the MPLX-SOL pool on Raydium (https://raydium.io/clmm/create-position/?ammId=BxRhW4q1wTRwJkJ1C4NR4yJCRL2uusoju4g1bVenspZK). The vault strategy is managed byKamino and may be rebalanced from time to time if the pool becomes overly one-sided. The MetaplexDAO'",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "BxRhW4q1wTRwJkJ1C4NR4yJCRL2uusoju4g1bVenspZK",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "metaplex-c01",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "3",
+   "sub": "(d)",
+   "quote": "Fifty percent (50%) of protocol fees are converted into $MPLX that is contributed to the Metaplex DAO treasury.",
+   "type": "buyback",
+   "subject": null,
+   "values": {
+    "percent": 50
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a buyback claim whose quote never says so"
+     },
+     {
+      "rule": "G6 a percent carries its base in the quote",
+      "ok": false,
+      "note": "the quote doesn't say what 50% is a share of"
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c04",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "7",
+   "sub": "(a)",
+   "quote": "At TGE (i) 421,119,643 tokens were unlocked and (ii) 578,880,357 tokens were locked.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 1000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "total = 1000000000 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c17",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "14",
+   "sub": null,
+   "quote": "As of the time of writing, 140.5mm $MPLX (14% of total supply) has been bought back via the recurring buybacks",
+   "type": "buyback",
+   "subject": null,
+   "values": {
+    "amount": 140500000,
+    "percent": 14
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G6 a percent carries its base in the quote",
+      "ok": false,
+      "note": "14% is a share of supply in the quote, not a share of revenue or fees"
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c18",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "14",
+   "sub": null,
+   "quote": "Metaplex DAO Treasury 2 (E7Hzc1cQwx5BgJa8hJGVuDF2G2f2penLrhiKU6nU53gK) holds $MPLX bought back with protocol revenue (13% of total supply as of June 2026).",
+   "type": "wallet_holding",
+   "subject": "DAO treasury (includes MPLX bought back with protocol revenue)",
+   "values": {
+    "addresses": [
+     "E7Hzc1cQwx5BgJa8hJGVuDF2G2f2penLrhiKU6nU53gK"
+    ],
+    "role": "DAO treasury (includes MPLX bought back with protocol revenue)"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c19",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "14",
+   "sub": null,
+   "quote": "this initiative has been committed to until February 2027",
+   "type": "wallet_lock",
+   "subject": null,
+   "values": {
+    "until": "2027-02"
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "no address given for an address claim"
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a wallet lock claim whose quote never says so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c20",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "15",
+   "sub": "(d)",
+   "quote": "Number of tokens sold: 219,000,000 $MPLX (21.9% of total supply)",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 219000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "metaplex-c21",
+   "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
+   "slug": "metaplex",
+   "section": "15",
+   "sub": "(d)",
+   "quote": "Number of tokens sold: 102,042,857 $MPLX (10.2% of total supply)",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 102042857
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 22,
+  "kept": 19,
+  "struck": 7,
+  "sweep": 4
+ }
+}

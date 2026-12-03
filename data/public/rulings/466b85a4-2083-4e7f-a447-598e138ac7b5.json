@@ -1,0 +1,809 @@
+{
+ "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+ "slug": "raydium",
+ "ruledAt": "2026-12-03T07:09:31.766Z",
+ "runId": "run-20261203T070509Z",
+ "counts": {
+  "holds": 6,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 1,
+  "under_review": 2
+ },
+ "classes": {
+  "substantiveHolds": 5,
+  "identity": 1,
+  "existence": 0,
+  "coingecko": 3
+ },
+ "rulings": [
+  {
+   "claimId": "raydium-c01",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "rule": "B-601",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T07:09:31.154Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "≥ 1000 inflows, 297.4K RAY in 30 days",
+   "said": "12% of revenue or fees goes to RAY buybacks.",
+   "shows": "Buyback wallet DdHD…EZaz: Coingecko lists no RAY trades sent by the wallet since 4 Nov 2026 (a program may execute the buys for it). It received at least 297,429.94 RAY in 1000 transfers since 4 Nov 2026 (page budget reached); latest 2 Dec 2026. The rate itself can't be checked from the chain.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 48,
+     "at": "2026-12-03T07:09:07.302Z",
+     "slot": 476881738,
+     "sha256": "23d6f820118e3c41ed1a7b6ab9e405e436ec1c9a7b9069cfdd4d73c9f065a20f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881738},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":7823801354,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":442}\n",
+     "cached": false,
+     "letter": "S"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+      {
+       "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 142,
+     "at": "2026-12-03T07:09:07.444Z",
+     "slot": 476881738,
+     "sha256": "b4dca7d665df3fb8df2fb5a3ff3cdfd02f1ccce9ddc9e0eb0f74c590ae2da72c",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476881738,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"FpDWkidnRD6pWzYZAnDWEU3kC1hXSmQSqhd9w4nMCn1\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"owner\":\"DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"18302225994106\",\"decimals\":6,\"uiAmount\":18302225.994106,\"uiAmountString\":\"18302225.994106\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"re…",
+     "cached": false,
+     "letter": "T"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz/balances?networks=solana",
+     "status": 200,
+     "ms": 1109,
+     "at": "2026-12-03T06:49:44.339Z",
+     "sha256": "500de4eb040102712a2af25c3c91df20efb5e92461ab401ddd9cab0c6e20bff4",
+     "excerpt": "{\"data\":{\"id\":\"DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz\",\"total_value_usd\":\"117745406.254669\",\"total_holdings\":428,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"117745406.254669\",\"holdings\":428,\"last_updated_at\":\"2026-12-03T06:49:31Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"token_type\":\"spl\",\"name\":\"Raydium\",\"symbol\":\"RAY\",\"decimals\":6,\"coingecko_coin_id\":\"raydium\",\"balance_raw\":\"89039915871238\",\"balance\":\"89039915.871238\",\"price_usd\":\"1.2…",
+     "cached": true,
+     "letter": "U"
+    },
+    {
+     "source": "coingecko",
+     "label": "Trades sent by the buyback wallet, last 30 days (Coingecko): 0 buys",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz/trades?token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&from=2026-11-04&to=2026-12-03&per_page=300",
+     "status": 200,
+     "ms": 294,
+     "at": "2026-12-03T07:09:13.377Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": false,
+     "letter": "D"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token transfers",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz/transfers?token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&direction=in&from=2026-11-04&to=2026-12-03",
+     "status": 200,
+     "ms": 221,
+     "at": "2026-12-03T07:09:22.019Z",
+     "sha256": "bda1b0328a32ff724de50ea14c0601921e9fed583ae78b8b97555e798301fdd9",
+     "excerpt": "{\"data\":[{\"id\":\"solana_476757985_U68PiSJzVSf5FEiWBV3Pwu3gtRCVZTo3HMftm3Mte3bv7myCJGkY6M9jwJybzuqG2gznoizG3FnEbYpzkJGvBLw_1_-1_in\",\"type\":\"transfer\",\"attributes\":{\"block_number\":476757985,\"tx_hash\":\"U68PiSJzVSf5FEiWBV3Pwu3gtRCVZTo3HMftm3Mte3bv7myCJGkY6M9jwJybzuqG2gznoizG3FnEbYpzkJGvBLw\",\"direction\":\"in\",\"token_address\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"amount_raw\":\"956699791\",\"amount\":\"956.699791\",\"block_timestamp\":\"2026-12-02T23:46:19Z\",\"from_address\":\"ProCXqRcXJjoUd1RNoo28bSizAA6EEqt9wURZYPDc5u\",\"to_address\":\"DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz\",\"name\":\"Raydium\",\"symbol…",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token transfers",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz/transfers?token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&direction=in&from=2026-11-04&to=2026-12-03&cursor=eyJzbG90Ijo0NzYyMDA0NzUsInR4X2luZGV4Ijo0MzMsIml4X2luZGV4IjoxLCJpbm5lcl9peF9pbmRleCI6LTEsImRpcmVjdGlvbiI6ImluIiwiZnJvbSI6MTc5Mzc1MDQwMCwidG8iOjE3OTYyNTYwMDB9",
+     "status": 200,
+     "ms": 270,
+     "at": "2026-12-03T07:09:22.290Z",
+     "sha256": "c670ad6e31fffd36d53d07593d021bb3391bb9c17d395e98289aa3b855ac987a",
+     "excerpt": "{\"data\":[{\"id\":\"solana_476200427_4TMLUPXJZyaPLsUhz53nb4B4Ub3tfydUdPCYrFFdfVc1Bntzqho9PDcePDoWFDKcMujWbhuijq2FjKJDpX7Viidt_1_-1_in\",\"type\":\"transfer\",\"attributes\":{\"block_number\":476200427,\"tx_hash\":\"4TMLUPXJZyaPLsUhz53nb4B4Ub3tfydUdPCYrFFdfVc1Bntzqho9PDcePDoWFDKcMujWbhuijq2FjKJDpX7Viidt\",\"direction\":\"in\",\"token_address\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"amount_raw\":\"541408743\",\"amount\":\"541.408743\",\"block_timestamp\":\"2026-12-01T14:32:13Z\",\"from_address\":\"projjosVCPQH49d5em7VYS7fJZzaqKixqKtus7yk416\",\"to_address\":\"DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz\",\"name\":\"Raydium\",\"symb…",
+     "cached": false,
+     "letter": "F"
+    }
+   ],
+   "tolerance": "≥ 1 buy or inflow in 30 days",
+   "decidedBy": [
+    "coingecko"
+   ],
+   "rulingHash": "c299ea7cff9440718f9d2d51d3bc0693c056ec1913c6b64be0910808734a2dc8"
+  },
+  {
+   "claimId": "raydium-c03",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T07:09:31.154Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 94,
+     "at": "2026-12-03T07:09:07.539Z",
+     "slot": 476881739,
+     "sha256": "38e91130bdf0ec8876953fbae2a13a77304db374dad190b12e40d90e70591bab",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881739},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"554997255916304\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":346827788910,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":444}\n",
+     "cached": false,
+     "letter": "AC"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/raydium?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 140,
+     "at": "2026-12-03T07:09:07.253Z",
+     "sha256": "ba429b55051b4cef0900027182de35f7b1302e822119a2b381c609d1d2ca78a5",
+     "excerpt": "{\"id\":\"raydium\",\"symbol\":\"ray\",\"name\":\"Raydium\",\"web_slug\":\"raydium\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"Decentralized Finance (DeFi)\",\"Yield Farming\",\"Automated Market Maker (AMM)\",\"Perpet…",
+     "cached": false,
+     "letter": "O"
+    }
+   ],
+   "slot": 476881739,
+   "tolerance": "0.001%",
+   "headline": "554,997,255.92 RAY on chain",
+   "said": "Supply is 555,000,000 RAY.",
+   "shows": "Chain supply is 554,997,255.92 RAY at slot 476,881,739.",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "abef9c388a40a54aba25ebbfbe37fa80734a9b638b91e48dd3613cd7ced4d06f"
+  },
+  {
+   "claimId": "withheld-claim",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "verdict": "under_review",
+   "headline": "Under review (N-0005)",
+   "said": "",
+   "shows": "Notice N-0005 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "checkedAt": "2026-12-03T07:09:31.156Z",
+   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "withheld": {
+    "notice": "N-0005"
+   }
+  },
+  {
+   "claimId": "raydium-c05",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "rule": "W-203",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:09:07.254Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "282.66M vs 285.03M non-circulating",
+   "said": "The non-circulating supply is the wallet 8pFh…Qc6G.",
+   "shows": "The wallet holds 282,662,120.31 RAY; Coingecko's total − circulating is 554,997,257.27 − 269,963,496.38 = 285,033,760.89 (gap 2,371,640.58, 0.83%).",
+   "tolerance": "2%",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 45,
+     "at": "2026-12-03T07:09:04.867Z",
+     "slot": 476881726,
+     "sha256": "72d5207fc6d6d645a0682f04d7b48290c3c61feea788541fb86802512dd821c0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881726},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":460339015,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":440}\n",
+     "cached": false,
+     "letter": "X"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+      {
+       "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 140,
+     "at": "2026-12-03T07:09:05.008Z",
+     "slot": 476881726,
+     "sha256": "4417f9b95723644450ec0bda52f2a9e1d5b604f68e969add376e955e192d0e8f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476881726,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"fArUAncZwVbMimiWv5cPUfFsapdLd8QMXZE4VXqFagR\",\"account\":{\"lamports\":2040080,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"owner\":\"8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"123323990040352\",\"decimals\":6,\"uiAmount\":123323990.040352,\"uiAmountString\":\"123323990.040352\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,…",
+     "cached": false,
+     "letter": "Y"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G/balances?networks=solana",
+     "status": 200,
+     "ms": 2104,
+     "at": "2026-12-03T07:09:07.112Z",
+     "sha256": "831f80b65ce374aa924f3e811882cb4e4f8428d657bb5cf14db64d2970f855b9",
+     "excerpt": "{\"data\":{\"id\":\"8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G\",\"total_value_usd\":\"355143824.911525\",\"total_holdings\":137,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"355143824.911525\",\"holdings\":137,\"last_updated_at\":\"2026-12-03T07:08:20Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"token_type\":\"spl\",\"name\":\"Raydium\",\"symbol\":\"RAY\",\"decimals\":6,\"coingecko_coin_id\":\"raydium\",\"balance_raw\":\"282662120307711\",\"balance\":\"282662120.307711\",\"price_usd\":\"1…",
+     "cached": false,
+     "letter": "Z"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/raydium?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 140,
+     "at": "2026-12-03T07:09:07.253Z",
+     "sha256": "ba429b55051b4cef0900027182de35f7b1302e822119a2b381c609d1d2ca78a5",
+     "excerpt": "{\"id\":\"raydium\",\"symbol\":\"ray\",\"name\":\"Raydium\",\"web_slug\":\"raydium\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"Decentralized Finance (DeFi)\",\"Yield Farming\",\"Automated Market Maker (AMM)\",\"Perpet…",
+     "cached": false,
+     "letter": "O"
+    }
+   ],
+   "slot": 476881726,
+   "delta": {
+    "tokens": -2371640.584712982,
+    "usd": -2988267.1367383576,
+    "percent": -0.8320560263764947
+   },
+   "decidedBy": [
+    "chain",
+    "coingecko"
+   ],
+   "rulingHash": "18100a96121b743c2f4d228c73bc09f3869304c897940b656337fa4d6a7c82dd"
+  },
+  {
+   "claimId": "withheld-claim",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "verdict": "under_review",
+   "headline": "Under review (N-0007)",
+   "said": "",
+   "shows": "Notice N-0007 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "checkedAt": "2026-12-03T07:09:31.158Z",
+   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "withheld": {
+    "notice": "N-0007"
+   }
+  },
+  {
+   "claimId": "raydium-c07",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:09:07.662Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 48,
+     "at": "2026-12-03T07:09:07.302Z",
+     "slot": 476881738,
+     "sha256": "23d6f820118e3c41ed1a7b6ab9e405e436ec1c9a7b9069cfdd4d73c9f065a20f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881738},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":7823801354,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":442}\n",
+     "cached": false,
+     "letter": "S"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+      {
+       "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 142,
+     "at": "2026-12-03T07:09:07.444Z",
+     "slot": 476881738,
+     "sha256": "b4dca7d665df3fb8df2fb5a3ff3cdfd02f1ccce9ddc9e0eb0f74c590ae2da72c",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476881738,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"FpDWkidnRD6pWzYZAnDWEU3kC1hXSmQSqhd9w4nMCn1\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"owner\":\"DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"18302225994106\",\"decimals\":6,\"uiAmount\":18302225.994106,\"uiAmountString\":\"18302225.994106\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"re…",
+     "cached": false,
+     "letter": "T"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz/balances?networks=solana",
+     "status": 200,
+     "ms": 1109,
+     "at": "2026-12-03T06:49:44.339Z",
+     "sha256": "500de4eb040102712a2af25c3c91df20efb5e92461ab401ddd9cab0c6e20bff4",
+     "excerpt": "{\"data\":{\"id\":\"DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz\",\"total_value_usd\":\"117745406.254669\",\"total_holdings\":428,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"117745406.254669\",\"holdings\":428,\"last_updated_at\":\"2026-12-03T06:49:31Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"token_type\":\"spl\",\"name\":\"Raydium\",\"symbol\":\"RAY\",\"decimals\":6,\"coingecko_coin_id\":\"raydium\",\"balance_raw\":\"89039915871238\",\"balance\":\"89039915.871238\",\"price_usd\":\"1.2…",
+     "cached": true,
+     "letter": "U"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz/transfers?token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&direction=out&from=2025-08-19&to=2025-09-17",
+     "status": 200,
+     "ms": 590,
+     "at": "2026-12-03T06:49:44.978Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "V"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz/transfers?token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&direction=out&from=2025-09-18&to=2025-10-17",
+     "status": 200,
+     "ms": 646,
+     "at": "2026-12-03T06:49:45.624Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "W"
+    }
+   ],
+   "slot": 476881738,
+   "moved": {
+    "since": "2025-08-19",
+    "transfers": 0,
+    "tokens": 0,
+    "usd": 0,
+    "toDeclared": 0,
+    "capped": false
+   },
+   "decidedBy": [
+    "chain",
+    "coingecko"
+   ],
+   "headline": "89,039,915.87 RAY (16.04% of supply)",
+   "said": "buyback DdHD…EZaz holds RAY for this role.",
+   "shows": "The wallet holds 89,039,915.87 RAY at slot 476,881,738, about $112.19M. Coingecko's wallet balance agrees. Coingecko lists no outgoing RAY transfers since the filing date.",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "fc7c82d980f7c8ef6a270246944c1007772ab622854adff22e91e82fdef9e688"
+  },
+  {
+   "claimId": "raydium-c08",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:09:13.081Z",
+   "verdict": "cant_check",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 45,
+     "at": "2026-12-03T07:09:04.867Z",
+     "slot": 476881726,
+     "sha256": "72d5207fc6d6d645a0682f04d7b48290c3c61feea788541fb86802512dd821c0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881726},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":460339015,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":440}\n",
+     "cached": false,
+     "letter": "X"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+      {
+       "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 140,
+     "at": "2026-12-03T07:09:05.008Z",
+     "slot": 476881726,
+     "sha256": "4417f9b95723644450ec0bda52f2a9e1d5b604f68e969add376e955e192d0e8f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476881726,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"fArUAncZwVbMimiWv5cPUfFsapdLd8QMXZE4VXqFagR\",\"account\":{\"lamports\":2040080,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"owner\":\"8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"123323990040352\",\"decimals\":6,\"uiAmount\":123323990.040352,\"uiAmountString\":\"123323990.040352\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,…",
+     "cached": false,
+     "letter": "Y"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G/balances?networks=solana",
+     "status": 200,
+     "ms": 2104,
+     "at": "2026-12-03T07:09:07.112Z",
+     "sha256": "831f80b65ce374aa924f3e811882cb4e4f8428d657bb5cf14db64d2970f855b9",
+     "excerpt": "{\"data\":{\"id\":\"8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G\",\"total_value_usd\":\"355143824.911525\",\"total_holdings\":137,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"355143824.911525\",\"holdings\":137,\"last_updated_at\":\"2026-12-03T07:08:20Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"token_type\":\"spl\",\"name\":\"Raydium\",\"symbol\":\"RAY\",\"decimals\":6,\"coingecko_coin_id\":\"raydium\",\"balance_raw\":\"282662120307711\",\"balance\":\"282662120.307711\",\"price_usd\":\"1…",
+     "cached": false,
+     "letter": "Z"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G/transfers?token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&direction=out&from=2025-08-19&to=2025-09-17",
+     "status": 200,
+     "ms": 380,
+     "at": "2026-12-02T12:06:38.075Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "AA"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G/transfers?token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&direction=out&from=2025-09-18&to=2025-10-17",
+     "status": 200,
+     "ms": 404,
+     "at": "2026-12-02T12:06:38.479Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "AB"
+    }
+   ],
+   "slot": 476881726,
+   "note": "The wallet's label shares a word with one allocation bucket, and it holds more than that bucket. One wallet often holds several buckets; the filing doesn't say which this one holds, so the gap is not ruled a difference.",
+   "moved": {
+    "since": "2025-08-19",
+    "transfers": 0,
+    "tokens": 0,
+    "usd": 0,
+    "toDeclared": 0,
+    "capped": false
+   },
+   "headline": "282.66M, more than the 166.5M Partnership & Growth (Treasury) bucket",
+   "said": "RAY Treasury 8pFh…Qc6G holds RAY for this role.",
+   "shows": "The wallet holds 282,662,120.31 RAY at slot 476,881,726, 116,162,120.31 more than the 166,500,000 the filing allocates to \"Partnership & Growth (Treasury)\" (withheld-claim). Coingecko's wallet balance agrees. Coingecko lists no outgoing RAY transfers since the filing date.",
+   "tolerance": "bucket + 5%",
+   "decidedBy": [],
+   "rulingHash": "726ee8c455c020ccadbb9cb86158aac18310bf97ef209942fecda25da6ea29f4"
+  },
+  {
+   "claimId": "raydium-c09",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:09:31.318Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 554,997,255.92 RAY on chain",
+   "said": "The token's mint on Solana is 4k3Dyj…QrkX6R.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to raydium, slot 476,881,739.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 94,
+     "at": "2026-12-03T07:09:07.539Z",
+     "slot": 476881739,
+     "sha256": "38e91130bdf0ec8876953fbae2a13a77304db374dad190b12e40d90e70591bab",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881739},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"554997255916304\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":346827788910,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":444}\n",
+     "cached": false,
+     "letter": "AC"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R/info",
+     "status": 200,
+     "ms": 160,
+     "at": "2026-12-03T07:09:31.318Z",
+     "sha256": "6956454698f131a4a3f030ff9b8a7b8061c6cc82cc875d5cca2d29b8464d428c",
+     "excerpt": "{\"data\":{\"id\":\"solana_4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"type\":\"token\",\"attributes\":{\"address\":\"4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"name\":\"Raydium\",\"symbol\":\"RAY\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/13928/large/PSigc4ie_400x400.jpg?1696513668\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/13928/thumb/PSigc4ie_400x400.jpg?1696513668\",\"small\":\"https://coin-images.coingecko.com/coins/images/13928/small/PSigc4ie_400x400.jpg?1696513668\",\"large\":\"https://coin-images.coingecko.com/coins/images/13928/large/PSigc4ie_400x400.…",
+     "cached": false,
+     "letter": "AD"
+    }
+   ],
+   "slot": 476881739,
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "41289b01c7f979a46a1f4bd5a143073b4cf4eaa9ca568e23525cc3ef02de290f"
+  },
+  {
+   "claimId": "raydium-c11",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "rule": "W-205",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T07:09:31.479Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "An account of spl-governance (Realms)",
+   "said": "Declared address: GoMJfx…e8HWa4.",
+   "shows": "GoMJfx…e8HWa4 is owned by spl-governance (Realms), the protocol the filing names for it.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "GoMJfxYpUFnZcNyCRKbM8TFxf8HKExEdyj5gU4e8HWa4",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 120,
+     "at": "2026-12-03T07:09:07.661Z",
+     "slot": 476881739,
+     "sha256": "f8cb8d62ef96363de66adc181b6c688db86b836e59bc23bca8b7ba0c7fefb23d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881739},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":3063240,\"owner\":\"GovER5Lthms3bLBqWub97yVrMmEogzX7xNjdXpPPCVZw\",\"rentEpoch\":18446744073709551615,\"space\":475}},\"id\":445}\n",
+     "cached": false,
+     "letter": "AE"
+    }
+   ],
+   "slot": 476881739,
+   "tolerance": "exact",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "bc8024e679fe12273ee2e726c1c19b1ad1a870edb7c4f735dce012385fb4713d"
+  }
+ ],
+ "struck": [
+  {
+   "id": "raydium-c02",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "4",
+   "sub": null,
+   "quote": "Team and seed (25.9% of total) were fully locked for the first 12 months after TGE and unlocked linearly each day over months 13 - 36. Vesting concluded on February 21, 2024.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 25.9,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "vestMonths = 24 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "raydium-c10",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "7",
+   "sub": null,
+   "quote": "unlocked linearly each day over 13-36 months. Vesting concluded on February 21, 2024.",
+   "type": "term_conflict",
+   "subject": "seed vesting end date",
+   "values": {
+    "date": "2024-02-21",
+    "otherDate": "2023-02-21",
+    "role": "seed vesting end date",
+    "against": {
+     "section": "15",
+     "quote": "vested linearly each day over months 13-36 so that all tokens were vested 3 years after TGE on February 21, 2023."
+    }
+   },
+   "commitment": "state",
+   "source": "hand",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true,
+      "note": "second passage verbatim too"
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as withheld-claim"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 1.26,
+ "supplyNow": 554997255.916304,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T06:50:18.869Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R/top_holders",
+    "status": 200,
+    "ms": 100,
+    "at": "2026-12-03T06:50:18.869Z",
+    "sha256": "0faaa197bbcbb8726fb2592dc2d6819f7380c937bb07752fcd4b9fceb51e5d75",
+    "excerpt": "{\"data\":{\"id\":\"solana_4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T06:49:07.600Z\",\"holders\":[{\"rank\":1,\"address\":\"8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G\",\"label\":null,\"amount\":\"282662120.307711\",\"percentage\":\"50.9304\",\"value\":\"357466782.58\"},{\"rank\":2,\"address\":\"DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz\",\"label\":null,\"amount\":\"89036984.39831\",\"percentage\":\"16.0428\",\"value\":\"112600033.95\"},{\"rank\":3,\"address\":\"4qD717qKoj3Sm8YfHMSR7tSKjWn5An817nArA6nGdcUR\",\"label\":null,\"amount\":\"45361254.682003\",\"percentage\":\"8.1732\",\"valu…",
+    "cached": true
+   },
+   "undeclared": [
+    {
+     "rank": 3,
+     "address": "4qD717qKoj3Sm8YfHMSR7tSKjWn5An817nArA6nGdcUR",
+     "label": null,
+     "amount": 45361254.682003,
+     "percent": 8.1732,
+     "usd": 57365810.98,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 4,
+     "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+     "label": "Wallet 3",
+     "amount": 16000000,
+     "percent": 2.8829,
+     "usd": 20234294.27,
+     "owner": "11111111111111111111111111111111",
+     "ask": false
+    },
+    {
+     "rank": 5,
+     "address": "GThUX1Atko4tqhN2NaiTazWSeFWMuiUvfFnyJyUghFMJ",
+     "label": null,
+     "amount": 8866976.406798,
+     "percent": 1.5977,
+     "usd": 11213563.12,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 2,
+   "checked": 10
+  },
+  "supplyBreakdown": {
+   "at": "2026-12-03T06:50:19.239Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Supply breakdown (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/coins/raydium/supply_breakdown",
+    "status": 200,
+    "ms": 84,
+    "at": "2026-12-03T06:50:19.239Z",
+    "sha256": "4445837e3ea8a0f4e1ccd95a1e01fecbe426585f059c57299110b6623cba899b",
+    "excerpt": "{\"id\":\"raydium\",\"symbol\":\"ray\",\"name\":\"Raydium\",\"supply_data\":{\"total_supply\":554997255.916304,\"circulating_supply\":269963496.376178,\"outstanding_supply\":null,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-03T06:49:00.000Z\"},\"non_circulating_wallets\":[]}",
+    "cached": true
+   },
+   "cgWallets": 0,
+   "declared": [
+    {
+     "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+     "role": "treasury",
+     "balance": 282662120.307711
+    },
+    {
+     "address": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+     "role": "buyback",
+     "balance": 89039915.871238
+    },
+    {
+     "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+     "role": "RAY Treasury",
+     "balance": 282662120.307711
+    }
+   ],
+   "cgNonCirculating": null,
+   "declaredSum": 654364156.48666
+  }
+ }
+}

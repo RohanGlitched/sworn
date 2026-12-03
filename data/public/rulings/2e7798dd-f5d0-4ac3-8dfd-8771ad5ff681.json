@@ -1,0 +1,518 @@
+{
+ "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+ "slug": "doublezero",
+ "ruledAt": "2026-12-03T13:16:55.492Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 2,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 0,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 1,
+  "identity": 1,
+  "existence": 0,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "doublezero-c01",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:16:52.848Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 45,
+     "at": "2026-12-03T13:16:52.674Z",
+     "slot": 476984476,
+     "sha256": "ec79a73cb87e4d9c8f3bbefd6d16c2f2702683e24029d03a3c0aec18aa26bb5f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984476},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2\",\"supply\":\"999571531122074640\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":784356478,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":484}\n",
+     "cached": false,
+     "letter": "C"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/doublezero?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 171,
+     "at": "2026-12-03T13:16:52.846Z",
+     "sha256": "551186d9ae6421fea56f647533ebda54f2a596a8b280c086936232f69d466917",
+     "excerpt": "{\"id\":\"doublezero\",\"symbol\":\"2z\",\"name\":\"DoubleZero\",\"web_slug\":\"doublezero\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":8,\"contract_address\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Infrastructure\",\"Solana Ecosystem\",\"Binance Alpha Spotlight\",\"CoinList Launchpad\"],\"preview_listing\":false,\"public_notice\":null,\"ad…",
+     "cached": false,
+     "letter": "B"
+    }
+   ],
+   "slot": 476984476,
+   "tolerance": "0.001%",
+   "headline": "9,995,715,311.22 on chain, 4.28M below",
+   "said": "Supply is 10,000,000,000 2Z.",
+   "shows": "Chain supply is 9,995,715,311.22 2Z at slot 476,984,476: 4,284,688.78 below the stated amount. A mint authority exists, so the supply is not fixed going forward.",
+   "note": "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
+   "delta": {
+    "tokens": -4284688.779253006,
+    "usd": -65623.39355839539,
+    "percent": -0.042846887792530056
+   },
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "11a006c6ec3a3765e79500b6ac045b014c55206b6cfd880b31d3fa88e4381a93",
+   "rulingHash": "94903b6f026f264e0771567b294abd70695df887dab30d9edc4c6e8da7173fcb"
+  },
+  {
+   "claimId": "doublezero-c08",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:52.983Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 9,995,715,311.22 2Z on chain",
+   "said": "The token's mint on Solana is J6pQQ3…feMfvd.",
+   "shows": "A SPL Token mint with 8 decimals; Coingecko maps it to doublezero, slot 476,984,476.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 45,
+     "at": "2026-12-03T13:16:52.674Z",
+     "slot": 476984476,
+     "sha256": "ec79a73cb87e4d9c8f3bbefd6d16c2f2702683e24029d03a3c0aec18aa26bb5f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984476},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2\",\"supply\":\"999571531122074640\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":784356478,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":484}\n",
+     "cached": false,
+     "letter": "C"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd/info",
+     "status": 200,
+     "ms": 135,
+     "at": "2026-12-03T13:16:52.983Z",
+     "sha256": "6d112653974c573484820e36816c8a73c373ca21d261d13472f757a9c42a89bd",
+     "excerpt": "{\"data\":{\"id\":\"solana_J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"type\":\"token\",\"attributes\":{\"address\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"name\":\"DoubleZero\",\"symbol\":\"2Z\",\"decimals\":8,\"image_url\":\"https://coin-images.coingecko.com/coins/images/68339/large/Coingecko_-_PFP.png?1755694420\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/68339/thumb/Coingecko_-_PFP.png?1755694420\",\"small\":\"https://coin-images.coingecko.com/coins/images/68339/small/Coingecko_-_PFP.png?1755694420\",\"large\":\"https://coin-images.coingecko.com/coins/images/68339/large/Coingecko_-_PFP.pn…",
+     "cached": false,
+     "letter": "D"
+    }
+   ],
+   "slot": 476984476,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "5badd867d1857d3758cb3c4544b533c82a5b452d35cc5cd223d0eddcef414cde",
+   "rulingHash": "0c30530409306c3e94e553febd6b304913c636ee40667ce9c9937e5d06d8fe25"
+  }
+ ],
+ "struck": [
+  {
+   "id": "doublezero-c02",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "Approximately 3.47 billion (34.71%) have been unlocked since launch",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 3470000000,
+    "percent": 34.71
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a circulating supply claim whose quote never says so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c03",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Category: Foundation & Ecosystem Allocation: 29% Locking Schedule: Unlocked Category: Jump Crypto Allocation: 28% Category: Malbec Labs Allocation: 14% Category: Institutions Allocation: 12% Category: Team Allocation: 10% Category: Contributors Allocation: 4% Category: Builders Allocation: 2% Category: Validators Allocation: 1%",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Foundation & Ecosystem",
+      "percent": 29
+     },
+     {
+      "label": "Jump Crypto",
+      "percent": 28
+     },
+     {
+      "label": "Malbec Labs",
+      "percent": 14
+     },
+     {
+      "label": "Institutions",
+      "percent": 12
+     },
+     {
+      "label": "Team",
+      "percent": 10
+     },
+     {
+      "label": "Contributors",
+      "percent": 4
+     },
+     {
+      "label": "Builders",
+      "percent": 2
+     },
+     {
+      "label": "Validators",
+      "percent": 1
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c04",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "10",
+   "sub": null,
+   "quote": "Number of tokens sold: 200,000,000 2Z; 2% of total supply.",
+   "type": "wallet_holding",
+   "subject": "Builder Token Sale",
+   "values": {
+    "role": "Builder Token Sale"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c05",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "10",
+   "sub": null,
+   "quote": "Number of tokens sold: 1,200,000,000 2Z; 12% of total supply.",
+   "type": "wallet_holding",
+   "subject": "Institutional Token Sale",
+   "values": {
+    "role": "Institutional Token Sale"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c06",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "10",
+   "sub": null,
+   "quote": "Number of tokens sold: 400,000,000 2Z; 4% of total supply.",
+   "type": "wallet_holding",
+   "subject": "Contributor Token Sale",
+   "values": {
+    "role": "Contributor Token Sale"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c07",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "10",
+   "sub": null,
+   "quote": "Number of tokens sold: 100,000,000 2Z; 1% of total supply.",
+   "type": "wallet_holding",
+   "subject": "Validator Token Sale",
+   "values": {
+    "role": "Validator Token Sale"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.01531579,
+ "supplyNow": 9995715311.220747,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:16:53.108Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd/top_holders",
+    "status": 200,
+    "ms": 124,
+    "at": "2026-12-03T13:16:53.108Z",
+    "sha256": "3e4d4d9f5b66b97a773749e67b20b56bfefe389f7fc62695da9959b8bc483847",
+    "excerpt": "{\"data\":{\"id\":\"solana_J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:11:35.146Z\",\"holders\":[{\"rank\":1,\"address\":\"9Da76VK4nirpjJ5MXSh7tJu2hQzzQRWmbBy8D8iSNTnq\",\"label\":null,\"amount\":\"1750000000.0\",\"percentage\":\"17.5075\",\"value\":\"26020366.66\"},{\"rank\":2,\"address\":\"DcQ2Z22fgCw2TLY9GmfNjK5RDCQZkanDE4mLUYoWiawL\",\"label\":null,\"amount\":\"592479139.0\",\"percentage\":\"5.9273\",\"value\":\"8809442.53\"},{\"rank\":3,\"address\":\"ENNjg6tcfAmnkAKGmfyauyicCU5A7khWqCHU6mQiF3xd\",\"label\":null,\"amount\":\"311730103.5925391\",\"percentage\":\"3.1186\",\"value\":\"46350…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "9Da76VK4nirpjJ5MXSh7tJu2hQzzQRWmbBy8D8iSNTnq",
+     "label": null,
+     "amount": 1750000000,
+     "percent": 17.5075,
+     "usd": 26020366.66,
+     "owner": null,
+     "ask": false
+    },
+    {
+     "rank": 2,
+     "address": "DcQ2Z22fgCw2TLY9GmfNjK5RDCQZkanDE4mLUYoWiawL",
+     "label": null,
+     "amount": 592479139,
+     "percent": 5.9273,
+     "usd": 8809442.53,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 3,
+     "address": "ENNjg6tcfAmnkAKGmfyauyicCU5A7khWqCHU6mQiF3xd",
+     "label": null,
+     "amount": 311730103.5925391,
+     "percent": 3.1186,
+     "usd": 4635046.63,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 4,
+     "address": "DsqrNuYtoYWCnYLVFsq3Kj6WVKD9gLdEtTNoZYVh6nXy",
+     "label": null,
+     "amount": 299389369,
+     "percent": 2.9952,
+     "usd": 4451554.95,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 5,
+     "address": "Cv5ZYdyUSXx3TYMZe6bnRLGobrwhiWG35RNt9bQmmE4d",
+     "label": null,
+     "amount": 263951404.01,
+     "percent": 2.6406,
+     "usd": 3924635.61,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "DWoAnUKE1dTR6vXrxg2hGG94HVMLyMnvg3P44irWGzFh",
+     "label": null,
+     "amount": 244800000,
+     "percent": 2.449,
+     "usd": 3639877.58,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 7,
+     "address": "CuYasyaxgs9qidMPT2T2Csi1anB9xSSDxy5FZoGB4kVq",
+     "label": null,
+     "amount": 230000000,
+     "percent": 2.301,
+     "usd": 3419819.62,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "uvRHjU9LvWjATc4mw35V2Cid2KLCGPh9iiGoevVDqxd",
+     "label": null,
+     "amount": 230000000,
+     "percent": 2.301,
+     "usd": 3419819.62,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 9,
+     "address": "7hTwLkFKNjxxw665CSb1xNS3psctuKKgm9afUfjxvuxH",
+     "label": null,
+     "amount": 220000000,
+     "percent": 2.2009,
+     "usd": 3271131.81,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "BDNeARK5QEPaWcKsGx9UjPmCqsvSauYMe8Vufr3gD5er",
+     "label": null,
+     "amount": 210000000,
+     "percent": 2.1009,
+     "usd": 3122444,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T13:16:52.846Z",
+   "chainSupply": 9995715311.220747,
+   "cgTotal": 9995715311.2,
+   "cgCirculating": 5395512341.2,
+   "totalGapPercent": -2.0755124003794667e-10,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/doublezero?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 171,
+     "at": "2026-12-03T13:16:52.846Z",
+     "sha256": "551186d9ae6421fea56f647533ebda54f2a596a8b280c086936232f69d466917",
+     "excerpt": "{\"id\":\"doublezero\",\"symbol\":\"2z\",\"name\":\"DoubleZero\",\"web_slug\":\"doublezero\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":8,\"contract_address\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Infrastructure\",\"Solana Ecosystem\",\"Binance Alpha Spotlight\",\"CoinList Launchpad\"],\"preview_listing\":false,\"public_notice\":null,\"ad…",
+     "cached": false,
+     "letter": "B"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 45,
+     "at": "2026-12-03T13:16:52.674Z",
+     "slot": 476984476,
+     "sha256": "ec79a73cb87e4d9c8f3bbefd6d16c2f2702683e24029d03a3c0aec18aa26bb5f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984476},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2\",\"supply\":\"999571531122074640\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":784356478,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":484}\n",
+     "cached": false,
+     "letter": "C"
+    }
+   ]
+  }
+ }
+}

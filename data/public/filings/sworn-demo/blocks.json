@@ -1,0 +1,303 @@
+[
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Project & Team",
+  "id": "b0000",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "1",
+  "sub": null,
+  "text": "1. Description of Project",
+  "id": "b0001",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "Instructions: Provide a narrative description of the purpose of the project.",
+  "id": "b0002",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "This is a demonstration filing written by Sworn for its own token, EXHBT, on Solana devnet. It exists so that a breach of a stated lock can be staged on demand and the agent can be watched catching it. No real issuer stands behind it.",
+  "id": "b0003",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Supply",
+  "id": "b0004",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "7",
+  "sub": null,
+  "text": "7. Initial Allocation",
+  "id": "b0005",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Instructions: List every allocation bucket with its amount and share of total supply.",
+  "id": "b0006",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "7",
+  "sub": null,
+  "text": "Bucket | Amount | Share",
+  "cells": [
+   "Bucket",
+   "Amount",
+   "Share"
+  ],
+  "id": "b0007",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "7",
+  "sub": null,
+  "text": "Treasury | 600,000,000 | 60%",
+  "cells": [
+   "Treasury",
+   "600,000,000",
+   "60%"
+  ],
+  "id": "b0008",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "7",
+  "sub": null,
+  "text": "Team vesting | 250,000,000 | 25%",
+  "cells": [
+   "Team vesting",
+   "250,000,000",
+   "25%"
+  ],
+  "id": "b0009",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "7",
+  "sub": null,
+  "text": "Market-maker loan | 10,000,000 | 1%",
+  "cells": [
+   "Market-maker loan",
+   "10,000,000",
+   "1%"
+  ],
+  "id": "b0010",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "7",
+  "sub": null,
+  "text": "Reserve | 140,000,000 | 14%",
+  "cells": [
+   "Reserve",
+   "140,000,000",
+   "14%"
+  ],
+  "id": "b0011",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "The total supply is 1,000,000,000 EXHBT, minted once on December 2, 2026.",
+  "id": "b0012",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "8",
+  "sub": null,
+  "text": "8. Vesting",
+  "id": "b0013",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "Instructions: Describe each vesting or lock-up schedule, with the wallets that hold locked tokens.",
+  "id": "b0014",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "id": "b0015",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Wallets",
+  "id": "b0016",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "11",
+  "sub": null,
+  "text": "11. Wallets",
+  "id": "b0017",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "Instructions: List every wallet that holds tokens for the project, with its role.",
+  "id": "b0018",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "11",
+  "sub": null,
+  "text": "Role | Address",
+  "cells": [
+   "Role",
+   "Address"
+  ],
+  "id": "b0019",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "Treasury | 5ffsJFtv81oiLauBPeexVjnNToMGfFHDrQ3TskJXt2ef",
+  "cells": [
+   "Treasury",
+   "5ffsJFtv81oiLauBPeexVjnNToMGfFHDrQ3TskJXt2ef"
+  ],
+  "id": "b0020",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "Team vesting wallet | B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC",
+  "cells": [
+   "Team vesting wallet",
+   "B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC"
+  ],
+  "id": "b0021",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "Market-maker loan wallet | EYeokE9zpB8ERUadvCDnCm6HZShyuy9CukeTYzYnk7gP",
+  "cells": [
+   "Market-maker loan wallet",
+   "EYeokE9zpB8ERUadvCDnCm6HZShyuy9CukeTYzYnk7gP"
+  ],
+  "id": "b0022",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "Reserve | CAhtU7g2gwx5ctUzuheoEBQRwNg9tgezHqSer7rW7JgA",
+  "cells": [
+   "Reserve",
+   "CAhtU7g2gwx5ctUzuheoEBQRwNg9tgezHqSer7rW7JgA"
+  ],
+  "id": "b0023",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "The exchange wallet 6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU is held by Sworn and receives the staged transfers.",
+  "id": "b0024",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "12",
+  "sub": null,
+  "text": "12. Market Makers",
+  "id": "b0025",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "Instructions: Disclose every market-maker arrangement.",
+  "id": "b0026",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "10,000,000 EXHBT are loaned to the market-maker loan wallet. No real market maker is involved and no liquidity pool exists.",
+  "id": "b0027",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token",
+  "id": "b0028",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "19",
+  "sub": null,
+  "text": "19. Token Contract",
+  "id": "b0029",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "Instructions: Give the mint address, the token program and the state of the mint and freeze authorities.",
+  "id": "b0030",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "The EXHBT mint is DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy, a Token-2022 mint with on-mint metadata. The mint authority has been revoked and there is no freeze authority.",
+  "id": "b0031",
+  "template": false
+ }
+]

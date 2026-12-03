@@ -1,0 +1,2070 @@
+[
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Project & Team",
+  "id": "b0000",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "1",
+  "sub": null,
+  "text": "1. Description of Project",
+  "id": "b0001",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "Instructions: Provide a concise narrative that clearly states each of (a)-(e) below.",
+  "id": "b0002",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(a) Problem the project solves - The problem the project is solving.",
+  "depth": 0,
+  "id": "b0003",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(b) Operational priorities - Provide a high-level description of how the project expects to support ongoing development and operations over time.",
+  "depth": 0,
+  "id": "b0004",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(c) High-level project overview - How the project works at a high level.",
+  "depth": 0,
+  "id": "b0005",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(d) Primary token functions - The primary functions of the token (e.g. gov participation).",
+  "depth": 0,
+  "id": "b0006",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(e) Control surface reliance - If any, briefly describe the anticipated or possible evolution of the protocol's governance/control model.",
+  "depth": 0,
+  "id": "b0007",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(a)",
+  "text": "(a) Problem the project solves",
+  "id": "b0008",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(a)",
+  "text": "Billions of people in emerging markets need to move between local fiat and stablecoins. Centralized ramps custody user funds and can freeze accounts, censor users, expose personal data to governments, or shut down entirely. Existing peer-to-peer platforms lack on-chain accountability, violate user privacy, settle disputes off-chain, and suffer high fraud. On platforms such as Binance P2P, nearly one in three participants report experiencing scams. The result is high fraud, poor reliability, and no path to composability.",
+  "id": "b0009",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(b)",
+  "text": "(b) Operational priorities",
+  "id": "b0010",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(b)",
+  "text": "The P2P Protocol operates on transaction-fee revenue with no token emissions or inflationary incentives. Ongoing development and operations are funded through protocol revenue and the treasury allocation approved by token-holder governance. A community of Circle Admins, merchants, and stakers maintains the network under token-holder oversight, with the Foundation providing non-custodial administrative support during the progressive-decentralization phase.",
+  "id": "b0011",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(c)",
+  "text": "(c) High-level project overview",
+  "id": "b0012",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(c)",
+  "text": "The P2P Protocol is a live, revenue-generating, non-custodial fiat-to-stablecoin on/off-ramp. A user initiates a buy or sell order and the protocol assigns a merchant on-chain based on staked USDC. The merchant provides fiat liquidity on local payment rails such as UPI, PIX, QRIS, ALIAS, SPEI, and Pago Movil. Settlement, matching, dispute windows, and fee routing execute on-chain with no backend server or personal data retention. Fraud prevention relies on the Proof-of-Credibility system, which combines ZK-TLS social verification, on-chain Reputation Points, and tier-based transaction limits. Operations are decentralized through Circles of Trust, community-backed groups of merchants operated by Circle Admins who stake $P2P tokens.",
+  "id": "b0013",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(d)",
+  "text": "(d) Primary token functions",
+  "id": "b0014",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(d)",
+  "text": "The $P2P token enables four functions: 1. Decentralized governance. Token holders vote on fees, limits, merchant rules, and treasury allocation through MetaDAO futarchy. 2. Trust staking (\"Circles of Trust\"). Token holders stake $P2P on merchant liquidity pools to attest to operator quality and earn a share of transaction fees. 3. Governance-directed treasury. 20% of protocol revenue is directed to an on-chain treasury governed by token-holder vote. 4. Censorship resistance. Decentralized ownership ensures no single operator can shut down the protocol.",
+  "id": "b0015",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(e)",
+  "text": "(e) Control surface reliance",
+  "id": "b0016",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(e)",
+  "text": "The Foundation currently holds administrative authority over smart-contract upgrades and emergency pause, executed via a single Foundation-controlled EOA (0x42AF7b2453cdbFDf51A1cE4238b514f5128cFBfE on Base), verifiable as the owner() of the Diamond at 0x4cad6eC90e65baBec9335cAd728DDC610c316368. Treasury custody is held by Open Horizons Foundation and managed through the Futarchy Management System (FMS), not by this EOA. Control transitions across three phases: - Phase 1 (Months 0-3 post-TGE): Foundation admin EOA controls upgrades and pause. Migration of upgrade authority to a multisig or timelock is planned during this phase. - Phase 2 (Months 3-12 post-TGE): Token-holder voting activates for non-critical parameters via MetaDAO futarchy. Foundation retains emergency pause. - Phase 3 (Month 12+ post-TGE): Full DAO control. Foundation reduced to administrative and compliance role. Foundation veto authority sunsets. Target TGE date: March 2026. All phase transitions are on-chain and publicly auditable.",
+  "id": "b0017",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "2",
+  "sub": null,
+  "text": "2. Known Project Team",
+  "id": "b0018",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "2",
+  "sub": null,
+  "text": "Instructions: For each existing entity: Labs/DevCo (e.g., Founder, CEO, CTO, COO), Foundation (e.g., President, Executive Director, CFO, COO), and DAO / onchain governance leadership (if applicable) list the: (a) full names, (b) official titles, (c) and prior experience of key team members. For any non-existent entity, explicitly mention it does not exist. External links may be included but they will not factor into the score.",
+  "id": "b0019",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Entity | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Entity",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0020",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Sheldon | Labs | CEO and Co-founder | Alumnus of a top Indian engineering institute. Previously scaled a food delivery business to approximately $2M in annual revenue before exit to a leading Indian food delivery platform.",
+  "cells": [
+   "Sheldon",
+   "Labs",
+   "CEO and Co-founder",
+   "Alumnus of a top Indian engineering institute. Previously scaled a food delivery business to approximately $2M in annual revenue before exit to a leading Indian food delivery platform."
+  ],
+  "id": "b0021",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Bytes | Labs | CTO and Co-founder | Former engineer at a leading Indian crypto exchange and a prominent ZK-proof protocol. Deep expertise in the zero-knowledge technology stack that powers the protocol.",
+  "cells": [
+   "Bytes",
+   "Labs",
+   "CTO and Co-founder",
+   "Former engineer at a leading Indian crypto exchange and a prominent ZK-proof protocol. Deep expertise in the zero-knowledge technology stack that powers the protocol."
+  ],
+  "id": "b0022",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Gitchad | Labs | Co-CEO | Former co-founder of two established Cosmos-ecosystem protocols. Extensive experience scaling and decentralizing blockchain infrastructure.",
+  "cells": [
+   "Gitchad",
+   "Labs",
+   "Co-CEO",
+   "Former co-founder of two established Cosmos-ecosystem protocols. Extensive experience scaling and decentralizing blockchain infrastructure."
+  ],
+  "id": "b0023",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Donkey | Labs | COO | Former COO of Brazil's largest food and beverage franchise. Growth strategy and operational experience across Latin America.",
+  "cells": [
+   "Donkey",
+   "Labs",
+   "COO",
+   "Former COO of Brazil's largest food and beverage franchise. Growth strategy and operational experience across Latin America."
+  ],
+  "id": "b0024",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Collective token-holder vote | DAO | No appointed DAO leadership | Governance is exercised collectively by $P2P stakers via MetaDAO futarchy. Activates in Phase 2 (Month 3 post-TGE, target March 2026 + 3 months). Voting weight is 1 vote per 1 staked $P2P. Delegation is permitted. No appointed president, director, or officer roles exist within the DAO.",
+  "cells": [
+   "Collective token-holder vote",
+   "DAO",
+   "No appointed DAO leadership",
+   "Governance is exercised collectively by $P2P stakers via MetaDAO futarchy. Activates in Phase 2 (Month 3 post-TGE, target March 2026 + 3 months). Voting weight is 1 vote per 1 staked $P2P. Delegation is permitted. No appointed president, director, or officer roles exist within the DAO."
+  ],
+  "id": "b0025",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Blockworks note: All team members listed below contribute to the P2P Protocol under pseudonymous identities<br>used for public communications and filings. Underlying KYC information is retained by the<br>Foundation and available to regulators or exchanges under appropriate confidentiality<br>arrangements.<br>Labs / DevCo<br>Team size: 25 members across engineering, operations, growth, legal, and core functions.<br>DAO / On-chain Governance Leadership<br>DAO governance exists as a structure but has no appointed individual leaders. Governance is<br>exercised collectively by $P2P stakers via MetaDAO futarchy, which activates in Phase 2<br>(Month 3 post-TGE, target March 2026 + 3 months). Voting weight is 1 vote per 1 staked $P2P.<br>Delegation is permitted and token holders may delegate voting power to trusted parties. There<br>are no appointed DAO president, director, or officer roles.<br>Labs/DevCo",
+  "cells": [
+   "Blockworks note: All team members listed below contribute to the P2P Protocol under pseudonymous identities<br>used for public communications and filings. Underlying KYC information is retained by the<br>Foundation and available to regulators or exchanges under appropriate confidentiality<br>arrangements.<br>Labs / DevCo<br>Team size: 25 members across engineering, operations, growth, legal, and core functions.<br>DAO / On-chain Governance Leadership<br>DAO governance exists as a structure but has no appointed individual leaders. Governance is<br>exercised collectively by $P2P stakers via MetaDAO futarchy, which activates in Phase 2<br>(Month 3 post-TGE, target March 2026 + 3 months). Voting weight is 1 vote per 1 staked $P2P.<br>Delegation is permitted and token holders may delegate voting power to trusted parties. There<br>are no appointed DAO president, director, or officer roles.<br>Labs/DevCo",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0026",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "3",
+  "sub": null,
+  "text": "3. DAO Structure",
+  "id": "b0027",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": null,
+  "text": "Instructions: Provide a structured description of the DAO's governance, powers, and economic rights. If a DAO does not exist, state so. Address the lettered items below. Even if there is no DAO, there must be an answer to (d).",
+  "id": "b0028",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(a) IP ownership & control - State what IP the DAO owns or controls (e.g., codebases/repos, trademarks/brands). Note any license if relevant.",
+  "depth": 0,
+  "id": "b0029",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(b) Contract/admin powers - List onchain or administrative authorities and limits: pause/upgrade roles (e.g., multisig pause), governance-executor authorities, and the method of authority for each (e.g., veto, majority, super-majority).",
+  "depth": 0,
+  "id": "b0030",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(c) Locked-token rights (conditional) - If locking/staking for additional rights exists, explain the additional rights and what tokenholders can and cannot decide. If no locking mechanism exists, leave absent.",
+  "depth": 0,
+  "id": "b0031",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(d) Value accrual & holder rights - If any, describe the current rights of tokenholders over revenue distribution and the treasury.",
+  "depth": 0,
+  "id": "b0032",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(e) Dissolution authority - State who can dissolve/wind up the DAO and by what mechanism (e.g., onchain vote threshold, board resolution of a legal wrapper).",
+  "depth": 0,
+  "id": "b0033",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(a)",
+  "text": "(a) IP ownership & control",
+  "id": "b0034",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(a)",
+  "text": "All IP (protocol codebase, Diamond-pattern smart contracts, trademarks, brand assets, and domain rights) is owned by Open Horizons Foundation (Panama). Control of the IP, including decisions on licensing, upgrades, and transfer, is exercised through the Futarchy Management System (FMS). Under the FMS, token holders collectively direct Foundation action on IP matters, and the Independent Director implements resulting decisions in a fiduciary capacity. The codebase is open-source and publicly mirrored. Trademark rights for \"P2P.me\" and related marks are held by the Foundation and licensed to the DevCo (Fair Fractal Corporation) for product operation under a services and licensing agreement executed under FMS oversight.",
+  "id": "b0035",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(b)",
+  "text": "(b) Contract/admin powers",
+  "id": "b0036",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "At TGE: - Pause and upgrade authority: Foundation-controlled EOA at 0x42AF7b2453cdbFDf51A1cE4238b514f5128cFBfE on Base (owner of Diamond 0x4cad6eC90e65baBec9335cAd728DDC610c316368). Migration to a multisig or on-chain timelock is planned during Phase 1. - Treasury custody: Held by Open Horizons Foundation and managed via the Futarchy Management System (FMS). Not controlled by the Foundation admin EOA. - Governance executor: Foundation admin EOA during Phase 1. Transitions to on-chain timelock controlled by token-holder vote in Phase 2. - Method of authority: EOA transaction signing during Phase 1. Phase 2 moves non-critical parameters to token-holder simple majority with 7-day timelock. Phase 3 moves all parameters to futarchy governance.",
+  "id": "b0037",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(c)",
+  "text": "(c) Locked-token rights (conditional)",
+  "id": "b0038",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(c)",
+  "text": "Staking $P2P unlocks: - Voting rights (1 staked $P2P = 1 vote via MetaDAO futarchy, activated in Phase 2+). - Eligibility to operate or delegate within Circles of Trust and earn a share of transaction fees. - Juror eligibility for dispute resolution (minimum RP threshold set by governance, currently 2,000 RP). Locked (unvested) tokens cannot be staked, cannot vote, and cannot earn fee share.",
+  "id": "b0039",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(d)",
+  "text": "(d) Value accrual & holder rights",
+  "id": "b0040",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "Token-holder rights: - 20% of protocol revenue is contributed to the treasury and governed by token-holder vote via MetaDAO futarchy. Governance may direct treasury use toward buy-and-burn, grants, ecosystem development, or other uses as approved. - Token holders who stake on Circles of Trust receive a share of that Circle's transaction-fee flow, denominated in stablecoin. The remaining 80% of protocol revenue is routed to network operators (merchants, Circle Admins, delegators, insurance pools). - Token holders direct treasury allocation above a governance-set threshold (currently $100,000 equivalent). - Token holders approve smart-contract upgrades and parameter changes.",
+  "id": "b0041",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(e)",
+  "text": "(e) Dissolution authority",
+  "id": "b0042",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(e)",
+  "text": "Dissolution of the DAO or wind-down of the protocol requires a supermajority (>66%) token-holder vote via MetaDAO futarchy with a 7-day timelock. The Foundation retains a residual dissolution authority during Phase 1 that sunsets in Phase 3.",
+  "id": "b0043",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "4",
+  "sub": null,
+  "text": "4. Primary Foundation",
+  "id": "b0044",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": null,
+  "text": "Instructions: For the Primary Foundation do the following independently. If an entity does not exist, state that explicitly. Items (a)-(f) apply only if that entity exists; state explicitly that the entity doesn't exist.",
+  "id": "b0045",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": null,
+  "text": "Definitions: The primary Foundation and DevCo can be explained as those entities which are directly involved in the issuance of the native token at launch.",
+  "id": "b0046",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0047",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls (repos/code, trademarks/brand; license optional) and an explanation of any subsidiary entities.",
+  "depth": 0,
+  "id": "b0048",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe the current powers over DAO governance, treasury actions, protocol-controlled resources (e.g. revenue), token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0049",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(d) Powers over DevCo - Explain whether the foundation can exert direct or indirect influence over decision-making of the DevCo.",
+  "depth": 0,
+  "id": "b0050",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities and the method/threshold for each (e.g., veto/majority/super-majority; \"3/5 multisig\").",
+  "depth": 0,
+  "id": "b0051",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe any current governance-approved, contractual, or programmatic mechanisms, if any, by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions may be directed to this entity, its equityholders, contributors, or other participants. If no such mechanism currently exists, state that explicitly. Do not discuss hypothetical future dividends, repurchases, or distributions unless formally adopted.",
+  "depth": 0,
+  "id": "b0052",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0053",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(a)",
+  "text": "Open Horizons Foundation, a Panama Private Interest Foundation registered under the laws of the Republic of Panama. Registered office: Office 317, PH Century Tower, Betania, Panama. Administered under an Independent Director, with governance exercised through the Futarchy Management System (FMS). The Foundation is the primary Foundation entity, holds 100% of Fair Fractal Corporation (the Token Issuer), and manages the protocol treasury (including protocol-controlled token allocations) via the FMS. The Foundation itself is not the token issuer. Token issuance is conducted by Fair Fractal Corporation (see Section 5).",
+  "id": "b0054",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0055",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(b)",
+  "text": "Open Horizons Foundation owns all protocol IP",
+  "id": "b0056",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(b)",
+  "text": "the protocol codebase, the Diamond-pattern smart contracts deployed on Base (contract address 0x4cad6eC90e65baBec9335cAd728DDC610c316368), the trademarks \"P2P.me\" and related marks, the \"Coins.me\" consumer-app brand, and the p2p.foundation domain and related brand assets. Control of this IP is exercised through the Futarchy Management System (FMS), under which token holders direct Foundation action and the Independent Director executes in a fiduciary capacity. The Foundation 100% owns Fair Fractal Corporation (Panama), which operates the platform interface (GUI Distributor) and acts as Token Issuer under a services and licensing agreement.",
+  "id": "b0057",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0058",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(c)",
+  "text": "At TGE, the Foundation operates upgrade and emergency-pause authority through a single Foundation-controlled EOA (0x42AF7b2453cdbFDf51A1cE4238b514f5128cFBfE on Base). Protocol treasury assets (including protocol-controlled $P2P tokens and treasury-allocated revenue) are held by Open Horizons Foundation and managed through the Futarchy Management System (FMS), under which token holders direct treasury action and the Independent Director executes resulting decisions. During Phase 1 (Months 0-3 post-TGE), migration of upgrade authority to a multisig or timelock is planned. During Phase 2 (Months 3-12 post-TGE), the Foundation retains emergency-pause authority but passes non-critical parameter control to token-holder governance via FMS. By Phase 3 (Month 12+ post-TGE), all parameter control and upgrade authority transfer to FMS governance. The Foundation's residual role is administrative and compliance support. Method of authority during Phase 1: EOA transaction signing. Phase 2 and Phase 3 method: on-chain timelock executed by FMS outcome.",
+  "id": "b0059",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(d)",
+  "text": "(d) Powers over DevCo",
+  "id": "b0060",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(d)",
+  "text": "The Foundation holds 100% of the shares of Fair Fractal Corporation (the DevCo and Token Issuer) and can direct its business through shareholder resolutions. In practice, DevCo operates under a services agreement that defines scope, deliverables, and compensation. The Foundation does not direct individual employment, hiring, or day-to-day operations of the DevCo.",
+  "id": "b0061",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0062",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(e)",
+  "text": "The Foundation controls a single EOA (0x42AF7b2453cdbFDf51A1cE4238b514f5128cFBfE on Base) that holds the DiamondCut upgrade role and the emergency-pause role for the protocol Diamond at0x4cad6eC90e65baBec9335cAd728DDC610c316368. This EOA does not hold treasury custody. The protocol treasury is held by Open Horizons Foundation and managed via the Futarchy Management System (FMS). The Foundation acknowledges that single-key admin control is a transitional arrangement and has planned migration to a multisig or on-chain timelock during Phase 1. The Foundation does not hold governance-executor authority after Phase 2 activation. Execution passes to the timelock contract governed by FMS token-holder vote.",
+  "id": "b0063",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0064",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(f)",
+  "text": "The Foundation receives no automatic revenue allocation. Protocol revenue is distributed 20% to the governance-controlled treasury and 80% to network operators (merchants, Circle Admins, delegators, insurance pools). The Foundation may receive reimbursement for operating costs from the treasury, subject to governance approval once Phase 2 activates. No governance-approved, contractual, or programmatic dividend, buyback, or distribution currently flows to Foundation equityholders (the Foundation has no equityholders, as Panama foundations are beneficiary-less structures), contributors, or service providers beyond at-cost reimbursement.",
+  "id": "b0065",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "5",
+  "sub": null,
+  "text": "5. Primary Dev Co",
+  "id": "b0066",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": null,
+  "text": "Instructions: For the Primary DevCo do the following independently. If an entity does not exist, state that explicitly. Items (a)-(f) apply only if that entity exists; state explicitly that the entity doesn't exist.",
+  "id": "b0067",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": null,
+  "text": "Definitions: The primary Foundation and DevCo can be explained as those entities which are directly involved in the issuance of the native token at launch.",
+  "id": "b0068",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0069",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls (repos/code, trademarks/brand; license optional) and an explanation of any subsidiary entities.",
+  "depth": 0,
+  "id": "b0070",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe the current powers over DAO governance, treasury actions, protocol-controlled resources (e.g. revenue), token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0071",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(d) Powers over Foundation - Explain whether the DevCo can exert direct or indirect influence over decision-making of the Foundation.",
+  "depth": 0,
+  "id": "b0072",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities and the method/threshold for each (e.g., veto/majority/super-majority; \"3/5 multisig\").",
+  "depth": 0,
+  "id": "b0073",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe any current governance-approved, contractual, or programmatic mechanisms, if any, by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions may be directed to this entity, its equityholders, contributors, or other participants. If no such mechanism currently exists, state that explicitly. Do not discuss hypothetical future dividends, repurchases, or distributions unless formally adopted.",
+  "depth": 0,
+  "id": "b0074",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0075",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(a)",
+  "text": "Fair Fractal Corporation, a Panama corporation registered under the laws of the Republic of Panama. 100% owned by Open Horizons Foundation. Administered under directorship arrangements disclosed in Section 2. Fair Fractal Corporation is the Token Issuer for the $P2P token at TGE and operates the GUI Distributor function through the protocol's user-facing interfaces. As a wholly owned subsidiary, Fair Fractal acts under the FMS-directed instruction of the Foundation for all token-issuance matters.",
+  "id": "b0076",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0077",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(b)",
+  "text": "Fair Fractal Corporation operates (but does not own) the",
+  "id": "b0078",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(b)",
+  "text": "platform interfaces: p2p.me, coins.me, and related merchant applications. Platform codebase is licensed from Open Horizons Foundation under a services and licensing agreement. Fair Fractal holds no subsidiary entities.",
+  "id": "b0079",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0080",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(c)",
+  "text": "Fair Fractal Corporation holds no direct governance authority, no treasury custody, no upgrade authority, no pause authority, and no token-administration authority. All protocol-level authority resides with the Foundation (Phase 1-2) and token-holder governance (Phase 2-3). Fair Fractal's role is limited to operational deployment and maintenance of the user-facing applications.",
+  "id": "b0081",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(d)",
+  "text": "(d) Powers over Foundation",
+  "id": "b0082",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(d)",
+  "text": "Fair Fractal Corporation holds no authority over the Foundation. As a 100%-owned subsidiary, Fair Fractal acts under direction of the Foundation i.e. Independent Director.",
+  "id": "b0083",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0084",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(e)",
+  "text": "Fair Fractal Corporation does not hold any smart-contract administrative role on the protocol deployment. Deployment and upgrade keys reside with the Foundation admin EOA (disclosed in Section 4(e)).",
+  "id": "b0085",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0086",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(f)",
+  "text": "Fair Fractal Corporation receives operational funding from Open Horizons Foundation under a services agreement, pricing at arm's length to cover developer compensation, infrastructure, and operating costs. No governance-approved, contractual, or programmatic mechanism currently routes protocol revenue, treasury assets, or token distributions to Fair Fractal equityholders or contributors beyond the services-agreement fees. Consultant and contractor compensation is funded from the services-agreement budget.",
+  "id": "b0087",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Supply & Allocations",
+  "id": "b0088",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "6",
+  "sub": null,
+  "text": "6. Initial Allocation",
+  "id": "b0089",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": null,
+  "text": "Instructions: Disclose launch and initial supply details in a single initial allocation schedule covering the token's launch.",
+  "id": "b0090",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(a) Launch supply totals - The total number of tokens issued at launch, the total number of tokens locked at launch or the total number of tokens unlocked at launch.",
+  "depth": 0,
+  "id": "b0091",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(b) Recipient categories & use of funds - The recipient categories with brief explanations as to how the category will use the tokens so an auditor can distinguish each bucket.",
+  "depth": 0,
+  "id": "b0092",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(c) Initial price per token (if applicable) - The initial price per token at TGE. If the token launched via a liquidity bootstrapping mechanism, auction, or other price-discovery process rather than a fixed offering price, describe that mechanism and the final market set price instead. If no fixed price was set, state so.",
+  "depth": 0,
+  "id": "b0093",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(d) Ticker / market symbol - The ticker/market symbol.",
+  "depth": 0,
+  "id": "b0094",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(e) Total supply & supply regime - The total supply and whether the supply is fixed (if not explain inflation rate or deflation rate).",
+  "depth": 0,
+  "id": "b0095",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(f) Initial vesting / release schedules - The initial vesting/release schedules (identify which categories/recipients are subject to vesting and the high-level timing logic).",
+  "depth": 0,
+  "id": "b0096",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(a)",
+  "text": "(a) Launch supply totals",
+  "id": "b0097",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(a)",
+  "text": "Total tokens issued at launch (TGE): 25,800,000 $P2P (fixed supply, no inflation). - Tokens unlocked at launch: 12,900,000 (50.00%). This comprises 10,000,000 public-sale tokens and 2,900,000 liquidity tokens. - Tokens locked at launch: 12,900,000 (50.00%). This comprises 5,160,000 investor tokens (20.00%) and 7,740,000 team tokens (30.00%).",
+  "id": "b0098",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(b)",
+  "text": "(b) Recipient categories & use of funds",
+  "id": "b0099",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Public sale (MetaDAO ICO)",
+  "depth": 0,
+  "id": "b0100",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Tokens: 10,000,000",
+  "depth": 1,
+  "id": "b0101",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "% of Supply: 38.76%",
+  "depth": 1,
+  "id": "b0102",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Decentralized community distribution via MetaDAO-style sale. Participants commit USDC during a 4-day window with pro-rata acceptance after preferential allocation for existing protocol users (XP tiers) and early investors.",
+  "depth": 1,
+  "id": "b0103",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Public liquidity",
+  "depth": 0,
+  "id": "b0104",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Tokens: 2,900,000",
+  "depth": 1,
+  "id": "b0105",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "% of Supply: 11.24%",
+  "depth": 1,
+  "id": "b0106",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Seed DEX liquidity at launch. Paired with USDC or protocol treasury stablecoins to bootstrap market depth.",
+  "depth": 1,
+  "id": "b0107",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Investors (prior rounds)",
+  "depth": 0,
+  "id": "b0108",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Tokens: 5,160,000",
+  "depth": 1,
+  "id": "b0109",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "% of Supply: 20.00%",
+  "depth": 1,
+  "id": "b0110",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Distributed to SAFT/SAFE+Token Warrant holders from prior pre-seed and seed rounds. Subject to 12-month cliff and 5-tranche unlock (see (f) below).",
+  "depth": 1,
+  "id": "b0111",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Category: Team",
+  "depth": 0,
+  "id": "b0112",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Tokens: 7,740,000",
+  "depth": 1,
+  "id": "b0113",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "% of Supply: 30.00%",
+  "depth": 1,
+  "id": "b0114",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Use: Compensation for founding team and early contributors. Performance-vested against protocol price milestones.",
+  "depth": 1,
+  "id": "b0115",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Proceeds from the public sale are allocated 1/3 marketing, 1/3 listing and market making, 1/3 liquidity provision.",
+  "id": "b0116",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(c)",
+  "text": "(c) Initial price per token (if applicable)",
+  "id": "b0117",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(c)",
+  "text": "The token launches via the MetaDAO public-sale mechanism. The sale is a 4-day commitment window with a funders-accepted cap and pro-rata distribution after preferential allocation for existing protocol users (XP-based tiers 1.5x / 2x / 3x). Final price is set by the ratio of the accepted cap to total committed USDC, and is not a fixed offering price. Target fully diluted valuation for the public sale: $20M. See the preferential-allocation formula atcoin/preferential_allocation.md for sub-step mechanics.",
+  "id": "b0118",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(d)",
+  "text": "(d) Ticker / market symbol",
+  "id": "b0119",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(d)",
+  "text": "Ticker: $P2P. The token is a standard SPL token on Solana (planned) and ERC-20 on Base (current deployment pending Base TGE).",
+  "id": "b0120",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(e)",
+  "text": "(e) Total supply & supply regime",
+  "id": "b0121",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(e)",
+  "text": "Total supply: 25,800,000 tokens, fixed at TGE. The supply regime is fixed with no inflation. Future issuance requires a token-holder governance proposal approved via MetaDAO futarchy. The protocol may direct a portion of revenue toward token buy-and-burn under governance vote, which creates deflationary pressure. No automatic programmatic buyback or burn operates at launch.",
+  "id": "b0122",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(f)",
+  "text": "(f) Initial vesting / release schedules",
+  "id": "b0123",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(f)",
+  "text": "Public sale (50% unlocked at launch): Immediately transferable, no lockup. Public liquidity (11.24% unlocked at launch): Deployed to DEX pools at TGE, not subject to individual lockup. Investor tokens (20% locked at launch): 12-month cliff from TGE. After the cliff, tokens unlock in five equal tranches of 20% each at months 12, 15, 18, 21, and 24. Fully vested at month 24. Enforced via on-chain vesting contracts. Locked tokens cannot be staked, cannot vote, and cannot earn fee share. Team tokens (30% locked at launch): 12-month cliff from TGE with no unlock before month 12. After the cliff, tokens unlock in five equal tranches of 20% each at 2x, 4x, 8x, 16x, and 32x ICO price. Each price threshold is measured by a 3-month trailing TWAP on the primary trading venue, evaluated monthly. Team tokens unlock only when the protocol has sustained the target price level for the 3-month TWAP window. Locked team tokens cannot be staked, cannot vote, and cannot earn fee share.",
+  "id": "b0124",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "7",
+  "sub": null,
+  "text": "7. Airdrop Process",
+  "id": "b0125",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Instructions: Address each of the following sub-items based on the project's airdrop status. If a sub-item does not apply to the project's situation, state that explicitly.",
+  "id": "b0126",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(a) Planned but not yet executed airdrop - If the project has planned but not yet airdropped, commit to publishing a recipient wallet list in a public channel and provide it to Blockworks quarterly until the initial TGE airdrop is fully completed. Additionally, generally state the possible target user segments (e.g., \"stakers of X,\" \"Aave users\") and the allocation method (e.g., proportional to ve-balance or net position).",
+  "depth": 0,
+  "id": "b0127",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(b) Executed airdrop - If the project has already airdropped, point to a per-address source such as CSV/TSV/JSON files, a Dune table, a full Merkle dump, GitHub repo files embedding per-address allocations, or RPC endpoints that expose claim/amount data; explorer links alone do not count. Additionally, clearly state covered user segments (e.g., \"stakers of X,\" \"Aave users\") and the allocation method (e.g., proportional to ve-balance or net position).",
+  "depth": 0,
+  "id": "b0128",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(c) No airdrop planned or conducted - If the project does not plan to conduct an airdrop for TGE and has never conducted one, state so plainly (e.g., \"We have never conducted an airdrop to date and do not plan to execute one\").",
+  "depth": 0,
+  "id": "b0129",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "No airdrop planned or conducted: The P2P Protocol does not plan an airdrop at TGE. All launch-phase distribution flows through",
+  "depth": 0,
+  "id": "b0130",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "the public sale (see Section 6) or through the preferential-allocation mechanism, which requires USDC commitment and is not a gratis airdrop. Past protocol users receive a preferential allocation within the public sale at the same valuation as all sale participants, with priority multipliers of 1.5x, 2x, and 3x tied to on-chain Reputation Points (XP tiers). Priority is earned through documented on-chain usage and verified activity (reputation in the system, proof of usage, proof of contribution). The preferential-allocation formula is documented at coin/preferential_allocation.md and will be published in full prior to the sale. The project has not conducted any historical airdrop and does not plan to conduct one at TGE.",
+  "id": "b0131",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Transactions & Market Structures",
+  "id": "b0132",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "8",
+  "sub": null,
+  "text": "8. Market Maker Agreements & Deals",
+  "id": "b0133",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of market-making arrangements that affect token liquidity. If the project has no agreements or deals with market makers, state that explicitly; doing so earns full credit. For each market maker, include in a table:",
+  "id": "b0134",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(a) Market maker's name - the market maker's name;",
+  "depth": 0,
+  "id": "b0135",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(b) Token allocation or loaned amount - the token allocation or loaned amount as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0136",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(c) Duration/term of agreement - the duration/term of the agreement; and, where applicable,",
+  "depth": 0,
+  "id": "b0137",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(d) Name of agreement structure - label the financial vehicle being used in the agreement (i.e. loan, option/call, retainer model) without describing trading strategy or expected outcomes.",
+  "depth": 0,
+  "id": "b0138",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "If the project has no agreements or deals with market makers, state that explicitly; doing so earns full credit. If no native tokens were loaned or allocated to market makers, state that explicitly; cash/fiat retainers or fees are not required for this item.",
+  "id": "b0139",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "Market Maker Name: None to date",
+  "depth": 0,
+  "id": "b0140",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "Token Allocation Committed: 0",
+  "depth": 1,
+  "id": "b0141",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "Term Duration: N/A",
+  "depth": 1,
+  "id": "b0142",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "Structure Name: N/A",
+  "depth": 1,
+  "id": "b0143",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "Blockworks note: The P2P Protocol has no executed market-maker agreements at the time of filing. No native $P2P tokens have been loaned, allocated, or committed to market makers. No cash or fiat retainers have been paid to market makers. Market-making arrangements to support post-TGE liquidity on CEX and DEX venues are under negotiation and will be disclosed in an updated filing prior to execution.",
+  "id": "b0144",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "9",
+  "sub": null,
+  "text": "9. CEX / DEX Agreements & Deals",
+  "id": "b0145",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of centralized or decentralized exchange listings that affect token liquidity. For each listing, include in a table:",
+  "id": "b0146",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(a) Exchange name / DEX pool - the exchange name (and, for DEX, the specific pool/pair);",
+  "depth": 0,
+  "id": "b0147",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(b) Token allocation for listing - the token allocation supplied or committed for listing as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0148",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(c) Term Duration - the duration/term of any listing lockups, liquidity, or incentive programs; and, where applicable,",
+  "depth": 0,
+  "id": "b0149",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(d) Native-token listing fees - whether any listing fees were paid in native tokens, with amounts (tokens or % of supply), recipients, and any vesting or lock terms tied to the partnership.",
+  "depth": 0,
+  "id": "b0150",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "If the project has no agreements or deals with CEX or DEX, state that explicitly; doing so earns full credit; cash/fiat fee amounts are not required for this item.",
+  "id": "b0151",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "Exchange Name: None to date",
+  "depth": 0,
+  "id": "b0152",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "Token Allocation Committed: 0",
+  "depth": 1,
+  "id": "b0153",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "Term Duration: N/A",
+  "depth": 1,
+  "id": "b0154",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "Native Token Listing Fees: N/A",
+  "depth": 1,
+  "id": "b0155",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "Blockworks note: The P2P Protocol has no executed CEX or DEX listing agreements at the time of filing. No native $P2P tokens have been committed as listing fees or listing allocations. No exchange partnerships are currently in force. Listings on centralized and decentralized exchanges are under negotiation for post-TGE execution and will be disclosed in an updated filing prior to activation. The initial DEX deployment at TGE uses the 2,900,000-token public-liquidity bucket (Section 6) paired against USDC, with no fee paid to any exchange operator.",
+  "id": "b0156",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Financial Disclosures & Risks",
+  "id": "b0157",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "10",
+  "sub": null,
+  "text": "10. Prior Token Sales & Fundraising",
+  "id": "b0158",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "Instructions: Disclose all prior token sales by the Project - including fundraising rounds, any material OTC sales to investors, and any discounted market-maker sales. For each sale, provide:",
+  "id": "b0159",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(a) Series Name",
+  "depth": 0,
+  "id": "b0160",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(b) Early-Stage Investment Instrument used (i.e. SAFT, STAMP, SAFE, SAFE+Token Warrant, etc.)",
+  "depth": 0,
+  "id": "b0161",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(c) Date of sale (at least month & year)",
+  "depth": 0,
+  "id": "b0162",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(d) Number of tokens sold (or % of total supply)",
+  "depth": 0,
+  "id": "b0163",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(e) Vesting schedule",
+  "depth": 0,
+  "id": "b0164",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "If no prior sales occurred, state that explicitly (e.g., \"No prior fundraising, OTC, or discounted MM sales have occurred.\").",
+  "id": "b0165",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Series Name: Angel (Reclaim Protocol)",
+  "depth": 0,
+  "id": "b0166",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Investment Vehicle: SAFE + Token Warrant",
+  "depth": 1,
+  "id": "b0167",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Date Of Sale: March 2023",
+  "depth": 1,
+  "id": "b0168",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Number of tokens sold: 889,833 (3.45%)",
+  "depth": 1,
+  "id": "b0169",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Vesting Schedule: 12-month cliff from TGE, then 5 equal tranches at months 12, 15, 18, 21, 24",
+  "depth": 1,
+  "id": "b0170",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Series Name: Pre-Seed (Alliance DAO)",
+  "depth": 0,
+  "id": "b0171",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Investment Vehicle: SAFE + Token Warrant",
+  "depth": 1,
+  "id": "b0172",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Date Of Sale: March 2024",
+  "depth": 1,
+  "id": "b0173",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Number of tokens sold: 1,202,280 (4.66%)",
+  "depth": 1,
+  "id": "b0174",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Vesting Schedule: 12-month cliff from TGE, then 5 equal tranches at months 12, 15, 18, 21, 24",
+  "depth": 1,
+  "id": "b0175",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Series Name: Seed (Multicoin Capital)",
+  "depth": 0,
+  "id": "b0176",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Investment Vehicle: SAFT",
+  "depth": 1,
+  "id": "b0177",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Date Of Sale: January 2025",
+  "depth": 1,
+  "id": "b0178",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Number of tokens sold: 2,407,140 (9.33%)",
+  "depth": 1,
+  "id": "b0179",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Vesting Schedule: 12-month cliff from TGE, then 5 equal tranches at months 12, 15, 18, 21, 24",
+  "depth": 1,
+  "id": "b0180",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Series Name: Seed (Coinbase Ventures)",
+  "depth": 0,
+  "id": "b0181",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Investment Vehicle: SAFT",
+  "depth": 1,
+  "id": "b0182",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Date Of Sale: February 2025",
+  "depth": 1,
+  "id": "b0183",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Number of tokens sold: 660,480 (2.56%)",
+  "depth": 1,
+  "id": "b0184",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Vesting Schedule: 12-month cliff from TGE, then 5 equal tranches at months 12, 15, 18, 21, 24",
+  "depth": 1,
+  "id": "b0185",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Series Name: Total investor allocation",
+  "depth": 0,
+  "id": "b0186",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Investment Vehicle: N/A",
+  "depth": 1,
+  "id": "b0187",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Date Of Sale: N/A",
+  "depth": 1,
+  "id": "b0188",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Number of tokens sold: 5,159,733 (20.00%)",
+  "depth": 1,
+  "id": "b0189",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "Vesting Schedule: N/A",
+  "depth": 1,
+  "id": "b0190",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "Blockworks note: Total capital raised across pre-TGE rounds: $2,330,000 ($80,000 + $350,000 + $1,400,000 + $500,000). No OTC sales and no discounted market-maker sales have occurred. All prior fundraising has been conducted through the Panama entity structure (Open Horizons Foundation and Fair Fractal Corporation as Token Issuer).",
+  "id": "b0191",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "11",
+  "sub": null,
+  "text": "11. Previous Exploits Affecting The Native Token",
+  "id": "b0192",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "Instructions: If any, list prior exploits or incidents that directly affected the token, token supply, tokenholder balances, token contract, minting controls, burn mechanics, or custody of token supply. This question is not asking about general protocol, application, or smart contract exploits unless the incident directly affected the native token itself.",
+  "id": "b0193",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "If no prior incidents, state this explicitly (e.g., \"No exploits affecting tokenholders or protocol funds as of YYYY-MM-DD\").",
+  "id": "b0194",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(a) Date & component affected - Date (YYYY-MM or YYYY-MM-DD), chain(s)/component affected.",
+  "depth": 0,
+  "id": "b0195",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(b) Exploit vector summary - Plain-language summary of the exploit vector (what the hack was).",
+  "depth": 0,
+  "id": "b0196",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(c) Quantified impact - Quantified impact (assets/tokens affected or a clear \"no loss of funds\" statement).",
+  "depth": 0,
+  "id": "b0197",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(d) Remediation/response taken - Remediation/response taken (patches, upgrades, governance actions, compensation).",
+  "depth": 0,
+  "id": "b0198",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(e) Current status - Current status (resolved, in litigation, under investigation, refunded, etc.).",
+  "depth": 0,
+  "id": "b0199",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(f) References (optional) - References (optional): link(s) to post-mortem/advisory/PR.",
+  "depth": 0,
+  "id": "b0200",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(f)",
+  "text": "(f) References (optional)",
+  "id": "b0201",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(f)",
+  "text": "Blockworks note: No exploits or security incidents have affected protocol funds or tokenholders as of 2026-04-24. The P2P Protocol has operated continuously for approximately 24 months of live transaction volume (first fiat-to-stablecoin settlement recorded Q2 2024) with no loss of user or protocol funds, no compromise of smart-contract authority keys, and no security incident that triggered a public post-mortem. The protocol has not issued any refund, remediation, or compensation related to an exploit, because none has occurred.",
+  "id": "b0202",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "12",
+  "sub": null,
+  "text": "12. Material Risk Factors (Regulation, Technology, Token Economics)",
+  "id": "b0203",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "Instructions: Describe material risk factors across the three categories below. Each category includes prompts to address at a minimum.",
+  "id": "b0204",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(a) Regulatory, Legal & Tax Risks - Describe how evolving laws and regulations could affect the project by answering, at a minimum, questions like:",
+  "depth": 0,
+  "id": "b0205",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Impact of Regulatory Change on TGE and Listings: (If applicable) How could evolving or conflicting laws and regulations affect your ability to complete the TGE, deliver tokens to purchasers, and list or maintain the token on trading venues in key jurisdictions?",
+  "depth": 0,
+  "id": "b0206",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Entity-Level Regulatory Impact: (If applicable) How could regulatory or legal changes impact your core entities (Foundation, DevCo, DAO, affiliated service providers), including enforcement actions, licensing requirements, or forced changes to structure or operations?",
+  "depth": 0,
+  "id": "b0207",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Tokenholder Tax Treatment: (If applicable) What uncertainties exist around how tokenholders may be taxed, and make clear that tokenholders are responsible for understanding their own tax obligations?",
+  "depth": 0,
+  "id": "b0208",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Jurisdictional & User Access Restrictions: (If applicable) If the project restricts access for certain jurisdictions or user types (e.g., U.S. persons, sanctioned countries, retail vs. professional), what are those restrictions and what risks do they create for users and for the project?",
+  "depth": 0,
+  "id": "b0209",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(b) Protocol, Technology & Security Risks - Describe risks to network and contract reliability, correctness, and safety by answering, at a minimum, questions like:",
+  "depth": 0,
+  "id": "b0210",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Bugs and Design Flaws: (If applicable) What bugs, design flaws, or implementation errors could exist in your core protocol code, smart contracts, and any bridges, rollups, or oracles that you depend on, and how could these lead to loss of funds or disruption of the protocol?",
+  "depth": 0,
+  "id": "b0211",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Security Measures & Their Limitations: (If applicable) What security measures have you taken (audits, formal verification, bug bounties), and what types of failures might these measures still fail to detect or prevent?",
+  "depth": 0,
+  "id": "b0212",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(c) Token Economics, Unlocks & Incentive Risks - Describe how the token's economic design and supply schedule could affect holders by answering, at a minimum, questions like:",
+  "depth": 0,
+  "id": "b0213",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Critical Economic Assumptions: (If applicable) Which economic assumptions (e.g., staking yields, fee revenue, liquidity incentives, MEV capture, demand for blockspace) are critical for protocol security, utility, and governance, and what happens if those assumptions fail?",
+  "depth": 0,
+  "id": "b0214",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Governance Control over Monetary Policy & Rewards: (If applicable) To what extent can governance change monetary policy, fee parameters, or reward allocations (e.g., inflation rate, treasury flows, incentive programs), and how could such changes adversely affect tokenholders?",
+  "depth": 0,
+  "id": "b0215",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "12",
+  "sub": "(a)",
+  "text": "(a) Regulatory, Legal & Tax Risks",
+  "id": "b0216",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(a)",
+  "text": "Impact of Regulatory Change on TGE and Listings. The $P2P token has been reviewed under the regulatory framework of the Republic of Panama, the jurisdiction of both the Foundation (Open Horizons Foundation) and the Token Issuer (Fair Fractal Corporation). A Panama-law regulatory and securities review has been completed in connection with a Legal Opinion, and findings were remediated in protocol documentation. The token has not been reviewed under, and is not offered into, jurisdictions outside Panama. The token is not available to U.S. persons, nor to residents of other restricted jurisdictions, absent applicable exemption. Evolving regulation in other jurisdictions could nonetheless affect the ability to list on trading venues in those markets, require additional disclosures, or restrict specific user cohorts from participation. Listings on exchanges operating outside Panama are subject to each venue's independent legal review and may be delayed or declined. Entity-Level Regulatory Impact. Open Horizons Foundation (Panama) and Fair Fractal Corporation (Panama) operate under Panamanian law. Changes to Panama's regulatory treatment of crypto-asset issuers, foundation structures, or corporate taxation could require changes to entity structure, additional licensing, or in extreme cases restructuring of the issuer. The Foundation is not currently licensed as a Virtual Asset Service Provider (VASP) in any jurisdiction, consistent with FATF guidance that non-custodial peer-to-peer protocols fall outside VASP scope. If FATF guidance or national implementation shifts, the protocol may be required to adopt additional compliance measures or restrict access from specific jurisdictions. Tokenholder Tax Treatment. Tax treatment of $P2P token receipt, staking rewards, Circles of Trust fee-share income, and treasury-distributed airdrops is uncertain in most jurisdictions. Taxable events may include token receipt at TGE, unstaking, receipt of stablecoin yield, and disposals. Tokenholders are solely responsible for determining and meeting their own tax obligations. Neither the Foundation nor the DevCo provides tax advice. Jurisdictional & User Access Restrictions. The protocol enforces the following access restrictions at the interface level: exclusion of U.S. persons, exclusion of persons resident in OFAC-sanctioned jurisdictions, and exclusion of persons subject to applicable United Nations or European Union sanctions. Restrictions are enforced through the p2p.me and coins.me user interfaces and through the MetaDAO public-sale interface. Users attempting to access from excluded jurisdictions may be denied. Jurisdictional restrictions create risk of reduced addressable market and of inconsistent enforcement where users circumvent interface-level controls.",
+  "id": "b0217",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "12",
+  "sub": "(b)",
+  "text": "(b) Protocol, Technology & Security Risks",
+  "id": "b0218",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(b)",
+  "text": "Bugs and Design Flaws. The protocol is implemented as a Diamond-proxy (EIP-2535) smart-contract system on Base at 0x4cad6eC90e65baBec9335cAd728DDC610c316368. Smart-contract bugs, design flaws, or implementation errors in the core Diamond facets (OrderProcessor, MerchantRegistry, Circles, Rewards), in external dependencies (Chainlink oracles, Reclaim Protocol ZK-proofs), or in future bridges to Solana could result in loss of escrowed funds or temporary protocol unavailability. The protocol holds user funds in escrow only for the duration of an active ramp (typically under 90 seconds), which limits exposure compared to custodial services. A catastrophic smart-contract bug could still result in loss of funds held in transit or in protocol-controlled liquidity pools. Security Measures and Their Limitations. The following security measures are in place or under way: - Completed a scoped smart-contract security review by Coinbase Protocol Security (ProtoSec) under Base's Free Security Reviews program (https://blog.base.dev/free-security-reviews). Full independent audits remain planned, with firm selection and completion dates to be disclosed in an updated filing. - Post-audit public bug-bounty program of $100,000 to $1,000,000 (scaled by severity) launching after completion of full independent audits. - Diamond-proxy architecture enabling targeted upgrades and emergency pause on individual facets. - On-chain monitoring of protocol invariants and suspicious transaction patterns. Security measures reduce but do not eliminate residual risk. Audits examine code at a point in time and may not detect all vulnerabilities. Bug bounties incentivize disclosure but do not guarantee all vulnerabilities are reported before exploitation.",
+  "id": "b0219",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "12",
+  "sub": "(c)",
+  "text": "(c) Token Economics, Unlocks & Incentive Risks",
+  "id": "b0220",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(c)",
+  "text": "Critical Economic Assumptions. The protocol's economic sustainability relies on the following assumptions: - Transaction-fee revenue (approximately 3% take-rate, 1% protocol net) remains sufficient to fund network operators, treasury, and Circle Admin incentives. - Staked $P2P continues to attract Circle Admin operators and delegators at sufficient economic yield. - Liquidity-provider supply (merchants with bank-account and ~$250 capital) continues to scale with user demand, preserving sub-90-second settlement times. - ZK-KYC verification infrastructure (Reclaim Protocol) remains available and secure. If transaction-fee revenue declines materially (through competition, regulatory action reducing user flow, or alternative on-ramp models), operator economics may deteriorate and some Circles may become uneconomic to operate. If the staked value of $P2P declines significantly, Circle operator stake commitments may fall below the protocol minimum and reduce effective merchant capacity. Governance Control over Monetary Policy and Rewards. Token-holder governance via MetaDAO futarchy may, over time, change the following parameters: - Fee structure (user fee, merchant fee, LP payout split). - Treasury allocation and distribution targets (buy-and-burn, grants, development funding). - Staking and slashing rules (minimum stake, slashing percentages, juror thresholds). - Revenue share allocation between merchants, Circle Admins, delegators, and insurance pools. - New currency additions, volume limits, and emergency actions. Such changes require governance approval and are subject to a 7-day timelock before execution. Critical changes (protocol upgrades, treasury allocations above threshold, emergency actions) require supermajority (>66%) approval. Changes approved through the governance process could adversely affect tokenholder economics, Circle operator economics, or merchant economics, and tokenholders should monitor proposals accordingly. No party outside the governance mechanism (including the Foundation and DevCo) has unilateral authority to change monetary-policy or reward parameters once Phase 2 governance activates.",
+  "id": "b0221",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Addresses and Deployments",
+  "id": "b0222",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "13",
+  "sub": null,
+  "text": "13. [Optional] Token Addresses and Deployments",
+  "id": "b0223",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Instructions: Identify to the best of your ability the token's current deployments across chains, including project-issued deployments, project-endorsed representations, and, if possible, documented third-party wrapped or bridged representations.",
+  "id": "b0224",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "For each entry, provide:",
+  "id": "b0225",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Token Contract Address or Chain-Specific Asset Identifier",
+  "depth": 0,
+  "id": "b0226",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Chain",
+  "depth": 0,
+  "id": "b0227",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Deployment Type: Protocol-level asset / Direct token issuance / Wrapped or bridged representation",
+  "depth": 0,
+  "id": "b0228",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Project Relationship: Native-token / Project-endorsed / Endorsed third-party / Third-party, endorsement not established / Explicitly unsupported",
+  "depth": 0,
+  "id": "b0229",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Supporting Source: Link to supporting source",
+  "depth": 0,
+  "id": "b0230",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Multiple entries on the same chain are permitted.",
+  "id": "b0231",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Definition: A protocol-level asset is an asset whose balances and transfers are handled directly by the blockchain's core rules, rather than by a token smart contract. For protocol-level assets without a token contract address, enter \"No contract address\" and identify the asset and chain.",
+  "id": "b0232",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "13",
+  "sub": null,
+  "text": "Token Contract Address or Onchain Asset Identifier | Chain | Deployment Type | Project Relationship | Supporting Source",
+  "cells": [
+   "Token Contract Address or Onchain Asset Identifier",
+   "Chain",
+   "Deployment Type",
+   "Project Relationship",
+   "Supporting Source"
+  ],
+  "id": "b0233",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "13",
+  "sub": null,
+  "text": "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta | Solana | Direct token issuance | native-token | https://solscan.io/token/P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta",
+  "cells": [
+   "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta",
+   "Solana",
+   "Direct token issuance",
+   "native-token",
+   "https://solscan.io/token/P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta"
+  ],
+  "id": "b0234",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": "attribution",
+  "sub": null,
+  "text": "Attribution",
+  "id": "b0235",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "attribution",
+  "sub": null,
+  "text": "This Token Transparency Filing is provided for general informational purposes only. Blockworks reviews completeness only and does not verify or warrant the accuracy of individual answers. P2P.me is solely responsible for the content, accuracy, and legality of its disclosures.",
+  "id": "b0236",
+  "template": false
+ }
+]

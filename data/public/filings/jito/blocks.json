@@ -1,0 +1,2047 @@
+[
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Project & Team",
+  "id": "b0000",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "1",
+  "sub": null,
+  "text": "1. Description of Project",
+  "id": "b0001",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "Instructions: Provide a narrative description of the purpose of the project.",
+  "id": "b0002",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "Jito Network is Solana's Market Layer -- the execution, capital, and incentives protocols that allow the onchain economy to function. These protocols include BAM, Solana's next-generation block building infrastructure built to support Internet Capital Markets; JTX, Jito's professional trading desk, which brings institutional-grade market access infrastructure directly to users; JitoSOL, the ideal currency for ICM; and JTO, Jito's value-capture token that benefits from Solana's growth and governs Jito's decision making.",
+  "id": "b0003",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "2",
+  "sub": null,
+  "text": "2. Known Project Team",
+  "id": "b0004",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "2",
+  "sub": null,
+  "text": "Instructions: For each existing entity, list key team members with full name, official title, and prior experience. Explicitly mark non-existent entities.",
+  "id": "b0005",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "2",
+  "sub": null,
+  "text": "Labs / DevCo",
+  "id": "b0006",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0007",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Lucas Bruder | CEO | Tesla, Built Robotics",
+  "cells": [
+   "Lucas Bruder",
+   "CEO",
+   "Tesla, Built Robotics"
+  ],
+  "id": "b0008",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Zano Sherwani | CTO | Parsec, Amazon",
+  "cells": [
+   "Zano Sherwani",
+   "CTO",
+   "Parsec, Amazon"
+  ],
+  "id": "b0009",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "2",
+  "sub": null,
+  "text": "Foundation",
+  "id": "b0010",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0011",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Brian Smith | President | Evercore, Scopia Capital Management",
+  "cells": [
+   "Brian Smith",
+   "President",
+   "Evercore, Scopia Capital Management"
+  ],
+  "id": "b0012",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "2",
+  "sub": null,
+  "text": "DAO / Onchain Governance",
+  "id": "b0013",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0014",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Nick Almond | Head of Governance | Nick has specialised in governance for 13 years, with 6 years full time crypto experience. He specialises in DAO governance, cryptoeconomics and broader governance theory and practice spanning institutional governance and blockchain architecture.",
+  "cells": [
+   "Nick Almond",
+   "Head of Governance",
+   "Nick has specialised in governance for 13 years, with 6 years full time crypto experience. He specialises in DAO governance, cryptoeconomics and broader governance theory and practice spanning institutional governance and blockchain architecture."
+  ],
+  "id": "b0015",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "3",
+  "sub": null,
+  "text": "3. DAO Structure",
+  "id": "b0016",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": null,
+  "text": "Instructions: Describe DAO governance, powers, economic rights, and control surfaces. If no DAO exists, state so and still address current tokenholder governance rights and economic arrangements.",
+  "id": "b0017",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(a) IP ownership & control - State what IP the DAO owns or controls (e.g., codebases/repos, trademarks/brands). Note any license if relevant.",
+  "depth": 0,
+  "id": "b0018",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(b) Contract/admin powers - List on-chain or administrative authorities and limits: pause/upgrade roles, governance-executor authorities, and the method of authority for each.",
+  "depth": 0,
+  "id": "b0019",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(c) Locked-token rights (conditional) - If locking/staking for additional rights exists, explain the additional rights and what tokenholders can and cannot decide. If no locking mechanism exists, leave absent.",
+  "depth": 0,
+  "id": "b0020",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(d) Current tokenholder governance rights and economic arrangements - If any, describe current governance rights of tokenholders and presently operative rights or arrangements relating to treasury actions, fee-routing, rewards, buybacks, or other protocol-controlled resources. If none, state that explicitly.",
+  "depth": 0,
+  "id": "b0021",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(e) Control surface reliance - If any, briefly describe the anticipated or possible evolution of the protocol's governance/control model.",
+  "depth": 0,
+  "id": "b0022",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(f) Dissolution authority - State who can dissolve/wind up the DAO and by what mechanism.",
+  "depth": 0,
+  "id": "b0023",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(a)",
+  "text": "(a) IP ownership & control",
+  "id": "b0024",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(a)",
+  "text": "The DAO governs the Jito Network, a decentralised Solana-based protocol. The DAO has authority over direct changes to protocol source code and related parameters. Key protocol components include the JitoSOL stake pool programs, StakeNet (automated stake pool management), the tip distribution program, and associated infrastructure. Core codebases are open source and hosted publicly (github.com/jito-foundation). The Jito Foundation, a Cayman Islands foundation company, holds trademarks and branding associated with Jito and maintains the jito.network interface. The Foundation serves as an operational and legal wrapper for the DAO's decisions.",
+  "id": "b0025",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(b)",
+  "text": "(b) Contract/admin powers",
+  "id": "b0026",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Jito DAO has broad execution and governance authority over the Jito Network. The DAO operates via the spl-governance programme and follows an open and public governance process mediated via its Jito Improvement Proposal (JIP) process. The DAO owns and governs core Jito Network products including, the Jito Stake Pool ensuring users and tokenholders can always interrogate material changes to the protocol before they happen. At least 1% of the total supply must vote on any changes, with a simple majority vote required as a passing threshold. A Security Council exists that utilises a 4 of 7 spl-governance structure, which is only called into action for bug fixes, or necessary programme upgrade paths that cannot be feasibly executed via trustless execution. A Dev Council is in the process of being formalised in an updated Jito Constitution, which will own some tightly defined programme upgrade and parameter authorities for programs for StakeNet. The Dev Council does not control any user funds and only operates with the function of operationalising the mandates authorised by the JIP process. Both the Security Council and Foundation have veto authority over governance decisions, which have never been utilised and are only used in extreme circumstances.",
+  "id": "b0027",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(c)",
+  "text": "(c) Locked-token rights (conditional)",
+  "id": "b0028",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(c)",
+  "text": "No locking or staking mechanism exists for JTO governance. Voting power is 1 JTO = 1 vote and may be freely delegated. JitoSOL is a liquid staking token representing staked SOL positions and accumulated rewards; it will soon have governance rights at the Solana protocol level as per JIP-31. There are no additional rights tied to token locking or staking duration.",
+  "id": "b0029",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(d)",
+  "text": "(d) Current tokenholder governance rights and economic arrangements",
+  "id": "b0030",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "Tokenholders have governance power over the Treasury's fee streams, including 6% of all Jito tips, 4% JitoSOL liquid staking fees, current and future BAM fees (including unwrapping fees), and Interceptor fees. The DAO constitution lays out the DAO's scope and powers. The DAO has recently authorised a Cryptoeonomics subDAO (The CSD), with the mandate to build a set of value accrual primitives and experiment with different forms of buybacks. The CSD recently executed a DAO directive to execute buybacks utilising 100% of protocol revenue over a 6-month period, before shifting to utilising those funds for accelerating BAM through a BAM-subsidy program. The goal of The CSD is to integrate a set of value accrual mechanisms into the DAO, giving it the capabilities to utilise its fee streams to shift between value accrual and growth modes depending on network priorities.",
+  "id": "b0031",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(e)",
+  "text": "(e) Control surface reliance",
+  "id": "b0032",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(e)",
+  "text": "As authorised by JIP-17 CSD has the mandate to integrate a set of mechanisms into the DAO utilising a primitive called the 'Rev Splitter.' This will allow DAO votes to trigger buybacks and other future value accrual mechanisms, splitting collected fees across multiple possible value accrual paths. JIP-31 has authorised the DAO to create tooling that will facilitate JitoSOL to participate fully in the Solana governance processes, which have been recently drafted in The Solana Constitution. When the protocol level governance primitive comes online JitoSOL holders will direct the stake pool to vote in key network governance decisions.",
+  "id": "b0033",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(f)",
+  "text": "(f) Dissolution authority",
+  "id": "b0034",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(f)",
+  "text": "Tokenholders may wind up the Foundation via JIP and Tokenholder Vote. This follows the standard JIP process. The Foundation's Bylaws also provide that, in any conflict between Foundation Directors and Tokenholders, the Tokenholders' decision prevails unless a different outcome is required under Cayman Islands law.",
+  "id": "b0035",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "4",
+  "sub": null,
+  "text": "4. Primary Foundation",
+  "id": "b0036",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": null,
+  "text": "Instructions: Describe the Primary Foundation, including entity details, IP ownership, governance or token powers, contract/admin powers, and economic arrangements. If it does not exist, state so explicitly.",
+  "id": "b0037",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0038",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls and an explanation of any subsidiary entities.",
+  "depth": 0,
+  "id": "b0039",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe current powers over DAO governance, treasury actions, protocol-controlled resources, token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0040",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(d) Powers over DevCo - Explain whether the Foundation can exert direct or indirect influence over decision-making of the Developer Company.",
+  "depth": 0,
+  "id": "b0041",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0042",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe current governance-approved, contractual, or programmatic mechanisms by which protocol-controlled resources may be directed to this entity, its equityholders, contributors, or other participants. If none exist, state that explicitly.",
+  "depth": 0,
+  "id": "b0043",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0044",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(a)",
+  "text": "JIto Foundation is a Foundation Company that is incorporated in the Cayman Islands.",
+  "id": "b0045",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0046",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(b)",
+  "text": "The Jito Foundation owns the intellectual property for a comprehensive suite of open-source software tools and protocols built primarily on the Solana blockchain. Its portfolio spans core validator and MEV infrastructure (jito-solana, jito-relayer, jito-programs, jito-tip-router), staking and restaking tools (StakeNet, stakenet-simulator, stake-pool, stake-deposit-interceptor, restaking), and node consensus network (NCN) tooling (jito-bls-ncn, ncn-program-template-bls, ncn-portal, ncn-portal-admin). Developer utilities and streaming tools include geyser-grpc-plugin, jito-bytemuck, jito-account-traits-derive, jito-bell, and jito-omnidocs, while the BAM ecosystem is covered by bam-plugins, bam-api-client, and jito-bam-boost-cli. The Foundation further owns governance-ui (Jito Realms), kobe, priority-fee-sharing, commonware-avs-router, commonware-avs-node, commonware-avs-router-solana, jito-stake-unstake-reference, squads-v4, and jito-whitelist-management - collectively representing its full-stack ownership of the infrastructure underpinning Jito's MEV, staking, restaking, and governance capabilities on Solana.",
+  "id": "b0047",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0048",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(c)",
+  "text": "The Foundation has no control over the protocol's treasury or the DAO. The Foundation will assist with the execution of a JIP if the proposal is passed and requires specific action.",
+  "id": "b0049",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(d)",
+  "text": "(d) Powers over DevCo",
+  "id": "b0050",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(d)",
+  "text": "The Foundation and Development Company are independent entities that are connected via a services agreement. Foundation does not have any control over the Development Company.",
+  "id": "b0051",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0052",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(e)",
+  "text": "The Foundation does not have any direct control or administrative powers over the DAO. There is a Security Council that provides any necessary control and administration for DAO activities.",
+  "id": "b0053",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0054",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(f)",
+  "text": "No revenue is distributed to The Foundation and no arrangement exists currently.",
+  "id": "b0055",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "5",
+  "sub": null,
+  "text": "5. Primary Developer Company",
+  "id": "b0056",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": null,
+  "text": "Instructions: Describe the Primary Developer Company, including entity details, IP ownership, governance or token powers, contract/admin powers, and economic arrangements. If it does not exist, state so explicitly.",
+  "id": "b0057",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0058",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls and an explanation of any subsidiary entities.",
+  "depth": 0,
+  "id": "b0059",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe current powers over DAO governance, treasury actions, protocol-controlled resources, token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0060",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(d) Powers over Foundation - Explain whether the Developer Company can exert direct or indirect influence over decision-making of the Foundation.",
+  "depth": 0,
+  "id": "b0061",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0062",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe current governance-approved, contractual, or programmatic mechanisms by which protocol-controlled resources may be directed to this entity, its equityholders, contributors, or other participants. If none exist, state that explicitly.",
+  "depth": 0,
+  "id": "b0063",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0064",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(a)",
+  "text": "C- Corp, Delaware",
+  "id": "b0065",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0066",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(b)",
+  "text": "Jito Labs owns the IP for a broad portfolio of open-source developer tools and SDKs built around the Solana blockchain and MEV infrastructure. Its core offerings include multi-language JSON-RPC SDKs (jito-rust-rpc, jito-js-rpc, jito-go-rpc, jito-py-rpc) and higher-level SDKs (jito-ts, jito-rs, jito-python), alongside MEV-focused tooling such as mev-protos, bam-protos, mev-bot, searcher-examples, and mev-claim-reconciler. Blockchain data and infrastructure tools include shredstream-proxy, solana-snapshot-etl, memento, and a solana fork, supported by lower-level utilities like fd_ed25519 (Firedancer ed25519 bindings), five8, json-rpc-client, axum-jrpc, and autoclock-validator. Networking and systems libraries round out the portfolio with nats.rs, rust-zmq, zenoh, tower-http, zstd-rs, governor, RSA, and jupiter-api-rust-example. Documentation is maintained via jito-docs. Together, these repositories represent Jito Labs' full-stack developer IP spanning MEV infrastructure, multi-language SDKs, blockchain data tooling, and supporting systems libraries.",
+  "id": "b0067",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0068",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(c)",
+  "text": "Jito Labs does not hold or exercise any powers over DAO governance, treasury actions, protocol-controlled resources, token administration, or reward parameters.",
+  "id": "b0069",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(d)",
+  "text": "(d) Powers over Foundation",
+  "id": "b0070",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(d)",
+  "text": "It cannot; Labs does not vote its tokens in governance decisions (whether they affect the Foundation or not)",
+  "id": "b0071",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0072",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(e)",
+  "text": "Jito Labs does not have any unilateral authority over any smart contracts in Jito network. Core Contributors to the Jito Network including certain Jito Labs employees control various multisigs associated with the protocol. These have abilities to alert certain parameters (e.g., JitoSOL validator delegation) but ultimate upgrade authority and control resides with the DAO, if it exists at all.",
+  "id": "b0073",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0074",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(f)",
+  "text": "Jito Labs is the primary service provider for the Jito Network. Labs holds JTO tokens on its balance sheet as part of the initial team allocation, and employs 26 people who have both tokens and equity. The Jito Foundation pays Jito Labs as its primary technical services provider.",
+  "id": "b0075",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "6",
+  "sub": null,
+  "text": "6. Affiliated Protocol Contributor",
+  "id": "b0076",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": null,
+  "text": "Instructions: Identify affiliated protocol contributors and explain their control, funding, or operational relationship to the project. If none exist, state so explicitly.",
+  "id": "b0077",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(a) Identity & role - Legal name, entity type, jurisdiction, and role.",
+  "depth": 0,
+  "id": "b0078",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(b) Parameter control & scope - If any, what major protocol parameters the APC controls; include the method of authority. If none, say so.",
+  "depth": 0,
+  "id": "b0079",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(c) Contract/admin powers - If any, provide pause/upgrade powers, governance-executor authorities and limitations; include the method/threshold for each. If none, say so.",
+  "depth": 0,
+  "id": "b0080",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(d) Compensation and material economic arrangements - If any protocol-generated resources or economic value is dynamically routed to the APC, describe the arrangement. If none, state that explicitly.",
+  "depth": 0,
+  "id": "b0081",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(d)",
+  "text": "(d) Compensation and material economic arrangements",
+  "id": "b0082",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(d)",
+  "text": "Blockworks note: The DAO engages with trusted contractors on occasion where additional development capacity is required, specifically for DAO and protocol enhancement work. Projects are paid in monthly increments. Each month a domain specific subDAO approves, or discontinues funding via 4 of 6 decision making. The DAO makes no long term commitments to third party contractors, or contributors unless fully protocolised at this stage. Currently we do not have any active APCs.",
+  "id": "b0083",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Supply",
+  "id": "b0084",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "7",
+  "sub": null,
+  "text": "7. Initial Allocation",
+  "id": "b0085",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Instructions: Disclose launch and initial supply details in a single initial allocation schedule covering the token's launch. Include:",
+  "id": "b0086",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(a) Launch supply totals - The total number of tokens issued at launch, the total number of tokens locked at launch, and the total number of tokens unlocked at launch.",
+  "depth": 0,
+  "id": "b0087",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(b) Recipient categories & use of funds - The recipient categories with brief explanations as to how the category will use the tokens so an auditor can distinguish each bucket.",
+  "depth": 0,
+  "id": "b0088",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(c) Initial price per token - The expected initial price per token.",
+  "depth": 0,
+  "id": "b0089",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(d) Ticker / market symbol - The ticker/market symbol.",
+  "depth": 0,
+  "id": "b0090",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(e) Total supply & supply regime - The total supply and whether the supply is fixed (if not explain inflation rate or deflation rate).",
+  "depth": 0,
+  "id": "b0091",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "(f) Initial vesting / release schedules - The initial vesting/release schedules (identify which categories/recipients are subject to vesting and the high-level timing logic).",
+  "depth": 0,
+  "id": "b0092",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "7",
+  "sub": "(a)",
+  "text": "(a) Launch supply totals",
+  "id": "b0093",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": "(a)",
+  "text": "JTO launched with 1 billion tokens. Initial circulating supply (total supply minus Foundation allocation and locked supply) was 115,000,000 JTO. Initial float (All unlocked tokens) was 532,857,143 JTO.",
+  "id": "b0094",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "7",
+  "sub": "(b)",
+  "text": "(b) Recipient categories & use of funds",
+  "id": "b0095",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": "(b)",
+  "text": "[withheld]",
+  "id": "b0096",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "7",
+  "sub": "(c)",
+  "text": "(c) Initial price per token",
+  "id": "b0097",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": "(c)",
+  "text": "No fixed price.",
+  "id": "b0098",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "7",
+  "sub": "(d)",
+  "text": "(d) Ticker / market symbol",
+  "id": "b0099",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": "(d)",
+  "text": "JTO",
+  "id": "b0100",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "7",
+  "sub": "(e)",
+  "text": "(e) Total supply & supply regime",
+  "id": "b0101",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": "(e)",
+  "text": "JTO was launched with a fixed supply to begin with, but as tokenomics have evolved via governance JTO has had, and is planning to have, deflationary mechanisms in the future.",
+  "id": "b0102",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "7",
+  "sub": "(f)",
+  "text": "(f) Initial vesting / release schedules",
+  "id": "b0103",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": "(f)",
+  "text": "All locked tokens were subject to a one year vest, three year linear unlock",
+  "id": "b0104",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "8",
+  "sub": null,
+  "text": "8. Vesting Insider Tokens",
+  "id": "b0105",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "Instructions: If there are not post-TGE token compensation plans state explicitly they do not exist. If there are then state the:",
+  "id": "b0106",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "A) Post-TGE employee lock as % of circulation. State the current total amount of tokens locked or unvested attributable to post-TGE employees, expressed as a percentage of current circulating supply. If circulation isn't used, an explicitly labeled equivalent (e.g., \"% of total supply\" or \"% of FDV\") is acceptable. Must include an \"as of\" timestamp.",
+  "depth": 0,
+  "id": "b0107",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "B) Typical post-TGE vesting schedule. Describe the standard vesting terms used for post-TGE grants, including: cliff length (or \"no cliff\"), vesting frequency (e.g., monthly/quarterly), and total duration. If variants exist (e.g., performance grants), note the typical range.",
+  "depth": 0,
+  "id": "b0108",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "a.) All tokens for pre-TGE founding Labs employees vested over three years starting at TGE (December 7, 2023) with a 12-month cliff. For post-TGE employees, each token compensation plan has a 12-month cliff and 36 to 48 month vesting period based on the relevant employee's token grant date. Of the 245 million tokens allocated to Labs, 136 million had vested as of Q1 2026. b.) Jito does not disclose this information publicly.",
+  "id": "b0109",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "9",
+  "sub": null,
+  "text": "9. Disclosure of Token Advisory Billings",
+  "id": "b0110",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "Instructions: Disclose token-based compensation for external advisors and service providers (e.g., legal, marketing, technical, growth) funded from the on-chain treasury or token reserves held by the Foundation, Labs/DevCo, or similar entities. You do not need to disclose individual names, roles, salaries, or any advisors receiving fiat-only compensation.",
+  "id": "b0111",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "Provide:",
+  "id": "b0112",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(a) Whether any such token-based payments or advisory commitments exist (or explicitly state that no token-based compensation for advisory commitments exist).",
+  "depth": 0,
+  "id": "b0113",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(b) The total token allocation across all advisory services (tokens paid and/or reserved in aggregate).",
+  "depth": 0,
+  "id": "b0114",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(c) The payer entity (e.g., Foundation, Labs/DevCo, DAO/treasury).",
+  "depth": 0,
+  "id": "b0115",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(d) A brief description of the advisory/services (e.g., \"legal and regulatory advisory,\" \"growth and BD support,\" \"security advisory\").",
+  "depth": 0,
+  "id": "b0116",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "Blockworks note: There is no token based compensation funded from the on-chain treasury.",
+  "id": "b0117",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "10",
+  "sub": null,
+  "text": "10. KOL Marketing Activities",
+  "id": "b0118",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "Instructions: Disclose ongoing KOL/influencer relationships that partially or fully received tokens for payment. Do not need to disclose KOL/influencers that do not receive tokens for payment. Use lettered sub-items:",
+  "id": "b0119",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(a) Existence & scope: State plainly whether KOLs receive tokens for payment, if none say so.",
+  "depth": 0,
+  "id": "b0120",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(b) Usernames & roles: List usernames/handles (with platforms) for participating KOLs and describe their roles/activities. Legal names are not required.",
+  "depth": 0,
+  "id": "b0121",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(c) Token allocation & vesting/locks: Say whether tokens were allocated to KOLs. If yes, provide the aggregate token amount across all KOLs and summarize vesting/lock terms (e.g., cliff and vest length, or \"no vest/locks\").",
+  "depth": 0,
+  "id": "b0122",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "Blockworks note: Jito has not made any payments to KOLs.",
+  "id": "b0123",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "11",
+  "sub": null,
+  "text": "11. Labelled Unissued & Operational Token Wallets",
+  "id": "b0124",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "Instructions: Publicly label all wallets that hold Unissued Tokens (e.g., foundation, operations, treasury, investor reserve), keep each category in distinct wallets (a unique address per category), and disclose who controls each wallet (DAO multisig, foundation, labs/devco, operations, or contract controller + admin). Include one verification link per wallet (docs or explorer).",
+  "id": "b0125",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "Definition: Unissued Supply = tokens authorized by the contract but not yet issued to any party; where they sit (treasury or mint authority) does not change that they are unissued. For instance: if a token has a total supply cap of 1B, and 400M tokens have been issued to investors, the team, and users (whether vested or unlocked), then those 400M count as issued supply. The remaining 600M are authorized but unissued supply, even if they are already minted into a DAO treasury wallet.",
+  "id": "b0126",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "11",
+  "sub": null,
+  "text": "Title | Primary Function | Chain | Address | Control Mechanism | Explorer Link",
+  "cells": [
+   "Title",
+   "Primary Function",
+   "Chain",
+   "Address",
+   "Control Mechanism",
+   "Explorer Link"
+  ],
+  "id": "b0127",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "Foundation Wallet | solana | HLksszpjGgiRb yumXyQe5Vpm JLuJEnf6YcRz ghyDc8Fo | multisig | https://solscan.io/account/HLk sszpjGgiRbyu mXyQe5VpmJ LuJEnf6YcRzg hyDc8Fo",
+  "cells": [
+   "",
+   "Foundation Wallet",
+   "solana",
+   "HLksszpjGgiRb yumXyQe5Vpm JLuJEnf6YcRz ghyDc8Fo",
+   "multisig",
+   "https://solscan.io/account/HLk sszpjGgiRbyu mXyQe5VpmJ LuJEnf6YcRzg hyDc8Fo"
+  ],
+  "id": "b0128",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "DAO Treasury Wallet | solana | 5eosrve6LktM ZgVNszYzebg mmC7BjLK8No WyRQtcmGTF | DAO | https://solscan.io/account/5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF (https://solscan.io/account/5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF)",
+  "cells": [
+   "",
+   "DAO Treasury Wallet",
+   "solana",
+   "5eosrve6LktM ZgVNszYzebg mmC7BjLK8No WyRQtcmGTF",
+   "DAO",
+   "https://solscan.io/account/5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF (https://solscan.io/account/5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF)"
+  ],
+  "id": "b0129",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Market Structure",
+  "id": "b0130",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "12",
+  "sub": null,
+  "text": "12. Market Maker Agreements & Deals",
+  "id": "b0131",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of market-making arrangements that affect token liquidity. If the project has no agreements or deals with market makers, state that explicitly; doing so earns full credit. For each market maker, include in a table:",
+  "id": "b0132",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(a) Market maker's name - the market maker's name;",
+  "depth": 0,
+  "id": "b0133",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(b) Token allocation or loaned amount - the token allocation or loaned amount as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0134",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(c) Duration/term of agreement - the duration/term of the agreement; and, where applicable,",
+  "depth": 0,
+  "id": "b0135",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(d) Name of agreement structure - label the financial vehicle being used in the agreement (i.e. loan, option/call, retainer model) without describing trading strategy or expected outcomes.",
+  "depth": 0,
+  "id": "b0136",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "If the project has no agreements or deals with market makers, state that explicitly; doing so earns full credit. If no native tokens were loaned or allocated to market makers, state that explicitly; cash/fiat retainers or fees are not required for this item.",
+  "id": "b0137",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Market Maker Name: Ampersan",
+  "depth": 0,
+  "id": "b0138",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Token Allocation Committed: .20%",
+  "depth": 1,
+  "id": "b0139",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Term Duration: 12 months",
+  "depth": 1,
+  "id": "b0140",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Structure Name: Loan + call option",
+  "depth": 1,
+  "id": "b0141",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Market Maker Name: GSR",
+  "depth": 0,
+  "id": "b0142",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Token Allocation Committed: .24%",
+  "depth": 1,
+  "id": "b0143",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Term Duration: 12 months",
+  "depth": 1,
+  "id": "b0144",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Structure Name: Loan + call option",
+  "depth": 1,
+  "id": "b0145",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Market Maker Name: IMC",
+  "depth": 0,
+  "id": "b0146",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Token Allocation Committed: .15%",
+  "depth": 1,
+  "id": "b0147",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Term Duration: 12 months",
+  "depth": 1,
+  "id": "b0148",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Structure Name: Loan + call option",
+  "depth": 1,
+  "id": "b0149",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "Blockworks note: Jito has retained the services of Coinwatch to assist with managing agreements with market makers.",
+  "id": "b0150",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "13",
+  "sub": null,
+  "text": "13. CEX / DEX Agreements & Deals",
+  "id": "b0151",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of centralized or decentralized exchange listings that affect token liquidity. For each listing, include in a table:",
+  "id": "b0152",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "(a) Exchange name / DEX pool - the exchange name (and, for DEX, the specific pool/pair);",
+  "depth": 0,
+  "id": "b0153",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "(b) Token allocation for listing - the token allocation supplied or committed for listing as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0154",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "(c) Term Duration - the duration/term of any listing lockups, liquidity, or incentive programs; and, where applicable,",
+  "depth": 0,
+  "id": "b0155",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "(d) Native-token listing fees - whether any listing fees were paid in native tokens, with amounts (tokens or % of supply), recipients, and any vesting or lock terms tied to the partnership.",
+  "depth": 0,
+  "id": "b0156",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "If the project has no agreements or deals with CEX or DEX, state that explicitly; doing so earns full credit. If no native-token listing fees were paid, state that explicitly; cash/fiat fee amounts are not required for this item.",
+  "id": "b0157",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Blockworks note: No JTO tokens were ever distributed with respect to agreements or deals with CEXs / DEXs.",
+  "id": "b0158",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "14",
+  "sub": null,
+  "text": "14. Liquidity Deals and Market Activity",
+  "id": "b0159",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "14",
+  "sub": null,
+  "text": "Instructions: If a category does not exist or is not applicable, make that clear in plain language (no specific wording required).",
+  "id": "b0160",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "(a) Buybacks & re-release (bought-back tokens only): source of funds (e.g., % of revenue), treatment (burn/treasury/POL), controller/approvals (DAO, multisig, or contract), and whether bought-back tokens can ever be re-released; if \"never,\" give the mechanism (burn or irrevocable timelock); otherwise state the re-release policy.",
+  "depth": 0,
+  "id": "b0161",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "(b) Protocol-owned liquidity (POL): where deployed, total token or dollar size across all deployments, controller, and unwind/exit policy.",
+  "depth": 0,
+  "id": "b0162",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "(c) Liquidity deals / purchased TVL: the total size across all deals, and where the capital participates - no counterparty names needed.",
+  "depth": 0,
+  "id": "b0163",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "(d) Token-secured loans/lines (incl. against unissued tokens): principal, gross position size, collateral, counterparties, and unwind/exit policy.",
+  "depth": 0,
+  "id": "b0164",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "Token repurchases or secondary-market accumulations (if any): Jito does not disclose this information publicly",
+  "depth": 0,
+  "id": "b0165",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "Protocol-owned liquidity (POL): Jito does not disclose this information publicly",
+  "depth": 0,
+  "id": "b0166",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "Liquidity deals / purchased TVL: Jito has not engaged in this activity",
+  "depth": 0,
+  "id": "b0167",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "Token-secured loans/lines (incl. against unissued tokens): Jito has not engaged in this activity",
+  "depth": 0,
+  "id": "b0168",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Resources",
+  "id": "b0169",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "15",
+  "sub": null,
+  "text": "15. Prior Token Sales & Fundraising",
+  "id": "b0170",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "15",
+  "sub": null,
+  "text": "Instructions: Disclose all prior token sales by the Project - including fundraising rounds, any material OTC sales to investors, and any discounted market-maker sales. For each sale, provide:",
+  "id": "b0171",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "15",
+  "sub": null,
+  "text": "(a) Series Name / Early-Stage Investment Instrument used (i.e. SAFT, STAMP, SAFE, SAFE+Token Warrant, etc.)",
+  "depth": 0,
+  "id": "b0172",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "15",
+  "sub": null,
+  "text": "(b) Date of sale (at least month & year).",
+  "depth": 0,
+  "id": "b0173",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "15",
+  "sub": null,
+  "text": "(c) Number of tokens sold (or % of total supply)",
+  "depth": 0,
+  "id": "b0174",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "15",
+  "sub": null,
+  "text": "(d) Vesting schedule",
+  "depth": 0,
+  "id": "b0175",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "15",
+  "sub": null,
+  "text": "If no prior sales occurred, state that explicitly (e.g., \"No prior fundraising, OTC, or discounted MM sales have occurred.\")",
+  "id": "b0176",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "15",
+  "sub": null,
+  "text": "Blockworks note: Jito does not disclose this information publicly.",
+  "id": "b0177",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "16",
+  "sub": null,
+  "text": "16. Operational Funding, Economic Flows, and Resource Provisioning",
+  "id": "b0178",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": null,
+  "text": "Instructions: Provide a narrative description of the Project's material funding sources, economic flows, and operational provisioning, broken out by entity: Foundation, Lab/DevCo, and DAO. If an entity does not exist, state that explicitly. If an entity exists but does not pursue revenue-generating activity, state how it funds or provisions its operations.",
+  "id": "b0179",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": null,
+  "text": "(a) Entity existence - Explicitly state whether each of Foundation, Lab/DevCo, and DAO exists.",
+  "depth": 0,
+  "id": "b0180",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": null,
+  "text": "(b) Material sources of funding or economic inflows - For each existing entity, describe its primary sources of operational funding or economic inflows, if any (e.g., service fees, grants, donations, treasury reserves, token reserves, staking rewards, validator/sequencer income, partnership payments, retained revenue, or other protocol-related receipts). If none, state \"none.\"",
+  "depth": 0,
+  "id": "b0181",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": null,
+  "text": "(c) Operational use of resources - Briefly describe how those resources are generally used (e.g., development, operations, security, ecosystem support, grants, liquidity support).",
+  "depth": 0,
+  "id": "b0182",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": null,
+  "text": "(d) Onchain Resource Usage - Provide links to public dashboards and token holder relations reports that help explain on-chain financial activity, treasury activity, fee flows, rewards, or other protocol-controlled resources. Make certain to explain what each link is for.",
+  "depth": 0,
+  "id": "b0183",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "16",
+  "sub": "(a)",
+  "text": "(a) Entity existence",
+  "id": "b0184",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(a)",
+  "text": "Our network contributors come primarily from three entities-the Jito Foundation, Jito Labs, and the Jito DAO-though there are also a growing number of other contributor individuals and entities.",
+  "id": "b0185",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "16",
+  "sub": "(b)",
+  "text": "(b) Material sources of funding or economic inflows",
+  "id": "b0186",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "For the Foundation, we describe it as an independent and independently funded nonprofit dedicated to promoting the Jito Network. At TGE, the Foundation was granted 250,000,000 JTO tokens and uses this allocation to fund operations. The DAO has ultimate governance authority over the Foundation and can replace the Foundation board.",
+  "id": "b0187",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "For Jito Labs, we describe it as the primary service providers for the Jito Network. In addition to 245,000,000 JTO tokens allocated at TGE. The Jito DAO and Jito Foundation have no formal control over Jito Labs governance or decision making.",
+  "id": "b0188",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "For the DAO, we describe it as a decentralized organization governed by the decisions of JTO token holders that earns fees through a variety of fee streams. Tokenholders have governance power over the Treasury's fee streams, including 6% of all Jito tips, 4% JitoSOL liquid staking fees, BAM Plugin fees, and Interceptor fees.",
+  "id": "b0189",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "Current economic rights",
+  "id": "b0190",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "Jito DAO treasury receives revenue from three sources: Block Building (Jito Tips), JitoSOL rewards, and BAM Plugin Fees. Of Jito Tips, 6% goes to the treasury and 30 basis points of that are distributed to staked JTO and JitoSOL holders. Additionally, 4% of total JitoSOL rewards and other ancillary JitoSOL fees are routed to the treasury.",
+  "id": "b0191",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "16",
+  "sub": "(c)",
+  "text": "(c) Operational use of resources",
+  "id": "b0192",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(c)",
+  "text": "Network security and ongoing maintenance of the protocol is funded via grants from the Foundation. Grants also fund day to day operations and R&D- some of which is covered by service agreements mentioned above.",
+  "id": "b0193",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "16",
+  "sub": "(d)",
+  "text": "(d) Onchain Resource Usage",
+  "id": "b0194",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(d)",
+  "text": "All DAO expenses are related to DAO proposals, which can be tracked via the forum, and in particular via liquidity mining budgets (https://forum.jito.network/t/jip-34-liquidity-and-incentive-budget/924). DAO revenue and expenses and other relevant details can also be tracked using the following public dashboards: Jito DAO revenue Dune dashboard (https://dune.com/jito/jito-dao-revenue) and JTO Economics Hub (https://www.jito.network/jto/),",
+  "id": "b0195",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "17",
+  "sub": null,
+  "text": "17. Previous Exploits Affecting The Native Token",
+  "id": "b0196",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": null,
+  "text": "Instructions: If any, list prior exploits or incidents that directly affected the token, token supply, tokenholder balances, token contract, minting controls, burn mechanics, or custody of token supply. This question is not asking about general protocol, application, or smart contract exploits unless the incident directly affected the native token itself. If no prior incidents, state this explicitly (e.g., \"No exploits affecting tokenholders or protocol funds as of YYYY-MM-DD\").",
+  "id": "b0197",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(a) Date & component affected - Date (YYYY-MM or YYYY-MM-DD), chain(s)/component affected.",
+  "depth": 0,
+  "id": "b0198",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(b) Exploit vector summary - Plain-language summary of the exploit vector (what the hack was).",
+  "depth": 0,
+  "id": "b0199",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(c) Quantified impact - Quantified impact (assets/tokens affected or a clear \"no loss of funds\" statement).",
+  "depth": 0,
+  "id": "b0200",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(d) Remediation/response taken - Remediation/response taken (patches, upgrades, governance actions, compensation).",
+  "depth": 0,
+  "id": "b0201",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(e) Current status - Current status (resolved, in litigation, under investigation, refunded, etc.).",
+  "depth": 0,
+  "id": "b0202",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(f) References (optional) - Link(s) to post-mortem/advisory/PR.",
+  "depth": 0,
+  "id": "b0203",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(a)",
+  "text": "(a) Date & component affected",
+  "id": "b0204",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(a)",
+  "text": "No exploits affecting tokenholders or protocol funds as of 2026-04-23.",
+  "id": "b0205",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(b)",
+  "text": "(b) Exploit vector summary",
+  "id": "b0206",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(b)",
+  "text": "N/A",
+  "id": "b0207",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(c)",
+  "text": "(c) Quantified impact",
+  "id": "b0208",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(c)",
+  "text": "N/A",
+  "id": "b0209",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(d)",
+  "text": "(d) Remediation/response taken",
+  "id": "b0210",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(d)",
+  "text": "N/A",
+  "id": "b0211",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(e)",
+  "text": "(e) Current status",
+  "id": "b0212",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(e)",
+  "text": "N/A",
+  "id": "b0213",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(f)",
+  "text": "(f) References (optional)",
+  "id": "b0214",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(f)",
+  "text": "N/A",
+  "id": "b0215",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "18",
+  "sub": null,
+  "text": "18. [Optional] Offchain Foundation Or DevCo Income Statement",
+  "id": "b0216",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "18",
+  "sub": null,
+  "text": "Instructions: Provide a single income statement, expense summary, or comparable operating statement for the primary Foundation or Developer Company. A consolidated or entity-level presentation is acceptable. Balance Sheet and Statement of Cash Flows may be included but are not required. This item is intended to provide transparency into offchain operating resources and expenditures only.",
+  "id": "b0217",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "18",
+  "sub": null,
+  "text": "Line Item | Amount",
+  "cells": [
+   "Line Item",
+   "Amount"
+  ],
+  "id": "b0218",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "18",
+  "sub": null,
+  "text": "Blockworks note: Jito does not disclose this information publicly.",
+  "cells": [
+   "Blockworks note: Jito does not disclose this information publicly.",
+   ""
+  ],
+  "id": "b0219",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Addresses and Deployments",
+  "id": "b0220",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "19",
+  "sub": null,
+  "text": "19. [Optional] Token Addresses and Deployments",
+  "id": "b0221",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "Instructions: Identify to the best of your ability the token's current deployments across chains, including project-issued deployments, project-endorsed representations, and, if possible, documented third-party wrapped or bridged representations.",
+  "id": "b0222",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "For each entry, provide:",
+  "id": "b0223",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Token Contract Address or Chain-Specific Asset Identifier",
+  "depth": 0,
+  "id": "b0224",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Chain",
+  "depth": 0,
+  "id": "b0225",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Deployment Type: Protocol-level asset / Direct token issuance / Wrapped or bridged representation",
+  "depth": 0,
+  "id": "b0226",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Project Relationship: Native-token / Project-endorsed / Endorsed third-party / Third-party, endorsement not established / Explicitly unsupported",
+  "depth": 0,
+  "id": "b0227",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Supporting Source: Link to supporting source",
+  "depth": 0,
+  "id": "b0228",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "Multiple entries on the same chain are permitted.",
+  "id": "b0229",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "Definition: A protocol-level asset is an asset whose balances and transfers are handled directly by the blockchain's core rules, rather than by a token smart contract. For protocol-level assets without a token contract address, enter \"No contract address\" and identify the asset and chain.",
+  "id": "b0230",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "19",
+  "sub": null,
+  "text": "Token Contract Address or Onchain Asset Identifier | Chain | Deployment Type | Project Relationship | Supporting Source",
+  "cells": [
+   "Token Contract Address or Onchain Asset Identifier",
+   "Chain",
+   "Deployment Type",
+   "Project Relationship",
+   "Supporting Source"
+  ],
+  "id": "b0231",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "19",
+  "sub": null,
+  "text": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL | Solana | Direct token issuance | native-token | https://solscan.io/token/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+  "cells": [
+   "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "Solana",
+   "Direct token issuance",
+   "native-token",
+   "https://solscan.io/token/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL"
+  ],
+  "id": "b0232",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": "attribution",
+  "sub": null,
+  "text": "Attribution",
+  "id": "b0233",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "attribution",
+  "sub": null,
+  "text": "This Token Transparency Filing is provided for general informational purposes only. Blockworks reviews completeness only and does not verify or warrant the accuracy of individual answers. Jito is solely responsible for the content, accuracy, and legality of its disclosures.",
+  "id": "b0234",
+  "template": false
+ }
+]

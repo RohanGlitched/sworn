@@ -1,0 +1,2246 @@
+[
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Project & Team",
+  "id": "b0000",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "1",
+  "sub": null,
+  "text": "1. Description of Project",
+  "id": "b0001",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "Instructions: Provide a concise narrative that clearly states each of (a)-(e) below.",
+  "id": "b0002",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(a) Problem the project solves - The problem the project is solving.",
+  "depth": 0,
+  "id": "b0003",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(b) Operational priorities - Provide a high-level description of how the project expects to support ongoing development and operations over time.",
+  "depth": 0,
+  "id": "b0004",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(c) High-level project overview - How the project works at a high level.",
+  "depth": 0,
+  "id": "b0005",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(d) Primary token functions - The primary functions of the token (e.g. gov participation).",
+  "depth": 0,
+  "id": "b0006",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "1",
+  "sub": null,
+  "text": "(e) Control surface reliance - If any, briefly describe the anticipated or possible evolution of the protocol's governance/control model.",
+  "depth": 0,
+  "id": "b0007",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(a)",
+  "text": "(a) Problem the project solves",
+  "id": "b0008",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(a)",
+  "text": "Stablecoins are not yet a complete alternative to traditional banking. Users can hold and transfer stablecoins, but everyday spending, reliable financial accounts, portable credit history and access to real-world borrowing still depend heavily on banks and other centralized institutions.",
+  "id": "b0009",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(b)",
+  "text": "(b) Operational priorities",
+  "id": "b0010",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(b)",
+  "text": "Avici's near-term priorities are stablecoin-powered cards, internet-native accounts and savings products. Longer-term priorities include a portable trust score and onchain credit.",
+  "id": "b0011",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(c)",
+  "text": "(c) High-level project overview",
+  "id": "b0012",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(c)",
+  "text": "Avici is a Solana-based distributed internet banking project that combines stablecoin wallets, cards, financial accounts and related financial tools. Over time, Avici aims to provide portable financial identity and real-world lending.",
+  "id": "b0013",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(d)",
+  "text": "(d) Primary token functions",
+  "id": "b0014",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(d)",
+  "text": "AVICI is the project's ownership coin powered by Metadao. AVICI may be staked to activate proposals. Holding AVICI does not provide equity or an automatic dividend, revenue distribution or redemption right. Any future distribution of revenue or treasury assets would require a successful decision-market proposal.",
+  "id": "b0015",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "1",
+  "sub": "(e)",
+  "text": "(e) Control surface reliance",
+  "id": "b0016",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": "(e)",
+  "text": "Governance uses futarchy, where proposals are evaluated through conditional pass and fail markets. The governance model, treasury policies and token parameters may evolve through future approved proposals.",
+  "id": "b0017",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "2",
+  "sub": null,
+  "text": "2. Known Project Team",
+  "id": "b0018",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "2",
+  "sub": null,
+  "text": "Instructions: For each existing entity: Labs/DevCo (e.g., Founder, CEO, CTO, COO), Foundation (e.g., President, Executive Director, CFO, COO), and DAO / onchain governance leadership (if applicable) list the:",
+  "id": "b0019",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "2",
+  "sub": null,
+  "text": "(a) full names,",
+  "depth": 0,
+  "id": "b0020",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "2",
+  "sub": null,
+  "text": "(b) official titles,",
+  "depth": 0,
+  "id": "b0021",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "2",
+  "sub": null,
+  "text": "(c) and prior experience of key team members.",
+  "depth": 0,
+  "id": "b0022",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "2",
+  "sub": null,
+  "text": "For any non-existent entity, explicitly mention it does not exist. External links may be included but they will not factor into the score.",
+  "id": "b0023",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "2",
+  "sub": null,
+  "text": "Labs / DevCo",
+  "id": "b0024",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0025",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Sitaram Kakarlamudi | Co-founder & CEO | Previously built Librty, formerly Higin, a blockchain gaming infrastructure company backed by NFX and Polygon Ventures.",
+  "cells": [
+   "Sitaram Kakarlamudi",
+   "Co-founder & CEO",
+   "Previously built Librty, formerly Higin, a blockchain gaming infrastructure company backed by NFX and Polygon Ventures."
+  ],
+  "id": "b0026",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Abhishek Tiwari | Co-founder & COO | Previously built Librty and, before that, a decentralized freelancing platform using smart-contract-based automatic settlements.",
+  "cells": [
+   "Abhishek Tiwari",
+   "Co-founder & COO",
+   "Previously built Librty and, before that, a decentralized freelancing platform using smart-contract-based automatic settlements."
+  ],
+  "id": "b0027",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Varun Lohade | Co-founder & founding engineer | Previously build Librty as a mobile dev",
+  "cells": [
+   "Varun Lohade",
+   "Co-founder & founding engineer",
+   "Previously build Librty as a mobile dev"
+  ],
+  "id": "b0028",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "2",
+  "sub": null,
+  "text": "Foundation",
+  "id": "b0029",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0030",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "No separate foundation exists. | Not applicable | Not applicable",
+  "cells": [
+   "No separate foundation exists.",
+   "Not applicable",
+   "Not applicable"
+  ],
+  "id": "b0031",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "2",
+  "sub": null,
+  "text": "DAO / Onchain Governance",
+  "id": "b0032",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0033",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Sitaram Kakarlamudi | Initial Member and Princeps | Co-founder and CEO of Avici Inc and initial member of the DAO's legal wrapper.",
+  "cells": [
+   "Sitaram Kakarlamudi",
+   "Initial Member and Princeps",
+   "Co-founder and CEO of Avici Inc and initial member of the DAO's legal wrapper."
+  ],
+  "id": "b0034",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "3",
+  "sub": null,
+  "text": "3. DAO Structure",
+  "id": "b0035",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": null,
+  "text": "Instructions: Provide a structured description of the DAO's governance, powers, and economic rights. If a DAO does not exist, state so for each sub question. Even if there is no DAO, there must be an answer to (d). Address the lettered items below.",
+  "id": "b0036",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(a) IP ownership & control - State what IP the DAO owns or controls (e.g., codebases/repos, trademarks/brands). Note any license if relevant.",
+  "depth": 0,
+  "id": "b0037",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(b) Contract/admin powers - List on-chain or administrative authorities and limits: pause/upgrade roles (e.g., multisig pause), governance-executor authorities, and the method of authority for each (e.g., veto, majority, super-majority).",
+  "depth": 0,
+  "id": "b0038",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(c) Locked-token rights (conditional) - If locking/staking for additional rights exists, explain the additional rights and what tokenholders can and cannot decide. If no locking mechanism exists, leave absent.",
+  "depth": 0,
+  "id": "b0039",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(d) Current tokenholder governance rights and economic arrangements - If any, describe the current governance rights of tokenholders and any presently operative rights or arrangements relating to treasury actions, fee-routing, rewards, buybacks, or other protocol-controlled resources. If none, state that explicitly.",
+  "depth": 0,
+  "id": "b0040",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(e) Control surface reliance - If any, briefly describe the anticipated or possible evolution of the protocol's governance/control model.",
+  "depth": 0,
+  "id": "b0041",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(f) Dissolution authority - State who can dissolve/wind up the DAO and by what mechanism (e.g., on-chain vote threshold, board resolution of a legal wrapper).",
+  "depth": 0,
+  "id": "b0042",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(a)",
+  "text": "(a) IP ownership & control",
+  "id": "b0043",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(a)",
+  "text": "Jester DAO LLC, owns all contributed project IP and assets, including the Avici brand, website, social accounts, GitHub repositories, logo and related technology. IP created by Avici Inc while providing services to the DAO also belongs to Jester DAO LLC. If an assignment cannot legally take effect, the agreements provide the DAO LLC with an exclusive, perpetual and worldwide license.",
+  "id": "b0044",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(b)",
+  "text": "(b) Contract/admin powers",
+  "id": "b0045",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Ordinary governance approval: Avici uses MetaDAO decision markets. Permissionless proposals require 1,500,000 AVICI in aggregate stake to activate. The proposal period is 72 hours, with TWAP recording beginning after the first 24 hours. An ordinary proposal passes only when the final pass-market time-weighted average price exceeds the fail-market TWAP by more than 3%.",
+  "id": "b0046",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Governance execution and token administration: The Futarchy program acts through Avici's DAO program-derived address to approve successful proposals in the DAO's Squads multisig. Squads then executes the approved transaction under its execution checks. The DAO address is the sole voting member; a separate permissionless account can initiate and execute transactions but cannot approve them. AVICI mint authority is held by the DAO treasury vault.",
+  "id": "b0047",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Routine spending authority: The DAO's Squads spending-limit account authorises two wallet addresses: 5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g and G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ. Either address can independently authorise a transfer with its signature, without a separate governance proposal or additional multisig approval. The individual controllers of these addresses have not been independently verified.",
+  "id": "b0048",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "The configured spending limit is 100,000 USDC in aggregate per 30-day period, shared between both authorised wallets. Transfers are limited to the remaining allowance from treasury vault index 0. No destination-address restriction is configured, and no separate per-transaction cap applies beyond the remaining allowance. Separately, the Services Agreement imposes an annualised expenditure cap of $1.2 million unless mutually approved otherwise. This contractual cap is distinct from the onchain 30-day spending limit.",
+  "id": "b0049",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Pause and freeze: No dedicated global pause authority was identified in the reviewed Futarchy source code. AVICI's token mint has no freeze authority. These findings do not remove the ability to change governance functionality through a program upgrade.",
+  "id": "b0050",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Upgrade authority: The Futarchy program's upgrade authority is MetaDAO's Squads vault, 6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf. Its controlling multisig currently requires approval from three of six voting members and has no configured timelock. MetaDAO identifies Organization Technology L.L.C. as directing this multisig. Authorised upgrades can change program logic and administrative controls.",
+  "id": "b0051",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Proposal blocking and cancellation: The reviewed production source designates administrator address CWGawadYU8CzRVBecnJymNw97H7E3ndDinV5sMzesgY2. A signature from this address authorises removal of a draft proposal or cancellation of an active, pending proposal. Cancellation resolves the pending proposal as failed. These functions do not themselves apply to already-finalised proposals. The code does not require a tokenholder vote or an objective finding of malicious conduct for these actions. Any additional internal approval process for this administrator has not been confirmed.",
+  "id": "b0052",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Additional administrative execution: The reviewed source permits MetaDAO's multisig to authorise a separate Squads proposal-approval process. That path requires the multisig's approval threshold and is available only when the DAO is in spot-market state with no active optimistic proposal. The designated administrator can also execute approved Squads transactions under those state restrictions and Squads' transaction-execution checks.",
+  "id": "b0053",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "MetaDAO describes intervention as intended for extreme scenarios, but that stated purpose is not a technical restriction limiting upgrades or administrative actions to malicious proposals. Onchain account settings were verified; descriptions of instruction behaviour are based on published source code, without a completed source-to-deployed-binary verification.",
+  "id": "b0054",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(c)",
+  "text": "(c) Locked-token rights (conditional)",
+  "id": "b0055",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(c)",
+  "text": "AVICI has no token-locking mechanism that grants additional voting, governance, revenue or treasury rights. Separately, a proposal must accumulate 1,500,000 AVICI in permissionless stake before it can enter the decision-market process. Multiple tokenholders may contribute toward this requirement, and the tokens are returned after the proposal goes live, with no slashing or long-term lockup.",
+  "id": "b0056",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(d)",
+  "text": "(d) Current tokenholder governance rights and economic arrangements",
+  "id": "b0057",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "AVICI holders can presently create proposals, contribute tokens toward proposal activation, and participate in conditional pass/fail markets. Through successful proposals, governance can direct treasury expenditure, token issuance, protocol-owned liquidity, governance parameters and the management or disposition of DAO-owned IP and other assets. Outcomes are determined by market prices rather than a one-token-one-vote ballot. Holding AVICI alone does not confer ownership of DAO assets or an individual withdrawal right.",
+  "id": "b0058",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "A separate, approved team reward arrangement exists under AVICI-001, authorising up to 8,240,000 performance-based AVICI tokens subject to specified milestones and release restrictions. No standing fee distribution, holder staking reward, dividend, treasury-redemption or AVICI buyback programme is identified in the reviewed agreements and approved proposals. Any new holder distribution or buyback would require decision market approval.",
+  "id": "b0059",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(e)",
+  "text": "(e) Control surface reliance",
+  "id": "b0060",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(e)",
+  "text": "Avici DAO currently relies on MetaDAO decision-market governance for treasury actions, token issuance and other material protocol decisions. The governance framework may evolve through successful decision-market proposals as the system matures, including changes to proposal thresholds, execution processes, treasury controls and token parameters. MetaDAO currently retains an emergency override capability while its system is in beta; that dependency may be reduced or removed as the governance infrastructure matures. No such change can be made unilaterally by Avici Inc. or the development team.",
+  "id": "b0061",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(f)",
+  "text": "(f) Dissolution authority",
+  "id": "b0062",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(f)",
+  "text": "Voluntary dissolution of Jester DAO LLC is authorized through the Futarchic Mechanism under Article X of its Operating Agreement. Any person may submit a dissolution proposal. To activate an ordinary permissionless proposal, participants must collectively stake 1,500,000 AVICI. The proposal runs for 72 hours, with TWAP recording beginning after 24 hours, and passes only if the final pass-market TWAP exceeds the fail-market TWAP by more than 3%. Approval is determined by this market outcome rather than a majority ballot of tokenholders.",
+  "id": "b0063",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(f)",
+  "text": "Following approval, the LLC's members implement the dissolution and winding-up, using specifically authorised agents where appropriate.Dissolution and winding-up remain subject to applicable Marshall Islands law, including circumstances where the law independently requires dissolution.",
+  "id": "b0064",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "4",
+  "sub": null,
+  "text": "4. Primary Foundation",
+  "id": "b0065",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": null,
+  "text": "Instructions: For the Primary Foundation do the following independently. If a Foundation does not exist, state so for each sub question. Items (a)-(f) apply only if that entity exists; state explicitly that the entity doesn't exist.",
+  "id": "b0066",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": null,
+  "text": "Definition: The primary Foundation can be explained as the entity which is directly involved in the issuance of the native token at launch.",
+  "id": "b0067",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0068",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls (repos/code, trademarks/brand; license optional)",
+  "depth": 0,
+  "id": "b0069",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe the current powers over DAO governance, treasury actions, protocol-controlled resources (e.g. revenue), token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0070",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(d) Powers over DevCo - Explain whether the foundation can exert direct or indirect influence over decision-making of the DevCo.",
+  "depth": 0,
+  "id": "b0071",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities, and the method/threshold for each (e.g., veto/majority/super-majority).",
+  "depth": 0,
+  "id": "b0072",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe any current governance-approved, contractual, or programmatic mechanisms, if any, by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions may be directed to this entity, its equityholders, contributors, or other participants. If no such mechanism currently exists, state that explicitly.",
+  "depth": 0,
+  "id": "b0073",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0074",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(a)",
+  "text": "No separate foundation exists. Therefore, items (a)-(f) are not applicable. The project's primary legal wrapper is Jester DAO LLC, a Marshall Islands DAO LLC, rather than a foundation.",
+  "id": "b0075",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0076",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(b)",
+  "text": "No Primary Foundation exists.",
+  "id": "b0077",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0078",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(c)",
+  "text": "No Primary Foundation exists.",
+  "id": "b0079",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(d)",
+  "text": "(d) Powers over DevCo",
+  "id": "b0080",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(d)",
+  "text": "No Primary Foundation exists.",
+  "id": "b0081",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0082",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(e)",
+  "text": "No Primary Foundation exists.",
+  "id": "b0083",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0084",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(f)",
+  "text": "No Primary Foundation exists.",
+  "id": "b0085",
+  "template": true
+ },
+ {
+  "kind": "h3",
+  "section": "5",
+  "sub": null,
+  "text": "5. Primary DevCo",
+  "id": "b0086",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": null,
+  "text": "Instructions: For the Primary DevCo do the following independently. If an entity does not exist, state that explicitly across each sub-question. Items (a)-(f) apply only if that entity exists; state explicitly that the entity doesn't exist.",
+  "id": "b0087",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": null,
+  "text": "Definition: The primary DevCo can be explained as the entity which is directly involved in the issuance of the native token at launch.",
+  "id": "b0088",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0089",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls (repos/code, trademarks/brand; license optional)",
+  "depth": 0,
+  "id": "b0090",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe the current powers over DAO governance, treasury actions, protocol-controlled resources (e.g. revenue), token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0091",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(d) Powers over Foundation - Explain whether the DevCo can exert direct or indirect influence over decision-making of the Foundation.",
+  "depth": 0,
+  "id": "b0092",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities and the method/threshold for each (e.g., veto/majority/super-majority; \"3/5 multisig\").",
+  "depth": 0,
+  "id": "b0093",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe any current governance-approved, contractual, or programmatic mechanisms, if any, by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions may be directed to this entity, its equityholders, contributors, or other participants. If no such mechanism currently exists, state that explicitly. Do not discuss hypothetical future dividends, repurchases, or distributions unless formally adopted.",
+  "depth": 0,
+  "id": "b0094",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0095",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(a)",
+  "text": "The Primary DevCo exists. Avici Inc. is a Delaware C-Corporation incorporated under the laws of Delaware, United States, and serves as the project's primary development and operating company.",
+  "id": "b0096",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0097",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(b)",
+  "text": "The Primary DevCo exists and is Avici Inc. Avici Inc. owns no Avici project repositories, code, smart contracts, technical documentation, trademarks, brand names, logos, project websites, social-media accounts, or other project intellectual property. It does not independently control those assets. Any access or administrative control it has over the Avici-Labs GitHub organisation, codebase, website, or brand accounts is limited to performing services for Jester DAO LLC and is exercised on Jester DAO LLC's behalf. Under the Services Agreement, all intellectual property created by Avici Inc. while performing those services is owned by Jester DAO LLC. Jester DAO LLC's Operating Agreement lists the Avici-Labs GitHub organization, website, social accounts, and logo mark as contributed DAO assets. Avici Inc. has no identified subsidiaries.",
+  "id": "b0098",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0099",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(c)",
+  "text": "The Primary DevCo exists and is Avici Inc. Its operating role and compensation are governed by the Services Agreement and the limited monthly allowance described in 5(f). The reviewed agreements grant Avici Inc. no additional unilateral, joint, delegated, conditional or approval-dependent powers over DAO governance, treasury policy, protocol-controlled resources, token issuance or reward parameters. Avici Inc. cannot bind Jester DAO LLC. Authority exercised by an individual as a DAO member or authorized treasury operator is separate from authority held by Avici Inc.",
+  "id": "b0100",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(d)",
+  "text": "(d) Powers over Foundation",
+  "id": "b0101",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(d)",
+  "text": "No Primary Foundation exists; therefore, this question is not applicable.",
+  "id": "b0102",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0103",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(e)",
+  "text": "The Primary DevCo exists and is Avici Inc. Avici Inc. holds no contract or administrative powers over the DAO or protocol. Specifically, it has no pause, upgrade, governance-executor, mint, freeze, veto, or multisig authority, whether unilateral, joint, delegated, conditional, or approval-dependent. Accordingly, no method or threshold applies to Avici Inc. for any such authority.",
+  "id": "b0104",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0105",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(f)",
+  "text": "Jester DAO LLC pays Avici Inc. for development and operating services under the Services Agreement dated October 13, 2025. Sections 2.1-2.4 provide for direct costs plus a markup of no more than 25%, subject to a minimum monthly base fee of $100,000, payable in advance in US dollars or stablecoin equivalent. The base fee may be adjusted by mutual agreement. Section 2.6 caps the annualized rate of expenditure at $1.2 million; expenses above that amount require mutual approval.",
+  "id": "b0106",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(f)",
+  "text": "The $100,000 operating allowance formed part of the initial launch terms and treasury configuration. No separate passed decision-market proposal approving the initial allowance has been identified in the reviewed records. The DAO's current Squads spending limit permits an aggregate 100,000 USDC per 30-day period, as described in 3(b).",
+  "id": "b0107",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(f)",
+  "text": "Separately, the approved AVICI-001 proposal establishes a performance-based team reward arrangement of up to 8,240,000 AVICI, subject to its milestones and release restrictions.",
+  "id": "b0108",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Supply & Allocations",
+  "id": "b0109",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "6",
+  "sub": null,
+  "text": "6. Initial Allocation",
+  "id": "b0110",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "6",
+  "sub": null,
+  "text": "Ticker | Date | Allocation Category Name | Recipient Type | Allocation % | Allocation Tokens | TGE Unlock % | TGE Unlock Tokens | Cliff Months | Cliff Unlock % | Linear Vesting Months | Cadence Months | Circulating Treatment | Notes on what each category is used for | If applicable: Contract / Wallet address",
+  "cells": [
+   "Ticker",
+   "Date",
+   "Allocation Category Name",
+   "Recipient Type",
+   "Allocation %",
+   "Allocation Tokens",
+   "TGE Unlock %",
+   "TGE Unlock Tokens",
+   "Cliff Months",
+   "Cliff Unlock %",
+   "Linear Vesting Months",
+   "Cadence Months",
+   "Circulating Treatment",
+   "Notes on what each category is used for",
+   "If applicable: Contract / Wallet address"
+  ],
+  "id": "b0111",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18 | Public ICO | Public / Sale | 0.7751937984496124 | 10000000 | 1 | 10000000 | 0 | 0 | 0 | 1 | No | Distributed pro rata to MetaDAO public-sale participants; 100% unlocked at TGE with no time-based vesting. Team and Foundation allocation at TGE: 0 AVICI. Source: https://docs.avici.org/avici-dao/token-sale-and-supply",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "Public ICO",
+   "Public / Sale",
+   "0.7751937984496124",
+   "10000000",
+   "1",
+   "10000000",
+   "0",
+   "0",
+   "0",
+   "1",
+   "No",
+   "Distributed pro rata to MetaDAO public-sale participants; 100% unlocked at TGE with no time-based vesting. Team and Foundation allocation at TGE: 0 AVICI. Source: https://docs.avici.org/avici-dao/token-sale-and-supply",
+   ""
+  ],
+  "id": "b0112",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18 | Futarchy AMM Liquidity | Market Structure | 0.15503875968992248 | 2000000 | 1 | 2000000 | 0 | 0 | 0 | 1 | No | Protocol-controlled liquidity allocated to the Futarchy AMM at TGE; no time-based vesting. Source: https://docs.avici.org/avici-dao/token-sale-and-supply",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "Futarchy AMM Liquidity",
+   "Market Structure",
+   "0.15503875968992248",
+   "2000000",
+   "1",
+   "2000000",
+   "0",
+   "0",
+   "0",
+   "1",
+   "No",
+   "Protocol-controlled liquidity allocated to the Futarchy AMM at TGE; no time-based vesting. Source: https://docs.avici.org/avici-dao/token-sale-and-supply",
+   ""
+  ],
+  "id": "b0113",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18 | Meteora Liquidity | Liquidity | 0.06976744186046507 | 900000 | 1 | 900000 | 0 | 0 | 0 | 1 | No | Protocol-controlled liquidity allocated to the Meteora pool at TGE; no time-based vesting. Source: https://docs.avici.org/avici-dao/token-sale-and-supply",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "Meteora Liquidity",
+   "Liquidity",
+   "0.06976744186046507",
+   "900000",
+   "1",
+   "900000",
+   "0",
+   "0",
+   "0",
+   "1",
+   "No",
+   "Protocol-controlled liquidity allocated to the Meteora pool at TGE; no time-based vesting. Source: https://docs.avici.org/avici-dao/token-sale-and-supply",
+   ""
+  ],
+  "id": "b0114",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0115",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0116",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0117",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0118",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0119",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0120",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0121",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0122",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0123",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0124",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0125",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "6",
+  "sub": null,
+  "text": "AVICI | 2025-10-18",
+  "cells": [
+   "AVICI",
+   "2025-10-18",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0126",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "7",
+  "sub": null,
+  "text": "7. Airdrop Process",
+  "id": "b0127",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Instructions: State the project's airdrop status plainly, and back it up:",
+  "id": "b0128",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "Never conducted and none planned for TGE: state so plainly.",
+  "depth": 0,
+  "id": "b0129",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "Planned but not yet executed: state the target user segments (e.g., \"stakers of X,\" \"Aave users\") and the allocation method (e.g., proportional to balance or net position), and commit to publishing a recipient wallet list in a public channel and providing it to Blockworks quarterly until the initial TGE airdrop is fully completed.",
+  "depth": 0,
+  "id": "b0130",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "7",
+  "sub": null,
+  "text": "Already executed: state the covered user segments and the allocation method, and point to a per-address source such as CSV/TSV/JSON files, a Dune table, a full Merkle dump, GitHub repo files embedding per-address allocations, or RPC endpoints that expose claim/amount data; explorer links alone do not count.",
+  "depth": 0,
+  "id": "b0131",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "7",
+  "sub": null,
+  "text": "Never did an airdrop or promised any Airdrop or have plans to do so in the future.",
+  "id": "b0132",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Transactions & Market Structures",
+  "id": "b0133",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "8",
+  "sub": null,
+  "text": "8. Market Maker Agreements & Deals",
+  "id": "b0134",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of market-making arrangements that affect token liquidity. If the project has no agreements or deals with market makers, state that explicitly.",
+  "id": "b0135",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "For each market maker, include in a table:",
+  "id": "b0136",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(a) Market maker's name - the market maker's name;",
+  "depth": 0,
+  "id": "b0137",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(b) Token allocation or loaned amount - the token allocation or loaned amount as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0138",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(c) Duration/term of agreement - the duration/term of the agreement; and, where applicable,",
+  "depth": 0,
+  "id": "b0139",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(d) Name of agreement structure - label the financial vehicle being used in the agreement (i.e. loan, option/call, retainer model).",
+  "depth": 0,
+  "id": "b0140",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "If no native tokens were loaned or allocated to market makers, state that explicitly; cash/fiat retainers or fees are not required for (b).",
+  "id": "b0141",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "8",
+  "sub": null,
+  "text": "Market Maker Name | Token Allocation Committed | Term Duration | Structure Name",
+  "cells": [
+   "Market Maker Name",
+   "Token Allocation Committed",
+   "Term Duration",
+   "Structure Name"
+  ],
+  "id": "b0142",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "8",
+  "sub": null,
+  "text": "None - no market maker agreements",
+  "cells": [
+   "None - no market maker agreements",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0143",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "9",
+  "sub": null,
+  "text": "9. Exchange Agreements & Deals",
+  "id": "b0144",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of centralized or decentralized exchange listings that affect token liquidity.",
+  "id": "b0145",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "For each listing, include in a table:",
+  "id": "b0146",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(a) Exchange name / DEX pool - the exchange name (and, for DEX, the specific pool/pair);",
+  "depth": 0,
+  "id": "b0147",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(b) Token allocation for listing - the token allocation supplied or committed for listing as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0148",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(c) Term Duration - the duration/term of any listing lockups, liquidity, or incentive programs; and, where applicable,",
+  "depth": 0,
+  "id": "b0149",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(d) Native-token listing fees - whether any listing fees were paid in native tokens, with amounts (tokens or % of supply), recipients, and any vesting or lock terms tied to the partnership.",
+  "depth": 0,
+  "id": "b0150",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "If the project has no agreements or deals with CEX or DEX, state that explicitly; doing so earns full credit; cash/fiat fee amounts are not required for this item.",
+  "id": "b0151",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "9",
+  "sub": null,
+  "text": "Exchange Name | Token Allocation Committed | Term Duration | Native Token Listing Fees",
+  "cells": [
+   "Exchange Name",
+   "Token Allocation Committed",
+   "Term Duration",
+   "Native Token Listing Fees"
+  ],
+  "id": "b0152",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "9",
+  "sub": null,
+  "text": "None",
+  "cells": [
+   "None",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0153",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Financial Disclosures & Risks",
+  "id": "b0154",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "10",
+  "sub": null,
+  "text": "10. Prior Token Sales & Fundraising",
+  "id": "b0155",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "Instructions: Disclose all prior token sales by the Project - including fundraising rounds, any material OTC sales to investors, and any discounted market-maker sales.",
+  "id": "b0156",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "For each sale, provide:",
+  "id": "b0157",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(a) Series Name;",
+  "depth": 0,
+  "id": "b0158",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(b) Early-Stage Investment Instrument used (i.e. SAFT, STAMP, SAFE, SAFE+Token Warrant, etc.);",
+  "depth": 0,
+  "id": "b0159",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(c) Date of sale (at least month & year);",
+  "depth": 0,
+  "id": "b0160",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(d) Number of tokens sold (or % of total supply);",
+  "depth": 0,
+  "id": "b0161",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(e) Vesting schedule.",
+  "depth": 0,
+  "id": "b0162",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "If no prior sales occurred, state that explicitly (e.g., \"No prior fundraising, OTC, or discounted MM sales have occurred.\").",
+  "id": "b0163",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "10",
+  "sub": null,
+  "text": "Series Name | Investment Instrument | Date Of Sale | Number of tokens sold | Vesting Schedule",
+  "cells": [
+   "Series Name",
+   "Investment Instrument",
+   "Date Of Sale",
+   "Number of tokens sold",
+   "Vesting Schedule"
+  ],
+  "id": "b0164",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "10",
+  "sub": null,
+  "text": "no prior funding or OTC or SAFTs occurred. Project was boostrapped",
+  "cells": [
+   "no prior funding or OTC or SAFTs occurred. Project was boostrapped",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "id": "b0165",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "11",
+  "sub": null,
+  "text": "11. Previous Exploits Affecting The Native Token",
+  "id": "b0166",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "Instructions: If any, list prior exploits or incidents that directly affected the token, token supply, tokenholder balances, token contract, minting controls, burn mechanics, or custody of token supply. This question is not asking about general protocol, application, or smart contract exploits unless the incident directly affected the native token itself.",
+  "id": "b0167",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "If no prior incidents, state this explicitly (e.g., \"No exploits affecting tokenholders or protocol funds as of YYYY-MM-DD\").",
+  "id": "b0168",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(a) Date & component affected - Date (YYYY-MM or YYYY-MM-DD), chain(s)/component affected.",
+  "depth": 0,
+  "id": "b0169",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(b) Exploit vector summary - Plain-language summary of the exploit vector (what the hack was).",
+  "depth": 0,
+  "id": "b0170",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(c) Quantified impact - Quantified impact (assets/tokens affected or a clear \"no loss of funds\" statement).",
+  "depth": 0,
+  "id": "b0171",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(d) Remediation/response taken - Remediation/response taken (patches, upgrades, governance actions, compensation).",
+  "depth": 0,
+  "id": "b0172",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(e) Current status - Current status (resolved, in litigation, under investigation, refunded, etc.).",
+  "depth": 0,
+  "id": "b0173",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(f) References - Link(s) to post-mortem/advisory/PR.",
+  "depth": 0,
+  "id": "b0174",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(a)",
+  "text": "(a) Date & component affected",
+  "id": "b0175",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(a)",
+  "text": "Avici has not experienced any known exploits, hacks, or security incidents affecting the protocol or AVICI token as of the filing date. ie. 21st August 2026",
+  "id": "b0176",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(b)",
+  "text": "(b) Exploit vector summary",
+  "id": "b0177",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(b)",
+  "text": "n/a",
+  "id": "b0178",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(c)",
+  "text": "(c) Quantified impact",
+  "id": "b0179",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(c)",
+  "text": "n/a",
+  "id": "b0180",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(d)",
+  "text": "(d) Remediation/response taken",
+  "id": "b0181",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(d)",
+  "text": "n/a",
+  "id": "b0182",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(e)",
+  "text": "(e) Current status",
+  "id": "b0183",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(e)",
+  "text": "n/a",
+  "id": "b0184",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "11",
+  "sub": "(f)",
+  "text": "(f) References",
+  "id": "b0185",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": "(f)",
+  "text": "n/a",
+  "id": "b0186",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "12",
+  "sub": null,
+  "text": "12. Material Risk Factors (Regulation, Technology, Token Economics)",
+  "id": "b0187",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "Instructions: Describe material risk factors across the three categories below. Each category includes prompts to address at a minimum.",
+  "id": "b0188",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(a) Regulatory, Legal & Tax Risks - Describe how evolving laws and regulations could affect the project by answering, at a minimum, questions like:",
+  "depth": 0,
+  "id": "b0189",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Impact of Regulatory Change on TGE and Listings: (If applicable) How could evolving or conflicting laws and regulations affect your ability to complete the TGE, deliver tokens to purchasers, and list or maintain the token on trading venues in key jurisdictions?",
+  "depth": 0,
+  "id": "b0190",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Entity-Level Regulatory Impact: (If applicable) How could regulatory or legal changes impact your core entities (Foundation, DevCo, DAO, affiliated service providers), including enforcement actions, licensing requirements, or forced changes to structure or operations?",
+  "depth": 0,
+  "id": "b0191",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Tokenholder Tax Treatment: (If applicable) What uncertainties exist around how tokenholders may be taxed, and make clear that tokenholders are responsible for understanding their own tax obligations?",
+  "depth": 0,
+  "id": "b0192",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Jurisdictional & User Access Restrictions: (If applicable) If the project restricts access for certain jurisdictions or user types (e.g., U.S. persons, sanctioned countries, retail vs. professional), what are those restrictions and what risks do they create for users and for the project?",
+  "depth": 0,
+  "id": "b0193",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(b) Protocol, Technology & Security Risks - Describe risks to network and contract reliability, correctness, and safety by answering, at a minimum, questions like:",
+  "depth": 0,
+  "id": "b0194",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Bugs and Design Flaws: (If applicable) What bugs, design flaws, or implementation errors could exist in your core protocol code, smart contracts, and any bridges, rollups, or oracles that you depend on, and how could these lead to loss of funds or disruption of the protocol?",
+  "depth": 0,
+  "id": "b0195",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Security Measures & Their Limitations: (If applicable) What security measures have you taken (audits, formal verification, bug bounties), and what types of failures might these measures still fail to detect or prevent?",
+  "depth": 0,
+  "id": "b0196",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(c) Token Economics, Unlocks & Incentive Risks - Describe how the token's economic design and supply schedule could affect holders by answering, at a minimum, questions like:",
+  "depth": 0,
+  "id": "b0197",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Critical Economic Assumptions: (If applicable) Which economic assumptions (e.g., staking yields, fee revenue, liquidity incentives, MEV capture, demand for blockspace) are critical for protocol security, utility, and governance, and what happens if those assumptions fail?",
+  "depth": 0,
+  "id": "b0198",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "Governance Control over Monetary Policy & Rewards: (If applicable) To what extent can governance change monetary policy, fee parameters, or reward allocations (e.g., inflation rate, treasury flows, incentive programs), and how could such changes adversely affect tokenholders?",
+  "depth": 0,
+  "id": "b0199",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "12",
+  "sub": "(a)",
+  "text": "(a) Regulatory, Legal & Tax Risks",
+  "id": "b0200",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(a)",
+  "text": "AVICI's TGE has been completed through MetaDAO's permissionless smart contracts, with no team allocation at launch. Regulatory or legal changes concerning digital assets, securities, commodities, sanctions, AML/KYC, consumer protection or taxation could restrict transfers or trading, cause trading venues or service providers to discontinue support, reduce liquidity, or impose additional registration, licensing, disclosure or compliance requirements on future issuance or distributions.",
+  "id": "b0201",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(a)",
+  "text": "Jester DAO LLC, Avici Inc. and affiliated service providers may be affected by new licensing, reporting, sanctions, tax or operational requirements, enforcement actions, or conflicting laws. These developments could increase costs, restrict jurisdictions or user groups, require structural or operational changes, or suspend particular services. No Primary Foundation exists.",
+  "id": "b0202",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(a)",
+  "text": "Tax treatment of acquiring, holding, staking, transferring, trading or disposing of AVICI varies by jurisdiction and may change. Each tokenholder is responsible for determining and complying with their own tax obligations and should obtain independent advice.",
+  "id": "b0203",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(a)",
+  "text": "The AVICI token protocol is permissionless and does not administer KYC or AML checks for holding, transferring or trading AVICI. Users remain responsible for compliance with applicable laws and sanctions. Separately, Avici products, wallets, trading venues and other third-party providers may restrict access based on residence, sanctions status or eligibility. Such restrictions may change and could reduce access, liquidity or token utility.",
+  "id": "b0204",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "12",
+  "sub": "(b)",
+  "text": "(b) Protocol, Technology & Security Risks",
+  "id": "b0205",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(b)",
+  "text": "AVICI uses Solana's standard SPL Token program. Treasury actions, future token issuance and key protocol decisions depend on MetaDAO's decision-market governance programs. The system also depends on Solana, conditional markets and TWAP calculations, DEX liquidity pools, wallets and other third-party infrastructure. Bugs, design flaws, implementation errors, outages, compromised dependencies, market manipulation or insufficient liquidity could cause incorrect governance outcomes, failed transactions, loss of access or funds, or protocol disruption.",
+  "id": "b0206",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(b)",
+  "text": "Avici Inc. and the development team have no independent signer, pause, upgrade, mint, freeze, veto or governance-executor rights, reducing unilateral-action and team-key risks. Relevant MetaDAO programs are public and have undergone third-party security audits. MetaDAO has also stated that its team can override decision markets in extreme scenarios while the system remains in beta. Public code and audits do not guarantee correctness and may not identify economic-design flaws, integration failures, new attack methods or failures in Solana or third-party services. No audit or decentralized system eliminates all technical or security risk.",
+  "id": "b0207",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "12",
+  "sub": "(c)",
+  "text": "(c) Token Economics, Unlocks & Incentive Risks",
+  "id": "b0208",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(c)",
+  "text": "AVICI's economic model depends on continued product adoption, sufficient DEX and decision-market liquidity, and market prices that provide reliable governance signals. Weak adoption, thin liquidity, concentrated participation, manipulation or inaccurate pricing could reduce utility, impair governance outcomes or adversely affect AVICI's market value.",
+  "id": "b0209",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(c)",
+  "text": "AVICI had no team allocation at launch and has no automatic inflation or scheduled emissions. Its supply is not permanently capped: a successful decision-market proposal may authorize new issuance, treasury expenditure, rewards, incentives or other economic-policy changes. Avici Inc. and the development team cannot make those changes unilaterally. Governance-approved issuance or treasury actions could dilute holders, redirect resources, change incentives or increase volatility.",
+  "id": "b0210",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": "(c)",
+  "text": "AVICI-001 authorizes up to 8,240,000 performance-based team tokens. Tokens are earned only if specified 60-day TWAP price milestones are achieved; unearned tokens are not minted, and earned tokens cannot be accessed before January 3, 2029. If earned and issued, those tokens will increase supply and dilute existing holders. Any future distribution of revenue or treasury assets likewise requires a successful decision-market proposal.",
+  "id": "b0211",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Addresses and Deployments",
+  "id": "b0212",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "13",
+  "sub": null,
+  "text": "13. [Optional] Token Addresses and Deployments",
+  "id": "b0213",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Instructions: Identify to the best of your ability the token's current deployments across chains, including project-issued deployments, project-endorsed representations, and, if possible, documented third-party wrapped or bridged representations.",
+  "id": "b0214",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "For each entry, provide:",
+  "id": "b0215",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Token Contract Address or Chain-Specific Asset Identifier",
+  "depth": 0,
+  "id": "b0216",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Chain",
+  "depth": 0,
+  "id": "b0217",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Deployment Type: Protocol-level asset / Direct token issuance / Wrapped or bridged representation",
+  "depth": 0,
+  "id": "b0218",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Project Relationship: Native-token / Project-endorsed / Endorsed third-party / Third-party, endorsement not established / Explicitly unsupported",
+  "depth": 0,
+  "id": "b0219",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "Supporting Source: Link to supporting source",
+  "depth": 0,
+  "id": "b0220",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Multiple entries on the same chain are permitted.",
+  "id": "b0221",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Definition: A protocol-level asset is an asset whose balances and transfers are handled directly by the blockchain's core rules, rather than by a token smart contract. For protocol-level assets without a token contract address, enter \"No contract address\" and identify the asset and chain.",
+  "id": "b0222",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "13",
+  "sub": null,
+  "text": "Token Contract Address or Onchain Asset Identifier | Chain | Deployment Type | Project Relationship | Supporting Source",
+  "cells": [
+   "Token Contract Address or Onchain Asset Identifier",
+   "Chain",
+   "Deployment Type",
+   "Project Relationship",
+   "Supporting Source"
+  ],
+  "id": "b0223",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "13",
+  "sub": null,
+  "text": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta | Solana | Direct token issuance | native-token | https://solscan.io/token/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+  "cells": [
+   "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+   "Solana",
+   "Direct token issuance",
+   "native-token",
+   "https://solscan.io/token/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta"
+  ],
+  "id": "b0224",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": "attribution",
+  "sub": null,
+  "text": "Attribution",
+  "id": "b0225",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "attribution",
+  "sub": null,
+  "text": "This Token Transparency Filing is provided for general informational purposes only. Blockworks reviews completeness only and does not verify or warrant the accuracy of individual answers. Avici is solely responsible for the content, accuracy, and legality of its disclosures.",
+  "id": "b0226",
+  "template": false
+ }
+]

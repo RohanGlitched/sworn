@@ -1,0 +1,222 @@
+{
+ "filingId": "6cf002d8-88e5-467d-ba0c-633267ff9ed7",
+ "slug": "heeboo",
+ "extractedAt": "2026-12-02T11:36:04.968Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 7901,
+ "outputTokens": 737,
+ "responseSha256": "555b0e9b9fa6bc01203ab8aed50eaeb82aade92286679de1273f4f7978023dee",
+ "kept": [
+  {
+   "id": "heeboo-c02",
+   "filingId": "6cf002d8-88e5-467d-ba0c-633267ff9ed7",
+   "slug": "heeboo",
+   "section": "10",
+   "sub": null,
+   "quote": "Pre-seed | Token Side Letter | Apr-Dec 2024 | 19,531,329 | 24-month linear",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 19531329,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "heeboo-c03",
+   "filingId": "6cf002d8-88e5-467d-ba0c-633267ff9ed7",
+   "slug": "heeboo",
+   "section": "13",
+   "sub": null,
+   "quote": "HeeBovJNKd27tQ6xkeP1dfSyTr8LyLwhJz9wfFTbPLEX | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "HeeBovJNKd27tQ6xkeP1dfSyTr8LyLwhJz9wfFTbPLEX"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "heeboo-c01",
+   "filingId": "6cf002d8-88e5-467d-ba0c-633267ff9ed7",
+   "slug": "heeboo",
+   "section": "6",
+   "sub": null,
+   "quote": "Team (Discretionary) | Insiders | 0.05 | 50000000 | 0 | 0 | 0 | 0 | 24 | 1 | Yes | Team retention and incentives",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Team (Discretionary)",
+      "amount": 50000000,
+      "percent": 5
+     },
+     {
+      "label": "Shareholders & Investors",
+      "amount": 104500000,
+      "percent": 10.45
+     },
+     {
+      "label": "Public Sale",
+      "amount": 50000000,
+      "percent": 5
+     },
+     {
+      "label": "Watch & Collect",
+      "amount": 25000000,
+      "percent": 2.5
+     },
+     {
+      "label": "Claynosaurz Community",
+      "amount": 150000000,
+      "percent": 15
+     },
+     {
+      "label": "Creator Pool",
+      "amount": 200000000,
+      "percent": 20
+     },
+     {
+      "label": "Fan Rewards",
+      "amount": 200000000,
+      "percent": 20
+     },
+     {
+      "label": "Liquidity / Market Making",
+      "amount": 100000000,
+      "percent": 10
+     },
+     {
+      "label": "Treasury",
+      "amount": 120500000,
+      "percent": 12.05
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Shareholders & Investors\" amount = 104500000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Shareholders & Investors\" percent = 10.45 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Watch & Collect\" amount = 25000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Watch & Collect\" percent = 2.5 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Claynosaurz Community\" amount = 150000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Claynosaurz Community\" percent = 15 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Creator Pool\" amount = 200000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Creator Pool\" percent = 20 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Fan Rewards\" amount = 200000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Fan Rewards\" percent = 20 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Liquidity / Market Making\" amount = 100000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Liquidity / Market Making\" percent = 10 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Treasury\" amount = 120500000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Treasury\" percent = 12.05 is not in the quote"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 3,
+  "kept": 2,
+  "struck": 1,
+  "sweep": 0
+ }
+}

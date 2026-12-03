@@ -1,0 +1,745 @@
+{
+ "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+ "slug": "tensor",
+ "ruledAt": "2026-12-03T13:10:57.373Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 3,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 3,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 2,
+  "identity": 1,
+  "existence": 0,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "tensor-c01",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:10:54.705Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 783,790,726.31 TNSR on chain",
+   "said": "The token's mint on Solana is TNSRxc…nEJAS6.",
+   "shows": "A SPL Token mint with 9 decimals; Coingecko maps it to tensor, slot 476,982,795.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 56,
+     "at": "2026-12-03T13:10:54.548Z",
+     "slot": 476982795,
+     "sha256": "6131ff41b4a57b647fa5ced0be880b36ba5233e704fe829f7d4fecca3c981de1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982795},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"7rtye8syTEK4W8omFkUiyUcj2MPFRUTq7yuczc7jNZZS\",\"supply\":\"783790726311532928\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4260819590,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":319}\n",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6/info",
+     "status": 200,
+     "ms": 155,
+     "at": "2026-12-03T13:10:54.704Z",
+     "sha256": "17027d34b8b162f362ba89194d59dc6ef42bc0038f144a49e098ce860691948a",
+     "excerpt": "{\"data\":{\"id\":\"solana_TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6\",\"type\":\"token\",\"attributes\":{\"address\":\"TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6\",\"name\":\"Tensor\",\"symbol\":\"TNSR\",\"decimals\":9,\"image_url\":\"https://coin-images.coingecko.com/coins/images/35972/large/tnsr.png?1712687367\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/35972/thumb/tnsr.png?1712687367\",\"small\":\"https://coin-images.coingecko.com/coins/images/35972/small/tnsr.png?1712687367\",\"large\":\"https://coin-images.coingecko.com/coins/images/35972/large/tnsr.png?1712687367\"},\"banner_image_url\":null,\"coingeck…",
+     "cached": false,
+     "letter": "B"
+    }
+   ],
+   "slot": 476982795,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "c34822304fe127b1d08002b8cac7f67ec4ac420f844e382842581e1582a4e723",
+   "rulingHash": "935c5ce4d834c3120d7546ddc5339c0ee20c8c40d17acb2738b8b79b6de65dee"
+  },
+  {
+   "claimId": "tensor-c02",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "rule": "G-701",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:10:54.705Z",
+   "verdict": "cant_check",
+   "headline": "No multisig address given",
+   "said": "A 4-of-7 multisig controls it.",
+   "shows": "No multisig address given",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "ed94f93796465f8aa44706582a270d2045992d855b7a5a9f8ae896b27ffda554"
+  },
+  {
+   "claimId": "tensor-c07",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:10:54.851Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 56,
+     "at": "2026-12-03T13:10:54.548Z",
+     "slot": 476982795,
+     "sha256": "6131ff41b4a57b647fa5ced0be880b36ba5233e704fe829f7d4fecca3c981de1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982795},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"7rtye8syTEK4W8omFkUiyUcj2MPFRUTq7yuczc7jNZZS\",\"supply\":\"783790726311532928\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4260819590,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":319}\n",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/tensor?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 144,
+     "at": "2026-12-03T13:10:54.849Z",
+     "sha256": "c13e2f3c5f39ab267160c0cdd8bbd6a65e3e8346e706713c531717daeefe0449",
+     "excerpt": "{\"id\":\"tensor\",\"symbol\":\"tnsr\",\"name\":\"Tensor\",\"web_slug\":\"tensor\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"NFT\",\"Solana Ecosystem\",\"NFT Marketplace\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"description\":{\"en\":\"The TNSR to…",
+     "cached": false,
+     "letter": "D"
+    }
+   ],
+   "slot": 476982795,
+   "tolerance": "0.001%",
+   "headline": "783,790,726.31 on chain, 216.21M below",
+   "said": "Supply is 1,000,000,000 TNSR.",
+   "shows": "Chain supply is 783,790,726.31 TNSR at slot 476,982,795: 216,209,273.69 below the stated amount. A mint authority exists, so the supply is not fixed going forward. Coingecko's total_supply (1,000,000,000) differs from the chain by 216,209,273.69.",
+   "note": "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
+   "delta": {
+    "tokens": -216209273.68846703,
+    "usd": -3904931.9090672974,
+    "percent": -21.6209273688467
+   },
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "be677a93aa2e42ec566922f5d0c1f3f5bb1e0c3429fe658eff12142b7f9a63eb",
+   "rulingHash": "0923e9dbab76909e343638cb7b9fb5e6b74f2893801fc0a0b705ddbb4d7b3a23"
+  },
+  {
+   "claimId": "tensor-c10",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "rule": "S-103",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:10:54.853Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "216.21M gone of 1B",
+   "said": "21.6% of supply was burned.",
+   "shows": "Chain supply is 783,790,726.31 TNSR, so 216,209,273.69 of the stated 1,000,000,000 is gone.",
+   "tolerance": "1%",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 56,
+     "at": "2026-12-03T13:10:54.548Z",
+     "slot": 476982795,
+     "sha256": "6131ff41b4a57b647fa5ced0be880b36ba5233e704fe829f7d4fecca3c981de1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982795},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"7rtye8syTEK4W8omFkUiyUcj2MPFRUTq7yuczc7jNZZS\",\"supply\":\"783790726311532928\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4260819590,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":319}\n",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "filing",
+     "label": "Filing §6(a) (tensor-c07)",
+     "at": "2026-12-03T13:10:54.465Z",
+     "excerpt": "TNSR launched with a total supply of 1,000,000,000 tokens.",
+     "letter": "F"
+    }
+   ],
+   "slot": 476982795,
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "08d298021f0395bbb664685d23311ed72388acd91412fbe4c312dd1a7ad9921a"
+  },
+  {
+   "claimId": "tensor-c11",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:10:54.853Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 12-month cliff, 36-month vest.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "961ca2fb6f43434ebaabb60ec5fa3887b153003d0f68e373f88f3076e943a620"
+  },
+  {
+   "claimId": "tensor-c13",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:10:54.854Z",
+   "verdict": "cant_check",
+   "headline": "Schedule computes: 100% unlocked, 0 still locked",
+   "said": "Schedule: 24-month vest.",
+   "shows": "Schedule computes: 100% unlocked, 0 still locked",
+   "note": "18,027,186.71 TNSR over 24 months, from 8 Apr 2024: 31.9 months in, 100% unlocked (18,027,186.71 TNSR), so at least 0 still locked. The filing names no wallet for this schedule, so nothing on chain or at Coingecko can be compared with it.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "365e77d0d5de31d249ae2c3c6dcfe9066663278139d29c3d1bf89d1fe722d2b0"
+  }
+ ],
+ "struck": [
+  {
+   "id": "tensor-c03",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "51% or 4/7 security council members must agree for a proposal to be passed or vetoed.",
+   "type": "multisig_threshold",
+   "subject": null,
+   "values": {
+    "m": 4,
+    "n": 7
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as tensor-c02"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tensor-c04",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "section": "4",
+   "sub": "(c)",
+   "quote": "The Foundation's Security Council can pass or veto a Tensor Improvement Proposal, and 4 of 7 Security Council members must agree in order to do so.",
+   "type": "multisig_threshold",
+   "subject": null,
+   "values": {
+    "m": 4,
+    "n": 7
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as tensor-c02"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tensor-c05",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "section": "4",
+   "sub": "(e)",
+   "quote": "The Foundation's Security Council holds veto authority over Tensor Improvement Proposals. 4/7 security council members must agree to pass or veto a proposal.",
+   "type": "multisig_threshold",
+   "subject": null,
+   "values": {
+    "m": 4,
+    "n": 7
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as tensor-c02"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tensor-c06",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "section": "5",
+   "sub": "(e)",
+   "quote": "The contract-level authority that Tensor's governance documentation names sits with the Foundation's Security Council, which can pass or veto a Tensor Improvement Proposal on the agreement of 4 of 7 members.",
+   "type": "multisig_threshold",
+   "subject": null,
+   "values": {
+    "m": 4,
+    "n": 7
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as tensor-c02"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tensor-c08",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Recipient category: Community Tokens / share: 55% of total supply, or 550,000,000 TNSR, including 12.5% for the initial airdrop, 2.3% for the vested power-user airdrop, and 4% to Season 4 active protocol users.",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Community",
+      "amount": 550000000,
+      "percent": 55
+     },
+     {
+      "label": "Core contributors",
+      "amount": 270000000,
+      "percent": 27
+     },
+     {
+      "label": "Investors and advisors",
+      "amount": 900000000,
+      "percent": 9
+     },
+     {
+      "label": "Reserve",
+      "amount": 90000000,
+      "percent": 9
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Investors and advisors\" amount = 900000000 is not in the quote"
+     }
+    ]
+   },
+   "parts": [
+    "Recipient category: Community Tokens / share: 55% of total supply, or 550,000,000 TNSR, including 12.5% for the initial airdrop, 2.3% for the vested power-user airdrop, and 4% to Season 4 active protocol users.",
+    "Recipient category: Core contributors Tokens / share: 27% of total supply, or 270,000,000 TNSR.",
+    "Recipient category: Investors and advisors Tokens / share: 9% of total supply, or 90,000,000 TNSR.",
+    "Recipient category: Reserve Tokens / share: 9% of total supply, or 90,000,000 TNSR."
+   ]
+  },
+  {
+   "id": "tensor-c09",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "TNSR has a fixed initial total supply of 1,000,000,000 tokens with no scheduled inflation.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 1000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as tensor-c07"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tensor-c12",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "As part of the November 21, 2025 acquisition, both founders relocked their previously vested tokens for an additional 3 years.",
+   "type": "wallet_lock",
+   "subject": null,
+   "values": {
+    "until": "2028-11-21"
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": false,
+      "note": "until = 2028-11-21 is not in the quote"
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "no address given for an address claim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tensor-c14",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "section": "7",
+   "sub": null,
+   "quote": "Out of 40,000,000 allocated TNSR tokens, 29,800,000 were claimed by approximately 15,100 wallets within the first week of the claim window.",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 29800000,
+    "approximate": true
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a circulating supply claim whose quote never says so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tensor-c15",
+   "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
+   "slug": "tensor",
+   "section": "13",
+   "sub": null,
+   "quote": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6 | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as tensor-c01"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.01806089,
+ "supplyNow": 783790726.311533,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:10:54.967Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6/top_holders",
+    "status": 200,
+    "ms": 112,
+    "at": "2026-12-03T13:10:54.967Z",
+    "sha256": "f020a13307987579ea494ac9fba74d0825366700a08ca6f6ec3bfb758d80706b",
+    "excerpt": "{\"data\":{\"id\":\"solana_TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:02:41.775Z\",\"holders\":[{\"rank\":1,\"address\":\"FZDZuLD6KJAb1UXcGgvcQAmnDzQEfdbw5tAyJLFLQ6ND\",\"label\":null,\"amount\":\"156911891.37183002\",\"percentage\":\"20.0196\",\"value\":\"2727901.7\"},{\"rank\":2,\"address\":\"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\",\"label\":\"Wallet 3\",\"amount\":\"100000000.0\",\"percentage\":\"12.7585\",\"value\":\"1738492.65\"},{\"rank\":3,\"address\":\"GzFKSq11V3UhXACUH4zBbKv78gyMqxMDy7fivhTCQZRg\",\"label\":null,\"amount\":\"99999903.0\",\"percentage\":\"12.7585\",\"value\":\"1…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "FZDZuLD6KJAb1UXcGgvcQAmnDzQEfdbw5tAyJLFLQ6ND",
+     "label": null,
+     "amount": 156911891.37183002,
+     "percent": 20.0196,
+     "usd": 2727901.7,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 2,
+     "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+     "label": "Wallet 3",
+     "amount": 100000000,
+     "percent": 12.7585,
+     "usd": 1738492.65,
+     "owner": "11111111111111111111111111111111",
+     "ask": false
+    },
+    {
+     "rank": 3,
+     "address": "GzFKSq11V3UhXACUH4zBbKv78gyMqxMDy7fivhTCQZRg",
+     "label": null,
+     "amount": 99999903,
+     "percent": 12.7585,
+     "usd": 1738490.97,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 4,
+     "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+     "label": null,
+     "amount": 51984446.086,
+     "percent": 6.6324,
+     "usd": 903745.78,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 5,
+     "address": "FEhNUhZeQnmbgiX5RKAzYbKkbXtBvPvS1Z6jjBKK7H4J",
+     "label": null,
+     "amount": 45476500.9472909,
+     "percent": 5.8021,
+     "usd": 790605.63,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "DUhy8saKX1M9Z9H2ghk1vxN6x2oTx2aRgdN1HLuHyvrc",
+     "label": null,
+     "amount": 38628742.860593505,
+     "percent": 4.9285,
+     "usd": 671557.86,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 7,
+     "address": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
+     "label": null,
+     "amount": 37487732.718402065,
+     "percent": 4.7829,
+     "usd": 651721.48,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "J7MhpGJbUxxp4FKfmcuGdcS21dSz8QiiacaP35NcXRYK",
+     "label": null,
+     "amount": 19998222.22,
+     "percent": 2.5515,
+     "usd": 347667.62,
+     "owner": null,
+     "ask": false
+    },
+    {
+     "rank": 9,
+     "address": "69ZgdXPt2vvq24BZUcb6hf1WPm9XVZ1B6CMT233bvARv",
+     "label": null,
+     "amount": 19312723.650144044,
+     "percent": 2.464,
+     "usd": 335750.28,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "7cAui6ADtxLnpRr2wYvwJWTkzwgmVF2LYKnjKTLx4xR8",
+     "label": null,
+     "amount": 16383078.971468467,
+     "percent": 2.0902,
+     "usd": 284818.62,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T13:10:54.849Z",
+   "chainSupply": 783790726.311533,
+   "cgTotal": 1000000000,
+   "cgCirculating": 743088205.2624216,
+   "totalGapPercent": 27.58507678521963,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/tensor?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 144,
+     "at": "2026-12-03T13:10:54.849Z",
+     "sha256": "c13e2f3c5f39ab267160c0cdd8bbd6a65e3e8346e706713c531717daeefe0449",
+     "excerpt": "{\"id\":\"tensor\",\"symbol\":\"tnsr\",\"name\":\"Tensor\",\"web_slug\":\"tensor\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"NFT\",\"Solana Ecosystem\",\"NFT Marketplace\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"description\":{\"en\":\"The TNSR to…",
+     "cached": false,
+     "letter": "D"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 56,
+     "at": "2026-12-03T13:10:54.548Z",
+     "slot": 476982795,
+     "sha256": "6131ff41b4a57b647fa5ced0be880b36ba5233e704fe829f7d4fecca3c981de1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982795},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"7rtye8syTEK4W8omFkUiyUcj2MPFRUTq7yuczc7jNZZS\",\"supply\":\"783790726311532928\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4260819590,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":319}\n",
+     "cached": false,
+     "letter": "E"
+    }
+   ]
+  }
+ }
+}

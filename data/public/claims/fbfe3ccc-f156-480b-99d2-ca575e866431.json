@@ -1,0 +1,598 @@
+{
+ "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+ "slug": "kamino",
+ "extractedAt": "2026-12-02T09:31:45.578Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v1",
+ "inputTokens": 19197,
+ "outputTokens": 2964,
+ "responseSha256": "f48a800d6052d6d84e2116185271938a0db8d0a9501bddfc2df1169c498f886f",
+ "kept": [
+  {
+   "id": "kamino-c01",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "the upgrade authority of the Kamino Lend and Kamino Vaults programs is the vault of Squads v4 multisig 6hhBGCtmg7tPWUSgp3LG6X2rsmYWAc4tNsA6G4CnfQbM, and that of the Kamino Farms program is the vault of Squads v4 multisig 5HzXCm7omo3M7sX5nC4XcAxcTXEC22UHegB1hQiRvbfk",
+   "type": "declared_address",
+   "subject": "upgrade authority of the Kamino Lend and Kamino Vaults programs",
+   "values": {
+    "address": "6hhBGCtmg7tPWUSgp3LG6X2rsmYWAc4tNsA6G4CnfQbM",
+    "role": "upgrade authority of the Kamino Lend and Kamino Vaults programs"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c02",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "the upgrade authority of the Kamino Lend and Kamino Vaults programs is the vault of Squads v4 multisig 6hhBGCtmg7tPWUSgp3LG6X2rsmYWAc4tNsA6G4CnfQbM, and that of the Kamino Farms program is the vault of Squads v4 multisig 5HzXCm7omo3M7sX5nC4XcAxcTXEC22UHegB1hQiRvbfk",
+   "type": "declared_address",
+   "subject": "upgrade authority of the Kamino Farms program",
+   "values": {
+    "address": "5HzXCm7omo3M7sX5nC4XcAxcTXEC22UHegB1hQiRvbfk",
+    "role": "upgrade authority of the Kamino Farms program"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c03",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "The owner of the Kamino Lend main market, which can change every market and reserve setting, is the vault of Squads v4 multisig 7idEEVRidWrahZJhxXMqniDbV6ESj7ZjyLrigcMcEt6H",
+   "type": "declared_address",
+   "subject": "owner of the Kamino Lend main market",
+   "values": {
+    "address": "7idEEVRidWrahZJhxXMqniDbV6ESj7ZjyLrigcMcEt6H",
+    "role": "owner of the Kamino Lend main market"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c04",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "the main market's emergency council is address 4VtJ1yCCyU2YGgPTZGHZRwzwaZ3hmzgqMtRQo8RqMa57",
+   "type": "declared_address",
+   "subject": "main market's emergency council",
+   "values": {
+    "address": "4VtJ1yCCyU2YGgPTZGHZRwzwaZ3hmzgqMtRQo8RqMa57",
+    "role": "main market's emergency council"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c07",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "5",
+   "sub": "(e)",
+   "quote": "The Scope and Limit Orders programs have separate upgrade authorities, 4R33WT7isNgzALNyvpZKiZQARtZNAXarWB3prUbPkXX7 and E4NYRj51oRgZpVNJFhX8fF7KThy3ukwd57Tc31iQ8rCs",
+   "type": "declared_address",
+   "subject": "Scope upgrade authority",
+   "values": {
+    "address": "4R33WT7isNgzALNyvpZKiZQARtZNAXarWB3prUbPkXX7",
+    "role": "Scope upgrade authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c08",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "5",
+   "sub": "(e)",
+   "quote": "The Scope and Limit Orders programs have separate upgrade authorities, 4R33WT7isNgzALNyvpZKiZQARtZNAXarWB3prUbPkXX7 and E4NYRj51oRgZpVNJFhX8fF7KThy3ukwd57Tc31iQ8rCs",
+   "type": "declared_address",
+   "subject": "Limit Orders upgrade authority",
+   "values": {
+    "address": "E4NYRj51oRgZpVNJFhX8fF7KThy3ukwd57Tc31iQ8rCs",
+    "role": "Limit Orders upgrade authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c09",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "The total supply of KMNO is 10,000,000,000 tokens on Solana.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 10000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c10",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "with an initial circulating supply of approximately 1,000,000,000 KMNO, or approximately 10% of total supply",
+   "type": "supply_at_launch",
+   "subject": "initial circulating",
+   "values": {
+    "amount": 1000000000,
+    "role": "initial circulating"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c11",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "The allocation is Community and Grants 35%, described as builder grants and community incentives managed by the Kamino treasury; Key Stakeholders and Advisors 35%, subject to a 12-month lockup then a 24-month linear vest; Core Contributors 20%, subject to the same 12-month lockup then 24-month linear vest; and Liquidity and Treasury 10%",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Community and Grants",
+      "percent": 35
+     },
+     {
+      "label": "Key Stakeholders and Advisors",
+      "percent": 35
+     },
+     {
+      "label": "Core Contributors",
+      "percent": 20
+     },
+     {
+      "label": "Liquidity and Treasury",
+      "percent": 10
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c12",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "Onchain, the KMNO mint has no mint authority and no freeze authority, so no further KMNO can be minted",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c13",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "Onchain, the KMNO mint has no mint authority and no freeze authority, so no further KMNO can be minted",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c15",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "11",
+   "sub": "(a)",
+   "quote": "The protocol's onchain components are the Kamino Lend program at KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD, the Kamino Vaults program at KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, the Kamino Farms program at FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr",
+   "type": "declared_address",
+   "subject": "Kamino Lend program",
+   "values": {
+    "address": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+    "role": "Kamino Lend program"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c16",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "11",
+   "sub": "(a)",
+   "quote": "The protocol's onchain components are the Kamino Lend program at KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD, the Kamino Vaults program at KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, the Kamino Farms program at FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr",
+   "type": "declared_address",
+   "subject": "Kamino Vaults program",
+   "values": {
+    "address": "KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd",
+    "role": "Kamino Vaults program"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c17",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "11",
+   "sub": "(a)",
+   "quote": "The protocol's onchain components are the Kamino Lend program at KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD, the Kamino Vaults program at KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, the Kamino Farms program at FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr",
+   "type": "declared_address",
+   "subject": "Kamino Farms program",
+   "values": {
+    "address": "FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr",
+    "role": "Kamino Farms program"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c18",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "13",
+   "sub": null,
+   "quote": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c19",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "://solscan.io/account/7idEEVRidWrahZJhxXMqniDbV6ESj7ZjyLrigcMcEt6H), Main Market on Solscan (https://solscan.io/account/7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF), klend Lending Market Handler (https://github.com/Kamino-Finance/klend/blob/master/programs/klend/src/handlers/handler_update_lending_",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "kamino-c05",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "5",
+   "sub": "(f)",
+   "quote": "Key Stakeholders and Advisors hold 35% of total supply and Core Contributors 20%, each subject to a 12-month lockup followed by a 24-month linear vest, with those unlocks having begun in May 2025.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 35,
+    "startDate": "2024-04-30",
+    "vestMonths": 24
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": false,
+      "note": "startDate = 2024-04-30 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c06",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "5",
+   "sub": "(f)",
+   "quote": "Key Stakeholders and Advisors hold 35% of total supply and Core Contributors 20%, each subject to a 12-month lockup followed by a 24-month linear vest, with those unlocks having begun in May 2025.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 20,
+    "startDate": "2024-04-30",
+    "vestMonths": 24
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": false,
+      "note": "startDate = 2024-04-30 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kamino-c14",
+   "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
+   "slug": "kamino",
+   "section": "7",
+   "sub": null,
+   "quote": "Season 1 distributed 750,000,000 KMNO, or 7.5% of total supply, to over 250,000 wallets.",
+   "type": "burn",
+   "subject": null,
+   "values": {
+    "amount": 750000000,
+    "percent": 7.5
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a burn claim whose quote never says so"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 18,
+  "kept": 15,
+  "struck": 3,
+  "sweep": 1
+ }
+}

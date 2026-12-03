@@ -1,0 +1,415 @@
+{
+ "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+ "slug": "ore",
+ "ruledAt": "2026-12-03T13:17:41.310Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 3,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 2,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 2,
+  "identity": 1,
+  "existence": 0,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "ore-c01",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:17:38.516Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 54,
+     "at": "2026-12-03T13:17:38.330Z",
+     "slot": 476984689,
+     "sha256": "c2bdeb272df5c12d4490cbd886cb9083cb554719a2d12999dad173101ee455d1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984689},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":11,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"BiN8KJqtGanTmHzgTyJA3ALwLaqygt5KzRydH7gX5rf4\",\"supply\":\"52737731363172292\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":585017137,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":613}\n",
+     "cached": false,
+     "letter": "F"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/ore?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 184,
+     "at": "2026-12-03T13:17:38.515Z",
+     "sha256": "e0186820acb12cc34472bfd18b64d2db4b3138fbda40ee2740c7cb30ea08b19a",
+     "excerpt": "{\"id\":\"ore\",\"symbol\":\"ore\",\"name\":\"ORE\",\"web_slug\":\"ore\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":11,\"contract_address\":\"oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Mobile Mining\"],\"preview_listing\":false,\"public_notice\":\"Ore (ORE) has recently migrated from their \\u0…",
+     "cached": false,
+     "letter": "B"
+    }
+   ],
+   "slot": 476984689,
+   "tolerance": "0.001%",
+   "headline": "527,377.31 on chain, 2.47M below",
+   "said": "Supply is 3,000,000 ORE.",
+   "shows": "Chain supply is 527,377.31 ORE at slot 476,984,689: 2,472,622.69 below the stated amount. A mint authority exists, so the supply is not fixed going forward.",
+   "note": "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
+   "delta": {
+    "tokens": -2472622.6863682773,
+    "usd": -169102665.52072647,
+    "percent": -82.42075621227592
+   },
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "045babb2d7db8f74fe6907b5679fa60e705295c009cc3ab8f0be4fde4040f9f6",
+   "rulingHash": "0954b88b094e962b2326d0f19faaec97d7cc4356a9a500d29e02338dd7c6d8eb"
+  },
+  {
+   "claimId": "ore-c02",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:38.652Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No freeze authority",
+   "said": "There is no freeze authority.",
+   "shows": "No freeze authority on the mint at slot 476,984,689. Coingecko token info agrees (freeze_authority: \"no\").",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 54,
+     "at": "2026-12-03T13:17:38.330Z",
+     "slot": 476984689,
+     "sha256": "c2bdeb272df5c12d4490cbd886cb9083cb554719a2d12999dad173101ee455d1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984689},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":11,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"BiN8KJqtGanTmHzgTyJA3ALwLaqygt5KzRydH7gX5rf4\",\"supply\":\"52737731363172292\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":585017137,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":613}\n",
+     "cached": false,
+     "letter": "F"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp/info",
+     "status": 200,
+     "ms": 135,
+     "at": "2026-12-03T13:17:38.652Z",
+     "sha256": "a0fd57270f0606901ff4b6539721a1275af3ebe8338efb2900dd56155abd8189",
+     "excerpt": "{\"data\":{\"id\":\"solana_oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\",\"type\":\"token\",\"attributes\":{\"address\":\"oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\",\"name\":\"ORE\",\"symbol\":\"ORE\",\"decimals\":11,\"image_url\":\"https://coin-images.coingecko.com/coins/images/36854/large/IMG_7340.png?1712633659\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/36854/thumb/IMG_7340.png?1712633659\",\"small\":\"https://coin-images.coingecko.com/coins/images/36854/small/IMG_7340.png?1712633659\",\"large\":\"https://coin-images.coingecko.com/coins/images/36854/large/IMG_7340.png?1712633659\"},\"banner_image_url\":n…",
+     "cached": false,
+     "letter": "G"
+    }
+   ],
+   "slot": 476984689,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "af1f16b14f588759452728fab19f9700a81710de194ee16a733fe839a5f6354b",
+   "rulingHash": "f878d3ad84ff367135ff1154fe6487769f6bd8a252b417512010582645904e6b"
+  },
+  {
+   "claimId": "ore-c03",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "rule": "A-301",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:17:38.652Z",
+   "verdict": "cant_check",
+   "headline": "Fewer than two rows",
+   "said": "The allocation lists 1 bucket of 3,000,000 ORE.",
+   "shows": "Fewer than two rows",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "1e0ea6f7741bbde6f943cdce82eef154a45bafadb98099f923426a207868706c"
+  },
+  {
+   "claimId": "ore-c04",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:38.713Z",
+   "verdict": "cant_check",
+   "headline": "Not this token's Solana mint",
+   "said": "The token's mint on Solana is oreoN2…nhEJgz.",
+   "shows": "Not this token's Solana mint",
+   "note": "Coingecko lists oreoU2…jSybcp as the Solana mint; this address is owned by Tokenk…3VQ5DA.",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "oreoN2tQbHXVaZsr3pf66A48miqcBXCDJozganhEJgz",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 60,
+     "at": "2026-12-03T13:17:38.713Z",
+     "slot": 476984690,
+     "sha256": "ee45c3d93c640cc8e81edec1fa8e6949ef8d14920180e1c1b54efe67aa9fd409",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984690},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":5613995243,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":614}\n",
+     "cached": false,
+     "letter": "E"
+    }
+   ],
+   "decidedBy": [],
+   "rulingHash": "e93ac78289122987f262b97c37fa880bd8d2eb1e7d5f258e8b60351ee342b92b"
+  },
+  {
+   "claimId": "ore-c05",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:38.714Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 527,377.31 ORE on chain",
+   "said": "The token's mint on Solana is oreoU2…jSybcp.",
+   "shows": "A SPL Token mint with 11 decimals; Coingecko maps it to ore, slot 476,984,689.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 54,
+     "at": "2026-12-03T13:17:38.330Z",
+     "slot": 476984689,
+     "sha256": "c2bdeb272df5c12d4490cbd886cb9083cb554719a2d12999dad173101ee455d1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984689},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":11,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"BiN8KJqtGanTmHzgTyJA3ALwLaqygt5KzRydH7gX5rf4\",\"supply\":\"52737731363172292\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":585017137,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":613}\n",
+     "cached": false,
+     "letter": "F"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp/info",
+     "status": 200,
+     "ms": 135,
+     "at": "2026-12-03T13:17:38.652Z",
+     "sha256": "a0fd57270f0606901ff4b6539721a1275af3ebe8338efb2900dd56155abd8189",
+     "excerpt": "{\"data\":{\"id\":\"solana_oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\",\"type\":\"token\",\"attributes\":{\"address\":\"oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\",\"name\":\"ORE\",\"symbol\":\"ORE\",\"decimals\":11,\"image_url\":\"https://coin-images.coingecko.com/coins/images/36854/large/IMG_7340.png?1712633659\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/36854/thumb/IMG_7340.png?1712633659\",\"small\":\"https://coin-images.coingecko.com/coins/images/36854/small/IMG_7340.png?1712633659\",\"large\":\"https://coin-images.coingecko.com/coins/images/36854/large/IMG_7340.png?1712633659\"},\"banner_image_url\":n…",
+     "cached": false,
+     "letter": "G"
+    }
+   ],
+   "slot": 476984689,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "af1f16b14f588759452728fab19f9700a81710de194ee16a733fe839a5f6354b",
+   "rulingHash": "3bd1a93c8cb067984d9d68761b5174baa44e9e21b7ce0ffea33b4d85ae2c831f"
+  }
+ ],
+ "struck": [],
+ "priceUsd": 68.39,
+ "supplyNow": 527377.3136317229,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:17:38.826Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp/top_holders",
+    "status": 200,
+    "ms": 112,
+    "at": "2026-12-03T13:17:38.826Z",
+    "sha256": "a210a57a1958628929b7d2c9eaac69ecde8001b443093c53c6d6483ee22d1c1f",
+    "excerpt": "{\"data\":{\"id\":\"solana_oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:17:31.580Z\",\"holders\":[{\"rank\":1,\"address\":\"45db2FSR4mcXdSVVZbKbwojU6uYDpMyhpEi7cC8nHaWG\",\"label\":null,\"amount\":\"140905.4492856544\",\"percentage\":\"26.7171\",\"value\":\"8913397.94\"},{\"rank\":2,\"address\":\"4apcWHDc5RF2mpu4MDj6aRQ91aH5rZqbmJviBc75jwi8\",\"label\":null,\"amount\":\"54015.43935633934\",\"percentage\":\"10.2419\",\"value\":\"3416909.06\"},{\"rank\":3,\"address\":\"3PAmRELCfubiD7rJcH2yr5wnGjtUvC59hEyaiuXfkevS\",\"label\":null,\"amount\":\"19600.66736609558\",\"percentage\":\"3.7165\",\"val…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "45db2FSR4mcXdSVVZbKbwojU6uYDpMyhpEi7cC8nHaWG",
+     "label": null,
+     "amount": 140905.4492856544,
+     "percent": 26.7171,
+     "usd": 8913397.94,
+     "owner": "oreV3EG1i9BEgiAJ8b177Z2S2rMarzak4NMv1kULvWv",
+     "ask": false
+    },
+    {
+     "rank": 2,
+     "address": "4apcWHDc5RF2mpu4MDj6aRQ91aH5rZqbmJviBc75jwi8",
+     "label": null,
+     "amount": 54015.43935633934,
+     "percent": 10.2419,
+     "usd": 3416909.06,
+     "owner": "stakecNP3FpiExZPCgZfqRgumVzi6dNqnfrjwXyTgeH",
+     "ask": false
+    },
+    {
+     "rank": 3,
+     "address": "3PAmRELCfubiD7rJcH2yr5wnGjtUvC59hEyaiuXfkevS",
+     "label": null,
+     "amount": 19600.66736609558,
+     "percent": 3.7165,
+     "usd": 1239899.16,
+     "owner": "stakecNP3FpiExZPCgZfqRgumVzi6dNqnfrjwXyTgeH",
+     "ask": false
+    },
+    {
+     "rank": 4,
+     "address": "BBDdnGyGzq8yyQcoTi4NkzBJTsXLapAYHVddUYuEE2wn",
+     "label": null,
+     "amount": 17884.0999247257,
+     "percent": 3.391,
+     "usd": 1131312.52,
+     "owner": "stakecNP3FpiExZPCgZfqRgumVzi6dNqnfrjwXyTgeH",
+     "ask": false
+    },
+    {
+     "rank": 5,
+     "address": "C2wKEqB6EsEStJ62GippJbCWCGDaLWL9eqZJKec49RSX",
+     "label": null,
+     "amount": 12958.47848173762,
+     "percent": 2.4571,
+     "usd": 819727.53,
+     "owner": "stakecNP3FpiExZPCgZfqRgumVzi6dNqnfrjwXyTgeH",
+     "ask": false
+    },
+    {
+     "rank": 6,
+     "address": "F1dcxF7vYjGGew4RyR7wPTY1wTX84dWg1Mgrjk2sDZTX",
+     "label": null,
+     "amount": 12395.59009527157,
+     "percent": 2.3503,
+     "usd": 784120.33,
+     "owner": "stakecNP3FpiExZPCgZfqRgumVzi6dNqnfrjwXyTgeH",
+     "ask": false
+    },
+    {
+     "rank": 7,
+     "address": "BuxXKSkZfrLhUVwqZMFizPUdyFfzYz49zh4wqGtvtNUX",
+     "label": null,
+     "amount": 9922.73119756185,
+     "percent": 1.8815,
+     "usd": 627692.2,
+     "owner": "stakecNP3FpiExZPCgZfqRgumVzi6dNqnfrjwXyTgeH",
+     "ask": false
+    },
+    {
+     "rank": 8,
+     "address": "F3ajpARUkbMnYsrbAmgnsjyp991DVbGYRzfaVXy1Dfvu",
+     "label": null,
+     "amount": 7007.98315505025,
+     "percent": 1.3288,
+     "usd": 443311.05,
+     "owner": "stakecNP3FpiExZPCgZfqRgumVzi6dNqnfrjwXyTgeH",
+     "ask": false
+    },
+    {
+     "rank": 9,
+     "address": "Ai5QTW4sjJaCJEFC2QR1mvtnpKFj4rJgatrAfZT3dNYF",
+     "label": null,
+     "amount": 7000.00000510304,
+     "percent": 1.3273,
+     "usd": 442806.05,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "AbLyJrzSvLoWDtudGJdRC4hcK5HQd4VSyRC9rttmVWdZ",
+     "label": null,
+     "amount": 7000.00000333232,
+     "percent": 1.3273,
+     "usd": 442806.05,
+     "owner": "stakecNP3FpiExZPCgZfqRgumVzi6dNqnfrjwXyTgeH",
+     "ask": false
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T13:17:38.515Z",
+   "chainSupply": 527377.3136317229,
+   "cgTotal": 527379.310515185,
+   "cgCirculating": 527379.310515185,
+   "totalGapPercent": 0.0003786441719146876,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/ore?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 184,
+     "at": "2026-12-03T13:17:38.515Z",
+     "sha256": "e0186820acb12cc34472bfd18b64d2db4b3138fbda40ee2740c7cb30ea08b19a",
+     "excerpt": "{\"id\":\"ore\",\"symbol\":\"ore\",\"name\":\"ORE\",\"web_slug\":\"ore\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":11,\"contract_address\":\"oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Mobile Mining\"],\"preview_listing\":false,\"public_notice\":\"Ore (ORE) has recently migrated from their \\u0…",
+     "cached": false,
+     "letter": "B"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 54,
+     "at": "2026-12-03T13:17:38.330Z",
+     "slot": 476984689,
+     "sha256": "c2bdeb272df5c12d4490cbd886cb9083cb554719a2d12999dad173101ee455d1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984689},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":11,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"BiN8KJqtGanTmHzgTyJA3ALwLaqygt5KzRydH7gX5rf4\",\"supply\":\"52737731363172292\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":585017137,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":613}\n",
+     "cached": false,
+     "letter": "F"
+    }
+   ]
+  }
+ }
+}

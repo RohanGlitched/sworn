@@ -1,0 +1,323 @@
+{
+ "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+ "slug": "wormhole",
+ "extractedAt": "2026-12-02T09:32:41.630Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v1",
+ "inputTokens": 10509,
+ "outputTokens": 3089,
+ "responseSha256": "13e1f771fbc0da5a4804387e04e056a3e5781ac5b187a1291df4f61c5b6c123f",
+ "kept": [
+  {
+   "id": "wormhole-c01",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "10,000,000,000 W were issued at the April 3, 2024 token generation event.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 10000000000,
+    "asOf": "2024-04-03"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wormhole-c02",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "1,800,000,000 W (18% of supply) were unlocked and entered circulation at launch",
+   "type": "supply_at_launch",
+   "subject": "initial circulating",
+   "values": {
+    "amount": 1800000000,
+    "role": "initial circulating"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wormhole-c09",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "Circulating supply is approximately 6.29 billion W as of August 2026",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 6290000000,
+    "asOf": "2026-08"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "wormhole-c10",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "12",
+   "sub": "(b)",
+   "quote": "Wormhole relies on a 13-of-19 Guardian supermajority for valid messages and governance actions",
+   "type": "multisig_threshold",
+   "subject": null,
+   "values": {
+    "m": 13,
+    "n": 19
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "wormhole-c03",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Ecosystem & Incubation received 31% (3,100,000,000 W)",
+   "type": "wallet_holding",
+   "subject": "Ecosystem & Incubation",
+   "values": {
+    "role": "Ecosystem & Incubation"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wormhole-c04",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Foundation Treasury received 23.3% (2,330,000,000 W)",
+   "type": "wallet_holding",
+   "subject": "Foundation Treasury",
+   "values": {
+    "role": "Foundation Treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wormhole-c05",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Community & Launch received 17% (1,700,000,000 W)",
+   "type": "wallet_holding",
+   "subject": "Community & Launch",
+   "values": {
+    "role": "Community & Launch"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wormhole-c06",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Core Contributors received 12% (1,200,000,000 W)",
+   "type": "wallet_holding",
+   "subject": "Core Contributors",
+   "values": {
+    "role": "Core Contributors"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wormhole-c07",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Strategic Network Participants received 11.6% (1,160,000,000 W)",
+   "type": "wallet_holding",
+   "subject": "Strategic Network Participants",
+   "values": {
+    "role": "Strategic Network Participants"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wormhole-c08",
+   "filingId": "20f72873-9ec6-42c2-b143-de54ac3b9c57",
+   "slug": "wormhole",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Guardian Nodes received 5.1% (510,000,000 W)",
+   "type": "wallet_holding",
+   "subject": "Guardian Nodes",
+   "values": {
+    "role": "Guardian Nodes"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 10,
+  "kept": 4,
+  "struck": 6,
+  "sweep": 0
+ }
+}

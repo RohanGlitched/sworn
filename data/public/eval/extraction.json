@@ -1,0 +1,443 @@
+{
+ "at": "2026-12-02T09:46:27.093Z",
+ "note": "Hand-labelled ground truth, written on 2026-12-02 before the first model run. A model claim matches a label when the type matches and the key matches (address exactly; numbers to 0.01%; null key = type + section). Labels cover the claims we identified by hand; they are not exhaustive, so this measures recall on the labelled set.",
+ "filings": [
+  {
+   "slug": "jito",
+   "model": "gemini-3.5-flash",
+   "labelled": 14,
+   "found": 11,
+   "recall": 0.7857142857142857,
+   "struck": 0,
+   "returned": 12,
+   "rows": [
+    {
+     "id": "J1",
+     "section": "11",
+     "type": "declared_wallet",
+     "key": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
+     "what": "Foundation Wallet, multisig (address split by spaces in the table)",
+     "result": "found",
+     "claimId": "withheld-claim"
+    },
+    {
+     "id": "J2",
+     "section": "11",
+     "type": "declared_wallet",
+     "key": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+     "what": "DAO Treasury Wallet",
+     "result": "found",
+     "claimId": "jito-c08"
+    },
+    {
+     "id": "J3",
+     "section": "7",
+     "type": "total_supply",
+     "key": 1000000000,
+     "what": "launched with 1 billion tokens",
+     "result": "found",
+     "claimId": "jito-c02"
+    },
+    {
+     "id": "J4a",
+     "section": "7",
+     "type": "supply_at_launch",
+     "key": 532857143,
+     "what": "initial float",
+     "result": "found",
+     "claimId": "jito-c04"
+    },
+    {
+     "id": "J4b",
+     "section": "7",
+     "type": "supply_at_launch",
+     "key": 115000000,
+     "what": "initial circulating",
+     "result": "found",
+     "claimId": "jito-c03"
+    },
+    {
+     "id": "J5",
+     "section": "7",
+     "type": "allocation_table",
+     "key": 250000000,
+     "what": "airdrop 100M, Foundation 250M, DAO 232,857,143, core contributors 245M",
+     "result": "found",
+     "claimId": "withheld-claim"
+    },
+    {
+     "id": "J6",
+     "section": "8",
+     "type": "vesting_progress",
+     "key": 136000000,
+     "what": "136M of 245M Labs tokens vested as of Q1 2026",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "J7a",
+     "section": "12",
+     "type": "market_maker_loan",
+     "key": 0.2,
+     "what": "Ampersan .20%",
+     "result": "found",
+     "claimId": "jito-c09"
+    },
+    {
+     "id": "J7b",
+     "section": "12",
+     "type": "market_maker_loan",
+     "key": 0.24,
+     "what": "GSR .24%",
+     "result": "found",
+     "claimId": "jito-c10"
+    },
+    {
+     "id": "J7c",
+     "section": "12",
+     "type": "market_maker_loan",
+     "key": 0.15,
+     "what": "IMC .15%",
+     "result": "found",
+     "claimId": "jito-c11"
+    },
+    {
+     "id": "J8",
+     "section": "3",
+     "type": "buyback",
+     "key": 100,
+     "what": "100% of protocol revenue to buybacks over 6 months",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "J9",
+     "section": "19",
+     "type": "mint_address",
+     "key": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "what": "mint, direct issuance",
+     "result": "found",
+     "claimId": "jito-c12"
+    },
+    {
+     "id": "J10",
+     "section": "3",
+     "type": "multisig_threshold",
+     "key": 7,
+     "what": "Security Council 4 of 7",
+     "result": "found",
+     "claimId": "jito-c01"
+    },
+    {
+     "id": "J11",
+     "section": "7",
+     "type": "unlock_schedule",
+     "key": null,
+     "what": "one year vest, three year linear unlock",
+     "result": "missed",
+     "claimId": null
+    }
+   ]
+  },
+  {
+   "slug": "raydium",
+   "model": "gemini-3.5-flash",
+   "labelled": 8,
+   "found": 6,
+   "recall": 0.75,
+   "struck": 0,
+   "returned": 7,
+   "rows": [
+    {
+     "id": "R1",
+     "section": "7",
+     "type": "total_supply",
+     "key": 555000000,
+     "what": "555,000,000 hard cap",
+     "result": "found",
+     "claimId": "raydium-c02"
+    },
+    {
+     "id": "R2",
+     "section": "7",
+     "type": "allocation_table",
+     "key": 188700000,
+     "what": "six buckets",
+     "result": "found",
+     "claimId": "raydium-c03"
+    },
+    {
+     "id": "R3",
+     "section": "8",
+     "type": "declared_wallet",
+     "key": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+     "what": "Treasury = non-circulating supply",
+     "result": "found",
+     "claimId": "withheld-claim"
+    },
+    {
+     "id": "R4",
+     "section": "18",
+     "type": "declared_wallet",
+     "key": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+     "what": "Buybacks wallet",
+     "result": "found",
+     "claimId": "raydium-c05"
+    },
+    {
+     "id": "R5",
+     "section": "2",
+     "type": "buyback",
+     "key": 12,
+     "what": "12% of trading fees to RAY buybacks",
+     "result": "found",
+     "claimId": "raydium-c01"
+    },
+    {
+     "id": "R6",
+     "section": "19",
+     "type": "mint_address",
+     "key": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+     "what": "mint",
+     "result": "found",
+     "claimId": "raydium-c07"
+    },
+    {
+     "id": "R7",
+     "section": "7",
+     "type": "unlock_schedule",
+     "key": null,
+     "what": "12-month lock then linear over months 13-36, concluded 21 Feb 2024",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "R8",
+     "section": "15",
+     "type": "unlock_schedule",
+     "key": null,
+     "what": "seed vested 3 years after TGE on 21 Feb 2023",
+     "result": "missed",
+     "claimId": null
+    }
+   ]
+  },
+  {
+   "slug": "jupiter",
+   "model": "gemini-3.5-flash",
+   "labelled": 14,
+   "found": 7,
+   "recall": 0.5,
+   "struck": 0,
+   "returned": 15,
+   "rows": [
+    {
+     "id": "U1",
+     "section": "9",
+     "type": "declared_wallet",
+     "key": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+     "what": "Team Cold (glued to the word Jupiter)",
+     "result": "found",
+     "claimId": "jupiter-c06"
+    },
+    {
+     "id": "U2",
+     "section": "9",
+     "type": "declared_wallet",
+     "key": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+     "what": "Team Hot",
+     "result": "found",
+     "claimId": "jupiter-c07"
+    },
+    {
+     "id": "U3",
+     "section": "9",
+     "type": "declared_wallet",
+     "key": "8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
+     "what": "Burn Multisig",
+     "result": "found",
+     "claimId": "jupiter-c08"
+    },
+    {
+     "id": "U4",
+     "section": "9",
+     "type": "declared_wallet",
+     "key": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+     "what": "Community Cold",
+     "result": "found",
+     "claimId": "jupiter-c09"
+    },
+    {
+     "id": "U5",
+     "section": "9",
+     "type": "declared_wallet",
+     "key": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+     "what": "Community Hot",
+     "result": "found",
+     "claimId": "jupiter-c10"
+    },
+    {
+     "id": "U6",
+     "section": "9",
+     "type": "declared_wallet",
+     "key": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+     "what": "Litterbox",
+     "result": "found",
+     "claimId": "jupiter-c11"
+    },
+    {
+     "id": "U7",
+     "section": "19",
+     "type": "mint_address",
+     "key": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "what": "mint",
+     "result": "found",
+     "claimId": "jupiter-c15"
+    },
+    {
+     "id": "U8",
+     "section": "8",
+     "type": "arithmetic",
+     "key": 1400000000,
+     "what": "2B team, 30% burnt, 1.4B left",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "U9",
+     "section": "8",
+     "type": "arithmetic",
+     "key": 466666667.37,
+     "what": "12/36 of 1.4B cliffed 31 Jan 2025",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "U10",
+     "section": "8",
+     "type": "arithmetic",
+     "key": 194444444.75,
+     "what": "5 x 38,888,888.95",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "U11",
+     "section": "16",
+     "type": "market_maker_loan",
+     "key": 6000000,
+     "what": "Kbit 6M",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "U12",
+     "section": "16",
+     "type": "market_maker_loan",
+     "key": 15000000,
+     "what": "Wintermute 15M",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "U13",
+     "section": "16",
+     "type": "market_maker_loan",
+     "key": 20000000,
+     "what": "DWF 20M",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "U14",
+     "section": "3",
+     "type": "buyback",
+     "key": 50,
+     "what": "50% of onchain revenues to Litterbox to acquire JUP",
+     "result": "missed",
+     "claimId": null
+    }
+   ]
+  },
+  {
+   "slug": "meteora",
+   "model": "gemini-3.5-flash",
+   "labelled": 7,
+   "found": 6,
+   "recall": 0.8571428571428571,
+   "struck": 2,
+   "returned": 10,
+   "rows": [
+    {
+     "id": "M1",
+     "section": "6",
+     "type": "total_supply",
+     "key": 1000000000,
+     "what": "1,000,000,000 fixed supply",
+     "result": "found",
+     "claimId": "meteora-c04"
+    },
+    {
+     "id": "M2",
+     "section": "6",
+     "type": "supply_at_launch",
+     "key": 480000000,
+     "what": "480M circulating at TGE",
+     "result": "found",
+     "claimId": "meteora-c02"
+    },
+    {
+     "id": "M3",
+     "section": "6",
+     "type": "allocation_table",
+     "key": null,
+     "what": "ten buckets",
+     "result": "found",
+     "claimId": "meteora-c05"
+    },
+    {
+     "id": "M4",
+     "section": "6",
+     "type": "unlock_schedule",
+     "key": null,
+     "what": "team 18% and reserve 34%: cliff then 72-month vest",
+     "result": "missed",
+     "claimId": null
+    },
+    {
+     "id": "M5",
+     "section": "8",
+     "type": "market_maker_loan",
+     "key": 0.6,
+     "what": "Tophash 0.6%",
+     "result": "found",
+     "claimId": "meteora-c06"
+    },
+    {
+     "id": "M6",
+     "section": "8",
+     "type": "market_maker_loan",
+     "key": 0.4,
+     "what": "Selini 0.4%",
+     "result": "found",
+     "claimId": "meteora-c07"
+    },
+    {
+     "id": "M7",
+     "section": "19",
+     "type": "mint_address",
+     "key": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+     "what": "mint",
+     "result": "found",
+     "claimId": "meteora-c10"
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "labelled": 43,
+  "found": 30,
+  "recall": 0.6976744186046512,
+  "foundByRules": 0
+ }
+}

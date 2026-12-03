@@ -1,0 +1,370 @@
+{
+ "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+ "slug": "credible-finance",
+ "extractedAt": "2026-12-02T11:35:43.273Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 7882,
+ "outputTokens": 1516,
+ "responseSha256": "977dc6ab18afb48d6fe47ff6f60e1eac9b1ad77a2866c24801eec316f6fe4f0c",
+ "kept": [
+  {
+   "id": "credible-finance-c02",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "7",
+   "sub": null,
+   "quote": "CRED | 17-07-2026 | Prior Investors | Private / VC | 0.2308 | 5230709 | 0 | 0 | 12 | 0.3333 | 24 | 1 | No | Prior Investors | DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 5230709,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "credible-finance-c04",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "9",
+   "sub": "(a)",
+   "quote": "There is a 1.58% of the total Tokens i.e., 358,082 CRED tokens have been allocated for the advisors including the marketing, growth and legal advisory services.",
+   "type": "wallet_holding",
+   "subject": "advisors",
+   "values": {
+    "amount": 358082,
+    "percent": 1.58,
+    "role": "advisors"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "credible-finance-c05",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "Prior Investors | Allocation for the existing investors with token lockup | Solana | DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL",
+   "type": "declared_wallet",
+   "subject": "Prior Investors",
+   "values": {
+    "address": "DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL",
+    "role": "Prior Investors"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "credible-finance-c06",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "Team Performance Package | To be unlocked on meeting the price based milestones with minimum of 18months lockup | Solana | 5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr",
+   "type": "declared_wallet",
+   "subject": "Team Performance Package",
+   "values": {
+    "address": "5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr",
+    "role": "Team Performance Package"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "credible-finance-c07",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "11",
+   "sub": null,
+   "quote": "Foundation Treasury | The ICO raise proceeds after the liquidity allocation is locked here and is accessible by the Dev Co., through monthly allocation | Solana | ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4",
+   "type": "declared_wallet",
+   "subject": "Foundation Treasury",
+   "values": {
+    "address": "ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4",
+    "role": "Foundation Treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "credible-finance-c08",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "13",
+   "sub": null,
+   "quote": "Meteora Pool | 899999.999868 | None | 0",
+   "type": "wallet_holding",
+   "subject": "Meteora Pool",
+   "values": {
+    "amount": 899999.999868,
+    "role": "Meteora Pool"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "credible-finance-c09",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "13",
+   "sub": null,
+   "quote": "Futarchy AMM Pool | 2000000 | None | 0",
+   "type": "wallet_holding",
+   "subject": "Futarchy AMM Pool",
+   "values": {
+    "amount": 2000000,
+    "role": "Futarchy AMM Pool"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "credible-finance-c11",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "19",
+   "sub": null,
+   "quote": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "credible-finance-c01",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "3",
+   "sub": "(d)",
+   "quote": "the operating company draws a capped allowance of USD 250,000 per month from raise proceeds",
+   "type": "buyback",
+   "subject": null,
+   "values": {
+    "amount": 250000
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a buyback claim whose quote never says so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "credible-finance-c10",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "15",
+   "sub": null,
+   "quote": "Prior Investors and Advisors | STAMP | July 2024 | 5230709 | Vesting Schedule: 12-month cliff, 33% unlock at cliff date, remaining 67% vested monthly over 24 months thereafter",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 5230709,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as credible-finance-c02"
+     }
+    ]
+   }
+  },
+  {
+   "id": "credible-finance-c03",
+   "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
+   "slug": "credible-finance",
+   "section": "7",
+   "sub": null,
+   "quote": "CRED | 17-07-2026 | Performance Package | Insiders | 0.2 | 4532678 | 0 | 0 | 18 | 1 | 0 | 1 | No | Founding Team | 5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 4532678,
+    "vestMonths": 0
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 11,
+  "kept": 8,
+  "struck": 3,
+  "sweep": 0
+ }
+}

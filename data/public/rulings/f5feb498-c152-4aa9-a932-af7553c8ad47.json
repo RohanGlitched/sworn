@@ -1,0 +1,1360 @@
+{
+ "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+ "slug": "pump",
+ "ruledAt": "2026-12-03T13:17:55.732Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 12,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 6,
+  "under_review": 2
+ },
+ "classes": {
+  "substantiveHolds": 8,
+  "identity": 4,
+  "existence": 4,
+  "coingecko": 2
+ },
+ "rulings": [
+  {
+   "claimId": "pump-c01",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:46.470Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "Token-2022 mint, 819,062,447,649.95 PUMP on chain",
+   "said": "The token's mint on Solana is pumpCm…7H9Dfn.",
+   "shows": "A Token-2022 mint with 6 decimals; Coingecko maps it to pump-fun, slot 476,984,725.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 70,
+     "at": "2026-12-03T13:17:46.305Z",
+     "slot": 476984725,
+     "sha256": "769400652996fd1cba3c0f276cf78fb8f1cfb0833b36f97d266eb1ebe3c253c5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984725},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "cached": false,
+     "letter": "AM"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn/info",
+     "status": 200,
+     "ms": 163,
+     "at": "2026-12-03T13:17:46.469Z",
+     "sha256": "b27f9fcbcc8c24af70c614a9599d30d19ee2fda388e32cb1266592dbcd863044",
+     "excerpt": "{\"data\":{\"id\":\"solana_pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"type\":\"token\",\"attributes\":{\"address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/67164/thumb/pump.jpg?1751949376\",\"small\":\"https://coin-images.coingecko.com/coins/images/67164/small/pump.jpg?1751949376\",\"large\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\"},\"banner_image_url\":null,\"coingecko_…",
+     "cached": false,
+     "letter": "M"
+    }
+   ],
+   "slot": 476984725,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "afa110aa0d929314fb743fe36c5d83477031b9472c266a65209a7b8f0e9aaaf5",
+   "rulingHash": "6b074478fdfd68128a3bdd97820d424eb199d90f7a4eccc7a8eafdf51aa6d83f"
+  },
+  {
+   "claimId": "pump-c02",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:17:46.619Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 70,
+     "at": "2026-12-03T13:17:46.305Z",
+     "slot": 476984725,
+     "sha256": "769400652996fd1cba3c0f276cf78fb8f1cfb0833b36f97d266eb1ebe3c253c5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984725},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "cached": false,
+     "letter": "AM"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/pump-fun?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 147,
+     "at": "2026-12-03T13:17:46.617Z",
+     "sha256": "258dbe365fcd2fcd4374951724f11a7e3bfd5bf9777f74eaa2fe80675c3d1f21",
+     "excerpt": "{\"id\":\"pump-fun\",\"symbol\":\"pump\",\"name\":\"Pump.fun\",\"web_slug\":\"pump-fun\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"SocialFi\",\"Decentralized Finance (DeFi)\",\"Automated Market Maker (AMM)\",\"Solana Eco…",
+     "cached": false,
+     "letter": "AN"
+    }
+   ],
+   "slot": 476984725,
+   "tolerance": "0.001%",
+   "headline": "819,062,447,649.95 on chain, 180.94B burned",
+   "said": "Supply is 1,000,000,000,000 PUMP.",
+   "shows": "Chain supply is 819,062,447,649.95 PUMP at slot 476,984,725: 180,937,552,350.05 below the stated amount. Minting is disabled, so supply has only fallen (burns).",
+   "note": "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
+   "delta": {
+    "tokens": -180937552350.0547,
+    "usd": -489065157.1245803,
+    "percent": -18.093755235005467
+   },
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "15de1781dc488a4086f885d522603e5bad7ffb1b9f89f6350972e3cb5daa6e55",
+   "rulingHash": "be4c04e15f09802009b98f877f7755b548d1d9b37adff09fc2843e5b53f79d5b"
+  },
+  {
+   "claimId": "pump-c03",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:47.668Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Deployed program",
+   "said": "bonding-curve program: 6EF8rr…BEwF6P.",
+   "shows": "6EF8rr…BEwF6P is a deployed, executable program; its upgrade authority is 7gZufw…WHjFr8.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 96,
+     "at": "2026-12-03T13:17:46.715Z",
+     "slot": 476984726,
+     "sha256": "e65173264476fef26391de7d7db0fc4927f687fe001028afc0108a711f1c9cbc",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984726},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":9923759947,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":636}\n",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Program data account (upgrade authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "B5MvUwXdiW1NMM6QFFD3ssPKBujD4zMohncbM73Z2BQu",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 618,
+     "at": "2026-12-03T13:17:47.548Z",
+     "slot": 476984729,
+     "sha256": "bb0ffdc47402cf2bced9d42b98e8aea4e34eb36bfc1d6b8a1b411fdb277a815f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984729},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAAO0VAAAAAABAAAAAAAAAAHjUHQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaIsbAAAAAABoixsAAAAAAAgAAAAAAAAAAQAAAAYAAACIjBsAAAAAAIiMGwAAAAAAiIwbAAAAAADAqAAAAAAAAMCoAAAAAAAACAAAAAAAAAABAAAABAAAAPg1HAAAAAAA+DUcAAAAAAD4NRwAAAAAADieAQAAAAAAOJ4BAAAAAAAIAAAAAAAAAAIAAAAGAAAASDUcAAAAAABINRwAAAAAAEg1HAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
+     "cached": false,
+     "letter": "U"
+    }
+   ],
+   "slot": 476984726,
+   "tolerance": "exact",
+   "class": "identity",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "0e1f077504f01b9c411f5df0753b538a7030a992652890cb3f3630c69e73f94e"
+  },
+  {
+   "claimId": "pump-c04",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:48.726Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Deployed program",
+   "said": "PumpSwap AMM: pAMMBa…FMfXEA.",
+   "shows": "pAMMBa…FMfXEA is a deployed, executable program; its upgrade authority is 7gZufw…WHjFr8.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 67,
+     "at": "2026-12-03T13:17:47.736Z",
+     "slot": 476984731,
+     "sha256": "b96793b95210cf2c363b76b65efc9fd5172c8136b792f3cb98f1b713c16af7fb",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984731},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1261734271,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":639}\n",
+     "cached": false,
+     "letter": "G"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Program data account (upgrade authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "6naEzKeUuFh1Jeeu51NXQgr5qkXgXtc9WKNct4xynVJc",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 591,
+     "at": "2026-12-03T13:17:48.576Z",
+     "slot": 476984734,
+     "sha256": "6f4a10b21764f9e4c5fc20d17fb509ec8e4936827179441941f14f50289eef24",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984734},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAMNwOAAAAAABAAAAAAAAAAIhlEwAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAcLQRAAAAAABwtBEAAAAAAAgAAAAAAAAAAQAAAAYAAACQtREAAAAAAJC1EQAAAAAAkLURAAAAAABYhwAAAAAAAFiHAAAAAAAACAAAAAAAAAABAAAABAAAAJg9EgAAAAAAmD0SAAAAAACYPRIAAAAAAKgnAQAAAAAAqCcBAAAAAAAIAAAAAAAAAAIAAAAGAAAA6DwSAAAAAADoPBIAAAAAAOg8EgAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
+     "cached": false,
+     "letter": "V"
+    }
+   ],
+   "slot": 476984731,
+   "tolerance": "exact",
+   "class": "identity",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "350e726970e43bb33d66b11b5b4f16fda7b7180a3a94dc125a54061552c81a87"
+  },
+  {
+   "claimId": "pump-c05",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:49.038Z",
+   "verdict": "cant_check",
+   "class": "existence",
+   "explanationRequested": false,
+   "headline": "Address exists (role not checked)",
+   "said": "Global config account: 4wTV1Y…jaxnjf.",
+   "shows": "An account exists at 4wTV1Y…jaxnjf, owned by 6EF8rr…BEwF6P, at slot 476,984,736. Sworn found no on-chain record of the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 60,
+     "at": "2026-12-03T13:17:48.786Z",
+     "slot": 476984736,
+     "sha256": "592c1d41fa1988b2409dd363e0b6cde0dacca4baff5df9888d7ee0d30cd57cc6",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984736},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4089924191,\"owner\":\"6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P\",\"rentEpoch\":18446744073709551615,\"space\":1104}},\"id\":642}\n",
+     "cached": false,
+     "letter": "I"
+    }
+   ],
+   "slot": 476984736,
+   "decidedBy": [],
+   "rulingHash": "99ee1c2b85007b19ff89251cf31362c0736f5867818994c2188d289e352996d1"
+  },
+  {
+   "claimId": "pump-c06",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:49.038Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No mint authority",
+   "said": "There is no mint authority.",
+   "shows": "No mint authority on the mint at slot 476,984,725. Coingecko token info agrees (mint_authority: \"no\").",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 70,
+     "at": "2026-12-03T13:17:46.305Z",
+     "slot": 476984725,
+     "sha256": "769400652996fd1cba3c0f276cf78fb8f1cfb0833b36f97d266eb1ebe3c253c5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984725},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "cached": false,
+     "letter": "AM"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn/info",
+     "status": 200,
+     "ms": 163,
+     "at": "2026-12-03T13:17:46.469Z",
+     "sha256": "b27f9fcbcc8c24af70c614a9599d30d19ee2fda388e32cb1266592dbcd863044",
+     "excerpt": "{\"data\":{\"id\":\"solana_pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"type\":\"token\",\"attributes\":{\"address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/67164/thumb/pump.jpg?1751949376\",\"small\":\"https://coin-images.coingecko.com/coins/images/67164/small/pump.jpg?1751949376\",\"large\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\"},\"banner_image_url\":null,\"coingecko_…",
+     "cached": false,
+     "letter": "M"
+    }
+   ],
+   "slot": 476984725,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "afa110aa0d929314fb743fe36c5d83477031b9472c266a65209a7b8f0e9aaaf5",
+   "rulingHash": "d170a76f4881d90973e5a25e456c8404c22defd572688c2cf32fd25b62610ace"
+  },
+  {
+   "claimId": "pump-c07",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:49.038Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No freeze authority",
+   "said": "There is no freeze authority.",
+   "shows": "No freeze authority on the mint at slot 476,984,725. Coingecko token info agrees (freeze_authority: \"no\").",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 70,
+     "at": "2026-12-03T13:17:46.305Z",
+     "slot": 476984725,
+     "sha256": "769400652996fd1cba3c0f276cf78fb8f1cfb0833b36f97d266eb1ebe3c253c5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984725},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "cached": false,
+     "letter": "AM"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn/info",
+     "status": 200,
+     "ms": 163,
+     "at": "2026-12-03T13:17:46.469Z",
+     "sha256": "b27f9fcbcc8c24af70c614a9599d30d19ee2fda388e32cb1266592dbcd863044",
+     "excerpt": "{\"data\":{\"id\":\"solana_pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"type\":\"token\",\"attributes\":{\"address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/67164/thumb/pump.jpg?1751949376\",\"small\":\"https://coin-images.coingecko.com/coins/images/67164/small/pump.jpg?1751949376\",\"large\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\"},\"banner_image_url\":null,\"coingecko_…",
+     "cached": false,
+     "letter": "M"
+    }
+   ],
+   "slot": 476984725,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "afa110aa0d929314fb743fe36c5d83477031b9472c266a65209a7b8f0e9aaaf5",
+   "rulingHash": "12d7d75febed5b8239d0ad153adc840947a9da4f45790a614fbcd54a0c3e4d8d"
+  },
+  {
+   "claimId": "pump-c08",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:49.647Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Recorded in the mint's transferHook",
+   "said": "transfer hook extension authority: DMdBa8…k4riH1.",
+   "shows": "The token's Token-2022 mint records DMdB…riH1 in its transferHook extension.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 247,
+     "at": "2026-12-03T13:17:49.285Z",
+     "slot": 476984739,
+     "sha256": "dd3f2b2146dd3d57b75d4986e64666203cf55a49ecb9eaa633ec078cb3540413",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984739},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2169280,\"owner\":\"333UA891CYPpAJAthphPT3hg1EkUBLhNFoP9HoWW3nug\",\"rentEpoch\":18446744073709551615,\"space\":40}},\"id\":644}\n",
+     "cached": false,
+     "letter": "N"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 70,
+     "at": "2026-12-03T13:17:46.305Z",
+     "slot": 476984725,
+     "sha256": "769400652996fd1cba3c0f276cf78fb8f1cfb0833b36f97d266eb1ebe3c253c5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984725},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "cached": false,
+     "letter": "AM"
+    }
+   ],
+   "slot": 476984739,
+   "tolerance": "exact",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "752bd63a317de5232395696372bbf0562ccfa83c31cf0c0bb45d33e35eb3ae4f"
+  },
+  {
+   "claimId": "pump-c09",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:50.298Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Deployed program",
+   "said": "transfer hook program: 333UA8…WW3nug.",
+   "shows": "333UA8…WW3nug is a deployed, executable program; its upgrade authority is none (immutable).",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "333UA891CYPpAJAthphPT3hg1EkUBLhNFoP9HoWW3nug",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 145,
+     "at": "2026-12-03T13:17:49.792Z",
+     "slot": 476984741,
+     "sha256": "fbf05d22c0cac770e666bc511332b67d78b9f057c3ae508758d7e294ed81f7cd",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984741},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":646}\n",
+     "cached": false,
+     "letter": "P"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Program data account (upgrade authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "J97GHGFf2Dvf6bAEpkXbZTc4XkXprpqQG63j8dZVJMWK",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 256,
+     "at": "2026-12-03T13:17:50.293Z",
+     "slot": 476984743,
+     "sha256": "9163b02ce529c24bace35d491980768498d1f3fe1c52f19d7cc92355398cfc36",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984743},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":null,\"data\":[\"1DIauwb/TyfoIzi+bX0b0Plv3T25xq+yUkhQZ1PBe7B/RUxGAgEBAAAAAAAAAAAAAwD3AAEAAAAoeAAAAAAAAEAAAAAAAAAAIKgCAAAAAAAAAAAAQAA4AAQAQAAJAAgAAQAAAAUAAAAgAQAAAAAAACABAAAAAAAAIAEAAAAAAAAYHwIAAAAAABgfAgAAAAAAABAAAAAAAAABAAAABgAAADggAgAAAAAAOCACAAAAAAA4IAIAAAAAAIhGAAAAAAAAiEYAAAAAAAAAEAAAAAAAAAEAAAAEAAAAcGcCAAAAAABwZwIAAAAAAHBnAgAAAAAAaEAAAAAAAABoQAAAAAAAAAAQAAAAAAAAAgAAAAYAAADAZgIAAAAAAMBmAgAAAAAAwGYCAAAAAACwAAAAAAAAALAAAAAAAAAACAAAAAAAAAC/NgAAAAAAAHsayP4AAAAAe1rg/gAAAAB7St…",
+     "cached": false,
+     "letter": "Q"
+    }
+   ],
+   "slot": 476984741,
+   "tolerance": "exact",
+   "class": "identity",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "9f485e298c06e0d7d51f3360f7edd997d845c8fc3b64a638dc96ef016a9682f8"
+  },
+  {
+   "claimId": "pump-c10",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:50.535Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Null upgrade authority",
+   "said": "programData account: J97GHG…ZVJMWK.",
+   "shows": "The program data account J97GHG…ZVJMWK records no upgrade authority, as the filing says.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "J97GHGFf2Dvf6bAEpkXbZTc4XkXprpqQG63j8dZVJMWK",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 236,
+     "at": "2026-12-03T13:17:50.534Z",
+     "slot": 476984743,
+     "sha256": "4215b2b7a513ea729b8691b5378b3486ee4c666e716def7380f76d566351fb2b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984743},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1585745520,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":227709}},\"id\":649}\n",
+     "cached": false,
+     "letter": "R"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Account data",
+     "method": "getAccountInfo",
+     "params": [
+      "J97GHGFf2Dvf6bAEpkXbZTc4XkXprpqQG63j8dZVJMWK",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 256,
+     "at": "2026-12-03T13:17:50.293Z",
+     "slot": 476984743,
+     "sha256": "9163b02ce529c24bace35d491980768498d1f3fe1c52f19d7cc92355398cfc36",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984743},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":null,\"data\":[\"1DIauwb/TyfoIzi+bX0b0Plv3T25xq+yUkhQZ1PBe7B/RUxGAgEBAAAAAAAAAAAAAwD3AAEAAAAoeAAAAAAAAEAAAAAAAAAAIKgCAAAAAAAAAAAAQAA4AAQAQAAJAAgAAQAAAAUAAAAgAQAAAAAAACABAAAAAAAAIAEAAAAAAAAYHwIAAAAAABgfAgAAAAAAABAAAAAAAAABAAAABgAAADggAgAAAAAAOCACAAAAAAA4IAIAAAAAAIhGAAAAAAAAiEYAAAAAAAAAEAAAAAAAAAEAAAAEAAAAcGcCAAAAAABwZwIAAAAAAHBnAgAAAAAAaEAAAAAAAABoQAAAAAAAAAAQAAAAAAAAAgAAAAYAAADAZgIAAAAAAMBmAgAAAAAAwGYCAAAAAACwAAAAAAAAALAAAAAAAAAACAAAAAAAAAC/NgAAAAAAAHsayP4AAAAAe1rg/gAAAAB7St…",
+     "cached": false,
+     "letter": "S"
+    }
+   ],
+   "slot": 476984743,
+   "tolerance": "exact",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "dd56c7c5513ea2fa32a67ad871fbce2660834373477d0bfbe490816fc5b2f97c"
+  },
+  {
+   "claimId": "pump-c11",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:52.037Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Upgrade authority of 2 declared programs",
+   "said": "upgrade authority: 7gZufw…WHjFr8.",
+   "shows": "The program data of 6EF8…wF6P (authority 7gZu…jFr8), pAMM…fXEA (authority 7gZu…jFr8) names this address as upgrade authority.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 252,
+     "at": "2026-12-03T13:17:50.787Z",
+     "slot": 476984745,
+     "sha256": "a4b6ae7e1b914dafe6a7f505ac70b0fab423d6ac196ea28172d686f0bfdc0e5d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984745},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":321977902154,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":650}\n",
+     "cached": false,
+     "letter": "T"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Program data account (upgrade authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "B5MvUwXdiW1NMM6QFFD3ssPKBujD4zMohncbM73Z2BQu",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 618,
+     "at": "2026-12-03T13:17:47.548Z",
+     "slot": 476984729,
+     "sha256": "bb0ffdc47402cf2bced9d42b98e8aea4e34eb36bfc1d6b8a1b411fdb277a815f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984729},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAAO0VAAAAAABAAAAAAAAAAHjUHQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaIsbAAAAAABoixsAAAAAAAgAAAAAAAAAAQAAAAYAAACIjBsAAAAAAIiMGwAAAAAAiIwbAAAAAADAqAAAAAAAAMCoAAAAAAAACAAAAAAAAAABAAAABAAAAPg1HAAAAAAA+DUcAAAAAAD4NRwAAAAAADieAQAAAAAAOJ4BAAAAAAAIAAAAAAAAAAIAAAAGAAAASDUcAAAAAABINRwAAAAAAEg1HAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
+     "cached": false,
+     "letter": "U"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Program data account (upgrade authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "6naEzKeUuFh1Jeeu51NXQgr5qkXgXtc9WKNct4xynVJc",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 591,
+     "at": "2026-12-03T13:17:48.576Z",
+     "slot": 476984734,
+     "sha256": "6f4a10b21764f9e4c5fc20d17fb509ec8e4936827179441941f14f50289eef24",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984734},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAMNwOAAAAAABAAAAAAAAAAIhlEwAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAcLQRAAAAAABwtBEAAAAAAAgAAAAAAAAAAQAAAAYAAACQtREAAAAAAJC1EQAAAAAAkLURAAAAAABYhwAAAAAAAFiHAAAAAAAACAAAAAAAAAABAAAABAAAAJg9EgAAAAAAmD0SAAAAAACYPRIAAAAAAKgnAQAAAAAAqCcBAAAAAAAIAAAAAAAAAAIAAAAGAAAA6DwSAAAAAADoPBIAAAAAAOg8EgAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
+     "cached": false,
+     "letter": "V"
+    }
+   ],
+   "slot": 476984745,
+   "tolerance": "exact",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "a9a12e1d3ef3c65633ec004384848cf417f67c4d70d7769e1961f25d47496a46"
+  },
+  {
+   "claimId": "pump-c12",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:52.544Z",
+   "verdict": "cant_check",
+   "explanationRequested": false,
+   "class": "existence",
+   "headline": "Recorded in 4wTV…xnjf at byte 9 (field not decoded)",
+   "said": "Global config authority: FFWtrE…K5rrhF.",
+   "shows": "The account 4wTV1Y…jaxnjf (owned by 6EF8rr…BEwF6P) contains FFWt…rrhF at byte 9. Sworn does not decode this program's layout, so it cannot tell which field that is, and an address found at an offset is not shown to hold the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "FFWtrEQ4B4PKQoVuHYzZq8FabGkVatYzDpEVHsK5rrhF",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 248,
+     "at": "2026-12-03T13:17:51.539Z",
+     "slot": 476984749,
+     "sha256": "b7c1b2bdb697c58000ee05bb80cf99317aa055dadf4586e33fbcc9a3dcfd4cf5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984749},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":257171760,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":653}\n",
+     "cached": false,
+     "letter": "W"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Account data (raw bytes)",
+     "method": "getAccountInfo",
+     "params": [
+      "4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf",
+      {
+       "encoding": "base64"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 261,
+     "at": "2026-12-03T13:17:52.543Z",
+     "slot": 476984754,
+     "sha256": "2bb50ab9727ec31ae2883caba53b38c1c9eebb5cdaf819decd2983b5b43d17d2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984754},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "cached": false,
+     "letter": "AE"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Account data (raw bytes)",
+     "method": "getAccountInfo",
+     "params": [
+      "4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf",
+      {
+       "encoding": "base64"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 261,
+     "at": "2026-12-03T13:17:52.543Z",
+     "slot": 476984754,
+     "sha256": "2bb50ab9727ec31ae2883caba53b38c1c9eebb5cdaf819decd2983b5b43d17d2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984754},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "cached": false,
+     "letter": "AE"
+    }
+   ],
+   "slot": 476984749,
+   "decidedBy": [],
+   "rulingHash": "484847fbf237002476688f08301a3d7613252627b0f5c2f80e1d55d0adcde7c1"
+  },
+  {
+   "claimId": "pump-c13",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:52.788Z",
+   "verdict": "cant_check",
+   "explanationRequested": false,
+   "class": "existence",
+   "headline": "Recorded in 4wTV…xnjf at byte 113 (field not decoded)",
+   "said": "withdraw authority: 39azUY…5jUJjg.",
+   "shows": "The account 4wTV1Y…jaxnjf (owned by 6EF8rr…BEwF6P) contains 39az…UJjg at byte 113. Sworn does not decode this program's layout, so it cannot tell which field that is, and an address found at an offset is not shown to hold the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 252,
+     "at": "2026-12-03T13:17:51.791Z",
+     "slot": 476984750,
+     "sha256": "8eea507a7bedf100ba88b7dd8bcb9a1ced405f408c646a01fc068d0449af63b2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984750},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":5036879620141,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":654}\n",
+     "cached": false,
+     "letter": "Z"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Account data (raw bytes)",
+     "method": "getAccountInfo",
+     "params": [
+      "4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf",
+      {
+       "encoding": "base64"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 261,
+     "at": "2026-12-03T13:17:52.543Z",
+     "slot": 476984754,
+     "sha256": "2bb50ab9727ec31ae2883caba53b38c1c9eebb5cdaf819decd2983b5b43d17d2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984754},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "cached": false,
+     "letter": "AE"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Account data (raw bytes)",
+     "method": "getAccountInfo",
+     "params": [
+      "4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf",
+      {
+       "encoding": "base64"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 261,
+     "at": "2026-12-03T13:17:52.543Z",
+     "slot": 476984754,
+     "sha256": "2bb50ab9727ec31ae2883caba53b38c1c9eebb5cdaf819decd2983b5b43d17d2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984754},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "cached": false,
+     "letter": "AE"
+    }
+   ],
+   "slot": 476984750,
+   "decidedBy": [],
+   "rulingHash": "a69375f5bbdeb920ecef41a098a08c19516e84d09aee15a91a2411d9fad5bc9f"
+  },
+  {
+   "claimId": "pump-c14",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:17:53.033Z",
+   "verdict": "cant_check",
+   "explanationRequested": false,
+   "class": "existence",
+   "headline": "Recorded in 4wTV…xnjf at byte 418 (field not decoded)",
+   "said": "admin set-creator authority: UqN2p5…b3CMKw.",
+   "shows": "The account 4wTV1Y…jaxnjf (owned by 6EF8rr…BEwF6P) contains UqN2…CMKw at byte 418. Sworn does not decode this program's layout, so it cannot tell which field that is, and an address found at an offset is not shown to hold the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "UqN2p5bAzBqYdHXcgB6WLtuVrdvmy9JSAtgqZb3CMKw",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 246,
+     "at": "2026-12-03T13:17:52.037Z",
+     "slot": 476984751,
+     "sha256": "dfc703276e0b22db5cef09a22af1be5ca0f21f55e49f7f9f1fde2407c9542d89",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984751},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2350276979,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":655}\n",
+     "cached": false,
+     "letter": "AC"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Account data (raw bytes)",
+     "method": "getAccountInfo",
+     "params": [
+      "4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf",
+      {
+       "encoding": "base64"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 261,
+     "at": "2026-12-03T13:17:52.543Z",
+     "slot": 476984754,
+     "sha256": "2bb50ab9727ec31ae2883caba53b38c1c9eebb5cdaf819decd2983b5b43d17d2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984754},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "cached": false,
+     "letter": "AE"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Account data (raw bytes)",
+     "method": "getAccountInfo",
+     "params": [
+      "4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf",
+      {
+       "encoding": "base64"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 261,
+     "at": "2026-12-03T13:17:52.543Z",
+     "slot": 476984754,
+     "sha256": "2bb50ab9727ec31ae2883caba53b38c1c9eebb5cdaf819decd2983b5b43d17d2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984754},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "cached": false,
+     "letter": "AE"
+    }
+   ],
+   "slot": 476984751,
+   "decidedBy": [],
+   "rulingHash": "8327f22435e347a01608276c5183dbab773a982e61b5887c2cf8d286ca808808"
+  },
+  {
+   "claimId": "pump-c16",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "A-302",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:17:53.034Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Recomputes exactly",
+   "said": "The filing states: 1000000000000 - 837083069757 = 162916930243.",
+   "shows": "Recomputed: 162,916,930,243; stated 162,916,930,243.",
+   "exhibits": [
+    {
+     "source": "arithmetic",
+     "label": "Recomputed from the filing's numbers",
+     "at": "2026-12-03T13:17:46.212Z",
+     "excerpt": "1000000000000 - 837083069757 = 162916930243\nrecomputed: 162,916,930,243\ndifference: 0",
+     "letter": "AF"
+    }
+   ],
+   "tolerance": "± 1 token or 0.001%",
+   "decidedBy": [
+    "filing"
+   ],
+   "rulingHash": "f7d6f9ddc4aba12e44f4eb74292f566eae563f3eaf75d8585b9040423d45b6e0"
+  },
+  {
+   "claimId": "pump-c17",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:17:53.035Z",
+   "verdict": "cant_check",
+   "headline": "As-of figure; -18.02B since, per its terms",
+   "said": "Supply as of 28 Aug 2026 is 837,083,069,757 PUMP.",
+   "shows": "As-of figure; -18.02B since, per its terms",
+   "note": "Neither Coingecko nor RPC gives total supply at a past date, so the 28 Aug 2026 figure is not re-checked. Chain supply is 819,062,447,649.95 PUMP at slot 476,984,725, down 18,020,622,107.05 since (183.88M a day over 98 days), in line with the filing's own burn terms.",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 70,
+     "at": "2026-12-03T13:17:46.305Z",
+     "slot": 476984725,
+     "sha256": "769400652996fd1cba3c0f276cf78fb8f1cfb0833b36f97d266eb1ebe3c253c5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984725},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "cached": false,
+     "letter": "AM"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/pump-fun?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 147,
+     "at": "2026-12-03T13:17:46.617Z",
+     "sha256": "258dbe365fcd2fcd4374951724f11a7e3bfd5bf9777f74eaa2fe80675c3d1f21",
+     "excerpt": "{\"id\":\"pump-fun\",\"symbol\":\"pump\",\"name\":\"Pump.fun\",\"web_slug\":\"pump-fun\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"SocialFi\",\"Decentralized Finance (DeFi)\",\"Automated Market Maker (AMM)\",\"Solana Eco…",
+     "cached": false,
+     "letter": "AN"
+    }
+   ],
+   "decidedBy": [],
+   "evidenceRoot": "15de1781dc488a4086f885d522603e5bad7ffb1b9f89f6350972e3cb5daa6e55",
+   "rulingHash": "5d28ae0f12d3b7454c014854f4c02fff19f73baa7b60efbbf37f3b467746a78b"
+  },
+  {
+   "claimId": "withheld-claim",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "verdict": "under_review",
+   "headline": "Under review (N-0009)",
+   "said": "",
+   "shows": "Notice N-0009 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "checkedAt": "2026-12-03T13:17:53.036Z",
+   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "evidenceRoot": "0000000000000000000000000000000000000000000000000000000000000000",
+   "withheld": {
+    "notice": "N-0009"
+   }
+  },
+  {
+   "claimId": "withheld-claim",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "verdict": "under_review",
+   "headline": "Under review (N-0010)",
+   "said": "",
+   "shows": "Notice N-0010 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "checkedAt": "2026-12-03T13:17:53.037Z",
+   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "evidenceRoot": "0000000000000000000000000000000000000000000000000000000000000000",
+   "withheld": {
+    "notice": "N-0010"
+   }
+  },
+  {
+   "claimId": "pump-c20",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:17:53.038Z",
+   "verdict": "cant_check",
+   "headline": "Coingecko now lists 819.07B",
+   "said": "Supply as of 6 Oct 2026 is 829,626,397,359 PUMP.",
+   "shows": "Coingecko now lists 819.07B",
+   "note": "The filing quotes an aggregator figure of 829,626,397,359; Coingecko's total_supply is 819,067,993,569.82 now (-1.27%). What aggregators listed on the filing date can't be re-read, so this is not ruled a difference. Chain supply is 819,062,447,649.95.",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 70,
+     "at": "2026-12-03T13:17:46.305Z",
+     "slot": 476984725,
+     "sha256": "769400652996fd1cba3c0f276cf78fb8f1cfb0833b36f97d266eb1ebe3c253c5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984725},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "cached": false,
+     "letter": "AM"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/pump-fun?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 147,
+     "at": "2026-12-03T13:17:46.617Z",
+     "sha256": "258dbe365fcd2fcd4374951724f11a7e3bfd5bf9777f74eaa2fe80675c3d1f21",
+     "excerpt": "{\"id\":\"pump-fun\",\"symbol\":\"pump\",\"name\":\"Pump.fun\",\"web_slug\":\"pump-fun\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"SocialFi\",\"Decentralized Finance (DeFi)\",\"Automated Market Maker (AMM)\",\"Solana Eco…",
+     "cached": false,
+     "letter": "AN"
+    }
+   ],
+   "decidedBy": [],
+   "evidenceRoot": "15de1781dc488a4086f885d522603e5bad7ffb1b9f89f6350972e3cb5daa6e55",
+   "rulingHash": "6413e2c53427a2670b2f95bf89876b6add9948098b72da462df3cfffbddf335c"
+  },
+  {
+   "claimId": "pump-c21",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "rule": "A-301",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:17:53.038Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Rows add up to 1T",
+   "said": "The allocation lists 8 buckets of 1,000,000,000,000 PUMP.",
+   "shows": "Every check passes: percentages sum to 100.",
+   "exhibits": [
+    {
+     "source": "arithmetic",
+     "label": "Rows as written in the filing",
+     "at": "2026-12-03T13:17:46.212Z",
+     "excerpt": "ICO: — (33%)\ncommunity and ecosystem: — (24%)\nteam: — (20%)\nexisting investors: — (13%)\nlivestream incentives: — (3%)\nliquidity and exchanges: — (2.6%)\necosystem fund: — (2.4%)\nfoundation: — (2%)",
+     "letter": "AO"
+    },
+    {
+     "source": "filing",
+     "label": "Filing §1(c) (pump-c02)",
+     "at": "2026-12-03T13:17:46.212Z",
+     "excerpt": "The native token PUMP launched on 12 July 2025 at mint pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn under the Solana Token-2022 program, with a fixed maximum supply of 1,000,000,000,000 tokens.",
+     "letter": "AP"
+    }
+   ],
+   "tolerance": "± 1 token; ± 0.05 points",
+   "decidedBy": [
+    "filing"
+   ],
+   "rulingHash": "7278b7d1c690c591cf95e821d553ecf9dc5c53b36dc3df6af4c3deb42fcec38c"
+  }
+ ],
+ "struck": [
+  {
+   "id": "pump-c15",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "3",
+   "sub": "(c)",
+   "quote": "The 330,000,000,000 PUMP allocated to the team and to existing investors sat under a 12-month lockup from the 12 July 2025 TGE and now vests linearly to July 2029",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 330000000000,
+    "vestMonths": 36
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "vestMonths = 36 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c22",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "13",
+   "sub": null,
+   "quote": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as pump-c01"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.00270295,
+ "supplyNow": 819062447649.9453,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:17:53.263Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn/top_holders",
+    "status": 200,
+    "ms": 221,
+    "at": "2026-12-03T13:17:53.263Z",
+    "sha256": "f4e571bb273f09cc2db3ecdc9a4a17a10b4b3f1b63b6c7b22be81f9c81e115e2",
+    "excerpt": "{\"data\":{\"id\":\"solana_pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:17:37.615Z\",\"holders\":[{\"rank\":1,\"address\":\"Cfq1ts1iFr1eUWWBm8eFxUzm5R3YA3UvMZznwiShbgZt\",\"label\":null,\"amount\":\"229261858182.10397\",\"percentage\":\"27.9908\",\"value\":\"597613466.46\"},{\"rank\":2,\"address\":\"8UhbNoBXmGoxJr2TeWW8wmSMoWmjS2rTT2tVJxzuTogC\",\"label\":null,\"amount\":\"80000000010.00024\",\"percentage\":\"9.7673\",\"value\":\"208534806.89\"},{\"rank\":3,\"address\":\"9pkFKCR1mdS31JxjKdtmWg2awZUg6vJUYVY722DAcXzv\",\"label\":null,\"amount\":\"35000000010.00026\",\"percentage\":\"4.2732\",…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "Cfq1ts1iFr1eUWWBm8eFxUzm5R3YA3UvMZznwiShbgZt",
+     "label": null,
+     "amount": 229261858182.10397,
+     "percent": 27.9908,
+     "usd": 597613466.46,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 2,
+     "address": "8UhbNoBXmGoxJr2TeWW8wmSMoWmjS2rTT2tVJxzuTogC",
+     "label": null,
+     "amount": 80000000010.00024,
+     "percent": 9.7673,
+     "usd": 208534806.89,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 3,
+     "address": "9pkFKCR1mdS31JxjKdtmWg2awZUg6vJUYVY722DAcXzv",
+     "label": null,
+     "amount": 35000000010.00026,
+     "percent": 4.2732,
+     "usd": 91233978.03,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 4,
+     "address": "BBvQteuawKB2UtExfevL8HYLjWWsgmWXsp922vFbvCfT",
+     "label": null,
+     "amount": 25000000010.02305,
+     "percent": 3.0523,
+     "usd": 65167127.17,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 5,
+     "address": "GTeSSwovPiVirpvWJpThUWiLDSLsuApmJw621Yom3MhB",
+     "label": null,
+     "amount": 25000000010.000233,
+     "percent": 3.0523,
+     "usd": 65167127.17,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "AvqFxKNrYZNvxsj2oWhLW8det68HzCXBqswshoD2TdT6",
+     "label": null,
+     "amount": 24000000010.000267,
+     "percent": 2.9302,
+     "usd": 62560442.09,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 7,
+     "address": "85WTujfJ9meJq5hfjAeb5gftj7n8Q7QTsZJbRqMD5ERS",
+     "label": null,
+     "amount": 19999964285.333336,
+     "percent": 2.4418,
+     "usd": 52133608.62,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "8UHpWBnhYNeAQURWjAABp8vSrzfYa69o7sfi65vYLC42",
+     "label": null,
+     "amount": 19131083343.250256,
+     "percent": 2.3357,
+     "usd": 49868709.63,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 9,
+     "address": "GhFaBi8sy3M5mgG97YguQ6J3f7XH4JwV5CoW8MbzRgAU",
+     "label": null,
+     "amount": 15625000010.000263,
+     "percent": 1.9077,
+     "usd": 40729454.49,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "96HiV4cGWTJNCjGVff3RTHgPXmpYz7MSrGTAmxNKVWM9",
+     "label": null,
+     "amount": 15333305952,
+     "percent": 1.8721,
+     "usd": 39969099.94,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T13:17:46.617Z",
+   "chainSupply": 819062447649.9453,
+   "cgTotal": 819067993569.8179,
+   "cgCirculating": 351208468651.10596,
+   "totalGapPercent": 0.0006771058651841446,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/pump-fun?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 147,
+     "at": "2026-12-03T13:17:46.617Z",
+     "sha256": "258dbe365fcd2fcd4374951724f11a7e3bfd5bf9777f74eaa2fe80675c3d1f21",
+     "excerpt": "{\"id\":\"pump-fun\",\"symbol\":\"pump\",\"name\":\"Pump.fun\",\"web_slug\":\"pump-fun\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"SocialFi\",\"Decentralized Finance (DeFi)\",\"Automated Market Maker (AMM)\",\"Solana Eco…",
+     "cached": false,
+     "letter": "AN"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 70,
+     "at": "2026-12-03T13:17:46.305Z",
+     "slot": 476984725,
+     "sha256": "769400652996fd1cba3c0f276cf78fb8f1cfb0833b36f97d266eb1ebe3c253c5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984725},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "cached": false,
+     "letter": "AM"
+    }
+   ]
+  }
+ }
+}

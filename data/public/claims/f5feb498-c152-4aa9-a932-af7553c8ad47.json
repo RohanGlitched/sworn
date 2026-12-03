@@ -1,0 +1,699 @@
+{
+ "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+ "slug": "pump",
+ "extractedAt": "2026-12-02T09:32:16.811Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v1",
+ "inputTokens": 21030,
+ "outputTokens": 3476,
+ "responseSha256": "64890ab6548047cfac241cdf89576c6fb1b6b79942ded4139252cdea38793c39",
+ "kept": [
+  {
+   "id": "pump-c01",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "The native token PUMP launched on 12 July 2025 at mint pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn under the Solana Token-2022 program, with a fixed maximum supply of 1,000,000,000,000 tokens.",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c02",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "The native token PUMP launched on 12 July 2025 at mint pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn under the Solana Token-2022 program, with a fixed maximum supply of 1,000,000,000,000 tokens.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 1000000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c03",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "Its bonding-curve program at 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P mints each new coin with a fixed supply of 1,000,000,000 tokens",
+   "type": "declared_address",
+   "subject": "bonding-curve program",
+   "values": {
+    "address": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+    "role": "bonding-curve program"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c04",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "Coins that complete their curve migrate to the PumpSwap AMM at pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA.",
+   "type": "declared_address",
+   "subject": "PumpSwap AMM",
+   "values": {
+    "address": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+    "role": "PumpSwap AMM"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c05",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(d)",
+   "quote": "the 5,000 basis point rate written into the buyback_basis_points field of the onchain Global config account at 4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf.",
+   "type": "declared_address",
+   "subject": "Global config account",
+   "values": {
+    "address": "4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf",
+    "role": "Global config account"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c06",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "Its mint authority, freeze authority, and Token-2022 metadata update authority all read null onchain",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c07",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "Its mint authority, freeze authority, and Token-2022 metadata update authority all read null onchain",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c08",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "The Token-2022 transfer hook extension points to authority DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1, which is owned by program 333UA891CYPpAJAthphPT3hg1EkUBLhNFoP9HoWW3nug.",
+   "type": "declared_address",
+   "subject": "transfer hook extension authority",
+   "values": {
+    "address": "DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1",
+    "role": "transfer hook extension authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c09",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "The Token-2022 transfer hook extension points to authority DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1, which is owned by program 333UA891CYPpAJAthphPT3hg1EkUBLhNFoP9HoWW3nug.",
+   "type": "declared_address",
+   "subject": "transfer hook program",
+   "values": {
+    "address": "333UA891CYPpAJAthphPT3hg1EkUBLhNFoP9HoWW3nug",
+    "role": "transfer hook program"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c10",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "That program's programData account at J97GHGFf2Dvf6bAEpkXbZTc4XkXprpqQG63j8dZVJMWK carries a null upgrade authority",
+   "type": "declared_address",
+   "subject": "programData account",
+   "values": {
+    "address": "J97GHGFf2Dvf6bAEpkXbZTc4XkXprpqQG63j8dZVJMWK",
+    "role": "programData account"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c11",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "The bonding-curve program and the PumpSwap program share a single upgrade authority at 7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8",
+   "type": "declared_address",
+   "subject": "upgrade authority",
+   "values": {
+    "address": "7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8",
+    "role": "upgrade authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c12",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "the Global config authority FFWtrEQ4B4PKQoVuHYzZq8FabGkVatYzDpEVHsK5rrhF controls 40 administrative instructions",
+   "type": "declared_address",
+   "subject": "Global config authority",
+   "values": {
+    "address": "FFWtrEQ4B4PKQoVuHYzZq8FabGkVatYzDpEVHsK5rrhF",
+    "role": "Global config authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c13",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "The withdraw authority 39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg and the admin set-creator authority UqN2p5bAzBqYdHXcgB6WLtuVrdvmy9JSAtgqZb3CMKw hold further privileged roles.",
+   "type": "declared_address",
+   "subject": "withdraw authority",
+   "values": {
+    "address": "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg",
+    "role": "withdraw authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c14",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "The withdraw authority 39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg and the admin set-creator authority UqN2p5bAzBqYdHXcgB6WLtuVrdvmy9JSAtgqZb3CMKw hold further privileged roles.",
+   "type": "declared_address",
+   "subject": "admin set-creator authority",
+   "values": {
+    "address": "UqN2p5bAzBqYdHXcgB6WLtuVrdvmy9JSAtgqZb3CMKw",
+    "role": "admin set-creator authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c16",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "3",
+   "sub": "(d)",
+   "quote": "the onchain supply delta from the original 1,000,000,000,000 maximum supply to the current 837,083,069,757 total supply is 162,916,930,243 PUMP",
+   "type": "arithmetic",
+   "subject": null,
+   "values": {
+    "expression": "1000000000000 - 837083069757 = 162916930243"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c17",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "[withheld]",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 837083069757,
+    "asOf": "2026-08-28"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "withheld-claim",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "[withheld]",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 396954735322,
+    "asOf": "2026-08-28"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "withheld-claim",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "[withheld]",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 464120432482,
+    "asOf": "2026-10-06"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c20",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "[withheld]",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 829626397359,
+    "asOf": "2026-10-06"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c21",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "The ICO took 33 percent, community and ecosystem 24 percent, the team 20 percent, existing investors 13 percent, livestream incentives 3 percent, liquidity and exchanges 2.6 percent, the ecosystem fund 2.4 percent, and the foundation 2 percent.",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "ICO",
+      "percent": 33
+     },
+     {
+      "label": "community and ecosystem",
+      "percent": 24
+     },
+     {
+      "label": "team",
+      "percent": 20
+     },
+     {
+      "label": "existing investors",
+      "percent": 13
+     },
+     {
+      "label": "livestream incentives",
+      "percent": 3
+     },
+     {
+      "label": "liquidity and exchanges",
+      "percent": 2.6
+     },
+     {
+      "label": "ecosystem fund",
+      "percent": 2.4
+     },
+     {
+      "label": "foundation",
+      "percent": 2
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "pump-c15",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "3",
+   "sub": "(c)",
+   "quote": "The 330,000,000,000 PUMP allocated to the team and to existing investors sat under a 12-month lockup from the 12 July 2025 TGE and now vests linearly to July 2029",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 330000000000,
+    "vestMonths": 36
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "vestMonths = 36 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pump-c22",
+   "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
+   "slug": "pump",
+   "section": "13",
+   "sub": null,
+   "quote": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as pump-c01"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 22,
+  "kept": 20,
+  "struck": 2,
+  "sweep": 0
+ }
+}

@@ -1,0 +1,366 @@
+{
+ "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+ "slug": "bonk",
+ "extractedAt": "2026-12-02T11:35:02.951Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 17556,
+ "outputTokens": 1408,
+ "responseSha256": "12202fae6a056abc14c4c0098cbb9549e73a2496826c39948e231a1ad4c3a173",
+ "kept": [
+  {
+   "id": "bonk-c01",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "BONK is an SPL token on Solana at contract DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "bonk-c03",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "BONK's control surface is BonkDAO on Realms, plus the SPL token mint whose mint authority is revoked.",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "bonk-c04",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "BONK issued 100 trillion tokens at launch on 25 December 2022, which was the entire maximum supply.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 100000000000000,
+    "asOf": "2022-12-25"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "bonk-c08",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "As of September 2026 circulating supply and total supply each stand at 87.995 trillion BONK",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 87995000000000,
+    "asOf": "2026-09"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "bonk-c09",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "As of September 2026 circulating supply and total supply each stand at 87.995 trillion BONK",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 87995000000000,
+    "asOf": "2026-09"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "bonk-c02",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "roughly 12 trillion BONK had been removed from circulation by late 2025",
+   "type": "burn",
+   "subject": null,
+   "values": {
+    "amount": 12000000000000,
+    "date": "2025"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a burn claim whose quote never says so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bonk-c05",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "50 trillion of those tokens, half the supply, were distributed unlocked to the Solana community in the launch airdrop.",
+   "type": "supply_at_launch",
+   "subject": "initial circulating",
+   "values": {
+    "amount": 50000000000000,
+    "date": "2022-12-25",
+    "role": "initial circulating"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": false,
+      "note": "date = 2022-12-25 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bonk-c06",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "The 21 percent early contributor allocation, 21 trillion BONK, was locked at launch under a three year linear vest that began on 1 January 2023.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 21000000000000,
+    "vestMonths": 36
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "bonk-c07",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Solana NFT holders received 21 percent DeFi traders and market participants received 15.8 percent Solana artists and collectors received 10.5 percent Solana developers received 5 percent early contributors took 21 percent The BonkDAO treasury took 15.8 percent Initial liquidity took 5.3 percent marketing took 5.3 percent",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Solana NFT holders",
+      "percent": 21
+     },
+     {
+      "label": "DeFi traders and market participants",
+      "percent": 15.8
+     },
+     {
+      "label": "Solana artists and collectors",
+      "percent": 10.5
+     },
+     {
+      "label": "Solana developers",
+      "percent": 5
+     },
+     {
+      "label": "early contributors",
+      "percent": 21
+     },
+     {
+      "label": "The BonkDAO treasury",
+      "percent": 15.8
+     },
+     {
+      "label": "Initial liquidity",
+      "percent": 5.3
+     },
+     {
+      "label": "marketing",
+      "percent": 5.3
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bonk-c10",
+   "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
+   "slug": "bonk",
+   "section": "11",
+   "sub": "(c)",
+   "quote": "The attacker removed 4.43 trillion BONK from the BonkDAO treasury",
+   "type": "wallet_holding",
+   "subject": "BonkDAO treasury",
+   "values": {
+    "role": "BonkDAO treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 10,
+  "kept": 5,
+  "struck": 5,
+  "sweep": 0
+ }
+}

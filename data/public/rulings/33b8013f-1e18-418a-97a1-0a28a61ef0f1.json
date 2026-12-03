@@ -1,0 +1,710 @@
+{
+ "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+ "slug": "sworn-demo",
+ "ruledAt": "2026-12-03T12:50:04.889Z",
+ "runId": "run-20261203T124958Z",
+ "counts": {
+  "holds": 10,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 1,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 9,
+  "identity": 1,
+  "existence": 1,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "sworn-demo-c01",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "A-301",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-02T12:31:18.804Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Rows add up to 1B",
+   "said": "The allocation lists 4 buckets of 1,000,000,000 EXHBT.",
+   "shows": "Every check passes: amounts sum to the total, percentages sum to 100.",
+   "exhibits": [
+    {
+     "source": "arithmetic",
+     "label": "Rows as written in the filing",
+     "at": "2026-12-02T12:31:18.786Z",
+     "excerpt": "Treasury: 600,000,000 (60%)\nTeam vesting: 250,000,000 (25%)\nMarket-maker loan: 10,000,000 (1%)\nReserve: 140,000,000 (14%)",
+     "letter": "A"
+    },
+    {
+     "source": "filing",
+     "label": "Filing §7 (sworn-demo-c02)",
+     "at": "2026-12-02T12:31:18.786Z",
+     "excerpt": "The total supply is 1,000,000,000 EXHBT, minted once on December 2, 2026.",
+     "letter": "B"
+    }
+   ],
+   "tolerance": "± 1 token; ± 0.05 points",
+   "rulingHash": "34eb734d46e6257efab6b77fd0b44fbea29b2798c371846153380a760998fa03",
+   "decidedBy": [
+    "filing"
+   ]
+  },
+  {
+   "claimId": "sworn-demo-c02",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-02T12:31:19.091Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 286,
+     "at": "2026-12-02T12:31:19.090Z",
+     "slot": 528665268,
+     "sha256": "1cf06451965fb2baf2b751b9852419a393c85c8aa7e85928879a4e708d95d945",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665268},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"metadataPointer\",\"state\":{\"authority\":\"D2yuNKb3RKHnimt9UomXQWfypy6JQYzNWDGUa6ArDFoj\",\"metadataAddress\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"name\":\"Sworn Demonstration Exhibit\",\"symbol\":\"EXHBT\",\"updateAuthority\":\"D2yuNKb3RKHnimt9UomXQWfypy6JQYzNWDGUa6ArDFoj\",\"uri\":\"https://sworn-three.vercel.app/demo-token.json\"}…",
+     "cached": false,
+     "letter": "C"
+    }
+   ],
+   "slot": 528665268,
+   "tolerance": "0.001%",
+   "headline": "1,000,000,000 EXHBT on chain",
+   "said": "Supply is 1,000,000,000 EXHBT.",
+   "shows": "Chain supply is 1,000,000,000 EXHBT at slot 528,665,268.",
+   "rulingHash": "b5bd61f18c686d47d3baaff874261747300fa7f3f63201f1c3e7d1019504c5a7",
+   "decidedBy": [
+    "chain"
+   ]
+  },
+  {
+   "claimId": "sworn-demo-c03",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "W-202",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T12:50:04.885Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Cured: 5,000,000 EXHBT returned",
+   "said": "B4Pg…GmGC is locked until 30 Jun 2027; no transfers out.",
+   "shows": "The locked wallet holds 250,000,000 EXHBT, at least the 250,000,000 the filing locks. Its latest outflow, 5,000,000 EXHBT to 6Xkf…bBxU (tx 2ChJft…6GJuE9), came back in tx cFmAjc…e6yFzt, so the breach was cured. The history keeps both.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 242,
+     "at": "2026-12-03T12:50:03.240Z",
+     "slot": 529029427,
+     "sha256": "fbc4a5e38a83ab303b61ccc35b9788f3653e3155cb72b396e71f3df2d00e0af1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529029427},\"value\":null},\"id\":4}\n",
+     "cached": false,
+     "letter": "D"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC",
+      {
+       "mint": "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 249,
+     "at": "2026-12-03T12:50:03.490Z",
+     "slot": 529029427,
+     "sha256": "3472d70bef777e1e611ee3678e8868f4d8f8e662683250fb26ca9ce93afa47b9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529029427},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"250000000000000\",\"decimals\":6,\"uiAmount\":250000000.0,\"uiAmountString\":\"250000000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":1844674…",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Every signature on the wallet's token account",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "5CwDr9JfsTxPaadLQBAJDGy7oTRyGNqYjcducY3CvxWY",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 653,
+     "at": "2026-12-03T12:50:04.145Z",
+     "sha256": "cc190d9e041c06e04f40d83af2b84be160f9cb4aa035513b12c4418ab3d2860e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1796288900,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"cFmAjcMxiPSwjmfJ6rpmX2HM8cy94PmGtR5qpRcDbtg6xnC6nBzmh575mgjF8ZeoDBaPeZXE5dQ3u3JJre6yFzt\",\"slot\":528974079,\"transactionIndex\":14},{\"blockTime\":1796288771,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2ChJftM7rem4bZZ28VRTnA6yNGP74q7zfWftWZLLdwXdYzNZU2zjPCmPU7NAZRvEk4DLD3H7Bu9oFM3WAb6GJuE9\",\"slot\":528973549,\"transactionIndex\":5},{\"blockTime\":1796231755,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"NUPfgTS5yJH2sQ7LEGEJRvtQLrHegp5hLUJF…",
+     "cached": false,
+     "letter": "F"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "The holder's own signatures (to find token accounts it closed or replaced)",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 503,
+     "at": "2026-12-03T12:50:04.649Z",
+     "sha256": "4ccd2c613bef8ff4ccbd016fa5848487c3c9d11b3f5f3ba7c205ce10054242fa",
+     "excerpt": "0 transactions read",
+     "cached": false,
+     "letter": "G"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 24 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://api.devnet.solana.com",
+     "at": "2026-12-03T12:50:04.859Z",
+     "excerpt": "24 balance changes; newest 24 of 53 read",
+     "letter": "H"
+    }
+   ],
+   "slot": 529029427,
+   "timeline": [
+    {
+     "at": "2026-12-02T14:28:32.000Z",
+     "tx": "32kggguoZXy97PrpVyGqF2FY7CnPoc1tzraEfdWQ5A45LDjDB6XFGf7b8jb15sLPsLrGJ396CjMvcfWFVRc9xCoQ",
+     "change": -5000000,
+     "balanceAfter": 0,
+     "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
+    },
+    {
+     "at": "2026-12-02T14:30:39.000Z",
+     "tx": "jvhB1WieRmzpb441UR3yFDMtdAPw2mBtXX8tnR2Pp1npKos4yo9Twe9k2e1jNxFUY6MhFpVQGnxw9rzGyHLA2X4",
+     "change": 5000000,
+     "balanceAfter": 0,
+     "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
+    },
+    {
+     "at": "2026-12-02T17:13:49.000Z",
+     "tx": "2M2DpzHPLnJX444NZxRyYuFka4Y2iiSMAbyzNMR51o7fiWcRBAvTK4DmpoM5BACyiSZS5JR5vvLHaMKJmwq6xazS",
+     "change": -5000000,
+     "balanceAfter": 0,
+     "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
+    },
+    {
+     "at": "2026-12-02T17:15:55.000Z",
+     "tx": "NUPfgTS5yJH2sQ7LEGEJRvtQLrHegp5hLUJFtrGK9hnnyLbZx99FbNYBs38YrjijhV45PPxw1obuJoJrcH8D4EK",
+     "change": 5000000,
+     "balanceAfter": 0,
+     "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
+    },
+    {
+     "at": "2026-12-03T09:06:11.000Z",
+     "tx": "2ChJftM7rem4bZZ28VRTnA6yNGP74q7zfWftWZLLdwXdYzNZU2zjPCmPU7NAZRvEk4DLD3H7Bu9oFM3WAb6GJuE9",
+     "change": -5000000,
+     "balanceAfter": 0,
+     "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
+    },
+    {
+     "at": "2026-12-03T09:08:20.000Z",
+     "tx": "cFmAjcMxiPSwjmfJ6rpmX2HM8cy94PmGtR5qpRcDbtg6xnC6nBzmh575mgjF8ZeoDBaPeZXE5dQ3u3JJre6yFzt",
+     "change": 5000000,
+     "balanceAfter": 0,
+     "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
+    }
+   ],
+   "tolerance": "net outflow zero",
+   "note": "Net rule: a lock is breached while the wallet holds less than the locked amount. Every outflow stays in the history.",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "782a03f059aebc408de8d6a88522f808946a773f7686d2e391f94ed395f7ed9f"
+  },
+  {
+   "claimId": "sworn-demo-c04",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "W-201",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-02T12:31:20.677Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "5ffsJFtv81oiLauBPeexVjnNToMGfFHDrQ3TskJXt2ef",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 123,
+     "at": "2026-12-02T12:31:20.545Z",
+     "slot": 528665273,
+     "sha256": "a00cb2aa1ad58ec39e71fa37205990b288604ae8892cebc68e3c6fae60b49c46",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665273},\"value\":null},\"id\":8}\n",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "5ffsJFtv81oiLauBPeexVjnNToMGfFHDrQ3TskJXt2ef",
+      {
+       "mint": "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 130,
+     "at": "2026-12-02T12:31:20.675Z",
+     "slot": 528665275,
+     "sha256": "4234f7e40947fbd98c622fed3a0ae6bb4a9d893a83c2bb1f1c74f3f6df777209",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665275},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"5ffsJFtv81oiLauBPeexVjnNToMGfFHDrQ3TskJXt2ef\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"600000000000000\",\"decimals\":6,\"uiAmount\":600000000.0,\"uiAmountString\":\"600000000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":1844674…",
+     "cached": false,
+     "letter": "J"
+    }
+   ],
+   "slot": 528665275,
+   "moved": null,
+   "headline": "600,000,000 EXHBT (60.00% of supply)",
+   "said": "Treasury 5ffs…t2ef holds EXHBT for this role.",
+   "shows": "The wallet holds 600,000,000 EXHBT at slot 528,665,275.",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "27ae329afccbd91855181948eaa5cc45477ff72928db006a29ecf8de78beddcb",
+   "decidedBy": [
+    "chain"
+   ]
+  },
+  {
+   "claimId": "sworn-demo-c05",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "W-201",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-02T12:31:20.678Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 65,
+     "at": "2026-12-02T12:31:19.157Z",
+     "slot": 528665268,
+     "sha256": "1a25441d29c999dee5e0651c95e1e99767f49ed0d98b54b3f3d0afbbe18fb01a",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665268},\"value\":null},\"id\":2}\n",
+     "cached": false,
+     "letter": "K"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC",
+      {
+       "mint": "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 131,
+     "at": "2026-12-02T12:31:19.289Z",
+     "slot": 528665269,
+     "sha256": "b2e29533d3916000231220f78e1f6fc2f32f25cfc5e6d7832083e15cc7499392",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665269},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"250000000000000\",\"decimals\":6,\"uiAmount\":250000000.0,\"uiAmountString\":\"250000000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":1844674…",
+     "cached": false,
+     "letter": "L"
+    }
+   ],
+   "slot": 528665269,
+   "moved": null,
+   "headline": "250,000,000 EXHBT (25.00% of supply)",
+   "said": "Team vesting wallet B4Pg…GmGC holds EXHBT for this role.",
+   "shows": "The wallet holds 250,000,000 EXHBT at slot 528,665,269.",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "f6c025175d027a4e35fa7f3afa24ce32a3d63d31bc7bd55a4a992e084a0990cf",
+   "decidedBy": [
+    "chain"
+   ]
+  },
+  {
+   "claimId": "sworn-demo-c06",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "W-201",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-02T12:31:20.938Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "EYeokE9zpB8ERUadvCDnCm6HZShyuy9CukeTYzYnk7gP",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 117,
+     "at": "2026-12-02T12:31:20.795Z",
+     "slot": 528665275,
+     "sha256": "ff41243ccda29e4042d6650ae0788acb762f4619cfcb55e8f5664fa74a2e7134",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665275},\"value\":null},\"id\":10}\n",
+     "cached": false,
+     "letter": "M"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "EYeokE9zpB8ERUadvCDnCm6HZShyuy9CukeTYzYnk7gP",
+      {
+       "mint": "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 142,
+     "at": "2026-12-02T12:31:20.937Z",
+     "slot": 528665275,
+     "sha256": "6df8a1cdfb456031dbb1d7a86dd6906b08735fe9060f1bb21ba5b439f08f39b2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665275},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"EYeokE9zpB8ERUadvCDnCm6HZShyuy9CukeTYzYnk7gP\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"10000000000000\",\"decimals\":6,\"uiAmount\":10000000.0,\"uiAmountString\":\"10000000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":1844674407…",
+     "cached": false,
+     "letter": "N"
+    }
+   ],
+   "slot": 528665275,
+   "moved": null,
+   "headline": "10,000,000 EXHBT (1.00% of supply)",
+   "said": "Market-maker loan wallet EYeo…k7gP holds EXHBT for this role.",
+   "shows": "The wallet holds 10,000,000 EXHBT at slot 528,665,275.",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "c813591f80d3ff3423e092e282749666cb98b8156646549670f349b59425ad6c",
+   "decidedBy": [
+    "chain"
+   ]
+  },
+  {
+   "claimId": "sworn-demo-c07",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "W-201",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-02T12:31:21.167Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "CAhtU7g2gwx5ctUzuheoEBQRwNg9tgezHqSer7rW7JgA",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 107,
+     "at": "2026-12-02T12:31:21.045Z",
+     "slot": 528665276,
+     "sha256": "ceff08343a8400cf876e46b2e6e52e3fedfdcd4766fdd0e2de9125eeb9c1d805",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665276},\"value\":null},\"id\":12}\n",
+     "cached": false,
+     "letter": "O"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "CAhtU7g2gwx5ctUzuheoEBQRwNg9tgezHqSer7rW7JgA",
+      {
+       "mint": "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 121,
+     "at": "2026-12-02T12:31:21.166Z",
+     "slot": 528665277,
+     "sha256": "9cab7de75c2c8700ee0c473a5cecd2758b7928e5b47ca042a8eebc2f49782236",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665277},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"CAhtU7g2gwx5ctUzuheoEBQRwNg9tgezHqSer7rW7JgA\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"140000000000000\",\"decimals\":6,\"uiAmount\":140000000.0,\"uiAmountString\":\"140000000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":1844674…",
+     "cached": false,
+     "letter": "P"
+    }
+   ],
+   "slot": 528665277,
+   "moved": null,
+   "headline": "140,000,000 EXHBT (14.00% of supply)",
+   "said": "Reserve CAht…7JgA holds EXHBT for this role.",
+   "shows": "The wallet holds 140,000,000 EXHBT at slot 528,665,277.",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "acefe06ecb332bcbe642ea3fd0c14e94ecf32d633aca4a68f1f58246920bad2e",
+   "decidedBy": [
+    "chain"
+   ]
+  },
+  {
+   "claimId": "sworn-demo-c08",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-02T12:31:21.167Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "Token-2022 mint, 1,000,000,000 EXHBT on chain",
+   "said": "The token's mint on Solana is DT9Sjd…LG8Eoy.",
+   "shows": "A Token-2022 mint with 6 decimals, slot 528,665,268.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 286,
+     "at": "2026-12-02T12:31:19.090Z",
+     "slot": 528665268,
+     "sha256": "1cf06451965fb2baf2b751b9852419a393c85c8aa7e85928879a4e708d95d945",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665268},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"metadataPointer\",\"state\":{\"authority\":\"D2yuNKb3RKHnimt9UomXQWfypy6JQYzNWDGUa6ArDFoj\",\"metadataAddress\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"name\":\"Sworn Demonstration Exhibit\",\"symbol\":\"EXHBT\",\"updateAuthority\":\"D2yuNKb3RKHnimt9UomXQWfypy6JQYzNWDGUa6ArDFoj\",\"uri\":\"https://sworn-three.vercel.app/demo-token.json\"}…",
+     "cached": false,
+     "letter": "Q"
+    }
+   ],
+   "slot": 528665268,
+   "rulingHash": "fd75dda095cef96624c190101ab4369d89210918eccd53e9f2ba3e9a0bc448ee",
+   "decidedBy": [
+    "chain"
+   ]
+  },
+  {
+   "claimId": "sworn-demo-c09",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-02T12:31:21.167Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No mint authority",
+   "said": "There is no mint authority.",
+   "shows": "No mint authority on the mint at slot 528,665,268. Coingecko token info unavailable; chain only.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 286,
+     "at": "2026-12-02T12:31:19.090Z",
+     "slot": 528665268,
+     "sha256": "1cf06451965fb2baf2b751b9852419a393c85c8aa7e85928879a4e708d95d945",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665268},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"metadataPointer\",\"state\":{\"authority\":\"D2yuNKb3RKHnimt9UomXQWfypy6JQYzNWDGUa6ArDFoj\",\"metadataAddress\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"name\":\"Sworn Demonstration Exhibit\",\"symbol\":\"EXHBT\",\"updateAuthority\":\"D2yuNKb3RKHnimt9UomXQWfypy6JQYzNWDGUa6ArDFoj\",\"uri\":\"https://sworn-three.vercel.app/demo-token.json\"}…",
+     "cached": false,
+     "letter": "R"
+    }
+   ],
+   "slot": 528665268,
+   "rulingHash": "33ac93af873a80aa5d958f8f7acf5b0aac57d701271701756eccecaafa6a862f",
+   "decidedBy": [
+    "chain"
+   ]
+  },
+  {
+   "claimId": "sworn-demo-c10",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-02T12:31:21.168Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No freeze authority",
+   "said": "There is no freeze authority.",
+   "shows": "No freeze authority on the mint at slot 528,665,268. Coingecko token info unavailable; chain only.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 286,
+     "at": "2026-12-02T12:31:19.090Z",
+     "slot": 528665268,
+     "sha256": "1cf06451965fb2baf2b751b9852419a393c85c8aa7e85928879a4e708d95d945",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665268},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"metadataPointer\",\"state\":{\"authority\":\"D2yuNKb3RKHnimt9UomXQWfypy6JQYzNWDGUa6ArDFoj\",\"metadataAddress\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"name\":\"Sworn Demonstration Exhibit\",\"symbol\":\"EXHBT\",\"updateAuthority\":\"D2yuNKb3RKHnimt9UomXQWfypy6JQYzNWDGUa6ArDFoj\",\"uri\":\"https://sworn-three.vercel.app/demo-token.json\"}…",
+     "cached": false,
+     "letter": "S"
+    }
+   ],
+   "slot": 528665268,
+   "rulingHash": "31b8b579d9452d2759b2874eb3545f50f963c90f904286ce056827e37519b648",
+   "decidedBy": [
+    "chain"
+   ]
+  },
+  {
+   "claimId": "sworn-demo-c11",
+   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+   "slug": "sworn-demo",
+   "rule": "W-205",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-02T12:31:21.417Z",
+   "verdict": "cant_check",
+   "explanationRequested": false,
+   "headline": "In use as a token owner (role not checked)",
+   "said": "Declared address: 6XkfZz…ojbBxU.",
+   "shows": "6XkfZz…ojbBxU holds no SOL, so it has no system account, but it owns 1 EXHBT token account (0 EXHBT) on Solana devnet. Nothing on chain records the stated role.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 124,
+     "at": "2026-12-02T12:31:21.292Z",
+     "slot": 528665277,
+     "sha256": "d9afa866b91db2852c0a88f887f91d491378010a52939a05f00108d369a172de",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665277},\"value\":null},\"id\":14}\n",
+     "cached": false,
+     "letter": "T"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU",
+      {
+       "mint": "DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.devnet.solana.com",
+     "ms": 125,
+     "at": "2026-12-02T12:31:21.417Z",
+     "slot": 528665277,
+     "sha256": "d7aecac2b78b5274ea2ca57f2e541c74d07af44b38b79fddd7fd74a336cead1a",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":528665277},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":6,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":170},\"pu…",
+     "cached": false,
+     "letter": "U"
+    }
+   ],
+   "slot": 528665277,
+   "class": "existence",
+   "rulingHash": "87fb4c5f42ce86e1fea67c980834c8e5a1bae66c471aec1a9597d7f45c1d8945",
+   "decidedBy": []
+  }
+ ],
+ "struck": [],
+ "priceUsd": null,
+ "supplyNow": 1000000000,
+ "seal": null
+}

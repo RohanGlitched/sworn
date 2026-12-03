@@ -1,0 +1,504 @@
+{
+ "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+ "slug": "cloud",
+ "extractedAt": "2026-12-02T11:35:37.761Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 7525,
+ "outputTokens": 2180,
+ "responseSha256": "2093dc956d0e6b33bcb7a6ba461e2211692e208fa0246e1c58e94be593f7f879",
+ "kept": [
+  {
+   "id": "cloud-c02",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "7",
+   "sub": null,
+   "quote": "Initial target allocation: 30% Community 25% Team 13% Investors 13% Reserve 10% Launch airdrop 8% LFG Launch 1% LFG (Jupiter)",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Community",
+      "percent": 30
+     },
+     {
+      "label": "Team",
+      "percent": 25
+     },
+     {
+      "label": "Investors",
+      "percent": 13
+     },
+     {
+      "label": "Reserve",
+      "percent": 13
+     },
+     {
+      "label": "Launch airdrop",
+      "percent": 10
+     },
+     {
+      "label": "LFG Launch",
+      "percent": 8
+     },
+     {
+      "label": "LFG (Jupiter)",
+      "percent": 1
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "withheld-claim",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "9",
+   "sub": null,
+   "quote": "[withheld]",
+   "type": "declared_wallet",
+   "subject": "Team Cold Multisig",
+   "values": {
+    "address": "HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF",
+    "role": "Team Cold Multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "withheld-claim",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "9",
+   "sub": null,
+   "quote": "[withheld]",
+   "type": "declared_wallet",
+   "subject": "Team Operations Multisig",
+   "values": {
+    "address": "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
+    "role": "Team Operations Multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c06",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "9",
+   "sub": null,
+   "quote": "Community Cold Multisig: https://solscan.io/account/BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
+   "type": "declared_wallet",
+   "subject": "Community Cold Multisig",
+   "values": {
+    "address": "BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
+    "role": "Community Cold Multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "withheld-claim",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "9",
+   "sub": null,
+   "quote": "[withheld]",
+   "type": "declared_wallet",
+   "subject": "Community Operations Multisig",
+   "values": {
+    "address": "Ay1sXM9gG1ZFARXr1TowweUyhbZrj3BMcX5Zb4HgbcKr",
+    "role": "Community Operations Multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c08",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "15",
+   "sub": null,
+   "quote": "In total, 130M CLOUD was sold via SAFTs, and ~6.1M USD was raised. All investor and team tokens have the same vesting schedule -- 12 month cliff with 24 month vesting. Tokens unlock in July 2025 and fully vest July 2027.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "cliffMonths": 12,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c09",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "16",
+   "sub": null,
+   "quote": "36,971,318.71 CLOUD was loaned out to market makers to market make on CEX and DEX venues.",
+   "type": "market_maker_loan",
+   "subject": "loan",
+   "values": {
+    "amount": 36971318.71,
+    "role": "loan"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c10",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "16",
+   "sub": null,
+   "quote": "705,000.00 CLOUD was loaned out to MetaDAO as seed liquidity for new governance proposals.",
+   "type": "market_maker_loan",
+   "subject": "seed liquidity",
+   "values": {
+    "counterparty": "MetaDAO",
+    "role": "seed liquidity"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c15",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "19",
+   "sub": null,
+   "quote": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "cloud-c01",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "3",
+   "sub": null,
+   "quote": "Sanctum tokenholders control the distribution of CLOUD in the Community Reserve (currently ~270M CLOUD) via governance vote.",
+   "type": "wallet_holding",
+   "subject": "Community Reserve",
+   "values": {
+    "role": "Community Reserve"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c03",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "8",
+   "sub": null,
+   "quote": "250M CLOUD was allocated to the team and 130M CLOUD was allocated to investors. These tokens all have the same vesting schedule and are programmatically vested via Magna or Anchorage. 1/3rd of these tokens (~128M CLOUD) unlock July 19 2025, and the remainder unlock linearly over 24 months.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 380000000,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "total = 380000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c11",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "18",
+   "sub": null,
+   "quote": "[withheld]",
+   "type": "declared_wallet",
+   "subject": "Team Cold Multisig",
+   "values": {
+    "address": "HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF",
+    "role": "Team Cold Multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as withheld-claim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c12",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "18",
+   "sub": null,
+   "quote": "[withheld]",
+   "type": "declared_wallet",
+   "subject": "Team Operations Multisig",
+   "values": {
+    "address": "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
+    "role": "Team Operations Multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as withheld-claim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c13",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "18",
+   "sub": null,
+   "quote": "Community Cold Multisig: https://solscan.io/account/BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
+   "type": "declared_wallet",
+   "subject": "Community Cold Multisig",
+   "values": {
+    "address": "BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
+    "role": "Community Cold Multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as cloud-c06"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cloud-c14",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "section": "18",
+   "sub": null,
+   "quote": "[withheld]",
+   "type": "declared_wallet",
+   "subject": "Community Operations Multisig",
+   "values": {
+    "address": "Ay1sXM9gG1ZFARXr1TowweUyhbZrj3BMcX5Zb4HgbcKr",
+    "role": "Community Operations Multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as withheld-claim"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 15,
+  "kept": 9,
+  "struck": 6,
+  "sweep": 0
+ }
+}

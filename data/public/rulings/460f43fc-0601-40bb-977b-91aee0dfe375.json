@@ -1,0 +1,1275 @@
+{
+ "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+ "slug": "jupiter",
+ "ruledAt": "2026-12-03T12:54:48.382Z",
+ "runId": "run-20261203T124958Z",
+ "counts": {
+  "holds": 6,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 6,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 5,
+  "identity": 1,
+  "existence": 0,
+  "coingecko": 5
+ },
+ "rulings": [
+  {
+   "claimId": "jupiter-c04",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "S-103",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:06:38.185Z",
+   "verdict": "cant_check",
+   "headline": "A burn of one allocation, not of total supply",
+   "said": "30% of supply was burned.",
+   "shows": "A burn of one allocation, not of total supply",
+   "note": "The base the statement gives (1,400,000,000 JUP) is below the chain supply of 6,861,485,400.26, so it is one allocation, not the total supply. The filing names no wallet for that allocation, so the burn can't be measured on chain.",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 41,
+     "at": "2026-12-03T07:06:00.359Z",
+     "slot": 476880859,
+     "sha256": "07f6ca4bc738f9719eb991903457d83438268f829d9f9d7ab4add411ddd0e8b1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476880859},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"6861485400264019\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":74282537543,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":168}\n",
+     "cached": false,
+     "letter": "A"
+    }
+   ],
+   "decidedBy": [],
+   "rulingHash": "40e1df5170d9227cde2b433e21c42f0b10ba28ca0afad50234e45ece8b79a257"
+  },
+  {
+   "claimId": "jupiter-c05",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "S-105",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:06:38.185Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 36-month vest.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "6190d8c8136a69d99881c0f233f1e6f533ff733381e137c37fbfb0fe8e9bce8b"
+  },
+  {
+   "claimId": "jupiter-c06",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:06:05.431Z",
+   "verdict": "cant_check",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 41,
+     "at": "2026-12-03T07:05:59.401Z",
+     "slot": 476880855,
+     "sha256": "cec53dd5ddd9a3585e6d5095c32ac89fff792c397e4a70237630174173ab5ee2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476880855},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":615749807,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":166}\n",
+     "cached": false,
+     "letter": "B"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+      {
+       "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 139,
+     "at": "2026-12-03T07:05:59.540Z",
+     "slot": 476880856,
+     "sha256": "52d64b89546eae974befb01ab3275c266d3c27b7f4149aa0f785258cc53e607b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476880856,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"26ddLrqXDext6caX1gRxARePN4kzajyGiAUz9JmzmTGQ\",\"account\":{\"lamports\":2044280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"owner\":\"61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"1682700001583080\",\"decimals\":6,\"uiAmount\":1682700001.58308,\"uiAmountString\":\"1682700001.58308\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false…",
+     "cached": false,
+     "letter": "C"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV/balances?networks=solana",
+     "status": 200,
+     "ms": 777,
+     "at": "2026-12-03T07:06:00.317Z",
+     "sha256": "d4255a72190075c55ee2149cc850961d1bd96ef951e628799ddacd77eb0c7835",
+     "excerpt": "{\"data\":{\"id\":\"61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV\",\"total_value_usd\":\"371138076.147708\",\"total_holdings\":147,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"371138076.147708\",\"holdings\":147,\"last_updated_at\":\"2026-12-03T07:05:37Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"token_type\":\"spl\",\"name\":\"Jupiter\",\"symbol\":\"JUP\",\"decimals\":6,\"coingecko_coin_id\":\"jupiter-exchange-solana\",\"balance_raw\":\"1682700001583080\",\"balance\":\"1682700001.58308…",
+     "cached": false,
+     "letter": "D"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-08-19&to=2025-09-17",
+     "status": 200,
+     "ms": 1201,
+     "at": "2026-12-02T12:16:12.915Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "E"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-09-18&to=2025-10-17",
+     "status": 200,
+     "ms": 1019,
+     "at": "2026-12-02T12:16:13.934Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "F"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-10-18&to=2025-11-16",
+     "status": 200,
+     "ms": 1291,
+     "at": "2026-12-02T12:16:15.225Z",
+     "sha256": "a9fd9d448da25d7eef31d9cdc8da64309460330b6676a70fd119c2ce6ff8870a",
+     "excerpt": "{\"data\":[{\"id\":\"solana_376720036_2yHjZbvN1jDJAmwnB283DJYV6pUEk5RCamJWvXwRo8j7CoDDLaiERQSFgd447AKqH16ynFzbZfEjEvNtcDTTYfBw_2_0_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":376720036,\"tx_hash\":\"2yHjZbvN1jDJAmwnB283DJYV6pUEk5RCamJWvXwRo8j7CoDDLaiERQSFgd447AKqH16ynFzbZfEjEvNtcDTTYfBw\",\"direction\":\"out\",\"token_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"amount_raw\":\"116666666660000\",\"amount\":\"116666666.66\",\"block_timestamp\":\"2025-10-30T04:42:35Z\",\"from_address\":\"61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV\",\"to_address\":\"CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo\",\"name\":\"Jupit…",
+     "cached": true,
+     "letter": "G"
+    }
+   ],
+   "slot": 476880856,
+   "note": "The wallet's label shares a word with one allocation bucket, and it holds more than that bucket. One wallet often holds several buckets; the filing doesn't say which this one holds, so the gap is not ruled a difference.",
+   "moved": {
+    "since": "2025-08-19",
+    "transfers": 2,
+    "tokens": 233333333.32,
+    "usd": 51805366.663706355,
+    "toDeclared": 233333333.32,
+    "capped": false
+   },
+   "headline": "1.68B, more than the 1.4B Team bucket",
+   "said": "Jupiter Team Cold Wallet 61aq…xHXV holds JUP for this role.",
+   "shows": "The wallet holds 1,682,700,001.58 JUP at slot 476,880,856, 282,700,001.58 more than the 1,400,000,000 the filing allocates to \"Team\" (jupiter-c04). Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 2 outgoing transfers of 233,333,333.32 JUP (about $51.81M at today's price), 233,333,333.32 of it to other declared wallets.",
+   "tolerance": "bucket + 5%",
+   "decidedBy": [],
+   "rulingHash": "c3bf26ad7841b0afa2161152484073982f916580cc55ff24fd408e3774a6e632",
+   "evidenceRoot": "172dd512a7224c1d5f8827260f7cafecff00075402d27839866ea21fbc48fa16"
+  },
+  {
+   "claimId": "jupiter-c07",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:06:19.288Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 142,
+     "at": "2026-12-03T07:06:05.015Z",
+     "slot": 476880882,
+     "sha256": "026f10d6ccdb6f8d6b9ac1e0585d0e6cbdffa8a25af6bea1bdd064d0fdee2f68",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476880882},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":249024141,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":169}\n",
+     "cached": false,
+     "letter": "H"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+      {
+       "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 127,
+     "at": "2026-12-03T07:06:05.559Z",
+     "slot": 476880885,
+     "sha256": "0ed5726ee76bdbd815b73c28cc26e50e0ff099608687e8f0d8c8f3a4a78c3133",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476880885,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"7bEL9XkPGNg7a3oSiUERKsZtFoJMqKh6VhGDCmMCPqdg\",\"account\":{\"lamports\":2044280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"owner\":\"CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"126376933041118\",\"decimals\":6,\"uiAmount\":126376933.041118,\"uiAmountString\":\"126376933.041118\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,…",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo/balances?networks=solana",
+     "status": 200,
+     "ms": 1220,
+     "at": "2026-12-03T07:06:06.779Z",
+     "sha256": "ddd9743f768072916465f7f8df9b96b518afb563735776d716ab1d9fc84df5aa",
+     "excerpt": "{\"data\":{\"id\":\"CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo\",\"total_value_usd\":\"27873893.4534447\",\"total_holdings\":61,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"27873893.4534447\",\"holdings\":61,\"last_updated_at\":\"2026-12-03T07:05:37Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"token_type\":\"spl\",\"name\":\"Jupiter\",\"symbol\":\"JUP\",\"decimals\":6,\"coingecko_coin_id\":\"jupiter-exchange-solana\",\"balance_raw\":\"126376933041118\",\"balance\":\"126376933.041118\",\"…",
+     "cached": false,
+     "letter": "J"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-08-19&to=2025-09-17",
+     "status": 200,
+     "ms": 1962,
+     "at": "2026-12-02T12:16:53.847Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "K"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-09-18&to=2025-10-17",
+     "status": 200,
+     "ms": 1085,
+     "at": "2026-12-02T12:16:54.932Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "L"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-10-18&to=2025-11-16",
+     "status": 200,
+     "ms": 1233,
+     "at": "2026-12-02T12:16:56.165Z",
+     "sha256": "426020f9889c17f7f878051962c6002f09fbe621c052991576db60c1b326aac9",
+     "excerpt": "{\"data\":[{\"id\":\"solana_376748467_2C9DgTgAjDVwnytSAbir6jnYrV5BsARwccZ8vLFaLAfK95J3W9KEoRCnC1tfUjtdZzT8QCkNCRvdV2zYmST2LyCc_3_1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":376748467,\"tx_hash\":\"2C9DgTgAjDVwnytSAbir6jnYrV5BsARwccZ8vLFaLAfK95J3W9KEoRCnC1tfUjtdZzT8QCkNCRvdV2zYmST2LyCc\",\"direction\":\"out\",\"token_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"amount_raw\":\"116666666660000\",\"amount\":\"116666666.66\",\"block_timestamp\":\"2025-10-30T07:53:09Z\",\"from_address\":\"CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo\",\"to_address\":\"Any5gL74oUQy9Psb3goym9STaYMau4CMrTkryS37T7iz\",\"name\":\"Jupit…",
+     "cached": true,
+     "letter": "M"
+    }
+   ],
+   "slot": 476880885,
+   "moved": {
+    "since": "2025-08-19",
+    "transfers": 2,
+    "tokens": 233333333.32,
+    "usd": 51805366.663706355,
+    "toDeclared": 0,
+    "capped": false
+   },
+   "decidedBy": [
+    "chain",
+    "coingecko"
+   ],
+   "headline": "126,376,933.04 JUP (1.84% of supply)",
+   "said": "Jupiter Team Hot Wallet CbU4…8gAo holds JUP for this role.",
+   "shows": "The wallet holds 126,376,933.04 JUP at slot 476,880,885, about $28.06M. Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 2 outgoing transfers of 233,333,333.32 JUP (about $51.81M at today's price).",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "d0d1f1414fc3a9bc18f9894ec2a3e590e26c792ac1558a8cca023edb12c2f1a9",
+   "evidenceRoot": "a7a6658d23cf9b5bbb7b043f8ec5e5739e6f005043051fe432fa6f64568c85d9"
+  },
+  {
+   "claimId": "jupiter-c08",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:06:20.813Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 44,
+     "at": "2026-12-03T07:06:05.059Z",
+     "slot": 476880882,
+     "sha256": "f3cba1a64c8d7ca00d52ec146e24ba7abdb7085c28df6d2b55f71f673aba3bcb",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476880882},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4308821217,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":170}\n",
+     "cached": false,
+     "letter": "N"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
+      {
+       "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 176,
+     "at": "2026-12-03T07:06:19.465Z",
+     "slot": 476880951,
+     "sha256": "eeb3f3a1c87aac0fa84b6ede1d5ac323fbda0344565cdf7f6f530f265017fc93",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476880951,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"H9at42xAafMAYqWmL4sxX5EiUpECruvEsdsBc6uDJUtT\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"owner\":\"8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"377616870494\",\"decimals\":6,\"uiAmount\":377616.870494,\"uiAmountString\":\"377616.870494\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoc…",
+     "cached": false,
+     "letter": "O"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2/balances?networks=solana",
+     "status": 200,
+     "ms": 736,
+     "at": "2026-12-03T07:06:20.202Z",
+     "sha256": "56a1a097e1f93af87d3cfce624e9c869c7704f50393ed810c7122d6634273cd4",
+     "excerpt": "{\"data\":{\"id\":\"8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2\",\"total_value_usd\":\"83593.3300821229\",\"total_holdings\":37,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"83593.3300821229\",\"holdings\":37,\"last_updated_at\":\"2026-12-03T07:06:11Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"token_type\":\"spl\",\"name\":\"Jupiter\",\"symbol\":\"JUP\",\"decimals\":6,\"coingecko_coin_id\":\"jupiter-exchange-solana\",\"balance_raw\":\"377616870494\",\"balance\":\"377616.870494\",\"price_…",
+     "cached": false,
+     "letter": "P"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-08-19&to=2025-09-17",
+     "status": 200,
+     "ms": 7307,
+     "at": "2026-12-02T22:55:04.934Z",
+     "sha256": "8e2a1771fbddd133d7ec39376ea6d3378c77b89981c7e60b11af41ae1823eafe",
+     "excerpt": "{\"data\":[{\"id\":\"solana_364412293_344mWT3UzJvfY7Nxco6RQgoitZ9QnRPwCB5prsRwHi3Qv2pxHgYy5nmSLP3yMsSJvX6PbgzphWAnQuKDz5JhPLFX_3_0_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":364412293,\"tx_hash\":\"344mWT3UzJvfY7Nxco6RQgoitZ9QnRPwCB5prsRwHi3Qv2pxHgYy5nmSLP3yMsSJvX6PbgzphWAnQuKDz5JhPLFX\",\"direction\":\"out\",\"token_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"amount_raw\":\"191099760000\",\"amount\":\"191099.76\",\"block_timestamp\":\"2025-09-03T15:37:36Z\",\"from_address\":\"8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2\",\"to_address\":\"\",\"name\":\"Jupiter\",\"symbol\":\"JUP\",\"decimals\":6}}],\"meta\":{\"next_c…",
+     "cached": true,
+     "letter": "Q"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-09-18&to=2025-10-17",
+     "status": 200,
+     "ms": 2210,
+     "at": "2026-12-02T22:55:24.172Z",
+     "sha256": "a806ea3480cab35a8c5a07bc4ee810dbcd7a45d16ee122b6d97cf5d271e197a2",
+     "excerpt": "{\"data\":[{\"id\":\"solana_373770323_3onBW9YYh3JmSSpYy5TiHHki567CPzuQukAWZQvxKdwKaDGCxiNHpDnjLGNuxw4qPX89iahSZB8pbikApD7oLFc7_3_1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":373770323,\"tx_hash\":\"3onBW9YYh3JmSSpYy5TiHHki567CPzuQukAWZQvxKdwKaDGCxiNHpDnjLGNuxw4qPX89iahSZB8pbikApD7oLFc7\",\"direction\":\"out\",\"token_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"amount_raw\":\"15000000000\",\"amount\":\"15000.0\",\"block_timestamp\":\"2025-10-16T14:51:10Z\",\"from_address\":\"8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2\",\"to_address\":\"6r7jJrwF3y76DLmyopeGHNff8sS3VPq7xQdbgtL1Kjpa\",\"name\":\"Jupiter\",\"symb…",
+     "cached": true,
+     "letter": "R"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-10-18&to=2025-11-16",
+     "status": 200,
+     "ms": 4868,
+     "at": "2026-12-02T22:55:29.040Z",
+     "sha256": "c020a53de8655aa79664d22807bc65421801a4bfecc578a2ad955c2444238b5c",
+     "excerpt": "{\"data\":[{\"id\":\"solana_379127166_5NfEgEFKFqMb3t3sSVzEt8rDNvKwtTgbfYj4tENuKx3RmrEdQcdMPEv2t7TKmR1U6ouGxx4fGPRBiQer6w5WHh3V_3_1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":379127166,\"tx_hash\":\"5NfEgEFKFqMb3t3sSVzEt8rDNvKwtTgbfYj4tENuKx3RmrEdQcdMPEv2t7TKmR1U6ouGxx4fGPRBiQer6w5WHh3V\",\"direction\":\"out\",\"token_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"amount_raw\":\"5000000000\",\"amount\":\"5000.0\",\"block_timestamp\":\"2025-11-10T08:42:35Z\",\"from_address\":\"8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2\",\"to_address\":\"4SwhUx3FBevsHiUWMgfL2QLJn5g8izsiwvcGaME8uuJY\",\"name\":\"Jupiter\",\"symbol…",
+     "cached": true,
+     "letter": "S"
+    }
+   ],
+   "slot": 476880951,
+   "moved": {
+    "since": "2025-08-19",
+    "transfers": 6,
+    "tokens": 137724909.888256,
+    "usd": 30578097.668120265,
+    "toDeclared": 0,
+    "capped": false
+   },
+   "decidedBy": [
+    "chain",
+    "coingecko"
+   ],
+   "headline": "377,616.87 JUP (0.01% of supply)",
+   "said": "Jupiter Burn Multisig 8gMB…ePE2 holds JUP for this role.",
+   "shows": "The wallet holds 377,616.87 JUP at slot 476,880,951, about $83.8K. Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 6 outgoing transfers of 137,724,909.89 JUP (about $30.58M at today's price).",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "46168a0783cbf0dc6cee60acfeef63a6bdfb41ba560e05fc06d8d4f08642c4c7",
+   "evidenceRoot": "07604f30bcc2d6a0d14f34e034e9cbebe10996e7f27952c5aec8b14b6b7cf68c"
+  },
+  {
+   "claimId": "jupiter-c09",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:06:33.426Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 136,
+     "at": "2026-12-03T07:06:05.195Z",
+     "slot": 476880883,
+     "sha256": "938df2fb4d13de68a8ea00f334206a22687b15a7225e02932b1af263240228e2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476880883},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4264278969,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":171}\n",
+     "cached": false,
+     "letter": "T"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+      {
+       "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 63,
+     "at": "2026-12-03T07:06:20.876Z",
+     "slot": 476880958,
+     "sha256": "75a47c431afe5042fb64926a994db5f50b5ccd6ed05aff90fe28a51a9172f510",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476880958,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"6G4XDSge4txj5tBkA5gZqefXXE3BRxqA37Yb1pmrHv6N\",\"account\":{\"lamports\":2044280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"owner\":\"EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"1700000000108880\",\"decimals\":6,\"uiAmount\":1700000000.10888,\"uiAmountString\":\"1700000000.10888\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false…",
+     "cached": false,
+     "letter": "U"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T/balances?networks=solana",
+     "status": 200,
+     "ms": 854,
+     "at": "2026-12-03T07:06:21.731Z",
+     "sha256": "cbd25bec645e30c22daddd2cab4e63050159dff8369672730fccfdec6503d5b6",
+     "excerpt": "{\"data\":{\"id\":\"EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T\",\"total_value_usd\":\"374953643.445463\",\"total_holdings\":73,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"374953643.445463\",\"holdings\":73,\"last_updated_at\":\"2026-12-03T07:06:11Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"token_type\":\"spl\",\"name\":\"Jupiter\",\"symbol\":\"JUP\",\"decimals\":6,\"coingecko_coin_id\":\"jupiter-exchange-solana\",\"balance_raw\":\"1700000000108880\",\"balance\":\"1700000000.10888\",…",
+     "cached": false,
+     "letter": "V"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-08-19&to=2025-09-17",
+     "status": 200,
+     "ms": 5544,
+     "at": "2026-12-02T12:17:55.045Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "W"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-09-18&to=2025-10-17",
+     "status": 200,
+     "ms": 1044,
+     "at": "2026-12-02T12:17:56.089Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "X"
+    }
+   ],
+   "slot": 476880958,
+   "moved": {
+    "since": "2025-08-19",
+    "transfers": 0,
+    "tokens": 0,
+    "usd": 0,
+    "toDeclared": 0,
+    "capped": false
+   },
+   "decidedBy": [
+    "chain",
+    "coingecko"
+   ],
+   "headline": "1,700,000,000.11 JUP (24.78% of supply)",
+   "said": "Jupiter Community Cold Wallet EXJH…Hm6T holds JUP for this role.",
+   "shows": "The wallet holds 1,700,000,000.11 JUP at slot 476,880,958, about $377.44M. Coingecko's wallet balance agrees. Coingecko lists no outgoing JUP transfers since the filing date.",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "7e9807adeca8cabca45798123aa08ed2d3d8cede2f35b360de2cde62d7dd5fb2",
+   "evidenceRoot": "b53cb564fce6d4b8879f549386d6e0467a54c53c915d711f7a26ab9c0b1f0e77"
+  },
+  {
+   "claimId": "jupiter-c10",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:06:37.972Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 111,
+     "at": "2026-12-03T07:06:05.306Z",
+     "slot": 476880884,
+     "sha256": "aa6d7a73887ce4249c0faf3f1841b9568dd4e72d7a33f24a8134b81434a77045",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476880884},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":276896630,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":172}\n",
+     "cached": false,
+     "letter": "Y"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+      {
+       "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 162,
+     "at": "2026-12-03T07:06:33.588Z",
+     "slot": 476881019,
+     "sha256": "ce6dbe73919d07f6ca23d9c579bb3ac9adc68dd4213aee82b0623b84e886e3b3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476881019,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"K6U4dQ8jANMEqQQycXYiDcf3172NGefpQBzdDbavQbA\",\"account\":{\"lamports\":2044280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"owner\":\"FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"173404950752821\",\"decimals\":6,\"uiAmount\":173404950.752821,\"uiAmountString\":\"173404950.752821\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"…",
+     "cached": false,
+     "letter": "Z"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf/balances?networks=solana",
+     "status": 200,
+     "ms": 663,
+     "at": "2026-12-03T07:06:34.251Z",
+     "sha256": "622e7587b3a94eafdd1797a2e43a245d5b2065989f7d3fc8f565706718b2ec50",
+     "excerpt": "{\"data\":{\"id\":\"FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf\",\"total_value_usd\":\"38246382.7281495\",\"total_holdings\":78,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"38246382.7281495\",\"holdings\":78,\"last_updated_at\":\"2026-12-03T07:06:11Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"token_type\":\"spl\",\"name\":\"Jupiter\",\"symbol\":\"JUP\",\"decimals\":6,\"coingecko_coin_id\":\"jupiter-exchange-solana\",\"balance_raw\":\"173404950752821\",\"balance\":\"173404950.752821\",\"…",
+     "cached": false,
+     "letter": "AA"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-08-19&to=2025-09-17",
+     "status": 200,
+     "ms": 988,
+     "at": "2026-12-02T12:18:33.435Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "AB"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-09-18&to=2025-10-17",
+     "status": 200,
+     "ms": 1996,
+     "at": "2026-12-02T12:18:35.431Z",
+     "sha256": "aeee6195bb3abd2737c3c527074af47cb62c90707fc5176dba64cab7e723eb42",
+     "excerpt": "{\"data\":[{\"id\":\"solana_371949269_22DS1eiBKmCv3NHNeiNhkfi8bo2RDNCH7VHMKi1vytdx4S1NKu7KDCq6zCkQeb6r7NNEpaqQkgdbg47jBJJQr9c1_3_1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":371949269,\"tx_hash\":\"22DS1eiBKmCv3NHNeiNhkfi8bo2RDNCH7VHMKi1vytdx4S1NKu7KDCq6zCkQeb6r7NNEpaqQkgdbg47jBJJQr9c1\",\"direction\":\"out\",\"token_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"amount_raw\":\"50000000000000\",\"amount\":\"50000000.0\",\"block_timestamp\":\"2025-10-08T06:04:27Z\",\"from_address\":\"FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf\",\"to_address\":\"HMNuGTxLwNBXS23iCob7VpzACjdqAdKd8ea8H8yRdnw4\",\"name\":\"Jupiter\"…",
+     "cached": true,
+     "letter": "AC"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2026-01-16&to=2026-02-14",
+     "status": 200,
+     "ms": 6030,
+     "at": "2026-12-02T12:18:48.744Z",
+     "sha256": "112c7314d90beb93de736caa276568dbd362f697b28cda3f8cf3b9a78d62fe11",
+     "excerpt": "{\"data\":[{\"id\":\"solana_396883186_5GAW3D8CS1trnkh3JCNJ5tYbbmNgCdgXf2b7WFFp22h3EWs5T54ehtr1GgKCGSj6iPgXL1eEeKkJd3P3VqwckTWY_3_1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":396883186,\"tx_hash\":\"5GAW3D8CS1trnkh3JCNJ5tYbbmNgCdgXf2b7WFFp22h3EWs5T54ehtr1GgKCGSj6iPgXL1eEeKkJd3P3VqwckTWY\",\"direction\":\"out\",\"token_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"amount_raw\":\"50000000000000\",\"amount\":\"50000000.0\",\"block_timestamp\":\"2026-01-30T09:12:35Z\",\"from_address\":\"FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf\",\"to_address\":\"HMNuGTxLwNBXS23iCob7VpzACjdqAdKd8ea8H8yRdnw4\",\"name\":\"Jupiter\"…",
+     "cached": true,
+     "letter": "AD"
+    }
+   ],
+   "slot": 476881019,
+   "moved": {
+    "since": "2025-08-19",
+    "transfers": 34,
+    "tokens": 250000012.93298292,
+    "usd": 55505752.87141967,
+    "toDeclared": 0,
+    "capped": false
+   },
+   "decidedBy": [
+    "chain",
+    "coingecko"
+   ],
+   "headline": "173,404,950.75 JUP (2.53% of supply)",
+   "said": "Jupiter Community Hot Wallet FVhQ…fekf holds JUP for this role.",
+   "shows": "The wallet holds 173,404,950.75 JUP at slot 476,881,019, about $38.50M. Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 34 outgoing transfers of 250,000,012.93 JUP (about $55.51M at today's price).",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "67e2216063465eef70917c96658c3d79ec764b87d68e0413079c2df7b68b24b3",
+   "evidenceRoot": "8921d004b9e4663e065d5a8298fee6ae2f8690f6a5f5ce098920e84aa9eeb14f"
+  },
+  {
+   "claimId": "jupiter-c11",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "W-201",
+   "ruleVersion": 5,
+   "checkedAt": "2026-12-03T12:54:41.912Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 84,
+     "at": "2026-12-03T12:53:38.042Z",
+     "slot": 476977932,
+     "sha256": "d32ce5332e6643dafe779d9cccfa9c1e9028541f6a52cbb552ca0b4082eb4186",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476977932},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1018436793,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":113}\n",
+     "cached": false,
+     "letter": "AE"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+      {
+       "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 227,
+     "at": "2026-12-03T12:53:38.269Z",
+     "slot": 476977933,
+     "sha256": "ee23c2508b2d14cd623f6580bc619341e6c3452184043c891257b3594eea9b9f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476977933,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"owner\":\"6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"196945396110861\",\"decimals\":6,\"uiAmount\":196945396.110861,\"uiAmountString\":\"196945396.110861\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,…",
+     "cached": false,
+     "letter": "AF"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX/balances?networks=solana",
+     "status": 200,
+     "ms": 835,
+     "at": "2026-12-03T12:53:39.105Z",
+     "sha256": "10bd588362bfc5da3f9682da06a27d7c9103ed5d637522b78c3b3075e03f784c",
+     "excerpt": "{\"data\":{\"id\":\"6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX\",\"total_value_usd\":\"41404739.1615221\",\"total_holdings\":81,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"41404739.1615221\",\"holdings\":81,\"last_updated_at\":\"2026-12-03T12:52:58Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"token_type\":\"spl\",\"name\":\"Jupiter\",\"symbol\":\"JUP\",\"decimals\":6,\"coingecko_coin_id\":\"jupiter-exchange-solana\",\"balance_raw\":\"196945396110861\",\"balance\":\"196945396.110861\",\"…",
+     "cached": false,
+     "letter": "AG"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-08-19&to=2025-09-17",
+     "status": 200,
+     "ms": 884,
+     "at": "2026-12-03T06:55:45.918Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "AH"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-09-18&to=2025-10-17",
+     "status": 200,
+     "ms": 964,
+     "at": "2026-12-03T06:55:46.883Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "AI"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX/transfers?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&direction=out&from=2025-11-17&to=2025-12-16",
+     "status": 200,
+     "ms": 1013,
+     "at": "2026-12-03T06:55:48.769Z",
+     "sha256": "4154efb3e74c4870171fb20f336e86783bc327edfc0ebfec94eb6521cb5d8cd2",
+     "excerpt": "{\"data\":[{\"id\":\"solana_382096374_2N4izjCLi72Tuvbzxd9Anjfc6wEY7x1iB5krqwbtwhf29zZ5GnfTnSPBgsZt2raMj71i5aBUscHCoWbmTg9vkaCQ_3_1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":382096374,\"tx_hash\":\"2N4izjCLi72Tuvbzxd9Anjfc6wEY7x1iB5krqwbtwhf29zZ5GnfTnSPBgsZt2raMj71i5aBUscHCoWbmTg9vkaCQ\",\"direction\":\"out\",\"token_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"amount_raw\":\"134549949919176\",\"amount\":\"134549949.919176\",\"block_timestamp\":\"2025-11-24T01:00:49Z\",\"from_address\":\"6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX\",\"to_address\":\"8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2\",\"name\":\"J…",
+     "cached": true,
+     "letter": "AJ"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Every signature on the wallet's token account",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-03T12:54:26.620Z",
+     "letter": "AK"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "The holder's own signatures (to find token accounts it closed or replaced)",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 4554,
+     "at": "2026-12-03T12:54:41.575Z",
+     "sha256": "7c1cdfd72ddfb189f990ea13b339f72a048107014fac6d4bc53f9442bc621e13",
+     "excerpt": "981 transactions read",
+     "cached": false,
+     "letter": "AL"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-03T12:54:41.910Z",
+     "excerpt": "0 balance changes; newest 0 of 0 read",
+     "letter": "AM"
+    }
+   ],
+   "slot": 476977933,
+   "moved": {
+    "since": "2025-08-19",
+    "transfers": 2,
+    "tokens": 134549950.919176,
+    "usd": 29873183.752928216,
+    "toDeclared": 134549950.919176,
+    "burned": 0,
+    "capped": false
+   },
+   "decidedBy": [
+    "chain",
+    "coingecko"
+   ],
+   "headline": "196,945,396.11 JUP (2.87% of supply)",
+   "said": "Jupiter Litterbox 6tZT…NsFX holds JUP for this role.",
+   "shows": "The wallet holds 196,945,396.11 JUP at slot 476,977,933, about $43.73M. Its balance on the filing date could not be rebuilt (the history read starts after it: newest 0 balance changes of 0 transactions). Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 2 outgoing transfers of 134,549,950.92 JUP (about $29.87M at today's price), 134,549,950.92 of it to other declared wallets.",
+   "tolerance": "> 0.01% of supply or $1,000; ± 25% / 50% of the filing-date balance; < 20% to undeclared wallets",
+   "evidenceRoot": "86f6bea158f09186da6bc0953ec90c9f5555be0d7dec963ebc214eef052c5469",
+   "rulingHash": "c2b9c783d8c2690793dd417867fd382698d43ffce9f4110c8bf0a4764b662879"
+  },
+  {
+   "claimId": "jupiter-c12",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "M-501",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:06:38.185Z",
+   "verdict": "cant_check",
+   "headline": "No loan wallet declared",
+   "said": "Kbit was lent 6,000,000 JUP, for 24 months.",
+   "shows": "No loan wallet declared",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "1d109c03f5858cf82a3c6b17bb3395a7450fc2901991d08d1ca0a9ab59ac8112"
+  },
+  {
+   "claimId": "jupiter-c13",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "M-501",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:06:38.185Z",
+   "verdict": "cant_check",
+   "headline": "No loan wallet declared",
+   "said": "Wintermute was lent 15,000,000 JUP, for 24 months.",
+   "shows": "No loan wallet declared",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "4e082806b505ba15ecc6254b5c6e493385d9ec0b9f74611d2af940bbb30f720e"
+  },
+  {
+   "claimId": "jupiter-c14",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "M-501",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:06:38.185Z",
+   "verdict": "cant_check",
+   "headline": "No loan wallet declared",
+   "said": "DWF was lent 20,000,000 JUP, for 24 months.",
+   "shows": "No loan wallet declared",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "d2f1ebd4244cfe2bea203dfcd6e6e0453ce5132dd05a3c155f58dfe0d8541343"
+  },
+  {
+   "claimId": "jupiter-c15",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:06:38.330Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 6,861,485,400.26 JUP on chain",
+   "said": "The token's mint on Solana is JUPyiw…NsDvCN.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to jupiter-exchange-solana, slot 476,880,859.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 41,
+     "at": "2026-12-03T07:06:00.359Z",
+     "slot": 476880859,
+     "sha256": "07f6ca4bc738f9719eb991903457d83438268f829d9f9d7ab4add411ddd0e8b1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476880859},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"6861485400264019\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":74282537543,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":168}\n",
+     "cached": false,
+     "letter": "AN"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info",
+     "status": 200,
+     "ms": 145,
+     "at": "2026-12-03T07:06:38.330Z",
+     "sha256": "d00f39f376b2b5c4cc32e04afcea8681d42c3946668e088b51ac4662cebd59b7",
+     "excerpt": "{\"data\":{\"id\":\"solana_JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"type\":\"token\",\"attributes\":{\"address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"name\":\"Jupiter\",\"symbol\":\"JUP\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/34188/thumb/jup.png?1704266489\",\"small\":\"https://coin-images.coingecko.com/coins/images/34188/small/jup.png?1704266489\",\"large\":\"https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489\"},\"banner_image_url\":\"https://assets.ge…",
+     "cached": false,
+     "letter": "AO"
+    }
+   ],
+   "slot": 476880859,
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "6c23aed1fa311c6d30c77fdf0ae41329ab4ff3fefc2976c4c69a3455fe827de2",
+   "evidenceRoot": "7fdd60322f9424b5f14a7255767e5821cf3ff6d991825e1017937f95466f1601"
+  }
+ ],
+ "struck": [
+  {
+   "id": "jupiter-c01",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "3",
+   "sub": null,
+   "quote": "Since February 2025, 50% of all onchain Jupiter revenues have been programmatically allocated to a non-profit Litterbox Trust and used to acquire $JUP on the open market as along term strategic reserve.",
+   "type": "buyback",
+   "subject": null,
+   "values": {
+    "percent": 50,
+    "startDate": "2025-02"
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true,
+      "note": "found in §3, cited as §2; section corrected"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G6 a percent carries its base in the quote",
+      "ok": false,
+      "note": "50% is a share of supply in the quote, not a share of revenue or fees"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c02",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "6",
+   "sub": null,
+   "quote": "The JupiterDAO itself has been seeded with 100m $JUP and 10m $USDC",
+   "type": "wallet_holding",
+   "subject": "JupiterDAO",
+   "values": {
+    "role": "JupiterDAO",
+    "total": 100000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c03",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "8",
+   "sub": null,
+   "quote": "2B JUP allocated to team",
+   "type": "wallet_holding",
+   "subject": "team",
+   "values": {
+    "role": "team",
+    "total": 2000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.222023,
+ "supplyNow": 6861485400.264019,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T12:54:42.094Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_holders",
+    "status": 200,
+    "ms": 178,
+    "at": "2026-12-03T12:54:42.094Z",
+    "sha256": "8ab7494c7239d5f0e173d4809eb2b667ae1fa1f1041d5bc1cf4c0f191c7a355e",
+    "excerpt": "{\"data\":{\"id\":\"solana_JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T12:54:27.860Z\",\"holders\":[{\"rank\":1,\"address\":\"EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T\",\"label\":null,\"amount\":\"1700000000.10888\",\"percentage\":\"24.776\",\"value\":\"357322749.46\"},{\"rank\":2,\"address\":\"61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV\",\"label\":null,\"amount\":\"1682700001.58308\",\"percentage\":\"24.5238\",\"value\":\"353686465.32\"},{\"rank\":3,\"address\":\"6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX\",\"label\":null,\"amount\":\"196840693.277775\",\"percentage\":\"2.8688\",\"val…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 5,
+     "address": "6DByueU46di4eSLW19Q5dg3oCBGL4knENTtHqVxrWA3P",
+     "label": null,
+     "amount": 159890361,
+     "percent": 2.3303,
+     "usd": 33607331.41,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "Any5gL74oUQy9Psb3goym9STaYMau4CMrTkryS37T7iz",
+     "label": null,
+     "amount": 130282971.024728,
+     "percent": 1.8988,
+     "usd": 27384158.48,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK",
+     "label": null,
+     "amount": 103869516.852063,
+     "percent": 1.5138,
+     "usd": 21832318.44,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 9,
+     "address": "6wsjaQTidXNqmPDw4st2yMtFmTk7yyBEox5SydFQeJe7",
+     "label": null,
+     "amount": 94414767.978779,
+     "percent": 1.376,
+     "usd": 19845026.17,
+     "owner": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+     "ask": false
+    }
+   ],
+   "declaredInTop": 5,
+   "checked": 10
+  },
+  "supplyBreakdown": {
+   "at": "2026-12-03T12:54:48.378Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Supply breakdown (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/coins/jupiter-exchange-solana/supply_breakdown",
+    "status": 200,
+    "ms": 172,
+    "at": "2026-12-03T12:54:48.378Z",
+    "sha256": "21d2eacb806cd82e1d7ca97d7da64faa9627be1da9c1f6e3cad1978412c7b472",
+    "excerpt": "{\"id\":\"jupiter-exchange-solana\",\"symbol\":\"jup\",\"name\":\"Jupiter\",\"supply_data\":{\"total_supply\":6861485487.474983,\"circulating_supply\":3319369204.37,\"outstanding_supply\":3828785487.474983,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-03T12:53:40.000Z\"},\"non_circulating_wallets\":[]}",
+    "cached": false
+   },
+   "cgWallets": 0,
+   "declared": [
+    {
+     "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+     "role": "Jupiter Team Cold Wallet",
+     "balance": 1682700001.58308
+    },
+    {
+     "address": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+     "role": "Jupiter Team Hot Wallet",
+     "balance": 126376933.041118
+    },
+    {
+     "address": "8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
+     "role": "Jupiter Burn Multisig",
+     "balance": 377616.870494
+    },
+    {
+     "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+     "role": "Jupiter Community Cold Wallet",
+     "balance": 1700000000.10888
+    },
+    {
+     "address": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+     "role": "Jupiter Community Hot Wallet",
+     "balance": 173404950.752821
+    },
+    {
+     "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+     "role": "Jupiter Litterbox",
+     "balance": 196945396.110861
+    }
+   ],
+   "cgNonCirculating": null,
+   "declaredSum": 3879804898.4672537,
+   "cgCirculating": 3319369204.37,
+   "cgTotal": 6861485487.474983,
+   "impliedNonCirculating": 3542116283.1049833
+  },
+  "nonCirculating": {
+   "at": "2026-12-03T12:54:48.204Z",
+   "rule": "C-102",
+   "verdict": "cant_check",
+   "headline": "Coingecko counts 3.54B as not circulating; the filing declares wallets holding 3.38B",
+   "shows": "Coingecko lists 6,861,485,487.47 JUP total and 3,319,369,204.37 circulating, so 3,542,116,283.1 not circulating. The 2 wallets this filing declares as locked, team, treasury or reserve hold 3,382,700,001.69 JUP on chain now. The gap is 159,416,281.41 JUP (2.32% of supply, about $35.39M). Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one.",
+   "cgTotal": 6861485487.474983,
+   "cgCirculating": 3319369204.37,
+   "impliedNonCirculating": 3542116283.1049833,
+   "declaredSum": 3382700001.6919603,
+   "wallets": [
+    {
+     "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+     "role": "Jupiter Team Cold Wallet",
+     "balance": 1682700001.58308
+    },
+    {
+     "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+     "role": "Jupiter Community Cold Wallet",
+     "balance": 1700000000.10888
+    }
+   ],
+   "gap": 159416281.413023,
+   "gapPercentOfSupply": 2.323349422369811,
+   "gapUsd": 35394081.04816361,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko): total and circulating supply",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 66,
+     "at": "2026-12-03T12:54:48.204Z",
+     "sha256": "a4dff484d493be7514d0b381c350a0d0a2600b07d896d3bfe92f0f6076427304",
+     "excerpt": "{\"id\":\"jupiter-exchange-solana\",\"symbol\":\"jup\",\"name\":\"Jupiter\",\"web_slug\":\"jupiter\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"unichain\":\"0xbe51a5e8fa434f09663e8fb4cce79d0b2381afad\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\"},\"unichain\":{\"decimal_place\":6,\"contract_address\":\"0xbe51a5e8fa434f09663e8fb4cce79d0b2381afad\",\"geckoterminal_url\":\"https://www.geckotermi…",
+     "cached": false
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 43,
+     "at": "2026-12-03T12:53:39.150Z",
+     "slot": 476977938,
+     "sha256": "983fdca649e67bc84d3c9cca6e8f3a1da15492a6096a3ac76ba97f29217af7c9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476977938},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"6861485400264019\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":74282537543,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":115}\n",
+     "cached": false
+    }
+   ]
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T12:54:48.204Z",
+   "chainSupply": 6861485400.264019,
+   "cgTotal": 6861485487.474983,
+   "cgCirculating": 3319369204.37,
+   "totalGapPercent": 0.0000012710216391267862,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 66,
+     "at": "2026-12-03T12:54:48.204Z",
+     "sha256": "a4dff484d493be7514d0b381c350a0d0a2600b07d896d3bfe92f0f6076427304",
+     "excerpt": "{\"id\":\"jupiter-exchange-solana\",\"symbol\":\"jup\",\"name\":\"Jupiter\",\"web_slug\":\"jupiter\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"unichain\":\"0xbe51a5e8fa434f09663e8fb4cce79d0b2381afad\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN\"},\"unichain\":{\"decimal_place\":6,\"contract_address\":\"0xbe51a5e8fa434f09663e8fb4cce79d0b2381afad\",\"geckoterminal_url\":\"https://www.geckotermi…",
+     "cached": false
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 43,
+     "at": "2026-12-03T12:53:39.150Z",
+     "slot": 476977938,
+     "sha256": "983fdca649e67bc84d3c9cca6e8f3a1da15492a6096a3ac76ba97f29217af7c9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476977938},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"6861485400264019\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":74282537543,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":115}\n",
+     "cached": false
+    }
+   ]
+  }
+ }
+}

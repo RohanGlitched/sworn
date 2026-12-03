@@ -1,0 +1,733 @@
+{
+ "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+ "slug": "zebec-network",
+ "ruledAt": "2026-12-03T13:16:10.089Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 4,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 2,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 3,
+  "identity": 1,
+  "existence": 0,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "zebec-network-c01",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:16:07.377Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 47,
+     "at": "2026-12-03T13:16:07.153Z",
+     "slot": 476984265,
+     "sha256": "77ea184680ca7e2ad0eaf064b2137b23526979dafa2cdfbe13f7797d60beaa80",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984265},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"99998765914186347\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":40654829802,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":405}\n",
+     "cached": false,
+     "letter": "F"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/zebec-network?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 222,
+     "at": "2026-12-03T13:16:07.376Z",
+     "sha256": "e7a049f884a2fa5ecd75df7f5d1890e1fab0975322a4388c2f9602b1ec61ab37",
+     "excerpt": "{\"id\":\"zebec-network\",\"symbol\":\"zbcn\",\"name\":\"Zebec Network\",\"web_slug\":\"zebec-network\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Real World Assets (RWA)\",\"Payment Solutions\",\"DePIN\",\"Coinbase Ventures P…",
+     "cached": false,
+     "letter": "B"
+    }
+   ],
+   "slot": 476984265,
+   "tolerance": "0.001%",
+   "headline": "99,998,765,914.19 on chain, 1.23M burned",
+   "said": "Supply is 100,000,000,000 ZBCN.",
+   "shows": "Chain supply is 99,998,765,914.19 ZBCN at slot 476,984,265: 1,234,085.81 below the stated amount. Minting is disabled, so supply has only fallen (burns).",
+   "note": "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
+   "delta": {
+    "tokens": -1234085.8136444092,
+    "usd": -1888.6079066269945,
+    "percent": -0.0012340858136444092
+   },
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "cdfe8f4ad52e3a0d724201a30c6e8bb48ca77b179c6dbdcf67d9ac24afecb4b9",
+   "rulingHash": "7cc3ee9bca2377f89284ed3484ef9528bc65aa5196e892ef3b8b179f21516014"
+  },
+  {
+   "claimId": "zebec-network-c02",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "rule": "S-102",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:16:07.378Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Full supply: 100B on chain",
+   "said": "Circulating supply as of 1 Mar 2026 is 100,000,000,000 ZBCN.",
+   "shows": "The filing says the full supply circulates. The chain's supply is 99,998,765,914.19 ZBCN at slot 476,984,265 (-0.00% vs stated; the difference is burned).",
+   "tolerance": "2%",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 47,
+     "at": "2026-12-03T13:16:07.153Z",
+     "slot": 476984265,
+     "sha256": "77ea184680ca7e2ad0eaf064b2137b23526979dafa2cdfbe13f7797d60beaa80",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984265},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"99998765914186347\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":40654829802,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":405}\n",
+     "cached": false,
+     "letter": "F"
+    }
+   ],
+   "slot": 476984265,
+   "decidedBy": [
+    "chain"
+   ],
+   "delta": {
+    "tokens": -1234085.8136444092,
+    "usd": -1888.6079066269945,
+    "percent": -0.0012340858136444092
+   },
+   "rulingHash": "23ed1afbf15b66e385ca9e9087410e88c4bbd4112ec9d578dfff7f2a39d43b69"
+  },
+  {
+   "claimId": "zebec-network-c04",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:07.528Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No mint authority",
+   "said": "There is no mint authority.",
+   "shows": "No mint authority on the mint at slot 476,984,265. Coingecko token info agrees (mint_authority: \"no\").",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 47,
+     "at": "2026-12-03T13:16:07.153Z",
+     "slot": 476984265,
+     "sha256": "77ea184680ca7e2ad0eaf064b2137b23526979dafa2cdfbe13f7797d60beaa80",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984265},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"99998765914186347\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":40654829802,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":405}\n",
+     "cached": false,
+     "letter": "F"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU/info",
+     "status": 200,
+     "ms": 150,
+     "at": "2026-12-03T13:16:07.528Z",
+     "sha256": "57d2eec21de539741cb85141f48fe9ce93b5324ecfe78947926aa5f6ca3850a9",
+     "excerpt": "{\"data\":{\"id\":\"solana_ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\",\"type\":\"token\",\"attributes\":{\"address\":\"ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\",\"name\":\"Zebec Network\",\"symbol\":\"ZBCN\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/37052/large/zbcn.jpeg?1713168241\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37052/thumb/zbcn.jpeg?1713168241\",\"small\":\"https://coin-images.coingecko.com/coins/images/37052/small/zbcn.jpeg?1713168241\",\"large\":\"https://coin-images.coingecko.com/coins/images/37052/large/zbcn.jpeg?1713168241\"},\"banner_image_url\":\"ht…",
+     "cached": false,
+     "letter": "G"
+    }
+   ],
+   "slot": 476984265,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "73aa2d9e3eee3a68ba97d2990a067109a93c7b79c462cc959334be366c793882",
+   "rulingHash": "b47e8f0f2e0af2ea4685b61ec0a0de628912782ee8021baa3338e97af9b6b3c5"
+  },
+  {
+   "claimId": "zebec-network-c10",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:16:07.529Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 9,000,000,000 at launch, vesting.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "a26217bf1f03f2af4092076167db4152e6dfe19e0feece3c34b766b1a68380f5"
+  },
+  {
+   "claimId": "zebec-network-c11",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:16:07.529Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 11,000,000,000 at launch, vesting.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "1a9c6ea6871d7b3647155df09872526843378e9b6128bf67c3668fab10856076"
+  },
+  {
+   "claimId": "zebec-network-c13",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:07.529Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 99,998,765,914.19 ZBCN on chain",
+   "said": "The token's mint on Solana is ZBCNpu…NRm9RU.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to zebec-network, slot 476,984,265.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 47,
+     "at": "2026-12-03T13:16:07.153Z",
+     "slot": 476984265,
+     "sha256": "77ea184680ca7e2ad0eaf064b2137b23526979dafa2cdfbe13f7797d60beaa80",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984265},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"99998765914186347\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":40654829802,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":405}\n",
+     "cached": false,
+     "letter": "F"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU/info",
+     "status": 200,
+     "ms": 150,
+     "at": "2026-12-03T13:16:07.528Z",
+     "sha256": "57d2eec21de539741cb85141f48fe9ce93b5324ecfe78947926aa5f6ca3850a9",
+     "excerpt": "{\"data\":{\"id\":\"solana_ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\",\"type\":\"token\",\"attributes\":{\"address\":\"ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\",\"name\":\"Zebec Network\",\"symbol\":\"ZBCN\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/37052/large/zbcn.jpeg?1713168241\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37052/thumb/zbcn.jpeg?1713168241\",\"small\":\"https://coin-images.coingecko.com/coins/images/37052/small/zbcn.jpeg?1713168241\",\"large\":\"https://coin-images.coingecko.com/coins/images/37052/large/zbcn.jpeg?1713168241\"},\"banner_image_url\":\"ht…",
+     "cached": false,
+     "letter": "G"
+    }
+   ],
+   "slot": 476984265,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "73aa2d9e3eee3a68ba97d2990a067109a93c7b79c462cc959334be366c793882",
+   "rulingHash": "d1f71616c13fafa773f8f6adfd232a458fcdab6a98c195117957146991598a24"
+  }
+ ],
+ "struck": [
+  {
+   "id": "zebec-network-c03",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Category: Community & Rewards Allocation: 50.00% Category: Contributors Allocation: 20.00% Category: Private Round Allocation: 11.00% Category: Seed Round Allocation: 9.00% Category: Public Sale Allocation: 6.00% Category: Market Making Allocation: 4.00%",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Community & Rewards",
+      "percent": 50
+     },
+     {
+      "label": "Contributors",
+      "percent": 20
+     },
+     {
+      "label": "Private Round",
+      "percent": 11
+     },
+     {
+      "label": "Seed Round",
+      "percent": 9
+     },
+     {
+      "label": "Public Sale",
+      "percent": 6
+     },
+     {
+      "label": "Market Making",
+      "percent": 4
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zebec-network-c05",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "Monthly card-volume burns are capped at a ZBCN equivalent of $500,000 per month.",
+   "type": "burn",
+   "subject": null,
+   "values": {
+    "amount": 500000
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "500000 is a dollar figure in the quote, not a token amount"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zebec-network-c06",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "Category: Seed Round (9%) Cliff: 6 months from TGE (Sept 2022) Vesting Period: 3 years linear (completed March 2026)",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 9,
+    "startDate": "2022-09",
+    "total": 100000000000,
+    "vestMonths": 36
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "total = 100000000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": false,
+      "note": "startDate = 2022-09 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zebec-network-c07",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "Category: Private Round (11%) Cliff: 6 months from TGE (Sept 2022) Vesting Period: 3 years linear (completed March 2026)",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 11,
+    "startDate": "2022-09",
+    "total": 100000000000,
+    "vestMonths": 36
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "total = 100000000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": false,
+      "note": "startDate = 2022-09 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zebec-network-c08",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "Category: Contributors (20%) Cliff: 6 months from TGE (Sept 2022) Vesting Period: 3 years linear (completed March 2026)",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 20,
+    "startDate": "2022-09",
+    "total": 100000000000,
+    "vestMonths": 36
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "total = 100000000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": false,
+      "note": "startDate = 2022-09 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zebec-network-c09",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "Category: Community & Rewards (50%) Cliff: None disclosed Vesting Period: 4 years linear (completed March 2026)",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 50,
+    "total": 100000000000,
+    "vestMonths": 48
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "total = 100000000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "zebec-network-c12",
+   "filingId": "5f208253-ccfe-4d29-ad90-8a1e9664870e",
+   "slug": "zebec-network",
+   "section": "10",
+   "sub": null,
+   "quote": "Number of tokens sold: 6% of total supply (6,000,000,000 ZBCN equivalent); 165 million ZBC (1,650,000,000 ZBCN equivalent) fully unlocked at TGE",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 6,
+    "total": 6000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.00153037,
+ "supplyNow": 99998765914.18636,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:16:07.639Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU/top_holders",
+    "status": 200,
+    "ms": 109,
+    "at": "2026-12-03T13:16:07.639Z",
+    "sha256": "ffc9b8b5dc27c2d87a21f7430b759b6359c579a5fccf87c5c645d99afcc40533",
+    "excerpt": "{\"data\":{\"id\":\"solana_ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:15:10.900Z\",\"holders\":[{\"rank\":1,\"address\":\"5rhms6jZQaXnQc6wbicnrxDTkKqKi4iwfWW3612r5rHb\",\"label\":null,\"amount\":\"20271199248.923344\",\"percentage\":\"20.2714\",\"value\":\"30932138.98\"},{\"rank\":2,\"address\":\"22Wnk8PwyWZV7BfkZGJEKT9jGGdtvu7xY6EXeRh7zkBa\",\"label\":null,\"amount\":\"7400905125.512731\",\"percentage\":\"7.401\",\"value\":\"11293156.52\"},{\"rank\":3,\"address\":\"H8Hr964ApEP3ie1rwRTT7wkSrgvUqJQb8oNAKspkDDfR\",\"label\":null,\"amount\":\"7000217587.0862\",\"percentage\":\"7.0003\",\"valu…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "5rhms6jZQaXnQc6wbicnrxDTkKqKi4iwfWW3612r5rHb",
+     "label": null,
+     "amount": 20271199248.923344,
+     "percent": 20.2714,
+     "usd": 30932138.98,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 2,
+     "address": "22Wnk8PwyWZV7BfkZGJEKT9jGGdtvu7xY6EXeRh7zkBa",
+     "label": null,
+     "amount": 7400905125.512731,
+     "percent": 7.401,
+     "usd": 11293156.52,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 3,
+     "address": "H8Hr964ApEP3ie1rwRTT7wkSrgvUqJQb8oNAKspkDDfR",
+     "label": null,
+     "amount": 7000217587.0862,
+     "percent": 7.0003,
+     "usd": 10681741.15,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 4,
+     "address": "3J7n5Usmei8BqgUHan5xuBiJkAx6M1AQQhGwbKiVdQ17",
+     "label": null,
+     "amount": 5500000100,
+     "percent": 5.5001,
+     "usd": 8392535.9,
+     "owner": null,
+     "ask": false
+    },
+    {
+     "rank": 5,
+     "address": "E2RvJg2myWpKcbkhBuF81gfhYr6KvmNcDbSmr5qnatYy",
+     "label": null,
+     "amount": 3217486312.189,
+     "percent": 3.2175,
+     "usd": 4909612.53,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "HJqK7re4GDSm4roQQS2iSLt5p7Gyb9MHBy9dHJw9obUp",
+     "label": null,
+     "amount": 2948425890.570683,
+     "percent": 2.9485,
+     "usd": 4499049.03,
+     "owner": "zSTKzGLiN6T6EVzhBiL6sjULXMahDavAS2p4R62afGv",
+     "ask": false
+    },
+    {
+     "rank": 7,
+     "address": "6FEVkH17P9y8Q9aCkDdPcMDjvj7SVxrTETaYEm8f51Jy",
+     "label": "1",
+     "amount": 2168765040.503363,
+     "percent": 2.1688,
+     "usd": 3309352.39,
+     "owner": "11111111111111111111111111111111",
+     "ask": false
+    },
+    {
+     "rank": 8,
+     "address": "CBEADkb8TZAXHjVE3zwad4L995GZE7rJcacJ7asebkVG",
+     "label": null,
+     "amount": 1771918245.160476,
+     "percent": 1.7719,
+     "usd": 2703797.68,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 9,
+     "address": "5Fe1JVUkaHVEAQ8sZ71xmQdyVahwfeuP4s9TGZ9mf8vk",
+     "label": null,
+     "amount": 1333237138.448826,
+     "percent": 1.3333,
+     "usd": 2034407.34,
+     "owner": "zSTKzGLiN6T6EVzhBiL6sjULXMahDavAS2p4R62afGv",
+     "ask": false
+    },
+    {
+     "rank": 10,
+     "address": "CsF6fsHVVrMJUhnJ7uoxmV3ZFJRvFwdRjhpaShfyypvg",
+     "label": null,
+     "amount": 1027475150.8067,
+     "percent": 1.0275,
+     "usd": 1567840.35,
+     "owner": null,
+     "ask": false
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T13:16:07.376Z",
+   "chainSupply": 99998765914.18636,
+   "cgTotal": 99998765914.18636,
+   "cgCirculating": 99998765914.18636,
+   "totalGapPercent": 0,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/zebec-network?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 222,
+     "at": "2026-12-03T13:16:07.376Z",
+     "sha256": "e7a049f884a2fa5ecd75df7f5d1890e1fab0975322a4388c2f9602b1ec61ab37",
+     "excerpt": "{\"id\":\"zebec-network\",\"symbol\":\"zbcn\",\"name\":\"Zebec Network\",\"web_slug\":\"zebec-network\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Real World Assets (RWA)\",\"Payment Solutions\",\"DePIN\",\"Coinbase Ventures P…",
+     "cached": false,
+     "letter": "B"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 47,
+     "at": "2026-12-03T13:16:07.153Z",
+     "slot": 476984265,
+     "sha256": "77ea184680ca7e2ad0eaf064b2137b23526979dafa2cdfbe13f7797d60beaa80",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984265},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"99998765914186347\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":40654829802,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":405}\n",
+     "cached": false,
+     "letter": "F"
+    }
+   ]
+  }
+ }
+}

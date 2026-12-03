@@ -1,0 +1,159 @@
+{
+ "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+ "slug": "ore",
+ "extractedAt": "2026-12-02T11:36:22.893Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 5982,
+ "outputTokens": 668,
+ "responseSha256": "1e9c45c21a89226a561aded4d659434b56cd10bb836cacc9348c8df814ca07b6",
+ "kept": [
+  {
+   "id": "ore-c01",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "section": "1",
+   "sub": "c",
+   "quote": "ORE has a maximum supply of 3,000,000 tokens and was fairly launched without any team or investor allocation.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 3000000,
+    "approximate": false
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ore-c02",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "section": "5",
+   "sub": "c",
+   "quote": "the minting program has been made immutable, so the 3,000,000 hard cap and the ~2-ORE-per-minute issuance limit can never be raised by anyone, and there is no freeze authority - no one, including the team, can freeze, seize, or blacklist a holder's tokens.",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ore-c03",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "section": "6",
+   "sub": null,
+   "quote": "$ORE (Fully fair-launched with zero team/investor allocation) | 8/2/2024 | Mining | Community | 0 | 0% | 0.00% | 0 | no cliff | no cliff | no vesting | no vesting | No",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "$ORE (Fully fair-launched with zero team/investor allocation)",
+      "amount": 0,
+      "percent": 0
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ore-c04",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "section": "13",
+   "sub": null,
+   "quote": "oreoN2tQbHXVaZsr3pf66A48miqcBXCDJozganhEJgz (legacy) | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "oreoN2tQbHXVaZsr3pf66A48miqcBXCDJozganhEJgz"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ore-c05",
+   "filingId": "9b6d423e-09cf-45b9-baa4-39e72c0d8b35",
+   "slug": "ore",
+   "section": "13",
+   "sub": null,
+   "quote": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [],
+ "stats": {
+  "returned": 5,
+  "kept": 5,
+  "struck": 0,
+  "sweep": 0
+ }
+}

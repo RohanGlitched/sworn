@@ -1,0 +1,386 @@
+{
+ "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+ "slug": "umbra",
+ "extractedAt": "2026-12-02T11:36:50.164Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 13620,
+ "outputTokens": 2584,
+ "responseSha256": "93ebbf3a22336422864ac16a760b83dae30cee70dda62ebeb4d99de212d1b58e",
+ "kept": [
+  {
+   "id": "umbra-c01",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "The governance/control model is centered on the Futarchic Mechanism, initially consisting of the Smart Contracts at FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq on Solana.",
+   "type": "declared_address",
+   "subject": "Futarchic Mechanism Smart Contract",
+   "values": {
+    "address": "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+    "role": "Futarchic Mechanism Smart Contract"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c02",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "3",
+   "sub": "(d)",
+   "quote": "at initial adoption, it consists of the Solana smart contract at FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+   "type": "declared_address",
+   "subject": "Futarchic Mechanism smart contract",
+   "values": {
+    "address": "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+    "role": "Futarchic Mechanism smart contract"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c03",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "3",
+   "sub": "(f)",
+   "quote": "at initial adoption, the Futarchic Mechanism consists of the Solana smart contracts at address FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq.",
+   "type": "declared_address",
+   "subject": "Futarchic Mechanism Solana smart contracts",
+   "values": {
+    "address": "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+    "role": "Futarchic Mechanism Solana smart contracts"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c04",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "4",
+   "sub": "(c)",
+   "quote": "Mint authority, metadata update authority and smart-contract upgrade authority over the $UMBRA token at mint address PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta and the company's Solana programs are held by the treasury authority",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c05",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "4",
+   "sub": "(c)",
+   "quote": "No freeze authority exists.",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c06",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "6",
+   "sub": null,
+   "quote": "UMBRA | 2025-10-14 | Community - ICO Public Sale | Public / Sale | 0.375 | 10687500 | 1 | 10687500 | 0 | 0 | 0 | 0 | No | Tokens sold to public participants in the MetaDAO fundraiser 10-14 Oct 2025 at $0.30; fully unlocked and freely transferable at TGE.",
+   "type": "supply_at_launch",
+   "subject": "initial circulating",
+   "values": {
+    "amount": 10687500,
+    "date": "2025-10-14",
+    "role": "initial circulating"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c07",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "6",
+   "sub": null,
+   "quote": "UMBRA | 2025-10-14 | Liquidity - AMM Pool | Liquidity | 0.175 | 4987500 | 1 | 4987500 | 0 | 0 | 0 | 0 | No | Protocol-owned AMM liquidity seeded at TGE from 20% of ICO USDC proceeds; deployed in Meteora DAMM V2 UMBRA/USDC pool, open-ended with no lockup and no third-party market-maker contract; issuer also reports 1.1M tokens burnt from this bucket - reconcile before filing. Source: issuer tokenomics table, Umbra OKX Due Diligence Questionnaire 2026 (internal, issuer-provided); docs https://docs.umbraprivacy.com/docs/introduction | 7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte",
+   "type": "declared_wallet",
+   "subject": "Liquidity - AMM Pool",
+   "values": {
+    "address": "7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte",
+    "role": "Liquidity - AMM Pool"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "umbra-c08",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "6",
+   "sub": null,
+   "quote": "UMBRA | 2025-10-14 | Community - ICO Public Sale | Public / Sale | 0.375 | 10687500 UMBRA | 2025-10-14 | Liquidity - AMM Pool | Liquidity | 0.175 | 4987500 UMBRA | 2025-10-14 | Krutarth Shah - CEO / Co-Founder | Insiders | 0.052 | 1482000 UMBRA | 2025-10-14 | Abbas Shaikh - COO | Insiders | 0.06 | 1710000 UMBRA | 2025-10-14 | Calisto Mathias - CTO / Co-Founder | Insiders | 0.05 | 1425000 UMBRA | 2025-10-14 | Pranay Bagde - CPO / Co-Founder | Insiders | 0.05 | 1425000 UMBRA | 2025-10-14 | Asim Shaikh - Core Team | Insiders | 0.01 | 285000 UMBRA | 2025-10-14 | Piyush Panpaliya - Core Team | Insiders | 0.01 | 285000 UMBRA | 2025-10-14 | Arnav Jindal - Core Team | Insiders | 0.005 | 142500 UMBRA | 2025-10-14 | Shivani Singh - Core Team | Insiders | 0.0025 | 71250 UMBRA | 2025-10-14 | Advisors - J Walker, K Bhatt, A Ramirez | Insiders | 0.021 | 598500 UMBRA | 2025-10-14 | Theia Research - Strategic Advisory | Insiders | 0.05 | 1425000 UMBRA | 2025-10-14 | BGlocal Impex Pvt Ltd - Strategic Advisor | Insiders | 0.04 | 1140000 UMBRA | 2025-10-14 | Team Reserve - Unallocated | Insiders | 0.0995 | 2835750",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Community - ICO Public Sale",
+      "amount": 10687500,
+      "percent": 37.5
+     },
+     {
+      "label": "Liquidity - AMM Pool",
+      "amount": 4987500,
+      "percent": 17.5
+     },
+     {
+      "label": "Krutarth Shah - CEO / Co-Founder",
+      "amount": 1482000,
+      "percent": 5.2
+     },
+     {
+      "label": "Abbas Shaikh - COO",
+      "amount": 1710000,
+      "percent": 6
+     },
+     {
+      "label": "Calisto Mathias - CTO / Co-Founder",
+      "amount": 1425000,
+      "percent": 5
+     },
+     {
+      "label": "Pranay Bagde - CPO / Co-Founder",
+      "amount": 1425000,
+      "percent": 5
+     },
+     {
+      "label": "Asim Shaikh - Core Team",
+      "amount": 285000,
+      "percent": 1
+     },
+     {
+      "label": "Piyush Panpaliya - Core Team",
+      "amount": 285000,
+      "percent": 1
+     },
+     {
+      "label": "Arnav Jindal - Core Team",
+      "amount": 142500,
+      "percent": 0.5
+     },
+     {
+      "label": "Shivani Singh - Core Team",
+      "amount": 71250,
+      "percent": 0.25
+     },
+     {
+      "label": "Advisors - J Walker, K Bhatt, A Ramirez",
+      "amount": 598500,
+      "percent": 2.1
+     },
+     {
+      "label": "Theia Research - Strategic Advisory",
+      "amount": 1425000,
+      "percent": 5
+     },
+     {
+      "label": "BGlocal Impex Pvt Ltd - Strategic Advisor",
+      "amount": 1140000,
+      "percent": 4
+     },
+     {
+      "label": "Team Reserve - Unallocated",
+      "amount": 2835750,
+      "percent": 9.95
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c09",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "9",
+   "sub": null,
+   "quote": "~1.29M $UMBRA currently in pool (~4.5% of 28.5M total supply)",
+   "type": "wallet_holding",
+   "subject": "Meteora (DEX) - UMBRA/USDC DAMM V2 pool",
+   "values": {
+    "role": "Meteora (DEX) - UMBRA/USDC DAMM V2 pool",
+    "total": 28500000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "umbra-c10",
+   "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
+   "slug": "umbra",
+   "section": "13",
+   "sub": null,
+   "quote": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as umbra-c04"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 10,
+  "kept": 7,
+  "struck": 3,
+  "sweep": 0
+ }
+}

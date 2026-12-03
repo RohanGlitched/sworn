@@ -1,0 +1,281 @@
+{
+ "filingId": "f94a8ae4-7934-40c5-84f6-25f93af91e2b",
+ "slug": "gmt",
+ "extractedAt": "2026-12-02T11:36:01.902Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 15057,
+ "outputTokens": 1264,
+ "responseSha256": "00a9b5f93359acb70023a07e4eaa180fa80a02346e705491862c2ee99827608e",
+ "kept": [
+  {
+   "id": "gmt-c02",
+   "filingId": "f94a8ae4-7934-40c5-84f6-25f93af91e2b",
+   "slug": "gmt",
+   "section": "1",
+   "sub": "(d)",
+   "quote": "GMT is the governance token of STEPN with a hard cap of 6,000,000,000 tokens.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 6000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "gmt-c07",
+   "filingId": "f94a8ae4-7934-40c5-84f6-25f93af91e2b",
+   "slug": "gmt",
+   "section": "13",
+   "sub": null,
+   "quote": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "gmt-c01",
+   "filingId": "f94a8ae4-7934-40c5-84f6-25f93af91e2b",
+   "slug": "gmt",
+   "section": "1",
+   "sub": "(b)",
+   "quote": "STEPN funds ongoing development and operations from an Ecosystem and Treasury allocation that unlocks 0.3% of total GMT supply, or 18,000,000 GMT, each month",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 6000000000,
+    "vestMonths": 90
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "total = 6000000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "vestMonths = 90 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gmt-c03",
+   "filingId": "f94a8ae4-7934-40c5-84f6-25f93af91e2b",
+   "slug": "gmt",
+   "section": "5",
+   "sub": "(f)",
+   "quote": "The Team allocation of 14.2% of supply, or 852,000,000 GMT, is subject to a vesting schedule.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 6000000000,
+    "vestMonths": 48
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "total = 6000000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "vestMonths = 48 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gmt-c04",
+   "filingId": "f94a8ae4-7934-40c5-84f6-25f93af91e2b",
+   "slug": "gmt",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "Circulating supply at the Binance listing was 600,000,000 GMT, or 10% of total supply, and the remaining 5,400,000,000 GMT was locked under vesting schedules.",
+   "type": "supply_at_launch",
+   "subject": "initial circulating",
+   "values": {
+    "amount": 60000000000,
+    "date": "2022-03-09",
+    "role": "initial circulating"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": false,
+      "note": "date = 2022-03-09 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gmt-c05",
+   "filingId": "f94a8ae4-7934-40c5-84f6-25f93af91e2b",
+   "slug": "gmt",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Category: Move and Earn Allocation: 30.0% Tokens: 1,800,000,000 GMT Category: Ecosystem and Treasury Allocation: 30.0% Tokens: 1,800,000,000 GMT Category: Private Sale Allocation: 16.3% Tokens: 978,000,000 GMT Category: Team Allocation: 14.2% Tokens: 852,000,000 GMT Category: Binance Launchpad Allocation: 7.0% Tokens: 420,000,000 GMT Category: Advisors Allocation: 2.5% Tokens: 150,000,000 GMT",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Move and Earn",
+      "amount": 1800000000,
+      "percent": 30
+     },
+     {
+      "label": "Ecosystem and Treasury",
+      "amount": 1800000000,
+      "percent": 30
+     },
+     {
+      "label": "Private Sale",
+      "amount": 978000000,
+      "percent": 16.3
+     },
+     {
+      "label": "Team",
+      "amount": 852000000,
+      "percent": 14.2
+     },
+     {
+      "label": "Binance Launchpad",
+      "amount": 420000000,
+      "percent": 7
+     },
+     {
+      "label": "Advisors",
+      "amount": 150000000,
+      "percent": 2.5
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gmt-c06",
+   "filingId": "f94a8ae4-7934-40c5-84f6-25f93af91e2b",
+   "slug": "gmt",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "Tokenomist reports 3,111,400,155 GMT unlocked, or 51.86% of supply, as of September 28, 2026.",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 3111400155,
+    "asOf": "2026-09-28",
+    "percent": 51.86
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a circulating supply claim whose quote never says so"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 7,
+  "kept": 2,
+  "struck": 5,
+  "sweep": 0
+ }
+}

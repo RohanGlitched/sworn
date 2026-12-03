@@ -1,0 +1,474 @@
+{
+ "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+ "slug": "dogwifhat",
+ "extractedAt": "2026-12-02T11:35:48.604Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 16332,
+ "outputTokens": 1580,
+ "responseSha256": "09b2e234902f6801075210bc79d98f1e3bed147c3ed0d819e15fa7aba8c2ecc1",
+ "kept": [
+  {
+   "id": "dogwifhat-c01",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "dogwifhat is an SPL token on Solana at contract address EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c02",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "circulating supply, total supply, and maximum supply all stand at 998,926,392 WIF as of September 2, 2026.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 998926392,
+    "asOf": "2026-09-02"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c03",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "circulating supply, total supply, and maximum supply all stand at 998,926,392 WIF as of September 2, 2026.",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 998926392,
+    "asOf": "2026-09-02"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c04",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "1",
+   "sub": "(c)",
+   "quote": "The developers revoked the mint authority shortly after launch",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c05",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "the freeze authority is revoked",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c06",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "3",
+   "sub": "(d)",
+   "quote": "the supply is permanently fixed at 998,926,392 WIF",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 998926392
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c09",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "The full 998,926,392 WIF was in circulation from launch in November 2023",
+   "type": "supply_at_launch",
+   "subject": "initial circulating",
+   "values": {
+    "amount": 998926392,
+    "date": "2023-11",
+    "role": "initial circulating"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "dogwifhat-c07",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "Circulating supply, total supply, and maximum supply are all 998,926,392 WIF as of September 2, 2026.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 998926392,
+    "asOf": "2026-09-02"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as dogwifhat-c02"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c08",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "Circulating supply, total supply, and maximum supply are all 998,926,392 WIF as of September 2, 2026.",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 998926392,
+    "asOf": "2026-09-02"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as dogwifhat-c03"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c10",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "7",
+   "sub": null,
+   "quote": "The full supply of 998,926,392 WIF entered circulation at launch in November 2023",
+   "type": "supply_at_launch",
+   "subject": "initial circulating",
+   "values": {
+    "amount": 998926392,
+    "date": "2023-11",
+    "role": "initial circulating"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as dogwifhat-c09"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c11",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "11",
+   "sub": "(a)",
+   "quote": "The WIF token contract at EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm was not affected",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as dogwifhat-c01"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c12",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "11",
+   "sub": "(c)",
+   "quote": "the total remained 998,926,392 WIF.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 998926392
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as dogwifhat-c06"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c13",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "12",
+   "sub": "(c)",
+   "quote": "Supply is completely static at 998,926,392 WIF",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 998926392
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as dogwifhat-c06"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dogwifhat-c14",
+   "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
+   "slug": "dogwifhat",
+   "section": "13",
+   "sub": null,
+   "quote": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as dogwifhat-c01"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 14,
+  "kept": 7,
+  "struck": 7,
+  "sweep": 0
+ }
+}

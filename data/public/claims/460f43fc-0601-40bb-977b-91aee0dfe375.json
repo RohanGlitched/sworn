@@ -1,0 +1,498 @@
+{
+ "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+ "slug": "jupiter",
+ "extractedAt": "2026-12-02T11:34:38.689Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 6081,
+ "outputTokens": 1915,
+ "responseSha256": "de03c205e8213174fe50c8d73688241dea761cff2224d64de784bdcc5aa2fa77",
+ "kept": [
+  {
+   "id": "jupiter-c04",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "8",
+   "sub": null,
+   "quote": "30% burnt, 1,400,000,00 (1.4B) left for Team",
+   "type": "burn",
+   "subject": null,
+   "values": {
+    "percent": 30,
+    "total": 1400000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c05",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "8",
+   "sub": null,
+   "quote": "12/36 of 1.4B cliffed on 31 Jan 2025 (466,666,667.37 JUP)",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 1400000000,
+    "vestMonths": 36
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c06",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "9",
+   "sub": null,
+   "quote": "Jupiter Team Cold Wallet: 61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+   "type": "declared_wallet",
+   "subject": "Jupiter Team Cold Wallet",
+   "values": {
+    "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+    "role": "Jupiter Team Cold Wallet"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c07",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "9",
+   "sub": null,
+   "quote": "Jupiter Team Hot Wallet: CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+   "type": "declared_wallet",
+   "subject": "Jupiter Team Hot Wallet",
+   "values": {
+    "address": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+    "role": "Jupiter Team Hot Wallet"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c08",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "9",
+   "sub": null,
+   "quote": "Jupiter Burn Multisig: 8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
+   "type": "declared_wallet",
+   "subject": "Jupiter Burn Multisig",
+   "values": {
+    "address": "8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
+    "role": "Jupiter Burn Multisig"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c09",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "9",
+   "sub": null,
+   "quote": "Jupiter Community Cold Wallet: EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+   "type": "declared_wallet",
+   "subject": "Jupiter Community Cold Wallet",
+   "values": {
+    "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+    "role": "Jupiter Community Cold Wallet"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c10",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "9",
+   "sub": null,
+   "quote": "Jupiter Community Hot Wallet: FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+   "type": "declared_wallet",
+   "subject": "Jupiter Community Hot Wallet",
+   "values": {
+    "address": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+    "role": "Jupiter Community Hot Wallet"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c11",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "9",
+   "sub": null,
+   "quote": "Jupiter Litterbox: 6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+   "type": "declared_wallet",
+   "subject": "Jupiter Litterbox",
+   "values": {
+    "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+    "role": "Jupiter Litterbox"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c12",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "16",
+   "sub": null,
+   "quote": "Kbit: 6 million tokens amounting to 0.06% of total supply at launch, 0.086% (post-burn). Call options over 2 million tokens. 2 year term.",
+   "type": "market_maker_loan",
+   "subject": "Kbit",
+   "values": {
+    "counterparty": "Kbit",
+    "total": 6000000,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c13",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "16",
+   "sub": null,
+   "quote": "Wintermute: 15 million tokens amounting to 0.15% of total supply at launch, 0.214% (post-burn). Call option over 5 million tokens. 2 year term.",
+   "type": "market_maker_loan",
+   "subject": "Wintermute",
+   "values": {
+    "counterparty": "Wintermute",
+    "total": 15000000,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c14",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "16",
+   "sub": null,
+   "quote": "DWF: 20 million tokens amounting to 0.20% of total supply at launch, 0.286% (post-burn), call option over 20 million tokens. 2 year term.",
+   "type": "market_maker_loan",
+   "subject": "DWF",
+   "values": {
+    "counterparty": "DWF",
+    "total": 20000000,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c15",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "19",
+   "sub": null,
+   "quote": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "jupiter-c01",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "3",
+   "sub": null,
+   "quote": "Since February 2025, 50% of all onchain Jupiter revenues have been programmatically allocated to a non-profit Litterbox Trust and used to acquire $JUP on the open market as along term strategic reserve.",
+   "type": "buyback",
+   "subject": null,
+   "values": {
+    "percent": 50,
+    "startDate": "2025-02"
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true,
+      "note": "found in §3, cited as §2; section corrected"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G6 a percent carries its base in the quote",
+      "ok": false,
+      "note": "50% is a share of supply in the quote, not a share of revenue or fees"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c02",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "6",
+   "sub": null,
+   "quote": "The JupiterDAO itself has been seeded with 100m $JUP and 10m $USDC",
+   "type": "wallet_holding",
+   "subject": "JupiterDAO",
+   "values": {
+    "role": "JupiterDAO",
+    "total": 100000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jupiter-c03",
+   "filingId": "460f43fc-0601-40bb-977b-91aee0dfe375",
+   "slug": "jupiter",
+   "section": "8",
+   "sub": null,
+   "quote": "2B JUP allocated to team",
+   "type": "wallet_holding",
+   "subject": "team",
+   "values": {
+    "role": "team",
+    "total": 2000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 15,
+  "kept": 12,
+  "struck": 3,
+  "sweep": 0
+ }
+}

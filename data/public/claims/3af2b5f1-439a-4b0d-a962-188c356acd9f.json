@@ -1,0 +1,360 @@
+{
+ "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+ "slug": "flash-trade",
+ "extractedAt": "2026-12-02T11:35:58.006Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 6644,
+ "outputTokens": 1329,
+ "responseSha256": "3fb4c46df5ae24b977a39a6d87eb96ec5ebc67891d67be2ed9d9cf8615ab6ce3",
+ "kept": [
+  {
+   "id": "flash-trade-c01",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "The team acts as the sole governance-executor authority and manages the program upgrade authority through a timelocked 3/7 multisig operated via squads.",
+   "type": "multisig_threshold",
+   "subject": "program upgrade authority",
+   "values": {
+    "m": 3,
+    "n": 7,
+    "role": "program upgrade authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-trade-c02",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "6",
+   "sub": "(d)",
+   "quote": "FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-trade-c03",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "Total Supply is 1,000,000,000 tokens and its a mintable token; the mint authority is held by the DAO and governed using futarchy.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 1000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-trade-c04",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "Total Supply is 1,000,000,000 tokens and its a mintable token; the mint authority is held by the DAO and governed using futarchy.",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "held"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-trade-c06",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "Incubation tokens: 5.4% supply allocated with a 2 year linear vesting period",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 5.4,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-trade-c07",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "0.1% 2 years linear vesting (currently ongoing here (https://app.streamflow.finance/contract/solana/mainnet/4582NMD9vNCSWtUXBcwwG3yD3751Gh4jtjW1dALwodnd))",
+   "type": "declared_address",
+   "subject": "advisor vesting contract",
+   "values": {
+    "address": "4582NMD9vNCSWtUXBcwwG3yD3751Gh4jtjW1dALwodnd",
+    "role": "advisor vesting contract"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-trade-c08",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "0.15% 2 years linear vesting (currently ongoing here (https://app.streamflow.finance/contract/solana/mainnet/5cCXZQkfjnQ92uuc2DZSksZpNuzEujwHDiqYRLdQ38Tt))",
+   "type": "declared_address",
+   "subject": "advisor vesting contract",
+   "values": {
+    "address": "5cCXZQkfjnQ92uuc2DZSksZpNuzEujwHDiqYRLdQ38Tt",
+    "role": "advisor vesting contract"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-trade-c09",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "7",
+   "sub": null,
+   "quote": "s/d/1NMfVlxXrydqW20cS8Eb5pmhHDwpZ0xdUtYAVe13KI/edit?usp=sharing) 1st tranch trx link here (https://app.squads.so/squads/FV5ZUc9Kwz8YkC99bjHdS5BEBrm1FcJ4VdXjTtp1PBLm/transactions/9PyZoxDjMz85SUqyEV9wBRrkZ7ZXFV1LtEFnx2mRw5Ep) 2nd tranch trx link here (https://app.squads.so/squads/FV5ZUc9Kwz8YkC99bjHdS",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "FV5ZUc9Kwz8YkC99bjHdS5BEBrm1FcJ4VdXjTtp1PBLm",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-trade-c10",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "7",
+   "sub": null,
+   "quote": "aring) 1st tranch trx link here (https://app.squads.so/squads/FV5ZUc9Kwz8YkC99bjHdS5BEBrm1FcJ4VdXjTtp1PBLm/transactions/9PyZoxDjMz85SUqyEV9wBRrkZ7ZXFV1LtEFnx2mRw5Ep) 2nd tranch trx link here (https://app.squads.so/squads/FV5ZUc9Kwz8YkC99bjHdS5BEBrm1FcJ4VdXjTtp1PBLm/transactions/594WaG72zG5NBoZurLqFQ",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "9PyZoxDjMz85SUqyEV9wBRrkZ7ZXFV1LtEFnx2mRw5Ep",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-trade-c11",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "7",
+   "sub": null,
+   "quote": "Rw5Ep) 2nd tranch trx link here (https://app.squads.so/squads/FV5ZUc9Kwz8YkC99bjHdS5BEBrm1FcJ4VdXjTtp1PBLm/transactions/594WaG72zG5NBoZurLqFQUcZNvsGSrb5QS6DRdg1Jret)",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "594WaG72zG5NBoZurLqFQUcZNvsGSrb5QS6DRdg1Jret",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "flash-trade-c05",
+   "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
+   "slug": "flash-trade",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "1. 80% i.e. 800,000,000 FAF - Users who staked tokens to earn revenue share and unlock perks on the exchange 2. 9.6% i.e. 96,000,000 FAF - To team squads for FAF reward distribution 3. 5.4% i.e 54,000,000 FAF - Tokens for incubation of Flash 4. 4% i.e. 40,000,000 FAF Add as liquidity on Metadao AMM 5. 1% i.e. 10,000,000 FAF Distributed to advisors",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Users who staked tokens to earn revenue share and unlock perks on the exchange",
+      "amount": 800000000,
+      "percent": 80
+     },
+     {
+      "label": "To team squads for FAF reward distribution",
+      "amount": 960000000,
+      "percent": 9.6
+     },
+     {
+      "label": "Tokens for incubation of Flash",
+      "amount": 54000000,
+      "percent": 5.4
+     },
+     {
+      "label": "Add as liquidity on Metadao AMM",
+      "amount": 40000000,
+      "percent": 4
+     },
+     {
+      "label": "Distributed to advisors",
+      "amount": 10000000,
+      "percent": 1
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"To team squads for FAF reward distribution\" amount = 960000000 is not in the quote"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 8,
+  "kept": 7,
+  "struck": 1,
+  "sweep": 3
+ }
+}

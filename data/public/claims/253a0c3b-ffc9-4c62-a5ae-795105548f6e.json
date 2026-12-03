@@ -1,0 +1,412 @@
+{
+ "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+ "slug": "meteora",
+ "extractedAt": "2026-12-02T11:34:50.332Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 8629,
+ "outputTokens": 1336,
+ "responseSha256": "14957bd039a637a02267d133d7d2b6998e0f7badf5c7537e4d03e082635815f8",
+ "kept": [
+  {
+   "id": "meteora-c01",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "1",
+   "sub": "b",
+   "quote": "The 34% \"Meteora Reserve\" allocation (vesting over 60 months post-cliff) provides a runway for ecosystem growth.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 34,
+    "vestMonths": 60
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c04",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "6",
+   "sub": "e",
+   "quote": "1,000,000,000 - fixed supply.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 1000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c06",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "8",
+   "sub": null,
+   "quote": "Market Maker Name: Tophash Token Allocation Committed: 0.6% Term Duration: 12 months Structure Name: Loan",
+   "type": "market_maker_loan",
+   "subject": "Tophash",
+   "values": {
+    "counterparty": "Tophash",
+    "percent": 0.6,
+    "termMonths": 12
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c07",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "8",
+   "sub": null,
+   "quote": "Market Maker Name: Selini Token Allocation Committed: 0.4% Term Duration: 12 months Structure Name: Loan",
+   "type": "market_maker_loan",
+   "subject": "Selini",
+   "values": {
+    "counterparty": "Selini",
+    "percent": 0.4,
+    "termMonths": 12
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c08",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "12",
+   "sub": "b",
+   "quote": "The MET token's mint authority has been burned and freeze authority was never initialized",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c09",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "12",
+   "sub": "b",
+   "quote": "The MET token's mint authority has been burned and freeze authority was never initialized",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c10",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "13",
+   "sub": null,
+   "quote": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "meteora-c02",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "6",
+   "sub": "a",
+   "quote": "Circulating $MET at TGE: 480,000,000 (48% of total supply)",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 480000000,
+    "percent": 48
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "the figure is a share of the total supply, not the supply itself"
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c03",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "6",
+   "sub": "a",
+   "quote": "Non-circulating $MET at TGE: 520,000,000 (52% of total supply)",
+   "type": "wallet_holding",
+   "subject": "Non-circulating",
+   "values": {
+    "role": "Non-circulating",
+    "total": 520000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "meteora-c05",
+   "filingId": "253a0c3b-ffc9-4c62-a5ae-795105548f6e",
+   "slug": "meteora",
+   "section": "6",
+   "sub": "f",
+   "quote": "Bucket: Mercurial Stakeholders % of Total Supply: 15% % of Total Supply Unlocked at TGE: 15% Cliff(Months): 0 Vest(Months): 0",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Mercurial Stakeholders",
+      "percent": 15
+     },
+     {
+      "label": "Mercurial Reserve",
+      "percent": 5
+     },
+     {
+      "label": "LP Stimulus Plan",
+      "percent": 15
+     },
+     {
+      "label": "Launchpads & Launchpool Ecosystem",
+      "percent": 3
+     },
+     {
+      "label": "Off-Chain Contributions",
+      "percent": 2
+     },
+     {
+      "label": "Jupiter Stakers",
+      "percent": 3
+     },
+     {
+      "label": "M3M3 Plan",
+      "percent": 2
+     },
+     {
+      "label": "TGE Reserve",
+      "percent": 3
+     },
+     {
+      "label": "Team",
+      "percent": 18
+     },
+     {
+      "label": "Meteora Reserve",
+      "percent": 34
+     },
+     {
+      "label": "Total",
+      "percent": 100
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Mercurial Reserve\" percent = 5 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Launchpads & Launchpool Ecosystem\" percent = 3 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Off-Chain Contributions\" percent = 2 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Jupiter Stakers\" percent = 3 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"M3M3 Plan\" percent = 2 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"TGE Reserve\" percent = 3 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Team\" percent = 18 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Reserve\" percent = 34 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Total\" percent = 100 is not in the quote"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 10,
+  "kept": 7,
+  "struck": 3,
+  "sweep": 0
+ }
+}

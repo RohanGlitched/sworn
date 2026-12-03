@@ -1,0 +1,160 @@
+{
+ "filingId": "51290686-982d-483f-8f04-d38f3e614502",
+ "slug": "render",
+ "extractedAt": "2026-12-02T09:32:28.442Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v1",
+ "inputTokens": 14985,
+ "outputTokens": 2443,
+ "responseSha256": "a20867cb3d20d3b6edaf839af77e137376332d2e8efcd25f6275736bd3f375c0",
+ "kept": [
+  {
+   "id": "render-c01",
+   "filingId": "51290686-982d-483f-8f04-d38f3e614502",
+   "slug": "render",
+   "section": "13",
+   "sub": null,
+   "quote": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "render-c02",
+   "filingId": "51290686-982d-483f-8f04-d38f3e614502",
+   "slug": "render",
+   "section": "1",
+   "sub": "(e)",
+   "quote": "a separate freeze authority remains in place as a safeguard against upgrade-portal smart-contract risk.",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "held"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "render-c05",
+   "filingId": "51290686-982d-483f-8f04-d38f3e614502",
+   "slug": "render",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "implying a maximum theoretical supply of 644,245,094 before burns.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 644245094,
+    "approximate": true
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "render-c03",
+   "filingId": "51290686-982d-483f-8f04-d38f3e614502",
+   "slug": "render",
+   "section": "4",
+   "sub": "(e)",
+   "quote": "the freeze authority for the RENDER token contract remains in place as a safeguard mechanism against potential smart-contract risk within the upgrade portal.",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "held"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as render-c02"
+     }
+    ]
+   }
+  },
+  {
+   "id": "render-c04",
+   "filingId": "51290686-982d-483f-8f04-d38f3e614502",
+   "slug": "render",
+   "section": "12",
+   "sub": "(b)",
+   "quote": "The Foundation FAQ states that the freeze authority for the SPL RENDER token contract remains in place as a safeguard mechanism against potential smart-contract risk within the upgrade portal",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "held"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as render-c02"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 5,
+  "kept": 3,
+  "struck": 2,
+  "sweep": 0
+ }
+}

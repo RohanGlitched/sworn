@@ -1,0 +1,378 @@
+{
+ "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+ "slug": "avici",
+ "extractedAt": "2026-12-02T11:35:31.428Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 7757,
+ "outputTokens": 1667,
+ "responseSha256": "550ef4ca7ea2e67a0e220396e4367038b6ccdc43456fa2e8172027463b6ece03",
+ "kept": [
+  {
+   "id": "avici-c02",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "The DAO's Squads spending-limit account authorises two wallet addresses: 5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g and G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ.",
+   "type": "declared_wallet",
+   "subject": "spending-limit authorised wallet",
+   "values": {
+    "address": "5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g",
+    "role": "spending-limit authorised wallet"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c03",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "The DAO's Squads spending-limit account authorises two wallet addresses: 5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g and G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ.",
+   "type": "declared_wallet",
+   "subject": "spending-limit authorised wallet",
+   "values": {
+    "address": "G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ",
+    "role": "spending-limit authorised wallet"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c04",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "The Futarchy program's upgrade authority is MetaDAO's Squads vault, 6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf.",
+   "type": "declared_address",
+   "subject": "Futarchy program upgrade authority",
+   "values": {
+    "address": "6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf",
+    "role": "Futarchy program upgrade authority"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c05",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "The reviewed production source designates administrator address CWGawadYU8CzRVBecnJymNw97H7E3ndDinV5sMzesgY2.",
+   "type": "declared_address",
+   "subject": "administrator address",
+   "values": {
+    "address": "CWGawadYU8CzRVBecnJymNw97H7E3ndDinV5sMzesgY2",
+    "role": "administrator address"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c06",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "AVICI's token mint has no freeze authority.",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c07",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "AVICI mint authority is held by the DAO treasury vault.",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "held"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c11",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "13",
+   "sub": null,
+   "quote": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "avici-c01",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Permissionless proposals require 1,500,000 AVICI in aggregate stake to activate.",
+   "type": "wallet_holding",
+   "subject": "permissionless proposals activation stake",
+   "values": {
+    "role": "permissionless proposals activation stake",
+    "total": 1500000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c09",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "6",
+   "sub": null,
+   "quote": "AVICI | 2025-10-18 | Public ICO | Public / Sale | 0.7751937984496124 | 10000000 | 1 | 10000000 | 0 | 0 | 0 | 1 | No | Distributed pro rata to MetaDAO public-sale participants; 100% unlocked at TGE with no time-based vesting. Team and Foundation allocation at TGE: 0 AVICI.",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Public ICO",
+      "amount": 10000000,
+      "percent": 77.51937984496124
+     },
+     {
+      "label": "Futarchy AMM Liquidity",
+      "amount": 2000000,
+      "percent": 15.503875968992247
+     },
+     {
+      "label": "Meteora Liquidity",
+      "amount": 900000,
+      "percent": 6.976744186046507
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Futarchy AMM Liquidity\" amount = 2000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Futarchy AMM Liquidity\" percent = 15.503875968992247 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Liquidity\" amount = 900000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Liquidity\" percent = 6.976744186046507 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c10",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "12",
+   "sub": "(c)",
+   "quote": "AVICI-001 authorizes up to 8,240,000 performance-based team tokens. Tokens are earned only if specified 60-day TWAP price milestones are achieved; unearned tokens are not minted, and earned tokens cannot be accessed before January 3, 2029.",
+   "type": "wallet_lock",
+   "subject": null,
+   "values": {
+    "until": "2029-01-03"
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "no address given for an address claim"
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a wallet lock claim whose quote never says so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c08",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(d)",
+   "quote": "a separate, approved team reward arrangement exists under AVICI-001, authorising up to 8,240,000 performance-based AVICI tokens subject to specified milestones and release restrictions.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 8240000
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 11,
+  "kept": 7,
+  "struck": 4,
+  "sweep": 0
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+ "slug": "doublezero",
+ "extractedAt": "2026-12-02T11:35:52.582Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 7249,
+ "outputTokens": 1100,
+ "responseSha256": "72aa21e20dacb247c49327dd1ab44736fd45f6e56042ce4b16e701cf7011e5c5",
+ "kept": [
+  {
+   "id": "doublezero-c01",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "10 billion 2Z tokens minted at genesis.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 10000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c08",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "13",
+   "sub": null,
+   "quote": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd | Solana | Direct token issuance",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "doublezero-c02",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "Approximately 3.47 billion (34.71%) have been unlocked since launch",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 3470000000,
+    "percent": 34.71
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a circulating supply claim whose quote never says so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c03",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Category: Foundation & Ecosystem Allocation: 29% Locking Schedule: Unlocked Category: Jump Crypto Allocation: 28% Category: Malbec Labs Allocation: 14% Category: Institutions Allocation: 12% Category: Team Allocation: 10% Category: Contributors Allocation: 4% Category: Builders Allocation: 2% Category: Validators Allocation: 1%",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Foundation & Ecosystem",
+      "percent": 29
+     },
+     {
+      "label": "Jump Crypto",
+      "percent": 28
+     },
+     {
+      "label": "Malbec Labs",
+      "percent": 14
+     },
+     {
+      "label": "Institutions",
+      "percent": 12
+     },
+     {
+      "label": "Team",
+      "percent": 10
+     },
+     {
+      "label": "Contributors",
+      "percent": 4
+     },
+     {
+      "label": "Builders",
+      "percent": 2
+     },
+     {
+      "label": "Validators",
+      "percent": 1
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c04",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "10",
+   "sub": null,
+   "quote": "Number of tokens sold: 200,000,000 2Z; 2% of total supply.",
+   "type": "wallet_holding",
+   "subject": "Builder Token Sale",
+   "values": {
+    "role": "Builder Token Sale"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c05",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "10",
+   "sub": null,
+   "quote": "Number of tokens sold: 1,200,000,000 2Z; 12% of total supply.",
+   "type": "wallet_holding",
+   "subject": "Institutional Token Sale",
+   "values": {
+    "role": "Institutional Token Sale"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c06",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "10",
+   "sub": null,
+   "quote": "Number of tokens sold: 400,000,000 2Z; 4% of total supply.",
+   "type": "wallet_holding",
+   "subject": "Contributor Token Sale",
+   "values": {
+    "role": "Contributor Token Sale"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doublezero-c07",
+   "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
+   "slug": "doublezero",
+   "section": "10",
+   "sub": null,
+   "quote": "Number of tokens sold: 100,000,000 2Z; 1% of total supply.",
+   "type": "wallet_holding",
+   "subject": "Validator Token Sale",
+   "values": {
+    "role": "Validator Token Sale"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 8,
+  "kept": 2,
+  "struck": 6,
+  "sweep": 0
+ }
+}

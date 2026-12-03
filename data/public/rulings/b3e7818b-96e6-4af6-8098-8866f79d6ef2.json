@@ -1,0 +1,1303 @@
+{
+ "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+ "slug": "streamflow",
+ "ruledAt": "2026-12-03T13:10:52.926Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 2,
+  "differs": 0,
+  "breached": 0,
+  "changed": 3,
+  "doesnt_add_up": 0,
+  "cant_check": 6,
+  "under_review": 1
+ },
+ "classes": {
+  "substantiveHolds": 1,
+  "identity": 1,
+  "existence": 3,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "streamflow-c01",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:10:28.167Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 24-month vest.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "998a5f2297da3bb7848d29261b9af5882b59a9447baf3b301beb237f29f135d7"
+  },
+  {
+   "claimId": "streamflow-c02",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:10:28.167Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 36-month vest.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "2635a76b0abbbc7186d5fc46c5cb5306685ac472ab09d2fe22c3e52f5b061472"
+  },
+  {
+   "claimId": "streamflow-c03",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:10:28.167Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 30-month vest.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "cf19a3d130843c9302b9318a45f42f5bdc69001ab944a839591c346da8282fc3"
+  },
+  {
+   "claimId": "streamflow-c05",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "A-301",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:10:28.169Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Rows add up to 1B",
+   "said": "The allocation lists 6 buckets of 1,000,000,000 STREAM.",
+   "shows": "Every check passes: amounts sum to the total, percentages sum to 100.",
+   "exhibits": [
+    {
+     "source": "arithmetic",
+     "label": "Rows as written in the filing",
+     "at": "2026-12-03T13:10:16.623Z",
+     "excerpt": "Community: 250,000,000 (25%)\nEcosystem: 250,000,000 (25%)\nLaunch Liquidity: 100,000,000 (10%)\nTeam: 150,000,000 (15%)\nInvestors: 150,000,000 (15%)\nAirdrop: 100,000,000 (10%)",
+     "letter": "A"
+    },
+    {
+     "source": "filing",
+     "label": "Filing §7 (streamflow-c06)",
+     "at": "2026-12-03T13:10:16.623Z",
+     "excerpt": "Total and max supply is capped at 1,000,000,000 STREAM.",
+     "letter": "B"
+    }
+   ],
+   "tolerance": "± 1 token; ± 0.05 points",
+   "decidedBy": [
+    "filing"
+   ],
+   "rulingHash": "f59c1533c914ca88e1d06b6f34f55508826f4f397543f53a2cf130d0a742480f"
+  },
+  {
+   "claimId": "streamflow-c06",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:10:28.171Z",
+   "verdict": "changed",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 229,
+     "at": "2026-12-03T13:10:17.211Z",
+     "slot": 476982620,
+     "sha256": "7a34cf7bdde0cfd4938981b299af12ee30965e68633e918cda0834d57c3bf0cd",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982620},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"299998761413938\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":171461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":259}\n",
+     "cached": false,
+     "letter": "AG"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/streamflow?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 150,
+     "at": "2026-12-03T07:10:29.691Z",
+     "sha256": "44c46bbef86e45965778314228f0cc2b30105ef018dadddd81a912b7354686c1",
+     "excerpt": "{\"id\":\"streamflow\",\"symbol\":\"stream\",\"name\":\"Streamflow\",\"web_slug\":\"streamflow\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"descriptio…",
+     "cached": true,
+     "letter": "D"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Burn transaction: 0.65134 STREAM burned from declared Foundation reserve FFMZ…eWEh",
+     "method": "getTransaction",
+     "params": [
+      "5Mx62FtMHkMWjoWx4r3xmbEaAJf8t1YCGtWNgJbyFmGUmEgNSm8CXyNTjs35imz24KqyoLys7s3Xc1qnubn3gcrq",
+      {
+       "encoding": "jsonParsed",
+       "maxSupportedTransactionVersion": 0,
+       "commitment": "confirmed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 1288,
+     "at": "2026-12-02T19:36:50.944Z",
+     "sha256": "430420f248f8e3676331bceb3f128498465478955ab7f704e3715ef3c4e50b77",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"blockTime\":1789745787,\"meta\":{\"computeUnitsConsumed\":23902,\"costUnits\":27542,\"err\":null,\"fee\":11714,\"innerInstructions\":[{\"index\":3,\"instructions\":[{\"parsed\":{\"info\":{\"account\":\"DAECMhbazjxdqSGPKyGEMGKUPzPnUQZsi2GHyeKRe1Yp\",\"authority\":\"FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh\",\"mint\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"tokenAmount\":{\"amount\":\"651340\",\"decimals\":6,\"uiAmount\":0.65134,\"uiAmountString\":\"0.65134\"}},\"type\":\"burnChecked\"},\"program\":\"spl-token\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"stackHeight\":2}]}],\"logMessages\":[\"Prog…",
+     "cached": true,
+     "explorer": "https://explorer.solana.com/tx/5Mx62FtMHkMWjoWx4r3xmbEaAJf8t1YCGtWNgJbyFmGUmEgNSm8CXyNTjs35imz24KqyoLys7s3Xc1qnubn3gcrq",
+     "letter": "E"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Burn transaction: 699,994,595 STREAM burned from declared Foundation reserve FFMZ…eWEh",
+     "method": "getTransaction",
+     "params": [
+      "4rbViHbmCV35ttMngeC8KBULCMctD7X8mNg3RxfvGwPKyPi7hX8VKpjyJ81AnYuVzzXEsWuNuppcpDY47hnchZNv",
+      {
+       "encoding": "jsonParsed",
+       "maxSupportedTransactionVersion": 0,
+       "commitment": "confirmed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 1173,
+     "at": "2026-12-02T19:36:52.118Z",
+     "sha256": "5859b56deb65b761433543f6d201ba1c86ff8b8f30c8802a72b0df2b51aa8ab3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"blockTime\":1790171262,\"meta\":{\"computeUnitsConsumed\":23902,\"costUnits\":27542,\"err\":null,\"fee\":11714,\"innerInstructions\":[{\"index\":3,\"instructions\":[{\"parsed\":{\"info\":{\"account\":\"DAECMhbazjxdqSGPKyGEMGKUPzPnUQZsi2GHyeKRe1Yp\",\"authority\":\"FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh\",\"mint\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"tokenAmount\":{\"amount\":\"699994595000000\",\"decimals\":6,\"uiAmount\":699994595.0,\"uiAmountString\":\"699994595\"}},\"type\":\"burnChecked\"},\"program\":\"spl-token\",\"programId\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"stackHeight\":2}]}],\"logM…",
+     "cached": true,
+     "explorer": "https://explorer.solana.com/tx/4rbViHbmCV35ttMngeC8KBULCMctD7X8mNg3RxfvGwPKyPi7hX8VKpjyJ81AnYuVzzXEsWuNuppcpDY47hnchZNv",
+     "letter": "F"
+    }
+   ],
+   "slot": 476982620,
+   "tolerance": "0.001%",
+   "headline": "699.99M burned by 23 Sep 2026 (2 burns), after filing",
+   "said": "Supply is 1,000,000,000 STREAM.",
+   "shows": "Chain supply is 299,998,761.41 STREAM at slot 476,982,620. 0.65134 STREAM were burned on 18 Sep 2026 (tx 5Mx62F…n3gcrq); 699,994,595 STREAM were burned on 23 Sep 2026 (tx 4rbViH…nchZNv), after the filing date of 26 Jan 2026.",
+   "note": "The statement matched the chain when it was filed; the burn since is recorded for the register. Nothing is asked of the issuer.",
+   "delta": {
+    "tokens": -700001238.586062,
+    "usd": -6106558.804978914,
+    "percent": -70.0001238586062
+   },
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "67db44dce28e0a18e31dc85160cf017eabf4039f4cdf0062e03adc4b243c7d08",
+   "rulingHash": "825578b366ba1fd817863bc22b4e96736f44b230118a2fd1a5d54a3cfd8d805d"
+  },
+  {
+   "claimId": "streamflow-c08",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "W-201",
+   "ruleVersion": 5,
+   "checkedAt": "2026-12-03T13:10:23.047Z",
+   "verdict": "changed",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 45,
+     "at": "2026-12-03T13:10:16.707Z",
+     "slot": 476982618,
+     "sha256": "a4220ab42da7571d1966118ef9f8396b37e85853d5c43e91fc5b37ac04ccbd21",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982618},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":40000000,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":257}\n",
+     "cached": false,
+     "letter": "G"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+      {
+       "mint": "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 275,
+     "at": "2026-12-03T13:10:16.982Z",
+     "slot": 476982619,
+     "sha256": "7fcf9bb43237ca0a8fe5f12ecadbb308faf0be0a89926fd2cb5743992a90732b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476982619,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"DAECMhbazjxdqSGPKyGEMGKUPzPnUQZsi2GHyeKRe1Yp\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"owner\":\"FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":6,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":1…",
+     "cached": false,
+     "letter": "AC"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh/balances?networks=solana",
+     "status": 200,
+     "ms": 1496,
+     "at": "2026-12-03T07:10:23.210Z",
+     "sha256": "76d9a566245b923d9f603a1e70fa9d40c5ec6d4896013e03f45e2fa032f5184a",
+     "excerpt": "{\"data\":{\"id\":\"FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh\",\"total_value_usd\":\"2.80318975384174\",\"total_holdings\":3,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"2.80318975384174\",\"holdings\":3,\"last_updated_at\":\"2026-12-03T07:09:26Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"40000000\",\"balance\":\"0.04\",\"price_usd\":\"67.8726441474\",\"value_usd\":\"2.71490…",
+     "cached": true,
+     "letter": "I"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Every signature on the wallet's token account",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "DAECMhbazjxdqSGPKyGEMGKUPzPnUQZsi2GHyeKRe1Yp",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 994,
+     "at": "2026-12-03T13:10:18.206Z",
+     "sha256": "aaa3e350f9b6b0df75c57672a1e8e8c65135f08df10e090b6a10d62beadede81",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1790171262,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4rbViHbmCV35ttMngeC8KBULCMctD7X8mNg3RxfvGwPKyPi7hX8VKpjyJ81AnYuVzzXEsWuNuppcpDY47hnchZNv\",\"slot\":449721388,\"transactionIndex\":713},{\"blockTime\":1789745787,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"5Mx62FtMHkMWjoWx4r3xmbEaAJf8t1YCGtWNgJbyFmGUmEgNSm8CXyNTjs35imz24KqyoLys7s3Xc1qnubn3gcrq\",\"slot\":448125808,\"transactionIndex\":1287},{\"blockTime\":1789745685,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2CGGYmXjeg3gQJQuFEsMieULxBJmpUd…",
+     "cached": false,
+     "letter": "J"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "The holder's own signatures (to find token accounts it closed or replaced)",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 686,
+     "at": "2026-12-03T13:10:18.895Z",
+     "sha256": "55e85f256284f3a4a27f39d8007a499fbfefdf023c9c07888e75d22fa79b21db",
+     "excerpt": "3 transactions read",
+     "cached": false,
+     "letter": "K"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 798 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-03T13:10:21.475Z",
+     "excerpt": "798 balance changes (2 burns)",
+     "explorer": "https://explorer.solana.com/tx/4rbViHbmCV35ttMngeC8KBULCMctD7X8mNg3RxfvGwPKyPi7hX8VKpjyJ81AnYuVzzXEsWuNuppcpDY47hnchZNv",
+     "letter": "AD"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "BdJDGPAnV4wB7pY11ZiBnkXTUYTSuvDF69ru9cmwxTEg",
+      {
+       "mint": "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 268,
+     "at": "2026-12-03T13:10:23.044Z",
+     "slot": 476982647,
+     "sha256": "780836c833f1f9d6b635debae9c61d732b1051b26a2f9937242224eb435998ce",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476982647,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"Hc1VWt5benB65ffP6jmvZBh7MzL27PwKvJE6ZJg4TsM3\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"owner\":\"BdJDGPAnV4wB7pY11ZiBnkXTUYTSuvDF69ru9cmwxTEg\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"1337000\",\"decimals\":6,\"uiAmount\":1.337,\"uiAmountString\":\"1.337\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":184467440737095516…",
+     "cached": false,
+     "letter": "M"
+    }
+   ],
+   "slot": 476982619,
+   "timeline": [
+    {
+     "at": "2026-03-18T18:00:38.000Z",
+     "tx": "66c8Lbuuq9PHA7BcXpGCUNia5xeazjw8SvqkWKqdQkFZh5kdfyajonBvFTUCAywSv2Hz1cknZZMMzmJwueP1BDN3",
+     "change": -6000000,
+     "balanceAfter": 323507770.360141,
+     "counterparty": "BdJDGPAnV4wB7pY11ZiBnkXTUYTSuvDF69ru9cmwxTEg",
+     "counterpartyDeclared": null,
+     "counterpartyAccount": "Hc1VWt5benB65ffP6jmvZBh7MzL27PwKvJE6ZJg4TsM3",
+     "via": "Squads"
+    },
+    {
+     "at": "2026-09-18T15:34:45.000Z",
+     "tx": "2CGGYmXjeg3gQJQuFEsMieULxBJmpUd8CkqhqAEXmXpsKfombTN29G5Wzt9Q7iMLtPsdwyX7yAYJSUw5QjQM4GSo",
+     "change": 25132574.96194303,
+     "balanceAfter": 699994595.65134,
+     "counterparty": "AqnKxYtiVZMjVQHXf5LG7twBZsj1G7bGeneyrCm46bgQ",
+     "counterpartyDeclared": null,
+     "counterpartyAccount": "AjQvEVatqtJL4UzzZoAeubs1r5tC12pzG97ruskePLZo",
+     "via": "Squads"
+    },
+    {
+     "at": "2026-09-18T15:36:27.000Z",
+     "tx": "5Mx62FtMHkMWjoWx4r3xmbEaAJf8t1YCGtWNgJbyFmGUmEgNSm8CXyNTjs35imz24KqyoLys7s3Xc1qnubn3gcrq",
+     "change": -0.6513400077819824,
+     "balanceAfter": 699994595,
+     "counterparty": null,
+     "counterpartyDeclared": null,
+     "kind": "burn",
+     "via": "Squads"
+    },
+    {
+     "at": "2026-09-23T13:47:42.000Z",
+     "tx": "4rbViHbmCV35ttMngeC8KBULCMctD7X8mNg3RxfvGwPKyPi7hX8VKpjyJ81AnYuVzzXEsWuNuppcpDY47hnchZNv",
+     "change": -699994595,
+     "balanceAfter": 0,
+     "counterparty": null,
+     "counterpartyDeclared": null,
+     "kind": "burn",
+     "via": "Squads"
+    }
+   ],
+   "note": "The reserve was burned after the filing; nothing is asked of the issuer.",
+   "headline": "0 STREAM since 23 Sep 2026; 699.99M burned by 23 Sep 2026 (2 burns)",
+   "said": "Foundation reserve FFMZ…eWEh holds STREAM for this role.",
+   "shows": "The wallet holds 0 STREAM at slot 476,982,619. On the filing date, 26 Jan 2026, it held 329,507,770.36 STREAM. It peaked at 699,994,595.65 STREAM on 18 Sep 2026. Since the filing: 6,000,000 to BdJD…xTEg on 18 Mar 2026; 0.65134 burned on 18 Sep 2026; 699,994,595 burned on 23 Sep 2026. A burn removes the tokens from supply; nobody received them. The largest outflow to a wallet this filing doesn't declare, 6,000,000 to BdJD…xTEg (a plain wallet), is held there as 1.34 STREAM now. The filing does not declare this address.",
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "3d879bcce09569ba806fd04484225b82b6ba0af44b6a8d69e713240b316699ee",
+   "rulingHash": "39d58cf5deb5c38c4d53df33d2c693d8c235b01b5c84b7dc0410da889a9d0ed8"
+  },
+  {
+   "claimId": "withheld-claim",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "verdict": "under_review",
+   "headline": "Under review",
+   "said": "",
+   "shows": "A notice on this claim is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "checkedAt": "2026-12-03T13:10:28.161Z",
+   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "evidenceRoot": "0000000000000000000000000000000000000000000000000000000000000000",
+   "withheld": {
+    "notice": ""
+   }
+  },
+  {
+   "claimId": "streamflow-c10",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "W-201",
+   "ruleVersion": 5,
+   "checkedAt": "2026-12-03T13:10:28.166Z",
+   "verdict": "changed",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 257,
+     "at": "2026-12-03T13:10:21.777Z",
+     "slot": 476982641,
+     "sha256": "3ee75fa42573a66fa1d18c5170ea6af7fd27ce574f2bcfc9aeef184f478e6f99",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982641},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":123717410,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":266}\n",
+     "cached": false,
+     "letter": "W"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
+      {
+       "mint": "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 81,
+     "at": "2026-12-03T13:10:24.159Z",
+     "slot": 476982652,
+     "sha256": "90dd6b94fb4661698fbff9e11e38399917fba1d4d03cd164eb94f64ab0ff56a6",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476982652,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"7ecFF56UMa2j7QEzeiHeKf31enJYjmKsgrEnt9G9H4oe\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"owner\":\"6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":6,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":1…",
+     "cached": false,
+     "letter": "X"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2/balances?networks=solana",
+     "status": 200,
+     "ms": 2281,
+     "at": "2026-12-03T07:10:29.083Z",
+     "sha256": "2148cdae9904db100f2fb9c52434a85ca79021d70eca4adbcb03b86c44442c90",
+     "excerpt": "{\"data\":{\"id\":\"6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2\",\"total_value_usd\":\"8.47971271925799\",\"total_holdings\":2,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"8.47971271925799\",\"holdings\":2,\"last_updated_at\":\"2026-12-03T07:09:59Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"123717410\",\"balance\":\"0.12371741\",\"price_usd\":\"67.8726441474\",\"value_usd\":\"…",
+     "cached": true,
+     "letter": "Y"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Every signature on the wallet's token account",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "7ecFF56UMa2j7QEzeiHeKf31enJYjmKsgrEnt9G9H4oe",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 696,
+     "at": "2026-12-03T13:10:24.856Z",
+     "sha256": "468eb54ebfd3b34839ae27d98bdfca3707e1d4476c5b5a4d4b60d0aae3be05bf",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1789733787,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4sgXK8wPF8qQrYxKvZRbe9PihRC47dWxxXLxSfkFUPdG1FY7pb9su9a9VSKZQTMq866VCzNvzNnDWfbv5L7PTiL1\",\"slot\":448080868,\"transactionIndex\":786},{\"blockTime\":1789731645,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3ZnN1mwE5nN43hG6oB95RdDzscWeocTG5s5eeSLjXnKDRhyKWkGX1nMEwJw3qWGYehqQWwL6uWknW1URdgw2GWJu\",\"slot\":448072855,\"transactionIndex\":37},{\"blockTime\":1789650001,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":\"[10] Auto-Claim\",\"signature\":\"4vxEH8cEvK6ptDDkTTBU…",
+     "cached": false,
+     "letter": "Z"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "The holder's own signatures (to find token accounts it closed or replaced)",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 521,
+     "at": "2026-12-03T13:10:25.381Z",
+     "sha256": "8994817676a565196744b9bbac130d4eeb9346630df5bb063aaf62723c7a7685",
+     "excerpt": "4 transactions read",
+     "cached": false,
+     "letter": "AA"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 652 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-03T13:10:28.158Z",
+     "excerpt": "652 balance changes",
+     "explorer": "https://explorer.solana.com/tx/4sgXK8wPF8qQrYxKvZRbe9PihRC47dWxxXLxSfkFUPdG1FY7pb9su9a9VSKZQTMq866VCzNvzNnDWfbv5L7PTiL1",
+     "letter": "AB"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+      {
+       "mint": "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 275,
+     "at": "2026-12-03T13:10:16.982Z",
+     "slot": 476982619,
+     "sha256": "7fcf9bb43237ca0a8fe5f12ecadbb308faf0be0a89926fd2cb5743992a90732b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476982619,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"DAECMhbazjxdqSGPKyGEMGKUPzPnUQZsi2GHyeKRe1Yp\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"owner\":\"FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":6,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":1…",
+     "cached": false,
+     "letter": "AC"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 798 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-03T13:10:21.475Z",
+     "excerpt": "798 balance changes (2 burns)",
+     "explorer": "https://explorer.solana.com/tx/4rbViHbmCV35ttMngeC8KBULCMctD7X8mNg3RxfvGwPKyPi7hX8VKpjyJ81AnYuVzzXEsWuNuppcpDY47hnchZNv",
+     "letter": "AD"
+    }
+   ],
+   "slot": 476982652,
+   "timeline": [
+    {
+     "at": "2024-12-11T13:12:50.000Z",
+     "tx": "2R5PtrhH5thNspvEpWCd9JJmRRjSjLhnHqkokPXQXzCvWkVXqzDekJmgeyXmsGSu5H38cRoZB3riBcsKJPeyhKCV",
+     "change": 250000000,
+     "balanceAfter": 250000000,
+     "counterparty": "77nNoyzAW2R6WjuxjNRR5XrDLn1HTVewhq7DwR8YMtFh",
+     "counterpartyDeclared": null,
+     "counterpartyAccount": "EMZ5361e1kp8DbAntaLqmESJhPyzuJ5opFVKiu5rig4F",
+     "via": "Squads"
+    },
+    {
+     "at": "2026-09-18T12:16:27.000Z",
+     "tx": "4sgXK8wPF8qQrYxKvZRbe9PihRC47dWxxXLxSfkFUPdG1FY7pb9su9a9VSKZQTMq866VCzNvzNnDWfbv5L7PTiL1",
+     "change": -223999904,
+     "balanceAfter": 0,
+     "counterparty": "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+     "counterpartyDeclared": "Foundation reserve",
+     "counterpartyAccount": "DAECMhbazjxdqSGPKyGEMGKUPzPnUQZsi2GHyeKRe1Yp",
+     "via": "Squads"
+    },
+    {
+     "at": "2026-09-23T13:47:42.000Z",
+     "tx": "4rbViHbmCV35ttMngeC8KBULCMctD7X8mNg3RxfvGwPKyPi7hX8VKpjyJ81AnYuVzzXEsWuNuppcpDY47hnchZNv",
+     "change": -699994595,
+     "balanceAfter": 0,
+     "counterparty": null,
+     "counterpartyDeclared": null,
+     "kind": "burn",
+     "via": "at declared Foundation reserve FFMZ…eWEh"
+    }
+   ],
+   "headline": "Moved to declared Foundation reserve 18 Sep 2026; burned there 23 Sep 2026",
+   "said": "Ecosystem reserve unlocked tokens 6AwC…exe2 holds STREAM for this role.",
+   "shows": "The wallet holds 0 STREAM at slot 476,982,652. On the filing date, 26 Jan 2026, it held 66,465,657.43 STREAM. 223,999,904 STREAM left it for wallets this filing also declares: 223,999,904 STREAM to FFMZ…eWEh (declared: Foundation reserve) on 18 Sep 2026. FFMZ…eWEh holds 0 STREAM now, less than the 223,999,904 moved there. From there: FFMZ…eWEh (declared: Foundation reserve): 699,994,595 STREAM burned on 23 Sep 2026 (tx 4rbViH…nchZNv).",
+   "note": "A move to another declared wallet holds only while that wallet still holds the tokens; here they did not stay.",
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "9c2f18b1ca07dbaf22ab01a409e937f649ef52237c9e02371ad3b51a30b315b5",
+   "rulingHash": "1ace8cb68cbdb3ee8050843a39ec36497d11a4a6d9dd3d1168e8784910a24195"
+  },
+  {
+   "claimId": "streamflow-c16",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:10:49.798Z",
+   "verdict": "cant_check",
+   "class": "existence",
+   "explanationRequested": false,
+   "headline": "Address exists (role not checked)",
+   "said": "revenue data account: 5SEpbd…sPkgDw.",
+   "shows": "An account exists at 5SEpbd…sPkgDw, owned by the System program (a plain wallet), at slot 476,982,642. Sworn found no on-chain record of the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 246,
+     "at": "2026-12-03T13:10:22.023Z",
+     "slot": 476982642,
+     "sha256": "58090bd8ba3afaad5d322b5d5448da30c9eb5429ef041ba9cebeebed8b1b837f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982642},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2020525092,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":267}\n",
+     "cached": false,
+     "letter": "AE"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Recent transactions of the token account",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw",
+      {
+       "limit": 15
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 258,
+     "at": "2026-12-03T13:10:28.482Z",
+     "sha256": "29968797e13f0b763e1da2367699ca256cd5ba7ea7d48cca61f0cf76af5ed2bb",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1796303424,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":\"[10] Auto-Claim\",\"signature\":\"52DrREBFoGJ2gtZoW8WzA6VKFhgDXbXrWrbvQVQoxNcamC3DZ1opRLWgTbWj9stKsj9Rr64YusnwvKg9PJezYCWc\",\"slot\":476982656,\"transactionIndex\":304},{\"blockTime\":1796303417,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":\"[10] Auto-Claim\",\"signature\":\"5pje5fXJ2ibcHFpXRTEdBHL8HVRN2sNMUhFb31omwzduH6KJ6Tm1Z4bkvn4mWLwrJySh8GYgXSGTTv4M1tQiZ8wY\",\"slot\":476982623,\"transactionIndex\":101},{\"blockTime\":1796303417,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":\"[10] Auto-Claim\",\"signa…",
+     "cached": false,
+     "letter": "AF"
+    }
+   ],
+   "slot": 476982642,
+   "decidedBy": [],
+   "rulingHash": "d6cd933b1491500ba95c87ca53ad477b59da7a40ec49fe8efacf4564752ee37b"
+  },
+  {
+   "claimId": "streamflow-c17",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:10:49.992Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 299,998,761.41 STREAM on chain",
+   "said": "The token's mint on Solana is STREAM…p1gu9M.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to streamflow, slot 476,982,620.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 229,
+     "at": "2026-12-03T13:10:17.211Z",
+     "slot": 476982620,
+     "sha256": "7a34cf7bdde0cfd4938981b299af12ee30965e68633e918cda0834d57c3bf0cd",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982620},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"299998761413938\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":171461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":259}\n",
+     "cached": false,
+     "letter": "AG"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M/info",
+     "status": 200,
+     "ms": 194,
+     "at": "2026-12-03T13:10:49.992Z",
+     "sha256": "12776c9825a9bbfba27590afcf5fee17cdfa1d5abb0d6148a704c615ecffafff",
+     "excerpt": "{\"data\":{\"id\":\"solana_STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"type\":\"token\",\"attributes\":{\"address\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"name\":\"Streamflow\",\"symbol\":\"STREAM\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/51424/large/05sf-logo-200x200.png?1731185130\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/51424/thumb/05sf-logo-200x200.png?1731185130\",\"small\":\"https://coin-images.coingecko.com/coins/images/51424/small/05sf-logo-200x200.png?1731185130\",\"large\":\"https://coin-images.coingecko.com/coins/images/51424/large/05sf-logo-…",
+     "cached": false,
+     "letter": "AH"
+    }
+   ],
+   "slot": 476982620,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "749d79dbeacea0a0c512832502d337932ebe2209ec4762da845a3b7633f077fe",
+   "rulingHash": "eb2bc80153cef8a893406a23fee452c8f5535382895acd99e0141d4bbb1fafff"
+  },
+  {
+   "claimId": "streamflow-c18",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:10:50.038Z",
+   "verdict": "cant_check",
+   "class": "existence",
+   "explanationRequested": false,
+   "headline": "Address exists (role not checked)",
+   "said": "Declared address: BsL9Ei…unnRag.",
+   "shows": "An account exists at BsL9Ei…unnRag, owned by MErKy6…CQkU7N, at slot 476,982,643. Sworn found no on-chain record of the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "BsL9EiaD1FLhvE1z27s2vSLPCFU9yUY8bphscbunnRag",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 259,
+     "at": "2026-12-03T13:10:22.282Z",
+     "slot": 476982643,
+     "sha256": "1e42b78d32b44425379201ce821f58846b7d8fc2a8c3ce98d68c83f7f4e22281",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982643},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":5066880,\"owner\":\"MErKy6nZVoVAkryxAejJz2juifQ4ArgLgHmaJCQkU7N\",\"rentEpoch\":18446744073709551615,\"space\":600}},\"id\":268}\n",
+     "cached": false,
+     "letter": "AI"
+    }
+   ],
+   "slot": 476982643,
+   "decidedBy": [],
+   "rulingHash": "72e547674f0405e11de27ffec9b7c289c776837856c0c19032ac2446c7380b18"
+  },
+  {
+   "claimId": "streamflow-c19",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:10:50.291Z",
+   "verdict": "cant_check",
+   "class": "existence",
+   "explanationRequested": false,
+   "headline": "Address exists (role not checked)",
+   "said": "Declared address: 2nQBWu…hyAtsh.",
+   "shows": "An account exists at 2nQBWu…hyAtsh, owned by MErKy6…CQkU7N, at slot 476,982,645. Sworn found no on-chain record of the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "2nQBWuizQsa3XGX9k6f3wisAzbx1Hf8n4PFwafhyAtsh",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 244,
+     "at": "2026-12-03T13:10:22.527Z",
+     "slot": 476982645,
+     "sha256": "e60e310b757feba1ad7c519b6bff35e9f74dc4498c8c65b6783ad8e7abf436ae",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982645},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":5066880,\"owner\":\"MErKy6nZVoVAkryxAejJz2juifQ4ArgLgHmaJCQkU7N\",\"rentEpoch\":18446744073709551615,\"space\":600}},\"id\":269}\n",
+     "cached": false,
+     "letter": "AJ"
+    }
+   ],
+   "slot": 476982645,
+   "decidedBy": [],
+   "rulingHash": "1e3c123b5555691f265ea61ef5a91a8b1d130132351e9026c65e4092af9e9fb6"
+  }
+ ],
+ "struck": [
+  {
+   "id": "streamflow-c07",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "8",
+   "sub": "A",
+   "quote": "As of November 19, 2025, the total amount of tokens locked or unvested attributable to post-TGE employees is 0 tokens, which represents 0% of current circulating supply (0% of total supply).",
+   "type": "wallet_holding",
+   "subject": "post-TGE employees",
+   "values": {
+    "role": "post-TGE employees"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c04",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "4",
+   "sub": null,
+   "quote": "Advisor 4: Allocated 10,000,000 STREAM, with a 12-month lockup, followed by 20% unlock at 24 months from launch, 40% at 36 months, and 40% at 48 months.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 10000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c11",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "10",
+   "sub": null,
+   "quote": "100M (10%) $STREAM tokens have been set for aside for a retroactive airdrop in December 2024, reserved for users and contributors.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 100000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c12",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "15",
+   "sub": null,
+   "quote": "116,283,334 tokens sold across two tranches, which is 11.6% of total token supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 116283334
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c13",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "15",
+   "sub": null,
+   "quote": "7,500,000 tokens sold, which is 0.75% of total token supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 7500000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c14",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "15",
+   "sub": null,
+   "quote": "16,400,000 tokens sold, which is 1.6% of total token supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 16400000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c15",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "15",
+   "sub": null,
+   "quote": "2,940,000 tokens sold, which is 0.3% of total token supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 2940000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.00872364,
+ "supplyNow": 299998761.413938,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:10:50.413Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M/top_holders",
+    "status": 200,
+    "ms": 115,
+    "at": "2026-12-03T13:10:50.413Z",
+    "sha256": "d602e552be37be954c672a2fd8cae88a9a8f1ccc7cfcc750d8ef3868cac9c1ac",
+    "excerpt": "{\"data\":{\"id\":\"solana_STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T12:56:37.417Z\",\"holders\":[{\"rank\":1,\"address\":\"BXRBbWMkscNBZoBL4fgRk77GBUX9eVP4AendQEumtPi8\",\"label\":null,\"amount\":\"45494093.363968\",\"percentage\":\"15.1648\",\"value\":\"398697.47\"},{\"rank\":2,\"address\":\"AqnKxYtiVZMjVQHXf5LG7twBZsj1G7bGeneyrCm46bgQ\",\"label\":null,\"amount\":\"40299858.038057\",\"percentage\":\"13.4333\",\"value\":\"353176.65\"},{\"rank\":3,\"address\":\"4bpg2dnBxQdCocojVdqGDJ1pdjmm5AXJdUzGUnv7spyH\",\"label\":null,\"amount\":\"18000000.0\",\"percentage\":\"6.0\",\"value\":\"157746.95\"}…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "BXRBbWMkscNBZoBL4fgRk77GBUX9eVP4AendQEumtPi8",
+     "label": null,
+     "amount": 45494093.363968,
+     "percent": 15.1648,
+     "usd": 398697.47,
+     "owner": "STAKEvGqQTtzJZH6BWDcbpzXXn2BBerPAgQ3EGLN2GH",
+     "ask": false
+    },
+    {
+     "rank": 2,
+     "address": "AqnKxYtiVZMjVQHXf5LG7twBZsj1G7bGeneyrCm46bgQ",
+     "label": null,
+     "amount": 40299858.038057,
+     "percent": 13.4333,
+     "usd": 353176.65,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 3,
+     "address": "4bpg2dnBxQdCocojVdqGDJ1pdjmm5AXJdUzGUnv7spyH",
+     "label": null,
+     "amount": 18000000,
+     "percent": 6,
+     "usd": 157746.95,
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "ask": false
+    },
+    {
+     "rank": 4,
+     "address": "54vFT1EZPsXhs2e5s4Fp2qMj1ajBGHnqJSg3KeKfTwis",
+     "label": null,
+     "amount": 17500000,
+     "percent": 5.8334,
+     "usd": 153365.09,
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "ask": false
+    },
+    {
+     "rank": 5,
+     "address": "84tXQP1Ag44PHSi9bYUffeSSxda2PNW3VvT7Z8azy4ir",
+     "label": null,
+     "amount": 16666667,
+     "percent": 5.5556,
+     "usd": 146061.99,
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "ask": false
+    },
+    {
+     "rank": 6,
+     "address": "5PAhQiYdLBd6SVdjzBQDxUAEFyDdF5ExNPQfcscnPRj5",
+     "label": "2",
+     "amount": 15499531.897757,
+     "percent": 5.1665,
+     "usd": 135833.55,
+     "owner": "11111111111111111111111111111111",
+     "ask": false
+    },
+    {
+     "rank": 7,
+     "address": "8BfmNw8z72fZcotSDbDg5y5DCAosxP3MhxWLc3SREY2m",
+     "label": null,
+     "amount": 10763888.716396,
+     "percent": 3.588,
+     "usd": 94331.7,
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "ask": false
+    },
+    {
+     "rank": 8,
+     "address": "HH7jPwcQYFZeQ9DsZXybMeikboZRfFuAmfmtAxrEfhtN",
+     "label": null,
+     "amount": 10000000,
+     "percent": 3.3333,
+     "usd": 87637.19,
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "ask": false
+    },
+    {
+     "rank": 9,
+     "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+     "label": null,
+     "amount": 7785023.061011,
+     "percent": 2.595,
+     "usd": 68225.76,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "23UzWT8NxeXeZHXku3esSXqotuuFsQjaZXK3C2xZVPus",
+     "label": null,
+     "amount": 6666667,
+     "percent": 2.2222,
+     "usd": 58424.8,
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "ask": false
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "supplyBreakdown": {
+   "at": "2026-12-03T13:10:52.925Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Supply breakdown (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/coins/streamflow/supply_breakdown",
+    "status": 200,
+    "ms": 127,
+    "at": "2026-12-03T13:10:52.925Z",
+    "sha256": "b321f93b3417aaf2339ea3687c5259420e09e825ed68cce736d5d02bd734bc07",
+    "excerpt": "{\"id\":\"streamflow\",\"symbol\":\"stream\",\"name\":\"Streamflow\",\"supply_data\":{\"total_supply\":299998761.413938,\"circulating_supply\":166652795.667786,\"outstanding_supply\":0.0,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-03T13:09:40.000Z\"},\"non_circulating_wallets\":[]}",
+    "cached": false
+   },
+   "cgWallets": 0,
+   "declared": [
+    {
+     "address": "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+     "role": "Foundation reserve",
+     "balance": 0
+    },
+    {
+     "address": "AqGsNsKyUAP7AMjW8yL31HEqEYGATmRA9HTChiJqVnsh",
+     "role": "Ecosystem reserve locked",
+     "balance": 0
+    },
+    {
+     "address": "6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
+     "role": "Ecosystem reserve unlocked tokens",
+     "balance": 0
+    }
+   ],
+   "cgNonCirculating": null,
+   "declaredSum": 0,
+   "cgCirculating": 160735155.169374,
+   "cgTotal": 299998761.413938,
+   "impliedNonCirculating": 139263606.244564
+  },
+  "nonCirculating": {
+   "at": "2026-12-03T07:10:29.691Z",
+   "rule": "C-102",
+   "verdict": "cant_check",
+   "headline": "Coingecko counts 139.26M as not circulating; the filing declares wallets holding 0",
+   "shows": "Coingecko lists 299,998,761.41 STREAM total and 160,735,155.17 circulating, so 139,263,606.24 not circulating. The 3 wallets this filing declares as locked, team, treasury or reserve hold 0 STREAM on chain now. The gap is 139,263,606.24 STREAM (46.42% of supply, about $1.21M). Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one.",
+   "cgTotal": 299998761.413938,
+   "cgCirculating": 160735155.169374,
+   "impliedNonCirculating": 139263606.244564,
+   "declaredSum": 0,
+   "wallets": [
+    {
+     "address": "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+     "role": "Foundation reserve",
+     "balance": 0
+    },
+    {
+     "address": "AqGsNsKyUAP7AMjW8yL31HEqEYGATmRA9HTChiJqVnsh",
+     "role": "Ecosystem reserve locked",
+     "balance": 0
+    },
+    {
+     "address": "6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
+     "role": "Ecosystem reserve unlocked tokens",
+     "balance": 0
+    }
+   ],
+   "gap": 139263606.244564,
+   "gapPercentOfSupply": 46.42139373782555,
+   "gapUsd": 1214885.5659793282,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko): total and circulating supply",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/streamflow?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 150,
+     "at": "2026-12-03T07:10:29.691Z",
+     "sha256": "44c46bbef86e45965778314228f0cc2b30105ef018dadddd81a912b7354686c1",
+     "excerpt": "{\"id\":\"streamflow\",\"symbol\":\"stream\",\"name\":\"Streamflow\",\"web_slug\":\"streamflow\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"descriptio…",
+     "cached": true,
+     "letter": "D"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 229,
+     "at": "2026-12-03T13:10:17.211Z",
+     "slot": 476982620,
+     "sha256": "7a34cf7bdde0cfd4938981b299af12ee30965e68633e918cda0834d57c3bf0cd",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982620},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"299998761413938\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":171461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":259}\n",
+     "cached": false,
+     "letter": "AG"
+    }
+   ]
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T07:10:29.691Z",
+   "chainSupply": 299998761.413938,
+   "cgTotal": 299998761.413938,
+   "cgCirculating": 160735155.169374,
+   "totalGapPercent": 0,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/streamflow?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 150,
+     "at": "2026-12-03T07:10:29.691Z",
+     "sha256": "44c46bbef86e45965778314228f0cc2b30105ef018dadddd81a912b7354686c1",
+     "excerpt": "{\"id\":\"streamflow\",\"symbol\":\"stream\",\"name\":\"Streamflow\",\"web_slug\":\"streamflow\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"descriptio…",
+     "cached": true,
+     "letter": "D"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 229,
+     "at": "2026-12-03T13:10:17.211Z",
+     "slot": 476982620,
+     "sha256": "7a34cf7bdde0cfd4938981b299af12ee30965e68633e918cda0834d57c3bf0cd",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982620},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"299998761413938\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":171461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":259}\n",
+     "cached": false,
+     "letter": "AG"
+    }
+   ]
+  }
+ }
+}

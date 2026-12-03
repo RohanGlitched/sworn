@@ -1,0 +1,362 @@
+{
+ "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+ "slug": "the-syndicate",
+ "ruledAt": "2026-12-03T13:11:01.296Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 0,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 2,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 0,
+  "identity": 0,
+  "existence": 0,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "the-syndicate-c02",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "rule": "G-701",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:10:58.382Z",
+   "verdict": "cant_check",
+   "headline": "No multisig address given",
+   "said": "A 2-of-3 multisig controls it.",
+   "shows": "No multisig address given",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "8260e9374b75f72ab02a11143ba0d13705b80b1728a0ce8bdf8d3a17a5a06e4b"
+  },
+  {
+   "claimId": "the-syndicate-c04",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:10:58.382Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 18-month vest.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "6f9e94301b5d11ef0ea9227d05674c6f7da87f51577d3ba9e4d54751e83b196c"
+  }
+ ],
+ "struck": [
+  {
+   "id": "the-syndicate-c01",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "section": "3",
+   "sub": "(c)",
+   "quote": "Locked team tokens (12.9M GANG) and the locked existing-investor allocation (1.4M GANG) carry no governance or economic rights beyond those of the token itself while locked",
+   "type": "wallet_lock",
+   "subject": "team",
+   "values": {
+    "role": "team"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "no address given for an address claim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "the-syndicate-c03",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "section": "6",
+   "sub": null,
+   "quote": "GANG | 2026-10-11 | MetaDAO ICO Backers | Public / Sale | 0.367647058823529 | 10000000 | 1 | 10000000 | 0 | 0 | 0 | 1 | No | Sold to backers in the MetaDAO ICO on 11 Oct 2026 raising US$600,000; fully unlocked at TGE.",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "MetaDAO ICO Backers",
+      "amount": 10000000,
+      "percent": 36.7647058823529
+     },
+     {
+      "label": "MetaDAO Pool Liquidity",
+      "amount": 2900000,
+      "percent": 10.6617647058824
+     },
+     {
+      "label": "Colosseum (Existing Investor)",
+      "amount": 1400000,
+      "percent": 5.14705882352941
+     },
+     {
+      "label": "Team (Performance-Locked)",
+      "amount": 12900000,
+      "percent": 47.4264705882353
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"MetaDAO Pool Liquidity\" amount = 2900000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"MetaDAO Pool Liquidity\" percent = 10.6617647058824 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Colosseum (Existing Investor)\" amount = 1400000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Colosseum (Existing Investor)\" percent = 5.14705882352941 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Team (Performance-Locked)\" amount = 12900000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Team (Performance-Locked)\" percent = 47.4264705882353 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "the-syndicate-c05",
+   "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
+   "slug": "the-syndicate",
+   "section": "10",
+   "sub": null,
+   "quote": "MetaDAO ICO | Public token sale via MetaDAO launchpad | 11 Oct 2026 | 10.0M GANG (36.8%), raising US$600,000 | Unlocked at TGE",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 10000000,
+    "vestMonths": 0
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "vestMonths = 0 is not in the quote"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.00066699,
+ "supplyNow": 27157777.62944,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:10:58.537Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta/top_holders",
+    "status": 200,
+    "ms": 110,
+    "at": "2026-12-03T13:10:58.537Z",
+    "sha256": "131f95084a2639ec5319089d0eefb421561f42c31279bf108c0a355d0e0be5c9",
+    "excerpt": "{\"data\":{\"id\":\"solana_syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T12:39:22.910Z\",\"holders\":[{\"rank\":1,\"address\":\"7zvz5fPSYvk8nDhkM4osTZJpM71tqw7biVMMgjV6LAmN\",\"label\":null,\"amount\":\"12900000.0\",\"percentage\":\"47.5002\",\"value\":\"383670.73\"},{\"rank\":2,\"address\":\"7YktVLcciZ12HnsM2VektRZuxaPE9VRSyYhGBid47b2A\",\"label\":\"LP\",\"amount\":\"2823449.245916\",\"percentage\":\"10.3965\",\"value\":\"83974.79\"},{\"rank\":3,\"address\":\"4YFf72vyRicVuw7GFLKhWcYwQcQAE5tzaeXU8N8Js2h1\",\"label\":null,\"amount\":\"1400415.952484\",\"percentage\":\"5.1566\",\"value\":\"41651.05\"},…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "7zvz5fPSYvk8nDhkM4osTZJpM71tqw7biVMMgjV6LAmN",
+     "label": null,
+     "amount": 12900000,
+     "percent": 47.5002,
+     "usd": 383670.73,
+     "owner": "pbPPQH7jyKoSLu8QYs3rSY3YkDRXEBojKbTgnUg7NDS",
+     "ask": false
+    },
+    {
+     "rank": 2,
+     "address": "7YktVLcciZ12HnsM2VektRZuxaPE9VRSyYhGBid47b2A",
+     "label": "LP",
+     "amount": 2823449.245916,
+     "percent": 10.3965,
+     "usd": 83974.79,
+     "owner": "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+     "ask": false
+    },
+    {
+     "rank": 3,
+     "address": "4YFf72vyRicVuw7GFLKhWcYwQcQAE5tzaeXU8N8Js2h1",
+     "label": null,
+     "amount": 1400415.952484,
+     "percent": 5.1566,
+     "usd": 41651.05,
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "ask": false
+    },
+    {
+     "rank": 4,
+     "address": "53WKsoHAm2ztNF9xh68NC5dw8LWCroMsRt47x8JNvHTV",
+     "label": null,
+     "amount": 1357894,
+     "percent": 5,
+     "usd": 40386.37,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 5,
+     "address": "8DLs56E3j9iLzd5soo1ReaduLR5p5oZ5Xja2c4Z2JAnS",
+     "label": null,
+     "amount": 1000479.085948,
+     "percent": 3.684,
+     "usd": 29756.17,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "DAybu7zaqcTGQKejM9BoBptoAZ4Yso1NdamhuEjxmPH5",
+     "label": null,
+     "amount": 1000000,
+     "percent": 3.6822,
+     "usd": 29741.92,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 7,
+     "address": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+     "label": null,
+     "amount": 900079.096955,
+     "percent": 3.3143,
+     "usd": 26770.08,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "FiqTtFgABrBZBecm2WWoD4CugBKuGqAikgReTCpvFWtp",
+     "label": null,
+     "amount": 874301.835874,
+     "percent": 3.2193,
+     "usd": 26003.41,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 9,
+     "address": "9KSYd9t8Vznac4tyt9w51muYwtue5JNr9JaqLHURpWmJ",
+     "label": null,
+     "amount": 860793.950877,
+     "percent": 3.1696,
+     "usd": 25601.66,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "7SwCJg3Ti1F8fsYDvppWo3EfcgCtSerFCRfbLiV3BEuv",
+     "label": null,
+     "amount": 833333.333333,
+     "percent": 3.0685,
+     "usd": 24784.93,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T13:11:01.206Z",
+   "chainSupply": 27157777.62944,
+   "cgTotal": 27157777.62944,
+   "cgCirculating": null,
+   "totalGapPercent": 0,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/the-syndicate?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 272,
+     "at": "2026-12-03T13:11:01.206Z",
+     "sha256": "dcb098b563b94fdcc629dc9b11362026eb8a759b5e8efeacb33796da3416b046",
+     "excerpt": "{\"id\":\"the-syndicate\",\"symbol\":\"gang\",\"name\":\"The Syndicate\",\"web_slug\":\"the-syndicate\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Solana Ecosystem\",\"MetaDAO Launchpad\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"description\":{…",
+     "cached": false
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 45,
+     "at": "2026-12-03T13:10:58.427Z",
+     "slot": 476982814,
+     "sha256": "93d0185cd72b4870825855d5c8b02892089031faae940998cf7538c21a3bee36",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982814},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"59Km6UTvKMNmww5iwiVQ7iTKUy6Eoug1ytsMPhd36e8z\",\"supply\":\"27157777629440\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1066800,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":330}\n",
+     "cached": false
+    }
+   ]
+  }
+ }
+}

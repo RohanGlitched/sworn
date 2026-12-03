@@ -1,0 +1,3265 @@
+[
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Project & Team",
+  "id": "b0000",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "1",
+  "sub": null,
+  "text": "1. Description of Project",
+  "id": "b0001",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "Instructions: Provide a narrative description of the purpose of the project.",
+  "id": "b0002",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "Museum-grade fossils are a multi-million-dollar asset class with no practical route to fractional participation. Specimens sell at auction to single buyers (Apex the Stegosaurus sold for $44.6M in 2024, Gus the T-Rex for $50.1M in 2026), and below that headline tier, the market is opaque, privately brokered, and illiquid, with no price transparency and no way for anyone but a whole-specimen buyer to take a position. Ownership is also functionally at odds with public access: privately bought specimens usually disappear from view, while museums that want to display them rarely have acquisition budgets to compete.",
+  "id": "b0003",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "Jurassic Finance addresses both. Jurassic Finance Labs originates, authenticates, and structures special purpose vehicles that hold individual museum-grade fossil specimens, each incorporated in the Cayman Islands. Contributors to a specimen raise receive that SPV's token, representing a contractual co-ownership and stewardship interest in the single specimen the SPV holds. The model is for each specimen to be placed with a museum partner that covers custody, insurance, and maintenance at no cost to the SPV in exchange for display rights, so the asset stays publicly visible and its carrying costs are borne by the partner rather than the holders.",
+  "id": "b0004",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "$RAWR sits at the Labs layer above the SPVs and does not represent an interest in any individual specimen, besides via the token holdings in the treasury itself. It represents ownership of the Jurassic Finance Labs treasury, which accrues each raise's origination economics: a 10% fee in USDC, calculated on the specimen's acquisition price, and 5% of the SPV's token supply.",
+  "id": "b0005",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "1",
+  "sub": null,
+  "text": "The first specimen SPV is Deaton the Triceratops. The token, $TRCH1, raised $660,000 from mid-August to mid-September 2026 and has traded onchain since 16 September 2026.",
+  "id": "b0006",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "2",
+  "sub": null,
+  "text": "2. Known Project Team",
+  "id": "b0007",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "2",
+  "sub": null,
+  "text": "Instructions: For each existing entity: Labs/DevCo (e.g., Founder, CEO, CTO, COO), Foundation (e.g., President, Executive Director, CFO, COO), and DAO / onchain governance leadership (if applicable) list the:",
+  "id": "b0008",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "2",
+  "sub": null,
+  "text": "(a) full names,",
+  "depth": 0,
+  "id": "b0009",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "2",
+  "sub": null,
+  "text": "(b) official titles,",
+  "depth": 0,
+  "id": "b0010",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "2",
+  "sub": null,
+  "text": "(c) and prior experience of key team members.",
+  "depth": 0,
+  "id": "b0011",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "2",
+  "sub": null,
+  "text": "For any non-existent entity, explicitly mention it does not exist. External links may be included but they will not factor into the score.",
+  "id": "b0012",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "2",
+  "sub": null,
+  "text": "Labs / DevCo",
+  "id": "b0013",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0014",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Aleksandar Pavlovic | CEO | 3 years marketing at LandX (farmland commodity tokenization on Ethereum); Project Manager studies, PMC University Belgrade",
+  "cells": [
+   "Aleksandar Pavlovic",
+   "CEO",
+   "3 years marketing at LandX (farmland commodity tokenization on Ethereum); Project Manager studies, PMC University Belgrade"
+  ],
+  "id": "b0015",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Vukan Ljubojevic | COO | Founder of Blockformer, Solana creative studio; Founder of Ownership Media; former Marketing Manager at a multi-chain NFT marketplace; Communications degree, Bar-Ilan University",
+  "cells": [
+   "Vukan Ljubojevic",
+   "COO",
+   "Founder of Blockformer, Solana creative studio; Founder of Ownership Media; former Marketing Manager at a multi-chain NFT marketplace; Communications degree, Bar-Ilan University"
+  ],
+  "id": "b0016",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "2",
+  "sub": null,
+  "text": "Foundation",
+  "id": "b0017",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0018",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Does not exist | Not applicable | Not applicable",
+  "cells": [
+   "Does not exist",
+   "Not applicable",
+   "Not applicable"
+  ],
+  "id": "b0019",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "2",
+  "sub": null,
+  "text": "DAO / Onchain Governance",
+  "id": "b0020",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "2",
+  "sub": null,
+  "text": "Full Name | Official Title | Prior Experience",
+  "cells": [
+   "Full Name",
+   "Official Title",
+   "Prior Experience"
+  ],
+  "id": "b0021",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "2",
+  "sub": null,
+  "text": "Does not exist | Not applicable | Not applicable",
+  "cells": [
+   "Does not exist",
+   "Not applicable",
+   "Not applicable"
+  ],
+  "id": "b0022",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "3",
+  "sub": null,
+  "text": "3. DAO Structure",
+  "id": "b0023",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": null,
+  "text": "Instructions: Provide a structured description of the DAO's governance, powers, and economic rights. If a DAO does not exist, state so for each sub question. Even if there is no DAO, there must be an answer to (d). Address the lettered items below.",
+  "id": "b0024",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(a) IP ownership & control - State what IP the DAO owns or controls (e.g., codebases/repos, trademarks/brands). Note any license if relevant.",
+  "depth": 0,
+  "id": "b0025",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(b) Contract/admin powers - List on-chain or administrative authorities and limits: pause/upgrade roles (e.g., multisig pause), governance-executor authorities, and the method of authority for each (e.g., veto, majority, super-majority).",
+  "depth": 0,
+  "id": "b0026",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(c) Locked-token rights (conditional) - If locking/staking for additional rights exists, explain the additional rights and what tokenholders can and cannot decide. If no locking mechanism exists, leave absent.",
+  "depth": 0,
+  "id": "b0027",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(d) Current tokenholder governance rights and economic arrangements - If any, describe the current governance rights of tokenholders and any presently operative rights or arrangements relating to treasury actions, fee-routing, rewards, buybacks, or other protocol-controlled resources. If none, state that explicitly.",
+  "depth": 0,
+  "id": "b0028",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(e) Control surface reliance - If any, briefly describe the anticipated or possible evolution of the protocol's governance/control model.",
+  "depth": 0,
+  "id": "b0029",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": null,
+  "text": "(f) Dissolution authority - State who can dissolve/wind up the DAO and by what mechanism (e.g., on-chain vote threshold, board resolution of a legal wrapper).",
+  "depth": 0,
+  "id": "b0030",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(a)",
+  "text": "(a) IP ownership & control",
+  "id": "b0031",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(a)",
+  "text": "The DAO controls the project's codebases and repositories, which are open source and administered by the team on the DAO's behalf, along with any smart contracts, token mints, and program authorities created post-raise. Code built by outside contractors is assigned to the project by contract. The counterparty to both agreements below is Futarchy Governance SPC, for and on account of Jurassic Finance Labs S.P.:",
+  "id": "b0032",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(a)",
+  "text": "Under Software Development and IP Assignment Agreement No. SB-01, Metacodex d.o.o. (\"Solbound\") assigned to Jurassic all IP in the token-sale launchpad it built. The source repository is github.com/solbound-dev/jurassic\\_fi\\_token\\_sale (http://github.com/solbound-dev/jurassic_fi_token_sale).",
+  "depth": 0,
+  "id": "b0033",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(a)",
+  "text": "The \"Jurassic Finance\" name, logo, visual identity system, and associated trademarks are owned by the founding team and licensed to the DAO for the duration of its operations; if the DAO is wound down, the brand and trademarks remain with the team.",
+  "id": "b0034",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(a)",
+  "text": "Fossil specimens are held at the SPV level, not by the DAO, with each specimen's legal title in its own Cayman Islands SPV.",
+  "id": "b0035",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(b)",
+  "text": "(b) Contract/admin powers",
+  "id": "b0036",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Pause authority: none.",
+  "id": "b0037",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "$RAWR mint 4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta (SPL Token program, 6 decimals): freeze authority is null. No party can freeze or pause $RAWR transfers or balances.",
+  "depth": 0,
+  "id": "b0038",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "No council, multisig, foundation, DevCo or individual holds pause authority over the DAO, the treasury or governance.",
+  "depth": 0,
+  "id": "b0039",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "$TRCH1 mint DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB: freeze authority revoked.",
+  "depth": 0,
+  "id": "b0040",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Upgrade authority",
+  "id": "b0041",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "$RAWR mint: there is no upgrade authority. The mint is a standard SPL Token mint. Its only live authority is the mint authority, described under \"Governance executor\" below.",
+  "depth": 0,
+  "id": "b0042",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "JurassicFi token-sale (launchpad) program 9Nw7vbXaMHhUgtTqKqFZmqEjErPZ4tis6D1o3t4W9adW: none at present. As of 2026-11-02 no program is deployed at this id on Solana mainnet, so no upgrade authority exists. Under SB-01, Solbound must hand all program authorities over to the project on acceptance. IronNode's audit acknowledged that the program has a single hardcoded admin with an unreviewed upgrade authority (IRON-18). That issue becomes relevant if the program is ever deployed.",
+  "depth": 0,
+  "id": "b0043",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Deaton SPV multisig 3CTD3Z4oDerJZpRq1oDPMw8VWJQ4WtKT1BMh9g5K2bMT (Squads v4): config authority is none (autonomous). No external key can change its members or threshold. Its timelock is 0.",
+  "depth": 0,
+  "id": "b0044",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Governance executor",
+  "id": "b0045",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Futarchy governance. All governance decisions are made through the MetaDAO futarchy protocol on Solana. DAO account: 6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1, which also hosts the futarchy AMM RAWR/USDC pool.",
+  "depth": 0,
+  "id": "b0046",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Proposals need 200,000 tokens staked to go live and trade for three days.",
+  "depth": 1,
+  "id": "b0047",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "They are finalised on a lagging TWAP comparison of the pass and fail markets. There is no majority, super-majority, quorum or veto threshold.",
+  "depth": 1,
+  "id": "b0048",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "A passed proposal executes immediately, with no further timelock.",
+  "depth": 1,
+  "id": "b0049",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "There is no council, delegate set or governance multisig.",
+  "depth": 1,
+  "id": "b0050",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "One proposal has been decided to date: RAWR-001 \"Establish Legal Structure for First SPV\" (8M93PPtyJFthyy8MyiQ5ayxrg2KG7LwemoTEYo7ikc5j, created 1 June 2026, passed).",
+  "depth": 1,
+  "id": "b0051",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Treasury vault and $RAWR mint authority. Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5 is the DAO treasury vault and the $RAWR mint authority.",
+  "depth": 0,
+  "id": "b0052",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "It is a program-derived address, so no private key can exist for it. It can act only programmatically through a passed futarchy proposal, never at an individual keyholder's direction.",
+  "depth": 1,
+  "id": "b0053",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "There is no hard cap and no scheduled inflation. Any issuance requires a passed proposal.",
+  "depth": 1,
+  "id": "b0054",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Holdings on 2026-11-02: 93,000.01 USDC and the RAWR/USDC Meteora DAMM v2 position NFT 85QbV1KLqXXCVRt3GeVezJ2zPDToKEnhetijpNSmCkWU.",
+  "depth": 1,
+  "id": "b0055",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Treasury spending limit. Two member keys may disburse up to 8,000 USDC per calendar month from the treasury without a proposal: 6sw2PeeG3EYTZSiq7k34f8i1e1XSx9ALKxP4NKcxPZWj and cbVkAwpX9pMEc6T3XqX2SUFbUmr8CLagVJc3CFsNgNW.",
+  "depth": 0,
+  "id": "b0056",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "The keys are held by the project's two principal contributors, Aleksandar Pavlovic and Vukan Ljubojevic.",
+  "depth": 1,
+  "id": "b0057",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Either key alone may draw the full limit. No co-signature is required, and the two keys are not a multisig.",
+  "depth": 1,
+  "id": "b0058",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "The limit is enforced onchain, resets monthly and can be changed only by governance. Anything above it requires a passed proposal.",
+  "depth": 1,
+  "id": "b0059",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Launch authority LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt (launch address F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG, launch signer 34R49TZ4c4HDdPaQKnECrR8kFn9H3n98A8zFHNEKdwCJ): none continuing.",
+  "depth": 0,
+  "id": "b0060",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "It configured and settled the ICO, including use of the discretionary cap.",
+  "depth": 1,
+  "id": "b0061",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "It cannot mint, freeze or move treasury funds, and it cannot execute or block proposals.",
+  "depth": 1,
+  "id": "b0062",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Team performance premine. The 12,900,000 $RAWR are held under the MetaDAO performance package. They are released only on the 18-month cliff (ending 15 November 2027) and the price-milestone tranches. While locked they carry no governance rights.",
+  "depth": 0,
+  "id": "b0063",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Emergency authority",
+  "id": "b0064",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Holder: the team.",
+  "depth": 0,
+  "id": "b0065",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Mechanism: offchain and unilateral. It applies only where a specimen faces imminent physical or legal risk (fire, theft, regulatory seizure, transit failure) and only to protect the asset. Governance must ratify it retroactively.",
+  "depth": 0,
+  "id": "b0066",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "Limits: it does not cover treasury movements, strategic decisions or protocol changes.",
+  "depth": 0,
+  "id": "b0067",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "3",
+  "sub": "(b)",
+  "text": "No onchain emergency key, guardian or emergency multisig exists.",
+  "depth": 0,
+  "id": "b0068",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(c)",
+  "text": "(c) Locked-token rights (conditional)",
+  "id": "b0069",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(c)",
+  "text": "No locking or staking mechanism confers additional rights. There is no staking program, no vote-escrow, and no mechanism by which locking $RAWR grants a holder governance weight, fee share, or any other right that an unlocked holder does not have.",
+  "id": "b0070",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(c)",
+  "text": "The only locked allocation is the team performance premine of 12,900,000 $RAWR, held under the MetaDAO performance package. It is subject to a minimum 18-month cliff (ending 15 November 2027), after which it unlocks in five tranches of 20% on sustained price milestones of 2x, 4x, 8x, 16x and 32x the ICO price, each measured over a 3-month time-weighted average price window that may be initiated at any time after the cliff. These milestones are price-based only and are not tied to operational or delivery milestones.",
+  "id": "b0071",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(c)",
+  "text": "While locked, those tokens cannot participate in futarchy decision markets and carry no governance or economic rights. On release they carry the same rights as any other unlocked token and no more. Protocol-owned liquidity tokens are locked in their pools with no vesting schedule; ICO participant tokens were unlocked and freely transferable at distribution.",
+  "id": "b0072",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(d)",
+  "text": "(d) Current tokenholder governance rights and economic arrangements",
+  "id": "b0073",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "$RAWR holders govern Jurassic Finance Labs and every SPV that Labs originates. Governance is exercised through MetaDAO futarchy decision markets rather than token-weighted voting: proposals are decided by the market price of conditional outcome tokens. Participation in those markets is permissionless and USDC-denominated, so the ability to influence an outcome is not gated by $RAWR holdings; $RAWR is the asset whose value the decision markets are structured to optimise.",
+  "id": "b0074",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "Treasury actions. The Labs treasury is controlled by governance. Disbursements within the standing monthly spending limit may be made by two member keys without a proposal; any expenditure above that limit requires a passed futarchy proposal. There is no separate development company; the treasury funds development directly.",
+  "id": "b0075",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "Fee routing. Labs receives a 10% fee in USDC on each specimen SPV raise, calculated on the specimen's acquisition price, plus 5% of that SPV's token supply. Both are deployed into the specimen token's liquidity. For Deaton, the fee was USDC 60,000 (10% of the USDC 600,000 purchase price). The fee and the 5% $TRCH1 allocation were deployed into two TRCH1/USDC liquidity positions, as committed in the origination terms published before the raise. No distribution, dividend, revenue share, staking reward or fee-routing mechanism to $RAWR holders is presently operative. Any such distribution would require a passed futarchy proposal.",
+  "id": "b0076",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "Rewards and buybacks. There is no emissions, rewards or staking programme. A strategic reserve buyback of SPV tokens and a lending market against SPV tokens are described in project materials as planned; neither is presently operative, and both would require governance approval before taking effect.",
+  "id": "b0077",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(d)",
+  "text": "SPV tokens. Individual specimen tokens carry economic rights in their specimen and no governance rights; governance over every SPV runs through $RAWR. $TRCH1 mint and freeze authority are both revoked.",
+  "id": "b0078",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(e)",
+  "text": "(e) Control surface reliance",
+  "id": "b0079",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(e)",
+  "text": "No change to the governance or control model is currently planned. Governance already runs through MetaDAO futarchy decision markets, and there is no roadmap step that transfers, concentrates, or removes control, and no planned migration to a different governance system. Any change to the control model would itself require a passed futarchy proposal.",
+  "id": "b0080",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "3",
+  "sub": "(f)",
+  "text": "(f) Dissolution authority",
+  "id": "b0081",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(f)",
+  "text": "Dissolution requires a futarchy governance proposal passed by the decision market. There is no board, council, or multisig that can dissolve or wind up the DAO unilaterally, and no vote threshold applies because proposals resolve on market-determined price impact rather than a vote count.",
+  "id": "b0082",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(f)",
+  "text": "The Cayman Islands segregated portfolio that serves as the legal wrapper, Jurassic Finance Labs S.P., can be wound up in accordance with its constitutional documents as directed by DAO governance. Winding up the wrapper does not by itself dissolve the DAO, and the two steps are separate.",
+  "id": "b0083",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "3",
+  "sub": "(f)",
+  "text": "On a wind-down, specimen SPVs and their underlying ownership rights are unaffected and remain with their respective SPV token holders; only the operating entity is dissolved. The \"Jurassic Finance\" name, logo, visual identity system and associated trademarks are owned by the founding team and licensed to the DAO, so on dissolution those assets remain with the team rather than passing to tokenholders. Codebases and repositories controlled by the DAO are open source.",
+  "id": "b0084",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "4",
+  "sub": null,
+  "text": "4. Primary Foundation",
+  "id": "b0085",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": null,
+  "text": "Instructions: For the Primary Foundation do the following independently. If a Foundation does not exist, state so for each sub question. Items (a)-(f) apply only if that entity exists; state explicitly that the entity doesn't exist.",
+  "id": "b0086",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": null,
+  "text": "Definition: The primary Foundation can be explained as the entity which was directly/indirectly involved in the issuance of the native token at launch. If the original Foundation has been dissolved and in its place a \"new Foundation\" was created, then detail the \"new Foundation\".",
+  "id": "b0087",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0088",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls (repos/code, trademarks/brand; license optional)",
+  "depth": 0,
+  "id": "b0089",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe the current powers over DAO governance, treasury actions, protocol-controlled resources (e.g. revenue), token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0090",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(d) Powers over DevCo - Explain whether the foundation can exert direct or indirect influence over decision-making of the DevCo.",
+  "depth": 0,
+  "id": "b0091",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities, and the method/threshold for each (e.g., veto/majority/super-majority).",
+  "depth": 0,
+  "id": "b0092",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "4",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe any current governance-approved, contractual, or programmatic mechanisms, if any, by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions may be directed to this entity, its equityholders, contributors, or other participants. If no such mechanism currently exists, state that explicitly.",
+  "depth": 0,
+  "id": "b0093",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0094",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(a)",
+  "text": "No Foundation entity exists as defined. Jurassic Finance has no foundation, and no foundation was directly or indirectly involved in the issuance of $RAWR; the token was issued at launch by the MetaDAO Accelerated launch program on Solana rather than by a legal entity. No foundation has been dissolved or replaced. For completeness, the project's legal wrapper is Futarchy Governance SPC, a Cayman Islands segregated portfolio company formed via MetaLeX, acting in respect of Jurassic Finance Labs S.P. The segregated portfolio has no separate legal personality; the SPC is the contracting entity. It is not a foundation, it did not issue the token, and holders of $RAWR have no shareholding, membership or other legal interest in it and are owed no fiduciary duties by it.",
+  "id": "b0095",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0096",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(b)",
+  "text": "Not applicable: no Foundation entity exists, so no Foundation owns or controls any intellectual property. IP ownership is set out under DAO Structure: the DAO controls the codebases and repositories, which are open source and administered by the team on the DAO's behalf, while the \"Jurassic Finance\" name, logo, visual identity system and associated trademarks are owned by the founding team and licensed to the DAO for the duration of its operations.",
+  "id": "b0097",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0098",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(c)",
+  "text": "Not applicable: no Foundation entity exists, so no Foundation holds any power over DAO governance, treasury actions, protocol-controlled resources, token administration or reward parameters. All such powers sit with futarchy governance and are described under DAO Structure.",
+  "id": "b0099",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(d)",
+  "text": "(d) Powers over DevCo",
+  "id": "b0100",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(d)",
+  "text": "Not applicable: neither a Foundation nor a DevCo exists. There is no separate development company; the DAO treasury funds development directly through futarchy-approved proposals, so there is no foundation-to-DevCo influence to disclose.",
+  "id": "b0101",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0102",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(e)",
+  "text": "Not applicable: no Foundation entity exists, so no Foundation holds pause, upgrade or governance-executor authority. The onchain authorities that do exist are held by futarchy governance, by program-derived addresses, or by the keys and multisig disclosed under DAO Structure, and no Foundation is party to any of them.",
+  "id": "b0103",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "4",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0104",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "4",
+  "sub": "(f)",
+  "text": "Not applicable: no Foundation entity exists, so no mechanism directs protocol-controlled resources, treasury assets, fees, revenue, rewards or token distributions to a Foundation, its equityholders or its contributors. No such mechanism currently exists. Compensation to project contributors is paid from the DAO treasury as approved by futarchy governance, subject to the standing monthly spending limit, and is not routed through any foundation or intermediary entity.",
+  "id": "b0105",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "5",
+  "sub": null,
+  "text": "5. Primary DevCo",
+  "id": "b0106",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": null,
+  "text": "Instructions: For the Primary DevCo do the following independently. If an entity does not exist, state that explicitly across each sub-question. Items (a)-(f) apply only if that entity exists; state explicitly that the entity doesn't exist.",
+  "id": "b0107",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": null,
+  "text": "Definition: The primary DevCo can be explained as the entity which was directly/indirectly involved in the issuance of the native token at launch. If the original DevCo has been dissolved and in its place a \"new DevCo\" was created, then detail the \"new DevCo\".",
+  "id": "b0108",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(a) Entity - Type and jurisdiction.",
+  "depth": 0,
+  "id": "b0109",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(b) IP ownership & control - What IP the entity owns/controls (repos/code, trademarks/brand; license optional)",
+  "depth": 0,
+  "id": "b0110",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration - If any, describe the current powers over DAO governance, treasury actions, protocol-controlled resources (e.g. revenue), token administration, or reward parameters, and the method/threshold for each.",
+  "depth": 0,
+  "id": "b0111",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(d) Powers over Foundation - Explain whether the DevCo can exert direct or indirect influence over decision-making of the Foundation.",
+  "depth": 0,
+  "id": "b0112",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(e) Contract/admin powers - Pause/upgrade/governance-executor authorities and the method/threshold for each (e.g., veto/majority/super-majority; \"3/5 multisig\").",
+  "depth": 0,
+  "id": "b0113",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "5",
+  "sub": null,
+  "text": "(f) Current economic arrangements and distribution policies - Describe any current governance-approved, contractual, or programmatic mechanisms, if any, by which protocol-controlled resources, treasury assets, fees, revenue, rewards, or token distributions may be directed to this entity, its equityholders, contributors, or other participants. If no such mechanism currently exists, state that explicitly. Do not discuss hypothetical future dividends, repurchases, or distributions unless formally adopted.",
+  "depth": 0,
+  "id": "b0114",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(a)",
+  "text": "(a) Entity",
+  "id": "b0115",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(a)",
+  "text": "No DevCo exists. There is no separate development company, and no entity holds a standing contract to develop or maintain the protocol; discrete build work has been commissioned from outside contractors under fixed-fee agreements. The legal wrapper is Futarchy Governance SPC, a Cayman Islands segregated portfolio company formed via MetaLeX, acting in respect of Jurassic Finance Labs S.P. That entity is the DAO's legal wrapper, not a development company, and it was not involved in the issuance of the token; $RAWR was issued at launch by the MetaDAO Accelerated launch program on Solana. Development is funded directly from the treasury through futarchy-approved proposals, and contributors work on an independent contractor basis to the DAO rather than through an intermediary company.",
+  "id": "b0116",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(b)",
+  "text": "(b) IP ownership & control",
+  "id": "b0117",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(b)",
+  "text": "Not applicable: no DevCo exists, so no DevCo owns or controls any intellectual property. IP ownership is set out under DAO Structure.",
+  "id": "b0118",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(c)",
+  "text": "(c) Powers over DAO, treasury, protocol-controlled resources, and token administration",
+  "id": "b0119",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(c)",
+  "text": "Not applicable: no DevCo exists, so no DevCo holds any power over DAO governance, treasury actions, protocol-controlled resources, token administration or reward parameters. All such powers sit with futarchy governance and are described under DAO Structure.",
+  "id": "b0120",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(d)",
+  "text": "(d) Powers over Foundation",
+  "id": "b0121",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(d)",
+  "text": "Not applicable: neither a DevCo nor a Foundation exists, so there is no DevCo-to-Foundation relationship or influence to disclose.",
+  "id": "b0122",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(e)",
+  "text": "(e) Contract/admin powers",
+  "id": "b0123",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(e)",
+  "text": "Not applicable: no DevCo exists, so no DevCo holds pause, upgrade or governance-executor authority, and no multisig or threshold arrangement is held by any development company. The onchain authorities that do exist are held by futarchy governance, by program-derived addresses, or by the keys and multisig disclosed under DAO Structure, and no DevCo is party to any of them.",
+  "id": "b0124",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "5",
+  "sub": "(f)",
+  "text": "(f) Current economic arrangements and distribution policies",
+  "id": "b0125",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "5",
+  "sub": "(f)",
+  "text": "Not applicable: no DevCo exists, so no mechanism directs protocol-controlled resources, treasury assets, fees, revenue, rewards or token distributions to a DevCo, its equityholders or its contributors. No such mechanism currently exists. Compensation to project contributors is paid from the treasury as approved by futarchy governance, subject to the standing monthly spending limit, and is not routed through any development company or intermediary entity.",
+  "id": "b0126",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "6",
+  "sub": null,
+  "text": "6. Affiliated Protocol Contributor",
+  "id": "b0127",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": null,
+  "text": "Instructions: Definition (for this section): An Affiliated Protocol Contributor (APC) is a non-issuer company - not the protocol's primary Foundation or DevCo - that materially contributes to the protocol's code, operations, governance, or funding. For example, Blockworks Advisory would be considered an APC of Ethena because it materially contributes to its operations through Ethena's risk council.",
+  "id": "b0128",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": null,
+  "text": "Provide a structured description per APC. If no APCs exist, state that explicitly across each sub-question. Items below apply per APC.",
+  "id": "b0129",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(a) Identity & role - Legal name, entity type, jurisdiction, and role (e.g., core development, security, infrastructure, market making, operations).",
+  "depth": 0,
+  "id": "b0130",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(b) Parameter control & scope - For each existing APC, if any, what major protocol parameters the APC controls; include the method of authority (e.g., veto, majority, super-majority). If none, say so.",
+  "depth": 0,
+  "id": "b0131",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(c) Contract/admin powers - For each existing APC, if any, provide the pause/upgrade powers (e.g., multisig pause), governance-executor authorities and limitations; include the method of authority for each (e.g. veto, majority, super-majority). If none, say so.",
+  "depth": 0,
+  "id": "b0132",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": null,
+  "text": "(d) Compensation and material economic arrangements - For each existing APC, if protocol-generated resources or economic value is dynamically routed to the APC, describe the arrangement. If applicable, include the resource sources, routing mechanism, payment frequency, and duration. If no protocol resources or resources-linked economics are routed to the APC, state that explicitly.",
+  "depth": 0,
+  "id": "b0133",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(a)",
+  "text": "(a) Identity & role",
+  "id": "b0134",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(a)",
+  "text": "APC 1: Metacodex d.o.o., trading as \"Solbound\" (Split, Croatia).",
+  "id": "b0135",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(a)",
+  "text": "Role: core development. It built the code for app.jurassic.finance under SB-01 with Futarchy Governance SPC, for and on account of Jurassic Finance Labs S.P.",
+  "depth": 0,
+  "id": "b0136",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(a)",
+  "text": "Why disclosed: it is a non-issuer company that wrote protocol code.",
+  "depth": 0,
+  "id": "b0137",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(b)",
+  "text": "(b) Parameter control & scope",
+  "id": "b0138",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(b)",
+  "text": "APC 1: Metacodex d.o.o. (\"Solbound\")",
+  "id": "b0139",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(b)",
+  "text": "Solbound does not control any $RAWR protocol parameter.",
+  "depth": 0,
+  "id": "b0140",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(c)",
+  "text": "(c) Contract/admin powers",
+  "id": "b0141",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(c)",
+  "text": "APC 1: Metacodex d.o.o. (\"Solbound\")",
+  "id": "b0142",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(c)",
+  "text": "Pause: none.",
+  "depth": 0,
+  "id": "b0143",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(c)",
+  "text": "Upgrade: none.",
+  "depth": 0,
+  "id": "b0144",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(c)",
+  "text": "No program is deployed at the token-sale program id 9Nw7vbXaMHhUgtTqKqFZmqEjErPZ4tis6D1o3t4W9adW on Solana mainnet, so no upgrade or admin authority exists.",
+  "depth": 1,
+  "id": "b0145",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(c)",
+  "text": "Under SB-01, all program authorities must be handed over to the project on acceptance. All IP is assigned to Jurassic.",
+  "depth": 1,
+  "id": "b0146",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(c)",
+  "text": "Governance executor: none. Solbound holds no $RAWR mint, DAO treasury, spending-limit or governance authority.",
+  "depth": 0,
+  "id": "b0147",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "6",
+  "sub": "(d)",
+  "text": "(d) Compensation and material economic arrangements",
+  "id": "b0148",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "6",
+  "sub": "(d)",
+  "text": "APC 1: Metacodex d.o.o. (\"Solbound\")",
+  "id": "b0149",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "6",
+  "sub": "(d)",
+  "text": "One-off fixed fee of USD 100, paid in USDC; all IP assigned to Jurassic. Source: the DAO treasury. Routing: a single USDC transfer under the treasury's monthly spending limit.",
+  "depth": 0,
+  "id": "b0150",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Supply & Allocation",
+  "id": "b0151",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "7",
+  "sub": null,
+  "text": "7. Initial Allocation",
+  "id": "b0152",
+  "template": false
+ },
+ {
+  "kind": "thead",
+  "section": "7",
+  "sub": null,
+  "text": "Ticker | Date | Allocation Category Name | Recipient Type | Allocation % | Allocation Tokens | TGE Unlock % | TGE Unlock Tokens | Cliff Months | Cliff Unlock % | Linear Vesting Months | Cadence Months | Circulating Treatment | Notes on what each category is used for | If applicable: Contract / Wallet address",
+  "cells": [
+   "Ticker",
+   "Date",
+   "Allocation Category Name",
+   "Recipient Type",
+   "Allocation %",
+   "Allocation Tokens",
+   "TGE Unlock %",
+   "TGE Unlock Tokens",
+   "Cliff Months",
+   "Cliff Unlock %",
+   "Linear Vesting Months",
+   "Cadence Months",
+   "Circulating Treatment",
+   "Notes on what each category is used for",
+   "If applicable: Contract / Wallet address"
+  ],
+  "id": "b0153",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "7",
+  "sub": null,
+  "text": "RAWR | 2026-05-15 | ICO Participants | Public / Sale | 0.3875968992248060 | 10000000 | 1 | 10000000 | 0 | 0 | 0 | 0 | No | Permissionless MetaDAO Accelerated ICO; distributed pro-rata by contribution, fully unlocked and freely transferable at distribution, no vesting. Source: https://www.futard.io/launch/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG | holding",
+  "cells": [
+   "RAWR",
+   "2026-05-15",
+   "ICO Participants",
+   "Public / Sale",
+   "0.3875968992248060",
+   "10000000",
+   "1",
+   "10000000",
+   "0",
+   "0",
+   "0",
+   "0",
+   "No",
+   "Permissionless MetaDAO Accelerated ICO; distributed pro-rata by contribution, fully unlocked and freely transferable at distribution, no vesting. Source: https://www.futard.io/launch/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG",
+   "holding"
+  ],
+  "id": "b0154",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "7",
+  "sub": null,
+  "text": "RAWR | 2026-05-15 | Performance Package | Insiders | 0.5 | 12900000 | 0 | 0 | 18 | 0 | 0 | 0 | Conditional | UNDISCLOSED TIME SCHEDULE: unlocks are price-milestone gated, not time-based, so no time-based unlock can be modelled here. Minimum 18-month cliff (ends 15 November 2027), then five 20% tranches released only on sustained price milestones of 2x/4x/8x/16x/32x the ICO price, each measured over a 3-month TWAP window that may be initiated any time after the cliff. Cliff Unlock % entered as 0 because no tokens release on time alone. Locked tokens carry no governance or economic rights. A non-binding advisory commitment of 258,000 $RAWR (Section 09) would be drawn from this allocation; no tokens have moved. Source: https://www.futard.io/launch/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG | MetaDAO performance package",
+  "cells": [
+   "RAWR",
+   "2026-05-15",
+   "Performance Package",
+   "Insiders",
+   "0.5",
+   "12900000",
+   "0",
+   "0",
+   "18",
+   "0",
+   "0",
+   "0",
+   "Conditional",
+   "UNDISCLOSED TIME SCHEDULE: unlocks are price-milestone gated, not time-based, so no time-based unlock can be modelled here. Minimum 18-month cliff (ends 15 November 2027), then five 20% tranches released only on sustained price milestones of 2x/4x/8x/16x/32x the ICO price, each measured over a 3-month TWAP window that may be initiated any time after the cliff. Cliff Unlock % entered as 0 because no tokens release on time alone. Locked tokens carry no governance or economic rights. A non-binding advisory commitment of 258,000 $RAWR (Section 09) would be drawn from this allocation; no tokens have moved. Source: https://www.futard.io/launch/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG",
+   "MetaDAO performance package"
+  ],
+  "id": "b0155",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "7",
+  "sub": null,
+  "text": "RAWR | 2026-05-15 | Futarchy AMM Liquidity | Liquidity | 0.07751937984496120 | 2000000 | 1 | 2000000 | 0 | 0 | 0 | 0 | Conditional | Protocol-owned liquidity paired with 20% of ICO proceeds in the MetaDAO futarchy AMM pool at launch. Deployed rather than vested; enters circulating supply only as acquired by the market, so treated as Conditional. Source: https://www.futard.io/launch/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG | 6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1 (DAO account hosting the futarchy AMM)",
+  "cells": [
+   "RAWR",
+   "2026-05-15",
+   "Futarchy AMM Liquidity",
+   "Liquidity",
+   "0.07751937984496120",
+   "2000000",
+   "1",
+   "2000000",
+   "0",
+   "0",
+   "0",
+   "0",
+   "Conditional",
+   "Protocol-owned liquidity paired with 20% of ICO proceeds in the MetaDAO futarchy AMM pool at launch. Deployed rather than vested; enters circulating supply only as acquired by the market, so treated as Conditional. Source: https://www.futard.io/launch/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG",
+   "6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1 (DAO account hosting the futarchy AMM)"
+  ],
+  "id": "b0156",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "7",
+  "sub": null,
+  "text": "RAWR | 2026-05-15 | Meteora Single-Sided Liquidity | Liquidity | 0.03488372093023260 | 900000 | 1 | 900000 | 0 | 0 | 0 | 0 | Conditional | Protocol-owned liquidity placed in a single-sided Meteora pool (DAMM v2 RAWR/USDC) at launch. Deployed rather than vested; enters circulating supply only as acquired by the market, so treated as Conditional. Source: https://www.futard.io/launch/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG | 5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G",
+  "cells": [
+   "RAWR",
+   "2026-05-15",
+   "Meteora Single-Sided Liquidity",
+   "Liquidity",
+   "0.03488372093023260",
+   "900000",
+   "1",
+   "900000",
+   "0",
+   "0",
+   "0",
+   "0",
+   "Conditional",
+   "Protocol-owned liquidity placed in a single-sided Meteora pool (DAMM v2 RAWR/USDC) at launch. Deployed rather than vested; enters circulating supply only as acquired by the market, so treated as Conditional. Source: https://www.futard.io/launch/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG",
+   "5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G"
+  ],
+  "id": "b0157",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "8",
+  "sub": null,
+  "text": "8. Vesting Insider Tokens",
+  "id": "b0158",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": null,
+  "text": "Instructions: If there are no post-TGE token compensation plans, state explicitly they do not exist across each sub-question. If there are, explain each of (a)-(b) below.",
+  "id": "b0159",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(a) Post-TGE employee lock as % of total supply - State the current total amount of tokens locked attributable to post-TGE employees, expressed as a percentage of total supply.",
+  "depth": 0,
+  "id": "b0160",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "8",
+  "sub": null,
+  "text": "(b) Typical post-TGE vesting schedule - Describe the standard vesting terms used for post-TGE grants, including: cliff length (or \"no cliff\"), vesting frequency (e.g., monthly/quarterly), and total duration.",
+  "depth": 0,
+  "id": "b0161",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "8",
+  "sub": "(a)",
+  "text": "(a) Post-TGE employee lock as % of total supply",
+  "id": "b0162",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": "(a)",
+  "text": "No post-TGE token compensation plan for employees or contractors exists. Tokens locked and attributable to post-TGE employees or contractors: 0 $RAWR, 0% of total supply, as of 2026-11-02. Contributors and outside contractors are paid in USDC.",
+  "id": "b0163",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "8",
+  "sub": "(b)",
+  "text": "(b) Typical post-TGE vesting schedule",
+  "id": "b0164",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "8",
+  "sub": "(b)",
+  "text": "No post-TGE token compensation plan exists for employees or contractors, so there is no employee vesting schedule.",
+  "id": "b0165",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "9",
+  "sub": null,
+  "text": "9. Disclosure of Token Advisory Billings",
+  "id": "b0166",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": null,
+  "text": "Instructions: Disclose current token-based compensation for external advisors and service providers (e.g., legal, marketing, technical, growth) funded from the on-chain treasury. Do not disclose individual payments to advisors receiving fiat-only compensation. If there are no advisors contracted in tokens then state across each sub-question that no token-based advisory compensation exists.",
+  "id": "b0167",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(a) Existence - Whether any such token-based payments or advisory commitments exist (or explicitly state that no token-based compensation for advisory commitments exist).",
+  "depth": 0,
+  "id": "b0168",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(b) Total token allocation - For all existing token-based advisors, disclose the total token allocation across all advisory services.",
+  "depth": 0,
+  "id": "b0169",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(c) Payer entity - For each existing token-based advisor, share the payer entity (e.g., Foundation, Labs/DevCo, DAO/treasury).",
+  "depth": 0,
+  "id": "b0170",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "9",
+  "sub": null,
+  "text": "(d) Description of advisory/services - For each existing token-based advisor, provide a brief description of the advisory/services (e.g., \"legal and regulatory advisory,\" \"growth and BD support,\" \"security advisory\").",
+  "depth": 0,
+  "id": "b0171",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "9",
+  "sub": "(a)",
+  "text": "(a) Existence",
+  "id": "b0172",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": "(a)",
+  "text": "No token-based compensation is funded from the onchain treasury. The treasury holds no free $RAWR, and no proposal has authorised issuing $RAWR to advisors.",
+  "id": "b0173",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": "(a)",
+  "text": "Three advisory deals exist outside the treasury. Each advisor receives a $RAWR token allocation of 1% of the launch supply. All three allocations are drawn entirely from the core team's performance package and are bound by its unlock conditions. No tokens have been transferred.",
+  "id": "b0174",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": "(a)",
+  "text": "No other advisor or service provider receives any payment or tokens. Outside contractors are paid fixed fees in USDC.",
+  "id": "b0175",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "9",
+  "sub": "(b)",
+  "text": "(b) Total token allocation",
+  "id": "b0176",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": "(b)",
+  "text": "Each of the three advisors receives 1% of the 25,800,000 $RAWR launch supply, which is 258,000 $RAWR per advisor. Together that comes to 774,000 $RAWR, or 3% of launch supply and 6.0% of the 12,900,000 $RAWR performance package. All of it is drawn from the existing performance package and adds no tokens to supply.",
+  "id": "b0177",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "9",
+  "sub": "(c)",
+  "text": "(c) Payer entity",
+  "id": "b0178",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": "(c)",
+  "text": "The payer entity for all three advisors is Futarchy Governance SPC, acting in respect of Jurassic Finance Labs S.P. Each advisor's 1% allocation is paid out of the 12,900,000 $RAWR team performance package that this entity holds under the MetaDAO launch. None of the three is paid by the DAO treasury, a Foundation or a DevCo.",
+  "id": "b0179",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "9",
+  "sub": "(d)",
+  "text": "(d) Description of advisory/services",
+  "id": "b0180",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "9",
+  "sub": "(d)",
+  "text": "Specimen authentication and provenance/background checks, exit pathways for specimens, and supplier introductions.",
+  "id": "b0181",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "10",
+  "sub": null,
+  "text": "10. KOL Marketing Activities",
+  "id": "b0182",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": null,
+  "text": "Instructions: Disclose ongoing KOL/influencer relationships that partially or fully received tokens for payment. You do not need to disclose KOL/influencers that do not receive tokens for payment. If no KOL engagements exist, state for each sub-question that no KOL engagements exist.",
+  "id": "b0183",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(a) Existence & scope - State plainly whether KOLs receive tokens for payment.",
+  "depth": 0,
+  "id": "b0184",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(b) Usernames & roles - List usernames/handles (with platforms) for KOLs that received token-based compensation and describe the nature of their activities. Legal names are not required.",
+  "depth": 0,
+  "id": "b0185",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "10",
+  "sub": null,
+  "text": "(c) Token allocation & vesting/locks - Provide the aggregate token amount across all such arrangements and summarize vesting, lock, or release terms.",
+  "depth": 0,
+  "id": "b0186",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "10",
+  "sub": "(a)",
+  "text": "(a) Existence & scope",
+  "id": "b0187",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": "(a)",
+  "text": "No KOLs or influencers receive $RAWR or any other project token as payment, in whole or in part. No token-paid KOL engagements exist. Marketing is run by the team.",
+  "id": "b0188",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "10",
+  "sub": "(b)",
+  "text": "(b) Usernames & roles",
+  "id": "b0189",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": "(b)",
+  "text": "Not applicable; no KOL engagements paid in tokens exist.",
+  "id": "b0190",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "10",
+  "sub": "(c)",
+  "text": "(c) Token allocation & vesting/locks",
+  "id": "b0191",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "10",
+  "sub": "(c)",
+  "text": "Not applicable; zero tokens are allocated to KOL or influencer engagements.",
+  "id": "b0192",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "11",
+  "sub": null,
+  "text": "11. Labelled Unissued & Operational Token Wallets",
+  "id": "b0193",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "Instructions: For each wallet that holds Unissued Tokens or is essential to operations (e.g., foundation, operations, treasury, investor reserve), disclose:",
+  "id": "b0194",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(a) A category label explaining the wallet's primary function.",
+  "depth": 0,
+  "id": "b0195",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(b) chain the wallet is on.",
+  "depth": 0,
+  "id": "b0196",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(c) The unique address of the wallet.",
+  "depth": 0,
+  "id": "b0197",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(d) The mechanism of control (e.g., DAO, multisig).",
+  "depth": 0,
+  "id": "b0198",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "11",
+  "sub": null,
+  "text": "(e) One verification link to a blockchain explorer.",
+  "depth": 0,
+  "id": "b0199",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "11",
+  "sub": null,
+  "text": "Definition: Unissued Supply = tokens authorized by the contract but not yet issued to any party; where they sit (treasury or mint authority) does not change that they are unissued. For instance: if a token has a total supply cap of 1B, and 400M tokens have been issued to investors, the team, and users (whether vested or unlocked), then those 400M count as issued supply. The remaining 600M are authorized but unissued supply, even if they are already minted into a DAO treasury wallet.",
+  "id": "b0200",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "11",
+  "sub": null,
+  "text": "Title | Primary Function | Chain | Address | Control Mechanism | Explorer Link",
+  "cells": [
+   "Title",
+   "Primary Function",
+   "Chain",
+   "Address",
+   "Control Mechanism",
+   "Explorer Link"
+  ],
+  "id": "b0201",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "DAO Treasury Vault / $RAWR Mint Authority | Main DAO treasury; holds $RAWR mint authority, so it is the only source of unissued supply; holds 93,000.01 USDC and the RAWR/USDC LP position | Solana | Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5 | Program-derived address controlled by MetaDAO futarchy governance; 8,000 USDC/month spending limit drawable by the two member keys | https://solscan.io/account/Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5",
+  "cells": [
+   "DAO Treasury Vault / $RAWR Mint Authority",
+   "Main DAO treasury; holds $RAWR mint authority, so it is the only source of unissued supply; holds 93,000.01 USDC and the RAWR/USDC LP position",
+   "Solana",
+   "Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5",
+   "Program-derived address controlled by MetaDAO futarchy governance; 8,000 USDC/month spending limit drawable by the two member keys",
+   "https://solscan.io/account/Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5"
+  ],
+  "id": "b0202",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "DAO Account / Futarchy AMM RAWR/USDC Pool | Proposals and decision markets; hosts the futarchy AMM pool seeded with 2,000,000 $RAWR | Solana | 6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1 | MetaDAO futarchy program; market-decided proposals | https://solscan.io/account/6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1",
+  "cells": [
+   "DAO Account / Futarchy AMM RAWR/USDC Pool",
+   "Proposals and decision markets; hosts the futarchy AMM pool seeded with 2,000,000 $RAWR",
+   "Solana",
+   "6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1",
+   "MetaDAO futarchy program; market-decided proposals",
+   "https://solscan.io/account/6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1"
+  ],
+  "id": "b0203",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "$RAWR Token Mint | SPL mint, 6 decimals; supply 25,798,472.812981 | Solana | 4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta | Mint authority: DAO treasury vault (governance); freeze authority revoked | https://solscan.io/token/4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta",
+  "cells": [
+   "$RAWR Token Mint",
+   "SPL mint, 6 decimals; supply 25,798,472.812981",
+   "Solana",
+   "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta",
+   "Mint authority: DAO treasury vault (governance); freeze authority revoked",
+   "https://solscan.io/token/4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta"
+  ],
+  "id": "b0204",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "Spending Limit Member Key 1 | Draws within the 8,000 USDC monthly limit; also a voting member of the Deaton SPV multisig | Solana | 6sw2PeeG3EYTZSiq7k34f8i1e1XSx9ALKxP4NKcxPZWj | Standard keypair held by a principal contributor; limit enforced onchain | https://solscan.io/account/6sw2PeeG3EYTZSiq7k34f8i1e1XSx9ALKxP4NKcxPZWj",
+  "cells": [
+   "Spending Limit Member Key 1",
+   "Draws within the 8,000 USDC monthly limit; also a voting member of the Deaton SPV multisig",
+   "Solana",
+   "6sw2PeeG3EYTZSiq7k34f8i1e1XSx9ALKxP4NKcxPZWj",
+   "Standard keypair held by a principal contributor; limit enforced onchain",
+   "https://solscan.io/account/6sw2PeeG3EYTZSiq7k34f8i1e1XSx9ALKxP4NKcxPZWj"
+  ],
+  "id": "b0205",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "Spending Limit Member Key 2 | Draws within the 8,000 USDC monthly limit; also a voting member of the Deaton SPV multisig | Solana | cbVkAwpX9pMEc6T3XqX2SUFbUmr8CLagVJc3CFsNgNW | Standard keypair held by a principal contributor; limit enforced onchain | https://solscan.io/account/cbVkAwpX9pMEc6T3XqX2SUFbUmr8CLagVJc3CFsNgNW",
+  "cells": [
+   "Spending Limit Member Key 2",
+   "Draws within the 8,000 USDC monthly limit; also a voting member of the Deaton SPV multisig",
+   "Solana",
+   "cbVkAwpX9pMEc6T3XqX2SUFbUmr8CLagVJc3CFsNgNW",
+   "Standard keypair held by a principal contributor; limit enforced onchain",
+   "https://solscan.io/account/cbVkAwpX9pMEc6T3XqX2SUFbUmr8CLagVJc3CFsNgNW"
+  ],
+  "id": "b0206",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "Meteora DAMM v2 RAWR/USDC Pool (POL) | Pool seeded single-sided with 900,000 $RAWR at launch | Solana | 5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G | Permissionless Meteora AMM; the DAO's position in it is held by the DAO treasury vault | https://solscan.io/account/5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G",
+  "cells": [
+   "Meteora DAMM v2 RAWR/USDC Pool (POL)",
+   "Pool seeded single-sided with 900,000 $RAWR at launch",
+   "Solana",
+   "5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G",
+   "Permissionless Meteora AMM; the DAO's position in it is held by the DAO treasury vault",
+   "https://solscan.io/account/5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G"
+  ],
+  "id": "b0207",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "DAO RAWR/USDC LP Position | Holds position NFT 85QbV1KLqXXCVRt3GeVezJ2zPDToKEnhetijpNSmCkWU for Meteora DAMM v2 position 8bq2SUUMhyWwhaDSZGN4Dma9fVEP9ETeaf4svhQFGMqS in pool 5M3oyx... | Solana | G9zPUA3CVemNvDwiWjm2pJzArqhfGGfofCsiAJXSXsyH | Held by the DAO treasury vault Dv5ax...; futarchy governance | https://solscan.io/account/G9zPUA3CVemNvDwiWjm2pJzArqhfGGfofCsiAJXSXsyH",
+  "cells": [
+   "DAO RAWR/USDC LP Position",
+   "Holds position NFT 85QbV1KLqXXCVRt3GeVezJ2zPDToKEnhetijpNSmCkWU for Meteora DAMM v2 position 8bq2SUUMhyWwhaDSZGN4Dma9fVEP9ETeaf4svhQFGMqS in pool 5M3oyx...",
+   "Solana",
+   "G9zPUA3CVemNvDwiWjm2pJzArqhfGGfofCsiAJXSXsyH",
+   "Held by the DAO treasury vault Dv5ax...; futarchy governance",
+   "https://solscan.io/account/G9zPUA3CVemNvDwiWjm2pJzArqhfGGfofCsiAJXSXsyH"
+  ],
+  "id": "b0208",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "Operations Squads Wallet | Wallet of Deaton the Triceratops; paid the specimen purchase price; holds the two TRCH1/USDC LP positions, 28,143.443052 USDC and 30.077826028 $TRCH1 | Solana | 6Dw1xBGXChPeS69hovvYMF2nmRxgdoA711TKuuAbN5rV | Squads v4 multisig 3CTD3Z4oDerJZpRq1oDPMw8VWJQ4WtKT1BMh9g5K2bMT; 3 approvals required | https://solscan.io/account/6Dw1xBGXChPeS69hovvYMF2nmRxgdoA711TKuuAbN5rV",
+  "cells": [
+   "Operations Squads Wallet",
+   "Wallet of Deaton the Triceratops; paid the specimen purchase price; holds the two TRCH1/USDC LP positions, 28,143.443052 USDC and 30.077826028 $TRCH1",
+   "Solana",
+   "6Dw1xBGXChPeS69hovvYMF2nmRxgdoA711TKuuAbN5rV",
+   "Squads v4 multisig 3CTD3Z4oDerJZpRq1oDPMw8VWJQ4WtKT1BMh9g5K2bMT; 3 approvals required",
+   "https://solscan.io/account/6Dw1xBGXChPeS69hovvYMF2nmRxgdoA711TKuuAbN5rV"
+  ],
+  "id": "b0209",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "$TRCH1 Token Mint (Deaton the Triceratops) | Specimen token, 9 decimals; supply 999,786.794924550 | Solana | DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB | Mint authority revoked; freeze authority revoked | https://solscan.io/token/DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB",
+  "cells": [
+   "$TRCH1 Token Mint (Deaton the Triceratops)",
+   "Specimen token, 9 decimals; supply 999,786.794924550",
+   "Solana",
+   "DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB",
+   "Mint authority revoked; freeze authority revoked",
+   "https://solscan.io/token/DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB"
+  ],
+  "id": "b0210",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) | Holds position NFT CJJ6ewCwHbZcZaXmy3pC42DgD2WSgcH496PWffEzBiXu for Meteora DAMM v2 position GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn ($36,466) | Solana | 5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87BS4MNM | Held by the Deaton SPV Squads vault 6Dw1...; 3 approvals required | https://solscan.io/account/5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87BS4MNM",
+  "cells": [
+   "TRCH1/USDC LP Position 1 (Meteora DAMM v2)",
+   "Holds position NFT CJJ6ewCwHbZcZaXmy3pC42DgD2WSgcH496PWffEzBiXu for Meteora DAMM v2 position GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn ($36,466)",
+   "Solana",
+   "5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87BS4MNM",
+   "Held by the Deaton SPV Squads vault 6Dw1...; 3 approvals required",
+   "https://solscan.io/account/5sYrr9nRyB7EGsg4JRtaC9XdNS1qKkxavrQb87BS4MNM"
+  ],
+  "id": "b0211",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "TRCH1/USDC LP Position 2 (Omnipair) | Holds 658.929054361 LP tokens (mint 9toh7Pm3wBdBQNbqrFvqSSzoG9nnXixYifDyMZ71omLP), about 96% of the 685.801830303 LP supply of Omnipair pair CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7 ($25,454) | Solana | si5mHQRjijbtmPEWXfFVd849YtGhAWKScSoeJbedGW5 | Held by the Deaton SPV Squads vault 6Dw1...; 3 approvals required | https://solscan.io/account/si5mHQRjijbtmPEWXfFVd849YtGhAWKScSoeJbedGW5",
+  "cells": [
+   "TRCH1/USDC LP Position 2 (Omnipair)",
+   "Holds 658.929054361 LP tokens (mint 9toh7Pm3wBdBQNbqrFvqSSzoG9nnXixYifDyMZ71omLP), about 96% of the 685.801830303 LP supply of Omnipair pair CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7 ($25,454)",
+   "Solana",
+   "si5mHQRjijbtmPEWXfFVd849YtGhAWKScSoeJbedGW5",
+   "Held by the Deaton SPV Squads vault 6Dw1...; 3 approvals required",
+   "https://solscan.io/account/si5mHQRjijbtmPEWXfFVd849YtGhAWKScSoeJbedGW5"
+  ],
+  "id": "b0212",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "ICO Launch Account | MetaDAO launch for the May 2026 ICO | Solana | F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG | MetaDAO launch program; settled, no continuing power | https://solscan.io/account/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG",
+  "cells": [
+   "ICO Launch Account",
+   "MetaDAO launch for the May 2026 ICO",
+   "Solana",
+   "F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG",
+   "MetaDAO launch program; settled, no continuing power",
+   "https://solscan.io/account/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG"
+  ],
+  "id": "b0213",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "ICO Launch Authority | Configured and settled the ICO | Solana | LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt | Standard keypair; no continuing power | https://solscan.io/account/LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt",
+  "cells": [
+   "ICO Launch Authority",
+   "Configured and settled the ICO",
+   "Solana",
+   "LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt",
+   "Standard keypair; no continuing power",
+   "https://solscan.io/account/LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt"
+  ],
+  "id": "b0214",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "ICO Launch Signer | Launch signer for the ICO | Solana | 34R49TZ4c4HDdPaQKnECrR8kFn9H3n98A8zFHNEKdwCJ | MetaDAO launch program; no continuing power | https://solscan.io/account/34R49TZ4c4HDdPaQKnECrR8kFn9H3n98A8zFHNEKdwCJ",
+  "cells": [
+   "ICO Launch Signer",
+   "Launch signer for the ICO",
+   "Solana",
+   "34R49TZ4c4HDdPaQKnECrR8kFn9H3n98A8zFHNEKdwCJ",
+   "MetaDAO launch program; no continuing power",
+   "https://solscan.io/account/34R49TZ4c4HDdPaQKnECrR8kFn9H3n98A8zFHNEKdwCJ"
+  ],
+  "id": "b0215",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "ICO Escrow Base Vault | Launch program vault for $RAWR | Solana | 6sdvY46WgZS1U8idcyyr7fvE5sSAJS6XyhJ9Hxg1amCF | MetaDAO launch program; claims sent by participants | https://solscan.io/account/6sdvY46WgZS1U8idcyyr7fvE5sSAJS6XyhJ9Hxg1amCF",
+  "cells": [
+   "ICO Escrow Base Vault",
+   "Launch program vault for $RAWR",
+   "Solana",
+   "6sdvY46WgZS1U8idcyyr7fvE5sSAJS6XyhJ9Hxg1amCF",
+   "MetaDAO launch program; claims sent by participants",
+   "https://solscan.io/account/6sdvY46WgZS1U8idcyyr7fvE5sSAJS6XyhJ9Hxg1amCF"
+  ],
+  "id": "b0216",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "11",
+  "sub": null,
+  "text": "ICO Escrow Quote Vault | Launch program vault for USDC; unconverted contributions claimable by participants (not project funds) | Solana | DdotyKC42NfFvLkYegyrAcTPHWKAN11dqiPYAfa7CKsa | MetaDAO launch program; no party can refuse a claim | https://solscan.io/account/DdotyKC42NfFvLkYegyrAcTPHWKAN11dqiPYAfa7CKsa",
+  "cells": [
+   "ICO Escrow Quote Vault",
+   "Launch program vault for USDC; unconverted contributions claimable by participants (not project funds)",
+   "Solana",
+   "DdotyKC42NfFvLkYegyrAcTPHWKAN11dqiPYAfa7CKsa",
+   "MetaDAO launch program; no party can refuse a claim",
+   "https://solscan.io/account/DdotyKC42NfFvLkYegyrAcTPHWKAN11dqiPYAfa7CKsa"
+  ],
+  "id": "b0217",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Transactions & Market Structures",
+  "id": "b0218",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "12",
+  "sub": null,
+  "text": "12. Market Maker Agreements & Deals",
+  "id": "b0219",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of market-making arrangements that affect token liquidity. If the project has no agreements or deals with market makers, state that explicitly.",
+  "id": "b0220",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "For each market maker, include in a table:",
+  "id": "b0221",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(a) Market maker's name - the market maker's name;",
+  "depth": 0,
+  "id": "b0222",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(b) Token allocation or loaned amount - the token allocation or loaned amount as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0223",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(c) Duration/term of agreement - the duration/term of the agreement; and, where applicable,",
+  "depth": 0,
+  "id": "b0224",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "12",
+  "sub": null,
+  "text": "(d) Name of agreement structure - label the financial vehicle being used in the agreement (i.e. loan, option/call, retainer model).",
+  "depth": 0,
+  "id": "b0225",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "12",
+  "sub": null,
+  "text": "If no native tokens were loaned or allocated to market makers, state that explicitly; cash/fiat retainers or fees are not required for (b).",
+  "id": "b0226",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "12",
+  "sub": null,
+  "text": "Market Maker Name | Token Allocation Committed | Term Duration | Structure Name",
+  "cells": [
+   "Market Maker Name",
+   "Token Allocation Committed",
+   "Term Duration",
+   "Structure Name"
+  ],
+  "id": "b0227",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "12",
+  "sub": null,
+  "text": "None | None | Not applicable | The project has no agreements or deals with market makers.",
+  "cells": [
+   "None",
+   "None",
+   "Not applicable",
+   "The project has no agreements or deals with market makers."
+  ],
+  "id": "b0228",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "13",
+  "sub": null,
+  "text": "13. Exchange Agreements & Deals",
+  "id": "b0229",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "Instructions: Projects must disclose all material terms of centralized or decentralized exchange listings that affect token liquidity.",
+  "id": "b0230",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "For each listing, include in a table:",
+  "id": "b0231",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "(a) Exchange name / DEX pool - the exchange name (and, for DEX, the specific pool/pair);",
+  "depth": 0,
+  "id": "b0232",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "(b) Token allocation for listing - the token allocation supplied or committed for listing as a percentage of total supply;",
+  "depth": 0,
+  "id": "b0233",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "(c) Term Duration - the duration/term of any listing lockups, liquidity, or incentive programs; and, where applicable,",
+  "depth": 0,
+  "id": "b0234",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "13",
+  "sub": null,
+  "text": "(d) Native-token listing fees - whether any listing fees were paid in native tokens, with amounts (tokens or % of supply), recipients, and any vesting or lock terms tied to the partnership.",
+  "depth": 0,
+  "id": "b0235",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "13",
+  "sub": null,
+  "text": "If the project has no agreements or deals with CEX or DEX, state that explicitly; doing so earns full credit; cash/fiat fee amounts are not required for this item.",
+  "id": "b0236",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "13",
+  "sub": null,
+  "text": "Exchange Name | Token Allocation Committed | Term Duration | Native Token Listing Fees",
+  "cells": [
+   "Exchange Name",
+   "Token Allocation Committed",
+   "Term Duration",
+   "Native Token Listing Fees"
+  ],
+  "id": "b0237",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "13",
+  "sub": null,
+  "text": "Futarchy AMM (MetaDAO), RAWR/USDC, at 6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1 | 2,000,000 tokens (7.75% of total supply), paired with 20% of ICO proceeds in USDC | No fixed term. Deployed at launch as protocol-owned liquidity; withdrawal or redeployment would require a passed futarchy proposal. No lockup or incentive program. | None. No listing fee was paid in tokens or otherwise. This is a permissionless AMM pool seeded by the treasury under MetaDAO's standard launch mechanics, not a negotiated listing; there is no counterparty and no agreement.",
+  "cells": [
+   "Futarchy AMM (MetaDAO), RAWR/USDC, at 6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1",
+   "2,000,000 tokens (7.75% of total supply), paired with 20% of ICO proceeds in USDC",
+   "No fixed term. Deployed at launch as protocol-owned liquidity; withdrawal or redeployment would require a passed futarchy proposal. No lockup or incentive program.",
+   "None. No listing fee was paid in tokens or otherwise. This is a permissionless AMM pool seeded by the treasury under MetaDAO's standard launch mechanics, not a negotiated listing; there is no counterparty and no agreement."
+  ],
+  "id": "b0238",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "13",
+  "sub": null,
+  "text": "Meteora, $RAWR single-sided pool (DAMM v2 RAWR/USDC, 5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G) | 900,000 tokens (3.49% of total supply) | No fixed term. Deployed at launch as protocol-owned liquidity; withdrawal or redeployment would require a passed futarchy proposal. No lockup or incentive program. | None. No listing fee was paid in tokens or otherwise. Meteora is a permissionless AMM; the pool was created by the treasury without any agreement with, or approval from, Meteora.",
+  "cells": [
+   "Meteora, $RAWR single-sided pool (DAMM v2 RAWR/USDC, 5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G)",
+   "900,000 tokens (3.49% of total supply)",
+   "No fixed term. Deployed at launch as protocol-owned liquidity; withdrawal or redeployment would require a passed futarchy proposal. No lockup or incentive program.",
+   "None. No listing fee was paid in tokens or otherwise. Meteora is a permissionless AMM; the pool was created by the treasury without any agreement with, or approval from, Meteora."
+  ],
+  "id": "b0239",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "13",
+  "sub": null,
+  "text": "No other listings | 0 | N/A | None. The project has no agreements or deals with any centralized exchange and no negotiated listing arrangements with any decentralized exchange. $RAWR is not listed on any CEX. The two DEX pools above are protocol-owned liquidity positions on permissionless AMMs, entered without a counterparty, and total 2,900,000 tokens (11.24% of supply). There is no market maker and no third party with any obligation to maintain a market.",
+  "cells": [
+   "No other listings",
+   "0",
+   "N/A",
+   "None. The project has no agreements or deals with any centralized exchange and no negotiated listing arrangements with any decentralized exchange. $RAWR is not listed on any CEX. The two DEX pools above are protocol-owned liquidity positions on permissionless AMMs, entered without a counterparty, and total 2,900,000 tokens (11.24% of supply). There is no market maker and no third party with any obligation to maintain a market."
+  ],
+  "id": "b0240",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "14",
+  "sub": null,
+  "text": "14. Liquidity Deals and Market Activity",
+  "id": "b0241",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "14",
+  "sub": null,
+  "text": "Instructions: If a category does not exist or is not applicable, make that clear in plain language.",
+  "id": "b0242",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "(a) Token repurchases or secondary-market accumulations (if any) - Source of funds, treatment (burn, treasury retention, POL, redistribution, or other), policy controller (who can change the secondary-market accumulation strategy), and whether those tokens may be re-used, re-issued, or permanently removed from circulation.",
+  "depth": 0,
+  "id": "b0243",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "(b) Protocol-owned liquidity (POL) (if any) - Where deployed, total token or dollar size across deployments, policy controller (who can change the POL strategy), and unwind/exit policy.",
+  "depth": 0,
+  "id": "b0244",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "(c) Liquidity deals / purchased TVL (if any) - The total size across all deals, and where the capital participates - no counterparty names needed.",
+  "depth": 0,
+  "id": "b0245",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": null,
+  "text": "(d) Token-secured loans/lines (incl. against unissued tokens) (if any) - Principal, gross position size, collateral, counterparties, and unwind/exit policy.",
+  "depth": 0,
+  "id": "b0246",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "14",
+  "sub": "(a)",
+  "text": "(a) Token repurchases or secondary-market accumulations (if any)",
+  "id": "b0247",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "14",
+  "sub": "(a)",
+  "text": "None. No $RAWR repurchase or buyback has been conducted, and no secondary-market accumulation strategy exists. Any repurchase would require a passed futarchy proposal; none has been submitted. A strategic reserve buyback of SPV tokens is described in project materials as planned and is not operative. The project's $TRCH1 comes from the 5% SPV allocation, not from market purchases.",
+  "id": "b0248",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "14",
+  "sub": "(b)",
+  "text": "(b) Protocol-owned liquidity (POL) (if any)",
+  "id": "b0249",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "14",
+  "sub": "(b)",
+  "text": "POL exists. Aggregate POL across all deployments is about $154,602 as of 2026-11-02. Of that, $92,682 is $RAWR POL and $61,920 is $TRCH1 POL.",
+  "id": "b0250",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "14",
+  "sub": "(b)",
+  "text": "$RAWR POL, controlled by futarchy governance (about $92,682):",
+  "id": "b0251",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": "(b)",
+  "text": "Futarchy AMM RAWR/USDC, at the DAO account 6wmteHRgbJRSVPg8jaieZziKf7n1itADmWjJWQjCHcG1. Seeded with 2,000,000 $RAWR and $40,000 USDC; pool liquidity about $89.9K on 2026-11-02. It is not included in the futard.io (http://futard.io) treasury total.",
+  "depth": 0,
+  "id": "b0252",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": "(b)",
+  "text": "Meteora DAMM v2 RAWR/USDC, 5M3oyxAhZ68tJXaNJiTPaHXZwgBEsYDCKiYVsvN8Gq8G. Seeded single-sided with 900,000 $RAWR; pool liquidity about $22.5K. The DAO's position (8bq2SUUMhyWwhaDSZGN4Dma9fVEP9ETeaf4svhQFGMqS) is held by the DAO treasury vault and shows $2,782 on its USDC side.",
+  "depth": 0,
+  "id": "b0253",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "14",
+  "sub": "(b)",
+  "text": "$TRCH1 POL, holding the Deaton origination fee and 5% allocation (about $61,920):",
+  "id": "b0254",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": "(b)",
+  "text": "Position 1: Meteora DAMM v2 position GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn, $36,466.",
+  "depth": 0,
+  "id": "b0255",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": "(b)",
+  "text": "Position 2: 658.929054361 LP tokens of Omnipair pair CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7, about 96% of LP supply, $25,454.",
+  "depth": 0,
+  "id": "b0256",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": "(b)",
+  "text": "Both are held in the Operations Squads Wallet 6Dw1xBGXChPeS69hovvYMF2nmRxgdoA711TKuuAbN5rV, where any transaction requires three approvals from multisig.",
+  "depth": 0,
+  "id": "b0257",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": "(b)",
+  "text": "They were deployed as committed in the origination terms disclosed publicly before the Deaton raise, under which the fee and the 5% allocation are deployed into the specimen token's liquidity.",
+  "depth": 0,
+  "id": "b0258",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "14",
+  "sub": "(b)",
+  "text": "Who controls the POL strategy:",
+  "id": "b0259",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": "(b)",
+  "text": "$RAWR POL: futarchy governance is the sole controller. It has no time-based or automatic unwind, and any change requires a passed futarchy proposal.",
+  "depth": 0,
+  "id": "b0260",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "14",
+  "sub": "(b)",
+  "text": "$TRCH1 POL: the controller is the Jurassic Finance team, acting through the Operations Squads Wallet multisig, where any change needs three approvals. When a specimen is sold and its SPV wound down, the position is closed and the 5% allocation redeems in USDC pro rata alongside all other holders on the same terms.",
+  "depth": 0,
+  "id": "b0261",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "14",
+  "sub": "(c)",
+  "text": "(c) Liquidity deals / purchased TVL (if any)",
+  "id": "b0262",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "14",
+  "sub": "(c)",
+  "text": "None. The project has not entered any arrangement to purchase, rent or otherwise acquire TVL or liquidity.",
+  "id": "b0263",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "14",
+  "sub": "(d)",
+  "text": "(d) Token-secured loans/lines (incl. against unissued tokens) (if any)",
+  "id": "b0264",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "14",
+  "sub": "(d)",
+  "text": "None. No borrowing has been made against $RAWR, $TRCH1 or unissued supply, and nothing is pledged as collateral. A lending market against SPV tokens is described in project materials as planned and is not operative.",
+  "id": "b0265",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Resource Disclosures",
+  "id": "b0266",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "15",
+  "sub": null,
+  "text": "15. Prior Token Sales & Fundraising",
+  "id": "b0267",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "15",
+  "sub": null,
+  "text": "Instructions: Disclose all prior token sales by the Project - including fundraising rounds, any material OTC sales to investors, and any discounted market-maker sales.",
+  "id": "b0268",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "15",
+  "sub": null,
+  "text": "For each sale, provide:",
+  "id": "b0269",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "15",
+  "sub": null,
+  "text": "(a) Series Name;",
+  "depth": 0,
+  "id": "b0270",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "15",
+  "sub": null,
+  "text": "(b) Early-Stage Investment Instrument used (i.e. SAFT, STAMP, SAFE, SAFE+Token Warrant, etc.);",
+  "depth": 0,
+  "id": "b0271",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "15",
+  "sub": null,
+  "text": "(c) Date of sale (at least month & year);",
+  "depth": 0,
+  "id": "b0272",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "15",
+  "sub": null,
+  "text": "(d) Number of tokens sold (or % of total supply);",
+  "depth": 0,
+  "id": "b0273",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "15",
+  "sub": null,
+  "text": "(e) Vesting schedule.",
+  "depth": 0,
+  "id": "b0274",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "15",
+  "sub": null,
+  "text": "If no prior sales occurred, state that explicitly (e.g., \"No prior fundraising, OTC, or discounted MM sales have occurred.\").",
+  "id": "b0275",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "15",
+  "sub": null,
+  "text": "Series Name | Investment Instrument | Date Of Sale | Number of tokens sold | Vesting Schedule",
+  "cells": [
+   "Series Name",
+   "Investment Instrument",
+   "Date Of Sale",
+   "Number of tokens sold",
+   "Vesting Schedule"
+  ],
+  "id": "b0276",
+  "template": true
+ },
+ {
+  "kind": "row",
+  "section": "15",
+  "sub": null,
+  "text": "ICO | Token | 15th May 2026 | 10,000,000, 38.76% of total supply | None",
+  "cells": [
+   "ICO",
+   "Token",
+   "15th May 2026",
+   "10,000,000, 38.76% of total supply",
+   "None"
+  ],
+  "id": "b0277",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "16",
+  "sub": null,
+  "text": "16. Operational Funding, Economic Flows, and Resource Provisioning",
+  "id": "b0278",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": null,
+  "text": "Instructions: Provide a narrative description of the Project's material funding sources, economic flows, and operational provisioning, broken out by entity: Foundation, Lab/DevCo, and DAO. If an entity does not exist, state that explicitly.",
+  "id": "b0279",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": null,
+  "text": "(a) Entity existence - Explicitly state whether each of Foundation, Lab/DevCo, and DAO exists.",
+  "depth": 0,
+  "id": "b0280",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": null,
+  "text": "(b) Material sources of funding or economic inflows - For each existing entity, describe its primary sources of operational funding or economic inflows, if any (e.g., service fees, grants, donations, treasury reserves, token reserves, staking rewards, validator/sequencer income, partnership payments, retained revenue, or other protocol-related receipts).",
+  "depth": 0,
+  "id": "b0281",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": null,
+  "text": "(c) Operational use of resources - For each existing entity, briefly describe how those resources are generally used (e.g., development, operations, security, ecosystem support, grants, liquidity support).",
+  "depth": 0,
+  "id": "b0282",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": null,
+  "text": "(d) Onchain Resource Usage - For each existing entity, provide links to public dashboards and token holder relations reports that help explain on-chain financial activity, treasury activity, fee flows, rewards, or other protocol-controlled resources. Make certain to explain what each link is for.",
+  "depth": 0,
+  "id": "b0283",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "16",
+  "sub": "(a)",
+  "text": "(a) Entity existence",
+  "id": "b0284",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(a)",
+  "text": "Foundation: does not exist.",
+  "depth": 0,
+  "id": "b0285",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(a)",
+  "text": "Lab/DevCo: does not exist.",
+  "depth": 0,
+  "id": "b0286",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(a)",
+  "text": "DAO: exists, as the MetaDAO futarchy DAO governing the treasury.",
+  "depth": 0,
+  "id": "b0287",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(a)",
+  "text": "Specimen SPVs sit beneath the wrapper. The first, Deaton the Triceratops, is a Cayman exempted company owned by Futarchy Governance SPC, acting in respect of Jurassic Finance Labs S.P.",
+  "id": "b0288",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "16",
+  "sub": "(b)",
+  "text": "(b) Material sources of funding or economic inflows",
+  "id": "b0289",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "Foundation: does not exist, so it has no funding sources or inflows. Lab/DevCo: does not exist.",
+  "id": "b0290",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "DAO:",
+  "id": "b0291",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "1\\. ICO: $200,000 USDC accepted at close on 15 May 2026. $160,000 went to the treasury and $40,000 was paired with 2,000,000 $RAWR as futarchy AMM liquidity.",
+  "id": "b0292",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "2\\. Deaton origination:",
+  "id": "b0293",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(b)",
+  "text": "A USDC 60,000 fee (10% of the USDC 600,000 purchase price).",
+  "depth": 0,
+  "id": "b0294",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(b)",
+  "text": "5% of $TRCH1 supply.",
+  "depth": 0,
+  "id": "b0295",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(b)",
+  "text": "3\\. $TRCH1 trading fees: 0.25% of volume, about $10,000 on about $4M of $TRCH1 volume between 16 September and 25 October 2026.",
+  "id": "b0296",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "16",
+  "sub": "(c)",
+  "text": "(c) Operational use of resources",
+  "id": "b0297",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(c)",
+  "text": "Foundation: does not exist, so it has no operational use of resources. Lab/DevCo: does not exist as a legal entity, so it uses no resources of its own. All operational spending below is made by the DAO.",
+  "id": "b0298",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(c)",
+  "text": "DAO:",
+  "id": "b0299",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(c)",
+  "text": "Contributor compensation within the 8,000 USDC monthly spending limit.",
+  "depth": 0,
+  "id": "b0300",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(c)",
+  "text": "Fixed-fee development paid in USDC: Solbound, USD 100 (token-sale launchpad); Development, USD 600 (investor app and fossil raise landing page).",
+  "depth": 0,
+  "id": "b0301",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(c)",
+  "text": "The audit of the Deaton token-sale program.",
+  "depth": 0,
+  "id": "b0302",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(c)",
+  "text": "Legal structuring of the first SPV under RAWR-001.",
+  "depth": 0,
+  "id": "b0303",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(c)",
+  "text": "Deaton specimen costs not covered by the seller.",
+  "depth": 0,
+  "id": "b0304",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(c)",
+  "text": "Liquidity for $RAWR and $TRCH1.",
+  "depth": 0,
+  "id": "b0305",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(c)",
+  "text": "Spending above the monthly limit requires a passed futarchy proposal. No other advisor, marketing provider or service provider receives any payment.",
+  "id": "b0306",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "16",
+  "sub": "(d)",
+  "text": "(d) Onchain Resource Usage",
+  "id": "b0307",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "16",
+  "sub": "(d)",
+  "text": "Foundation and Lab/DevCo: neither exists, so neither has onchain resource accounts. All links below are DAO or SPV accounts.",
+  "id": "b0308",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(d)",
+  "text": "ICO page: https://www.backable.biz/raises/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG (https://www.backable.biz/raises/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG). Deal terms, escrow and claim mechanics.",
+  "depth": 0,
+  "id": "b0309",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(d)",
+  "text": "DAO treasury vault: https://solscan.io/account/Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5 (https://solscan.io/account/Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5). DAO treasury holdings and flows, including spending-limit draws and contractor payments.",
+  "depth": 0,
+  "id": "b0310",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(d)",
+  "text": "Operations Squads Wallet: https://solscan.io/account/6Dw1xBGXChPeS69hovvYMF2nmRxgdoA711TKuuAbN5rV (https://solscan.io/account/6Dw1xBGXChPeS69hovvYMF2nmRxgdoA711TKuuAbN5rV). The specimen purchase payment and the TRCH1/USDC LP positions.",
+  "depth": 0,
+  "id": "b0311",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(d)",
+  "text": "$RAWR mint: https://solscan.io/token/4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta (https://solscan.io/token/4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta). Supply and authority state.",
+  "depth": 0,
+  "id": "b0312",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "16",
+  "sub": "(d)",
+  "text": "$TRCH1 mint: https://solscan.io/token/DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB (https://solscan.io/token/DeatoN4UYU2B658Lh4ZV1VXy1u2ros32UEwnAtCRv4nB). The Deaton token, its supply and its revoked authorities.",
+  "depth": 0,
+  "id": "b0313",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "17",
+  "sub": null,
+  "text": "17. Previous Exploits Affecting The Native Token",
+  "id": "b0314",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": null,
+  "text": "Instructions: If any, list prior exploits or incidents that directly affected the token, token supply, tokenholder balances, token contract, minting controls, burn mechanics, or custody of token supply. This question is not asking about general protocol, application, or smart contract exploits unless the incident directly affected the native token itself.",
+  "id": "b0315",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": null,
+  "text": "If no prior incidents, state this explicitly (e.g., \"No exploits affecting tokenholders or protocol funds as of YYYY-MM-DD\").",
+  "id": "b0316",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(a) Date & component affected - Date (YYYY-MM or YYYY-MM-DD), chain(s)/component affected.",
+  "depth": 0,
+  "id": "b0317",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(b) Exploit vector summary - Plain-language summary of the exploit vector (what the hack was).",
+  "depth": 0,
+  "id": "b0318",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(c) Quantified impact - Quantified impact (assets/tokens affected or a clear \"no loss of funds\" statement).",
+  "depth": 0,
+  "id": "b0319",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(d) Remediation/response taken - Remediation/response taken (patches, upgrades, governance actions, compensation).",
+  "depth": 0,
+  "id": "b0320",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(e) Current status - Current status (resolved, in litigation, under investigation, refunded, etc.).",
+  "depth": 0,
+  "id": "b0321",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "17",
+  "sub": null,
+  "text": "(f) References - Link(s) to post-mortem/advisory/PR.",
+  "depth": 0,
+  "id": "b0322",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(a)",
+  "text": "(a) Date & component affected",
+  "id": "b0323",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(a)",
+  "text": "No exploits affecting tokenholders or protocol funds as of 2026-11-02. This covers the $RAWR mint, token supply, tokenholder balances, the treasury and the team performance package.",
+  "id": "b0324",
+  "template": false
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(b)",
+  "text": "(b) Exploit vector summary",
+  "id": "b0325",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(b)",
+  "text": "No exploits affecting tokenholders or protocol funds as of 2026-11-02.",
+  "id": "b0326",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(c)",
+  "text": "(c) Quantified impact",
+  "id": "b0327",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(c)",
+  "text": "No exploits affecting tokenholders or protocol funds as of 2026-11-02.",
+  "id": "b0328",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(d)",
+  "text": "(d) Remediation/response taken",
+  "id": "b0329",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(d)",
+  "text": "No exploits affecting tokenholders or protocol funds as of 2026-11-02.",
+  "id": "b0330",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(e)",
+  "text": "(e) Current status",
+  "id": "b0331",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(e)",
+  "text": "No exploits affecting tokenholders or protocol funds as of 2026-11-02.",
+  "id": "b0332",
+  "template": true
+ },
+ {
+  "kind": "h4",
+  "section": "17",
+  "sub": "(f)",
+  "text": "(f) References",
+  "id": "b0333",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "17",
+  "sub": "(f)",
+  "text": "No exploits affecting tokenholders or protocol funds as of 2026-11-02. All addresses can be verified at the explorer links under Labelled Wallets.",
+  "id": "b0334",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "18",
+  "sub": null,
+  "text": "18. [Optional] Offchain Foundation Or DevCo Income Statement",
+  "id": "b0335",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "18",
+  "sub": null,
+  "text": "Instructions: Provide a single income statement, expense summary, or comparable operating statement for the primary Foundation or Developer Company. A consolidated or entity-level presentation is acceptable. Balance Sheet and Statement of Cash Flows may be included but are not required. This item is intended to provide transparency into offchain operating resources and expenditures only.",
+  "id": "b0336",
+  "template": true
+ },
+ {
+  "kind": "thead",
+  "section": "18",
+  "sub": null,
+  "text": "Line Item | Amount",
+  "cells": [
+   "Line Item",
+   "Amount"
+  ],
+  "id": "b0337",
+  "template": false
+ },
+ {
+  "kind": "row",
+  "section": "18",
+  "sub": null,
+  "text": "Not applicable | N/A",
+  "cells": [
+   "Not applicable",
+   "N/A"
+  ],
+  "id": "b0338",
+  "template": false
+ },
+ {
+  "kind": "h2",
+  "section": null,
+  "sub": null,
+  "text": "Token Addresses and Deployments",
+  "id": "b0339",
+  "template": false
+ },
+ {
+  "kind": "h3",
+  "section": "19",
+  "sub": null,
+  "text": "19. [Optional] Token Addresses and Deployments",
+  "id": "b0340",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "Instructions: Identify to the best of your ability the token's current deployments across chains, including project-issued deployments, project-endorsed representations, and, if possible, documented third-party wrapped or bridged representations.",
+  "id": "b0341",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "For each entry, provide:",
+  "id": "b0342",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Token Contract Address or Chain-Specific Asset Identifier",
+  "depth": 0,
+  "id": "b0343",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Chain",
+  "depth": 0,
+  "id": "b0344",
+  "template": false
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Deployment Type: Protocol-level asset / Direct token issuance / Wrapped or bridged representation",
+  "depth": 0,
+  "id": "b0345",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Project Relationship: Native-token / Project-endorsed / Endorsed third-party / Third-party, endorsement not established / Explicitly unsupported",
+  "depth": 0,
+  "id": "b0346",
+  "template": true
+ },
+ {
+  "kind": "li",
+  "section": "19",
+  "sub": null,
+  "text": "Supporting Source: Link to supporting source",
+  "depth": 0,
+  "id": "b0347",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "Multiple entries on the same chain are permitted.",
+  "id": "b0348",
+  "template": true
+ },
+ {
+  "kind": "p",
+  "section": "19",
+  "sub": null,
+  "text": "Definition: A protocol-level asset is an asset whose balances and transfers are handled directly by the blockchain's core rules, rather than by a token smart contract. For protocol-level assets without a token contract address, enter \"No contract address\" and identify the asset and chain.",
+  "id": "b0349",
+  "template": true
+ },
+ {
+  "kind": "h2",
+  "section": "attribution",
+  "sub": null,
+  "text": "Attribution",
+  "id": "b0350",
+  "template": false
+ },
+ {
+  "kind": "p",
+  "section": "attribution",
+  "sub": null,
+  "text": "This Token Transparency Filing is provided for general informational purposes only. Blockworks reviews completeness only and does not verify or warrant the accuracy of individual answers. Jurassic Finance is solely responsible for the content, accuracy, and legality of its disclosures.",
+  "id": "b0351",
+  "template": false
+ }
+]

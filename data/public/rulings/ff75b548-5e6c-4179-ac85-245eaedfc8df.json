@@ -1,0 +1,356 @@
+{
+ "filingId": "ff75b548-5e6c-4179-ac85-245eaedfc8df",
+ "slug": "solomon",
+ "ruledAt": "2026-12-03T13:10:15.514Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 1,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 0,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 0,
+  "identity": 1,
+  "existence": 0,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "solomon-c02",
+   "filingId": "ff75b548-5e6c-4179-ac85-245eaedfc8df",
+   "slug": "solomon",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:10:12.823Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 25,799,933.94 SOLO on chain",
+   "said": "The token's mint on Solana is SoLo9o…nbmeta.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to solomon, slot 476,982,599.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 50,
+     "at": "2026-12-03T13:10:12.822Z",
+     "slot": 476982599,
+     "sha256": "1cd728c385f0712c54c74fa42c85114417a8b9f048b81d424980ca5c03d21ade",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982599},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"98SPcyUZ2rqM2dgjCqqSXS4gJrNTLSNUAAVCF38xYj9u\",\"supply\":\"25799933938836\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":246}\n",
+     "cached": false,
+     "letter": "A"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta/info",
+     "status": 200,
+     "ms": 260,
+     "at": "2026-12-03T07:10:19.391Z",
+     "sha256": "0f538c77eb736c52698226197bcecd66fc6335d1b43ec70f0ef1284b380094d9",
+     "excerpt": "{\"data\":{\"id\":\"solana_SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta\",\"name\":\"Solomon\",\"symbol\":\"SOLO\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/70701/large/SOLO.png?1774540592\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/70701/thumb/SOLO.png?1774540592\",\"small\":\"https://coin-images.coingecko.com/coins/images/70701/small/SOLO.png?1774540592\",\"large\":\"https://coin-images.coingecko.com/coins/images/70701/large/SOLO.png?1774540592\"},\"banner_image_url\":\"https://asse…",
+     "cached": true,
+     "letter": "B"
+    }
+   ],
+   "slot": 476982599,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "3a437af2129de3dff2156996fd82fd74527c9bbb1756e232e6011bae1965ad5a",
+   "rulingHash": "a542222b0aae2b1f2e0591662124ab56d8f0380c650fc9cdae5c6dbd491e6409"
+  }
+ ],
+ "struck": [
+  {
+   "id": "solomon-c01",
+   "filingId": "ff75b548-5e6c-4179-ac85-245eaedfc8df",
+   "slug": "solomon",
+   "section": "6",
+   "sub": null,
+   "quote": "SOLO | 2025-11-18 | MetaDAO ICO Public Sale | Public / Sale | 38.76% | 10,000,000 | 100.00% | 10,000,000 | 0 | 0.00% | 0 | 1 | Yes | 10,000,000 SOLO distributed to onchain MetaDAO ICO participants at $0.80 per SOLO. SOLO | 2025-11-18 | Liquidity Provisioning | Liquidity | 11.24% | 2,900,000",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "MetaDAO ICO Public Sale",
+      "amount": 10000000,
+      "percent": 38.76
+     },
+     {
+      "label": "Liquidity Provisioning",
+      "amount": 2900000,
+      "percent": 11.24
+     },
+     {
+      "label": "PV Reserve 2x FDV",
+      "amount": 2580000,
+      "percent": 10
+     },
+     {
+      "label": "PV Reserve 4x FDV",
+      "amount": 2580000,
+      "percent": 10
+     },
+     {
+      "label": "PV Reserve 8x FDV",
+      "amount": 2580000,
+      "percent": 10
+     },
+     {
+      "label": "PV Reserve 16x FDV",
+      "amount": 2580000,
+      "percent": 10
+     },
+     {
+      "label": "PV Reserve 32x FDV",
+      "amount": 2580000,
+      "percent": 10
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 2x FDV\" amount = 2580000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 2x FDV\" percent = 10 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 4x FDV\" amount = 2580000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 4x FDV\" percent = 10 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 8x FDV\" amount = 2580000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 8x FDV\" percent = 10 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 16x FDV\" amount = 2580000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 16x FDV\" percent = 10 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 32x FDV\" amount = 2580000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"PV Reserve 32x FDV\" percent = 10 is not in the quote"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.444208,
+ "supplyNow": 25799933.938836,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T07:10:19.491Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta/top_holders",
+    "status": 200,
+    "ms": 99,
+    "at": "2026-12-03T07:10:19.491Z",
+    "sha256": "8e31a00e2e4b89543b1e1c444055fd75dc4928a5d067b2252e6da8fa935edd3a",
+    "excerpt": "{\"data\":{\"id\":\"solana_SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T07:06:28.897Z\",\"holders\":[{\"rank\":1,\"address\":\"Bo24B7DDVtpa9VxZ4LN8FrAT7TM3cgkri41a5GjFg5Dk\",\"label\":null,\"amount\":\"12900000.0\",\"percentage\":\"50.0001\",\"value\":\"5770272.13\"},{\"rank\":2,\"address\":\"98SPcyUZ2rqM2dgjCqqSXS4gJrNTLSNUAAVCF38xYj9u\",\"label\":null,\"amount\":\"2375659.487229\",\"percentage\":\"9.208\",\"value\":\"1062651.3\"},{\"rank\":3,\"address\":\"DzYtzoNvPbyFCzwZA6cSm9eDEEmxEB9f8AGkJXUXgnSA\",\"label\":\"LP\",\"amount\":\"2149029.253397\",\"percentage\":\"8.3296\",\"value\":\"961277.8\"},…",
+    "cached": true
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "Bo24B7DDVtpa9VxZ4LN8FrAT7TM3cgkri41a5GjFg5Dk",
+     "label": null,
+     "amount": 12900000,
+     "percent": 50.0001,
+     "usd": 5770272.13,
+     "owner": "pbPPQH7jyKoSLu8QYs3rSY3YkDRXEBojKbTgnUg7NDS",
+     "ask": false
+    },
+    {
+     "rank": 2,
+     "address": "98SPcyUZ2rqM2dgjCqqSXS4gJrNTLSNUAAVCF38xYj9u",
+     "label": null,
+     "amount": 2375659.487229,
+     "percent": 9.208,
+     "usd": 1062651.3,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 3,
+     "address": "DzYtzoNvPbyFCzwZA6cSm9eDEEmxEB9f8AGkJXUXgnSA",
+     "label": "LP",
+     "amount": 2149029.253397,
+     "percent": 8.3296,
+     "usd": 961277.8,
+     "owner": "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+     "ask": false
+    },
+    {
+     "rank": 4,
+     "address": "3VAQGBRdWmcMGDLLDaHD95yLZkQfoWncQY2NAZqxRkU7",
+     "label": null,
+     "amount": 700701.05994,
+     "percent": 2.7159,
+     "usd": 313429.13,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 5,
+     "address": "4wVB9EfYaf7QtRZZ4i7e222CmVP7DpJfGwL34uVPspdy",
+     "label": null,
+     "amount": 565749.726636,
+     "percent": 2.1928,
+     "usd": 253064.33,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "x1QVszZiibBzywo91M5KfnVTws9C5H9j9wE7sfE7BxS",
+     "label": null,
+     "amount": 551938.151159,
+     "percent": 2.1393,
+     "usd": 246886.3,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 7,
+     "address": "GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL",
+     "label": null,
+     "amount": 523977.400451,
+     "percent": 2.0309,
+     "usd": 234379.24,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "7qRUKe5B663FVyMij1LAtpH51JvyzWwavTRqwMAD2G24",
+     "label": null,
+     "amount": 299665.836645,
+     "percent": 1.1615,
+     "usd": 134042.9,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 9,
+     "address": "BVZKUe5upiYWSSNBX4HJcSHPNBwnNjBgxfarbxyzz7JM",
+     "label": null,
+     "amount": 279811.520083,
+     "percent": 1.0845,
+     "usd": 125161.91,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "G2F5frGyhnWQUzvwfwWw5EP84CRJKyGVktS4ZoVrQ6T1",
+     "label": null,
+     "amount": 278947.885625,
+     "percent": 1.0812,
+     "usd": 124775.6,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T13:10:15.513Z",
+   "chainSupply": 25799933.938836,
+   "cgTotal": 25799933.938836,
+   "cgCirculating": 10524274.451607,
+   "totalGapPercent": 0,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/solomon?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 190,
+     "at": "2026-12-03T13:10:15.513Z",
+     "sha256": "5635336fa740b33b45c8d17852299968e8756df50de55bdaa2d1bdb6ff85148a",
+     "excerpt": "{\"id\":\"solomon\",\"symbol\":\"solo\",\"name\":\"Solomon\",\"web_slug\":\"solomon\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Stablecoin Issuer\",\"MetaDAO Launchpad\"],\"preview_listing\":false,\"public_notice\":null,\"addit…",
+     "cached": false
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 50,
+     "at": "2026-12-03T13:10:12.822Z",
+     "slot": 476982599,
+     "sha256": "1cd728c385f0712c54c74fa42c85114417a8b9f048b81d424980ca5c03d21ade",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476982599},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"98SPcyUZ2rqM2dgjCqqSXS4gJrNTLSNUAAVCF38xYj9u\",\"supply\":\"25799933938836\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":246}\n",
+     "cached": false,
+     "letter": "A"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,658 @@
+{
+ "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+ "slug": "drift",
+ "ruledAt": "2026-12-03T13:17:00.072Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 6,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 1,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 4,
+  "identity": 2,
+  "existence": 0,
+  "coingecko": 1
+ },
+ "rulings": [
+  {
+   "claimId": "drift-c01",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:56.714Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No mint authority",
+   "said": "There is no mint authority.",
+   "shows": "No mint authority on the mint at slot 476,984,495. Coingecko token info agrees (mint_authority: \"no\").",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 49,
+     "at": "2026-12-03T13:16:56.571Z",
+     "slot": 476984495,
+     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "cached": false,
+     "letter": "M"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/info",
+     "status": 200,
+     "ms": 141,
+     "at": "2026-12-03T13:16:56.713Z",
+     "sha256": "44af45d2915907b0d3c477fd318772f760f00956830500d21cf257ea3eeb8a62",
+     "excerpt": "{\"data\":{\"id\":\"solana_DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"type\":\"token\",\"attributes\":{\"address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"name\":\"Drift\",\"symbol\":\"DRIFT\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37509/thumb/DRIFT.png?1715842607\",\"small\":\"https://coin-images.coingecko.com/coins/images/37509/small/DRIFT.png?1715842607\",\"large\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\"},\"banner_image_url\":null,\"co…",
+     "cached": false,
+     "letter": "K"
+    }
+   ],
+   "slot": 476984495,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "a6400a82c10d7763e236c1a68fb8c51769c6896a330f2337331be651e51574ea",
+   "rulingHash": "31597c6665168f2e009c9b1926a812f5473ce089598edb8641ad497bd79b5a60"
+  },
+  {
+   "claimId": "drift-c02",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:56.714Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No freeze authority",
+   "said": "There is no freeze authority.",
+   "shows": "No freeze authority on the mint at slot 476,984,495. Coingecko token info agrees (freeze_authority: \"no\").",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 49,
+     "at": "2026-12-03T13:16:56.571Z",
+     "slot": 476984495,
+     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "cached": false,
+     "letter": "M"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/info",
+     "status": 200,
+     "ms": 141,
+     "at": "2026-12-03T13:16:56.713Z",
+     "sha256": "44af45d2915907b0d3c477fd318772f760f00956830500d21cf257ea3eeb8a62",
+     "excerpt": "{\"data\":{\"id\":\"solana_DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"type\":\"token\",\"attributes\":{\"address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"name\":\"Drift\",\"symbol\":\"DRIFT\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37509/thumb/DRIFT.png?1715842607\",\"small\":\"https://coin-images.coingecko.com/coins/images/37509/small/DRIFT.png?1715842607\",\"large\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\"},\"banner_image_url\":null,\"co…",
+     "cached": false,
+     "letter": "K"
+    }
+   ],
+   "slot": 476984495,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "a6400a82c10d7763e236c1a68fb8c51769c6896a330f2337331be651e51574ea",
+   "rulingHash": "de72503714b743df71081dbffbd28515811b51dfd294f9f7263ab5e6ebbbbad4"
+  },
+  {
+   "claimId": "drift-c03",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:16:56.872Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 49,
+     "at": "2026-12-03T13:16:56.571Z",
+     "slot": 476984495,
+     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "cached": false,
+     "letter": "M"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 157,
+     "at": "2026-12-03T13:16:56.871Z",
+     "sha256": "3c989c809cc1ca370cbf3f353e5e7f89ffa7f871c26fb33746b51bc290a802ee",
+     "excerpt": "{\"id\":\"drift-protocol\",\"symbol\":\"drift\",\"name\":\"Drift Protocol\",\"web_slug\":\"drift-protocol\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Derivatives\",\"Prediction Markets\",\"Perpetuals\",\"Solana Ecosystem\",\"Binance Alpha Spot…",
+     "cached": false,
+     "letter": "F"
+    }
+   ],
+   "slot": 476984495,
+   "tolerance": "0.001%",
+   "headline": "999,997,871.8 DRIFT on chain",
+   "said": "Supply as of 16 May 2024 is 1,000,000,000 DRIFT.",
+   "shows": "Chain supply is 999,997,871.8 DRIFT at slot 476,984,495.",
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "1504651b4a481e58e8bd6bcc5953b81217e1316e5ec479aaffb5a2e509b8d423",
+   "rulingHash": "c9332d431548bd257e0fa60516158b88c81a81c15601c78610adbb680bf7975e"
+  },
+  {
+   "claimId": "drift-c04",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "rule": "S-104",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:56.873Z",
+   "verdict": "cant_check",
+   "explanationRequested": false,
+   "headline": "167M implied on 17 May 2024",
+   "said": "Initial circulating supply was 120,000,000 DRIFT.",
+   "shows": "Coingecko's market cap ÷ price on 17 May 2024, the first day after the 16 May 2024 launch with a Coingecko market cap, implies 167,000,000 DRIFT circulating (39.2% vs stated).",
+   "note": "Launch-day market caps are often incomplete on aggregators, so a gap here is not ruled as a difference.",
+   "tolerance": "5%",
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin history on 2024-05-16",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol/history?date=16-05-2024&localization=false",
+     "status": 200,
+     "ms": 386,
+     "at": "2026-12-02T09:37:42.806Z",
+     "sha256": "85859db9a75ee050869882162ddf9302a967745fcc9ff5172cf1bd02abae463e",
+     "excerpt": "{\"id\":\"drift-protocol\",\"symbol\":\"drift\",\"name\":\"Drift Protocol\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37509/thumb/DRIFT.png?1715842607\",\"small\":\"https://coin-images.coingecko.com/coins/images/37509/small/DRIFT.png?1715842607\"},\"market_data\":{\"current_price\":{\"usd\":0.10000154503004066,\"aed\":0.36730567489533844,\"ars\":88.62107920114141,\"aud\":0.149656512202347,\"bdt\":11.709541813143469,\"bhd\":0.03769098232800244,\"bmd\":0.10000154503004066,\"brl\":0.5130279263131143,\"cad\":0.1361515035491301,\"chf\":0.09062640018347425,\"clp\":90.09148201895567,\"cny\":0.7218111520268337,\"czk\":2.2733…",
+     "cached": true,
+     "letter": "G"
+    },
+    {
+     "source": "coingecko",
+     "label": "Market chart, launch day to three days after (first point with a market cap)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol/market_chart/range?vs_currency=usd&from=1715817600&to=1716076800",
+     "status": 200,
+     "ms": 77,
+     "at": "2026-12-03T12:05:39.436Z",
+     "sha256": "40f333a0bcea14f7eae076f05cec1ae936964047bf4e04841803127ba32a4c55",
+     "excerpt": "{\"prices\":[[1715853600000,0.10000154503004066],[1715857200000,0.687272170647816],[1715860800000,0.5991237213151677],[1715864400000,0.4767741488096399],[1715868000000,0.44841836192006745],[1715871600000,0.3435030724303379],[1715875200000,0.32846523182873544],[1715878800000,0.294034885432597],[1715882400000,0.29702194548914673],[1715886000000,0.3012863785843679],[1715889600000,0.30058197789626667],[1715893200000,0.2883676424728101],[1715896800000,0.27858072795780014],[1715900400000,0.2758447960144933],[1715904000000,0.27783354523306814],[1715907600000,0.288320357355066],[1715911200000,0.29080454…",
+     "cached": true,
+     "letter": "H"
+    },
+    {
+     "source": "filing",
+     "label": "Launch date stated in the filing",
+     "at": "2026-12-03T13:16:56.494Z",
+     "excerpt": "2024-05-16",
+     "letter": "I"
+    }
+   ],
+   "decidedBy": [],
+   "evidenceRoot": "d2ea9253774e1486f9401b90207cdbd696c03c0268d7d5b7a4700fbee4c6ff2b",
+   "rulingHash": "bc1e0822a1403baf0cd66931bb9021d894b3c6e14f1c14fc0d90becbbcca7060"
+  },
+  {
+   "claimId": "drift-c06",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:56.873Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 999,997,871.8 DRIFT on chain",
+   "said": "The token's mint on Solana is DriFtu…ksjwg7.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to drift-protocol, slot 476,984,495.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 49,
+     "at": "2026-12-03T13:16:56.571Z",
+     "slot": 476984495,
+     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "cached": false,
+     "letter": "M"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/info",
+     "status": 200,
+     "ms": 141,
+     "at": "2026-12-03T13:16:56.713Z",
+     "sha256": "44af45d2915907b0d3c477fd318772f760f00956830500d21cf257ea3eeb8a62",
+     "excerpt": "{\"data\":{\"id\":\"solana_DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"type\":\"token\",\"attributes\":{\"address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"name\":\"Drift\",\"symbol\":\"DRIFT\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37509/thumb/DRIFT.png?1715842607\",\"small\":\"https://coin-images.coingecko.com/coins/images/37509/small/DRIFT.png?1715842607\",\"large\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\"},\"banner_image_url\":null,\"co…",
+     "cached": false,
+     "letter": "K"
+    }
+   ],
+   "slot": 476984495,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "a6400a82c10d7763e236c1a68fb8c51769c6896a330f2337331be651e51574ea",
+   "rulingHash": "4c48ab2e969c0f2ad618ee5a6405fa241bb136cacbdfb24f45e427ae6998c2cb"
+  },
+  {
+   "claimId": "drift-c07",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "rule": "S-102",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T13:16:56.874Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "726.13M implied on 12 Oct 2026",
+   "said": "Circulating supply as of 12 Oct 2026 is 726,134,160 DRIFT.",
+   "shows": "Coingecko's market cap ÷ price on 12 Oct 2026 implies 726,134,160.07 DRIFT circulating (0.0% vs stated).",
+   "tolerance": "2%",
+   "note": "Implied circulating = market cap ÷ price from /coins/{id}/history.",
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin history on 2026-10-12",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol/history?date=12-10-2026&localization=false",
+     "status": 200,
+     "ms": 393,
+     "at": "2026-12-02T09:37:43.199Z",
+     "sha256": "b751006badccd31b1d267fac0c9543e3b43fa7da5822bd995fa0c130ec2353b4",
+     "excerpt": "{\"id\":\"drift-protocol\",\"symbol\":\"drift\",\"name\":\"Drift Protocol\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37509/thumb/DRIFT.png?1715842607\",\"small\":\"https://coin-images.coingecko.com/coins/images/37509/small/DRIFT.png?1715842607\"},\"market_data\":{\"current_price\":{\"usd\":0.01806695110382621,\"aed\":0.06635087792880175,\"ars\":27.427530612169196,\"aud\":0.025868531594724926,\"bdt\":2.2278411787650922,\"bhd\":0.006825386988856776,\"bmd\":0.01806695110382621,\"brl\":0.09012517888632667,\"cad\":0.02576193658321235,\"chf\":0.014994991273740432,\"clp\":17.644365117507714,\"cny\":0.12090765017702575,\"c…",
+     "cached": true,
+     "letter": "L"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 49,
+     "at": "2026-12-03T13:16:56.571Z",
+     "slot": 476984495,
+     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "cached": false,
+     "letter": "M"
+    }
+   ],
+   "delta": {
+    "tokens": 0.06689000129699707,
+    "usd": 0.0012084983827677178,
+    "percent": 9.211796522146412e-9
+   },
+   "decidedBy": [
+    "coingecko"
+   ],
+   "evidenceRoot": "a1bee56ab455975829ac6ac532ca7eb5ff22b0546349a1465ae47c5c3a1836d4",
+   "rulingHash": "5f0c3c2ddbb1af1d5c74c9074530763c2ad5d152201a8a5b3cacd74f3904834a"
+  },
+  {
+   "claimId": "drift-c08",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:16:57.536Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Deployed program",
+   "said": "merkle distributor program: E7Htfk…ipEH1x.",
+   "shows": "E7Htfk…ipEH1x is a deployed, executable program; its upgrade authority is Ad21qw…V29cZ9.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "E7HtfkEMhmn9uwL7EFNydcXBWy5WCYN1vFmKKjipEH1x",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 45,
+     "at": "2026-12-03T13:16:56.919Z",
+     "slot": 476984496,
+     "sha256": "d78e1c5467230c1735c34a70cb5000db5d6b0aa2125068072a5cd0d530505887",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984496},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":496}\n",
+     "cached": false,
+     "letter": "N"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Program data account (upgrade authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "9n7qsPfdjsNmyPZd7EzAhWuSL2ZQ6ehvhKPdj96pYbpb",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 351,
+     "at": "2026-12-03T13:16:57.523Z",
+     "slot": 476984499,
+     "sha256": "9eab3abbabc2dc28c67949f18e933a8c580031005f87d016989bc13a2cebf91b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984499},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"Ad21qwCb3C98M6UNqjGsZgR48549Spp7W1UWETV29cZ9\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAsBkDAAAAAABAAAAAAAAAAGA7BgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaH4FAAAAAABofgUAAAAAAAAQAAAAAAAAAQAAAAYAAACIfwUAAAAAAIh/BQAAAAAAiH8FAAAAAAB4TgAAAAAAAHhOAAAAAAAAABAAAAAAAAABAAAABAAAAMDOBQAAAAAAwM4FAAAAAADAzgUAAAAAAEhsAAAAAAAASGwAAAAAAAAAEAAAAAAAAAIAAAAGAAAAAM4FAAAAAAAAzgUAAAAAAADOBQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvyYAAAAAAAB7Gjj/AAAAAHtKSP8AAAAAezpA…",
+     "cached": false,
+     "letter": "O"
+    }
+   ],
+   "slot": 476984496,
+   "tolerance": "exact",
+   "class": "identity",
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "dcf3cb26cb6d50797df1726c266fa2063ac460e82a62160d5882d2898104c7c3"
+  }
+ ],
+ "struck": [
+  {
+   "id": "drift-c05",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Category: Ecosystem Development and Trading Rewards Allocation: 43% Tokens: 430,000,000 DRIFT Category: Launch Airdrop Allocation: 10% Tokens: 100,000,000 DRIFT Category: Protocol Development Allocation: 25% Tokens: 250,000,000 DRIFT Category: Strategic Participants Allocation: 22% Tokens: 220,000,000 DRIFT",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Ecosystem Development and Trading Rewards",
+      "amount": 430000000,
+      "percent": 43
+     },
+     {
+      "label": "Launch Airdrop",
+      "amount": 100000000,
+      "percent": 10
+     },
+     {
+      "label": "Protocol Development",
+      "amount": 250000000,
+      "percent": 25
+     },
+     {
+      "label": "Strategic Participants",
+      "amount": 220000000,
+      "percent": 22
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "drift-c09",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "13",
+   "sub": null,
+   "quote": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7 | Solana | Direct token issuance",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as drift-c06"
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.01014847,
+ "supplyNow": 999997871.795339,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:16:57.686Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/top_holders",
+    "status": 200,
+    "ms": 149,
+    "at": "2026-12-03T13:16:57.686Z",
+    "sha256": "d8041e0a19b69294f7adb23e0697115bfa502ef21fc92be242c9d8c903e881c0",
+    "excerpt": "{\"data\":{\"id\":\"solana_DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T12:39:17.538Z\",\"holders\":[{\"rank\":1,\"address\":\"9Wiiyvy8zzbZmJwxevi5CHZKs2VSZW7fvJJjrixviLA6\",\"label\":null,\"amount\":\"216945030.709837\",\"percentage\":\"21.6945\",\"value\":\"2105628.92\"},{\"rank\":2,\"address\":\"5LZkATrLwHYCQj2YuVbjjgsDZzBk6YfL4pFQRJmtboT2\",\"label\":null,\"amount\":\"122973532.856568\",\"percentage\":\"12.2974\",\"value\":\"1193558.69\"},{\"rank\":3,\"address\":\"Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg\",\"label\":null,\"amount\":\"32898864.71133\",\"percentage\":\"3.2899\",\"value\":…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "9Wiiyvy8zzbZmJwxevi5CHZKs2VSZW7fvJJjrixviLA6",
+     "label": null,
+     "amount": 216945030.709837,
+     "percent": 21.6945,
+     "usd": 2105628.92,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 2,
+     "address": "5LZkATrLwHYCQj2YuVbjjgsDZzBk6YfL4pFQRJmtboT2",
+     "label": null,
+     "amount": 122973532.856568,
+     "percent": 12.2974,
+     "usd": 1193558.69,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 3,
+     "address": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
+     "label": null,
+     "amount": 32898864.71133,
+     "percent": 3.2899,
+     "usd": 319310.38,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 4,
+     "address": "BmFdpraQhkiDQE6SnfG5omcA1VwzqfXrwtNYBwWTymy6",
+     "label": null,
+     "amount": 26426145.21043,
+     "percent": 2.6426,
+     "usd": 256487.35,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 5,
+     "address": "HPjkU5hUR1diprB6Uihqxtr5hkRaJXFEetGjkVyEmoUR",
+     "label": null,
+     "amount": 25695002.823273,
+     "percent": 2.5695,
+     "usd": 249391.01,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "5wHTJGeiVDpGDCFxkmGGxY2PG5WEVoNzKX8MzNBesKsd",
+     "label": null,
+     "amount": 25107353.972367,
+     "percent": 2.5107,
+     "usd": 243687.4,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 7,
+     "address": "CLNEVwuSAiGsvPtE74yLhda4beNfd8qfZXVKkUcAJZDL",
+     "label": null,
+     "amount": 22432813.881996,
+     "percent": 2.2433,
+     "usd": 217728.8,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "DemTRm4sQbLxMywg9XST9TMYRmXfwNH6CCfiU4xb47kR",
+     "label": null,
+     "amount": 22257547.9,
+     "percent": 2.2258,
+     "usd": 216027.7,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 9,
+     "address": "EPpctwZpP7LE61Xkpbb9ixfxMFD8fFAxewe7dTk6dg1M",
+     "label": null,
+     "amount": 19689881.301619,
+     "percent": 1.969,
+     "usd": 191106.4,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5",
+     "label": null,
+     "amount": 18625011.338,
+     "percent": 1.8625,
+     "usd": 180770.96,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 0,
+   "checked": 10
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T13:16:56.871Z",
+   "chainSupply": 999997871.795339,
+   "cgTotal": 1000000000,
+   "cgCirculating": 734094012.56689,
+   "totalGapPercent": 0.00021282091902764144,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 157,
+     "at": "2026-12-03T13:16:56.871Z",
+     "sha256": "3c989c809cc1ca370cbf3f353e5e7f89ffa7f871c26fb33746b51bc290a802ee",
+     "excerpt": "{\"id\":\"drift-protocol\",\"symbol\":\"drift\",\"name\":\"Drift Protocol\",\"web_slug\":\"drift-protocol\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Derivatives\",\"Prediction Markets\",\"Perpetuals\",\"Solana Ecosystem\",\"Binance Alpha Spot…",
+     "cached": false,
+     "letter": "F"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 49,
+     "at": "2026-12-03T13:16:56.571Z",
+     "slot": 476984495,
+     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "cached": false,
+     "letter": "M"
+    }
+   ]
+  }
+ }
+}

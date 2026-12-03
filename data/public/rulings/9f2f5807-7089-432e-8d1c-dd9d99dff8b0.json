@@ -1,0 +1,990 @@
+{
+ "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+ "slug": "loyal",
+ "ruledAt": "2026-12-03T07:07:11.533Z",
+ "runId": "run-20261203T070509Z",
+ "counts": {
+  "holds": 4,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 5,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 3,
+  "identity": 1,
+  "existence": 2,
+  "coingecko": 2
+ },
+ "rulings": [
+  {
+   "claimId": "loyal-c01",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T07:07:10.584Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 41,
+     "at": "2026-12-03T07:07:07.731Z",
+     "slot": 476881176,
+     "sha256": "31d41e21727169ba22156d49f9a7a81dfed8b77dc6b62172f83fc7449fded67b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881176},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":301}\n",
+     "cached": false,
+     "letter": "Q"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/loyal?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 148,
+     "at": "2026-12-03T07:07:10.583Z",
+     "sha256": "47a055907d6ca577dbc61af50cd3218d234d6089edf3c8c21858c13ef5449869",
+     "excerpt": "{\"id\":\"loyal\",\"symbol\":\"loyal\",\"name\":\"Loyal\",\"web_slug\":\"loyal\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Privacy Coins\",\"Solana Ecosystem\",\"MetaDAO Launchpad\",\"Privacy\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[\"Kindly be awa…",
+     "cached": false,
+     "letter": "B"
+    }
+   ],
+   "slot": 476881176,
+   "tolerance": "0.001%",
+   "headline": "20,571,713.22 on chain, 405.2K below",
+   "said": "Supply is 20,976,923 LOYAL.",
+   "shows": "Chain supply is 20,571,713.22 LOYAL at slot 476,881,176: 405,209.78 below the stated amount. A mint authority exists, so the supply is not fixed going forward.",
+   "note": "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
+   "delta": {
+    "tokens": -405209.7762859985,
+    "usd": -27027.086868499813,
+    "percent": -1.9316931100238035
+   },
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "39426f6980f9b18a0b951b2596dcbaddcfca40750a62775c36e33ff04a67688f"
+  },
+  {
+   "claimId": "loyal-c02",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "rule": "S-104",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:07:10.585Z",
+   "verdict": "cant_check",
+   "headline": "Float has no on-chain or Coingecko measure",
+   "said": "Initial float was 8,076,923 LOYAL.",
+   "shows": "Float has no on-chain or Coingecko measure",
+   "note": "The filing does not show how the float was derived from its allocation table.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "aeebb26f970c3d69e4677da7e556136ce99dced084c9af747e663abda3f26997"
+  },
+  {
+   "claimId": "loyal-c03",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "rule": "S-104",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:07:10.585Z",
+   "verdict": "cant_check",
+   "headline": "Launch date not stated",
+   "said": "Initial circulating supply was 12,900,000 LOYAL.",
+   "shows": "Launch date not stated",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "e54031bb1bc7fb0d3a68e331964984e8fcc69e146fd61ea8531e32bac6f5ed97"
+  },
+  {
+   "claimId": "loyal-c08",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "rule": "S-105",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:07:10.585Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 18-month vest.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "10a0d51ef1be2eb79bcb4f9d58dd0aad83b6a3cd838603a12eedce31e2ddbe7b"
+  },
+  {
+   "claimId": "loyal-c09",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:07:08.931Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 49,
+     "at": "2026-12-03T07:07:06.575Z",
+     "slot": 476881171,
+     "sha256": "aacd2fd9c0d66a07a8fafa5c82b31a9bf805b680c83e8524aadbe841c1b90608",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881171},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":508071063,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":299}\n",
+     "cached": false,
+     "letter": "C"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE",
+      {
+       "mint": "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 132,
+     "at": "2026-12-03T07:07:06.707Z",
+     "slot": 476881171,
+     "sha256": "dd998b25b3795971259694668753acf52faf769a34cdd861f3f7e66cfa35beb7",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476881171,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"2EKLyZKCfhZxhSW35jYRaKSig3saAq97JKK9j28yrUg5\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"owner\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"7497197866617\",\"decimals\":6,\"uiAmount\":7497197.866617,\"uiAmountString\":\"7497197.866617\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentE…",
+     "cached": false,
+     "letter": "D"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE/balances?networks=solana",
+     "status": 200,
+     "ms": 981,
+     "at": "2026-12-03T07:07:07.689Z",
+     "sha256": "a163b3d3e259e23a446db5fc6f2807b8ffac691ef5b79d1fbcd466bb753f9a78",
+     "excerpt": "{\"data\":{\"id\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"total_value_usd\":\"34.5696882204339\",\"total_holdings\":4,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"34.5696882204339\",\"holdings\":4,\"last_updated_at\":\"2026-12-03T07:07:02Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"508071063\",\"balance\":\"0.508071063\",\"price_usd\":\"67.8726441474\",\"value_usd\":…",
+     "cached": false,
+     "letter": "E"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (9 windows of ≤ 30 days, 9 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE/transfers?token=LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta&direction=out&from=2026-04-06&to=2026-05-05",
+     "status": 200,
+     "ms": 1180,
+     "at": "2026-12-02T13:08:35.038Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "F"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (9 windows of ≤ 30 days, 9 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE/transfers?token=LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta&direction=out&from=2026-05-06&to=2026-06-04",
+     "status": 200,
+     "ms": 1314,
+     "at": "2026-12-02T13:08:36.352Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "G"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (9 windows of ≤ 30 days, 9 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE/transfers?token=LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta&direction=out&from=2026-07-05&to=2026-08-03",
+     "status": 200,
+     "ms": 1472,
+     "at": "2026-12-02T13:08:39.003Z",
+     "sha256": "f9b1ed3f5fc58ec72a62c45b6cabac3304662752c5dd91cdfab9f47fe01c166f",
+     "excerpt": "{\"data\":[{\"id\":\"solana_436473573_3fKrxfYwZtH2eQhn2UcJgTRVJrRW5jCTYPsyZ5gyZ5UJwzhX9eDJA1aYecmPowCFyjaF7f3jnrAp4K1wqufNeSMc_0_1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":436473573,\"tx_hash\":\"3fKrxfYwZtH2eQhn2UcJgTRVJrRW5jCTYPsyZ5gyZ5UJwzhX9eDJA1aYecmPowCFyjaF7f3jnrAp4K1wqufNeSMc\",\"direction\":\"out\",\"token_address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"amount_raw\":\"6023938627248\",\"amount\":\"6023938.627248\",\"block_timestamp\":\"2026-08-01T02:10:44Z\",\"from_address\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"to_address\":\"F7zuL14omw4JJfS1cvsWXVb3wh48dvsonMJgoc9tYu3e\",\"name\":\"Loyal…",
+     "cached": true,
+     "letter": "H"
+    }
+   ],
+   "slot": 476881171,
+   "moved": {
+    "since": "2026-04-06",
+    "transfers": 2,
+    "tokens": 8166795.627248,
+    "usd": 544717.1015418143,
+    "toDeclared": 0,
+    "capped": false
+   },
+   "decidedBy": [
+    "chain",
+    "coingecko"
+   ],
+   "headline": "7,497,197.87 LOYAL (36.44% of supply)",
+   "said": "Main treasury / operational funds AQyy…hvYE holds LOYAL for this role.",
+   "shows": "The wallet holds 7,497,197.87 LOYAL at slot 476,881,171, about $500.1K. Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 2 outgoing transfers of 8,166,795.63 LOYAL (about $544.7K at today's price).",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "111119929cb2c5dd035d6b1f82a15dd7829454181c43bb598b79fadb91562cf8"
+  },
+  {
+   "claimId": "loyal-c10",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "rule": "W-201",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T07:07:10.435Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 61,
+     "at": "2026-12-03T07:07:08.707Z",
+     "slot": 476881181,
+     "sha256": "38e210a8e6d6c9ef15a9be48f2875b377562199f9ca5be1476a94a65e45177db",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881181},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":3847111945,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":302}\n",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa",
+      {
+       "mint": "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 138,
+     "at": "2026-12-03T07:07:09.069Z",
+     "slot": 476881182,
+     "sha256": "f618767807ff4b42d71c619047c1f3ea469f4e32568e32c06fe90e7956ac6bc8",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476881182,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"Bdt4yKCr4KwBpKpZxwK4N38k6KzqRCPxiNUvMQ8DBkht\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"owner\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"5218306814\",\"decimals\":6,\"uiAmount\":5218.306814,\"uiAmountString\":\"5218.306814\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":184…",
+     "cached": false,
+     "letter": "J"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa/balances?networks=solana",
+     "status": 200,
+     "ms": 375,
+     "at": "2026-12-03T07:07:09.444Z",
+     "sha256": "91f699306ad302514c5250298d789e0e704c1e54cba98ed76bd3b713f3e7f1ce",
+     "excerpt": "{\"data\":{\"id\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"total_value_usd\":\"608.344923777896\",\"total_holdings\":4,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"608.344923777896\",\"holdings\":4,\"last_updated_at\":\"2026-12-03T07:07:02Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"token_type\":\"spl\",\"name\":\"Loyal\",\"symbol\":\"LOYAL\",\"decimals\":6,\"coingecko_coin_id\":\"loyal\",\"balance_raw\":\"5218306814\",\"balance\":\"5218.306814\",\"price_usd\":\"0.06654077161\",\"va…",
+     "cached": false,
+     "letter": "K"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (9 windows of ≤ 30 days, 9 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa/transfers?token=LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta&direction=out&from=2026-04-06&to=2026-05-05",
+     "status": 200,
+     "ms": 1015,
+     "at": "2026-12-02T13:08:45.830Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "L"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (9 windows of ≤ 30 days, 9 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa/transfers?token=LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta&direction=out&from=2026-05-06&to=2026-06-04",
+     "status": 200,
+     "ms": 5143,
+     "at": "2026-12-02T13:08:50.974Z",
+     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
+     "cached": true,
+     "letter": "M"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coingecko transfers out since the filing (9 windows of ≤ 30 days, 9 pages)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa/transfers?token=LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta&direction=out&from=2026-11-02&to=2026-12-01",
+     "status": 200,
+     "ms": 787,
+     "at": "2026-12-03T07:07:10.232Z",
+     "sha256": "c0e1b74d066472a4a1aa090ef3404d3a267f12fa1b3dccbffd6ad081ddc7bdd4",
+     "excerpt": "{\"data\":[{\"id\":\"solana_465034570_2jriks7uoXP1Jcf5g1WAHcApyw13V3fnMRiNfJB2s6U1JQ4z2rx1HzV4aufEWCrK4RUvVwaRfEH2uiDEP8A9UUYY_23_-1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":465034570,\"tx_hash\":\"2jriks7uoXP1Jcf5g1WAHcApyw13V3fnMRiNfJB2s6U1JQ4z2rx1HzV4aufEWCrK4RUvVwaRfEH2uiDEP8A9UUYY\",\"direction\":\"out\",\"token_address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"amount_raw\":\"209840000\",\"amount\":\"209.84\",\"block_timestamp\":\"2026-11-03T20:33:38Z\",\"from_address\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"to_address\":\"6m88mU241EaGqpwye2taNTgHBDB4RsGMCGxcWASj68Y3\",\"name\":\"Loyal\",\"symbol\"…",
+     "cached": false,
+     "letter": "N"
+    }
+   ],
+   "slot": 476881182,
+   "moved": {
+    "since": "2026-04-06",
+    "transfers": 11,
+    "tokens": 2308.24,
+    "usd": 153.95729975999998,
+    "toDeclared": 0,
+    "capped": false
+   },
+   "decidedBy": [
+    "chain",
+    "coingecko"
+   ],
+   "headline": "5,218.31 LOYAL (0.03% of supply)",
+   "said": "Operating expenses / working capital 92yG…fAYa holds LOYAL for this role.",
+   "shows": "The wallet holds 5,218.31 LOYAL at slot 476,881,182, about $348.06. Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 11 outgoing transfers of 2,308.24 LOYAL (about $153.96 at today's price).",
+   "tolerance": "> 0.01% of supply or $1,000",
+   "rulingHash": "8d4d256432dc206f4a462c0ed87e3e59131220704d522491d264154655e3c2a9"
+  },
+  {
+   "claimId": "loyal-c11",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "rule": "W-205",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T07:07:10.628Z",
+   "verdict": "cant_check",
+   "class": "existence",
+   "explanationRequested": false,
+   "headline": "Address exists (role not checked)",
+   "said": "Futarchy AMM liquidity position: GxpJkP…ibaPtK.",
+   "shows": "An account exists at GxpJkP…ibaPtK, owned by FUTARE…YfUxKq, at slot 476,881,181. Sworn found no on-chain record of the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "GxpJkPEsPmuRCCTNnfZaDKg4X3gf4ZPgmqgFqtibaPtK",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 101,
+     "at": "2026-12-03T07:07:08.809Z",
+     "slot": 476881181,
+     "sha256": "e052ff7eb5060ba86bb31077cdcd48168de5a7c2c144ff18145d04ff2a8681aa",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881181},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":9277680,\"owner\":\"FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq\",\"rentEpoch\":18446744073709551615,\"space\":1264}},\"id\":303}\n",
+     "cached": false,
+     "letter": "O"
+    }
+   ],
+   "slot": 476881181,
+   "decidedBy": [],
+   "rulingHash": "ac7d18fe9d38b070f3fb7efa9d54de96c6afaaa3171c015eaaafe792e1bfd3f3"
+  },
+  {
+   "claimId": "loyal-c12",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "rule": "W-205",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-03T07:07:10.869Z",
+   "verdict": "cant_check",
+   "class": "existence",
+   "explanationRequested": false,
+   "headline": "Address exists (role not checked)",
+   "said": "Meteora single-sided liquidity position: BGg7Ws…YqCF7n.",
+   "shows": "An account exists at BGg7Ws…YqCF7n, owned by cpamdp…En1sGG, at slot 476,881,182. Sworn found no on-chain record of the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "BGg7WsK98rhqtTp2uSKMa2yETqgwShFAjyf1RmYqCF7n",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 120,
+     "at": "2026-12-03T07:07:08.930Z",
+     "slot": 476881182,
+     "sha256": "a37120a4ac844c04eeeb3a85b114f023e9a44a4b6f136bdd8a071f01876fa437",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881182},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8630400,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":304}\n",
+     "cached": false,
+     "letter": "P"
+    }
+   ],
+   "slot": 476881182,
+   "decidedBy": [],
+   "rulingHash": "6c79cc9b5fde91654219a5bcc376ecad33a19a6c08b0f40848d9f8249048295f"
+  },
+  {
+   "claimId": "loyal-c18",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T07:07:11.053Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 20,571,713.22 LOYAL on chain",
+   "said": "The token's mint on Solana is LYLikz…rQmeta.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to loyal, slot 476,881,176.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 41,
+     "at": "2026-12-03T07:07:07.731Z",
+     "slot": 476881176,
+     "sha256": "31d41e21727169ba22156d49f9a7a81dfed8b77dc6b62172f83fc7449fded67b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881176},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":301}\n",
+     "cached": false,
+     "letter": "Q"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta/info",
+     "status": 200,
+     "ms": 183,
+     "at": "2026-12-03T07:07:11.052Z",
+     "sha256": "921d183619ab217fdedeb8663cf39d6bae3ee8f99bb190e187101841de4b2ca5",
+     "excerpt": "{\"data\":{\"id\":\"solana_LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"name\":\"Loyal\",\"symbol\":\"LOYAL\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/70178/large/LinkedIn_Avatar_Preview_%281%29.png?1768637534\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/70178/thumb/LinkedIn_Avatar_Preview_%281%29.png?1768637534\",\"small\":\"https://coin-images.coingecko.com/coins/images/70178/small/LinkedIn_Avatar_Preview_%281%29.png?1768637534\",\"large\":\"https://coin-images.coingecko.com…",
+     "cached": false,
+     "letter": "R"
+    }
+   ],
+   "slot": 476881176,
+   "decidedBy": [
+    "chain"
+   ],
+   "rulingHash": "1334ca9dce49fc0d58f9e4fef26ac34a4f584b7954f4a99165f0e4310029747d"
+  }
+ ],
+ "struck": [
+  {
+   "id": "loyal-c04",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "section": "7",
+   "sub": "b",
+   "quote": "ICO Participants - 47.67%, 10,000,000 LOYAL. Public token distribution through the MetaDAO raise. ICO proceeds were directed to the Loyal treasury for product development, operations, liquidity, and other DAO-approved uses.",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "ICO Participants",
+      "amount": 10000000,
+      "percent": 47.67
+     },
+     {
+      "label": "Liquidity / DEX Pools",
+      "amount": 2000000,
+      "percent": 9.53
+     },
+     {
+      "label": "Meteora Single-Sided Liquidity",
+      "amount": 900000,
+      "percent": 4.29
+     },
+     {
+      "label": "Team",
+      "amount": 5873538,
+      "percent": 28
+     },
+     {
+      "label": "Pre-ICO Angels",
+      "amount": 2203385,
+      "percent": 10.5
+     },
+     {
+      "label": "Total",
+      "amount": 20976923,
+      "percent": 100
+     }
+    ],
+    "total": 20976923
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "total = 20976923 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Liquidity / DEX Pools\" amount = 2000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Liquidity / DEX Pools\" percent = 9.53 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Single-Sided Liquidity\" amount = 900000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Single-Sided Liquidity\" percent = 4.29 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Team\" amount = 5873538 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Team\" percent = 28 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Pre-ICO Angels\" amount = 2203385 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Pre-ICO Angels\" percent = 10.5 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Total\" amount = 20976923 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Total\" percent = 100 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loyal-c05",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "section": "7",
+   "sub": "e",
+   "quote": "Total supply at launch: 20,976,923 LOYAL.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 20976923
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as loyal-c01"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loyal-c06",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "section": "8",
+   "sub": null,
+   "quote": "The team allocation is 5,873,538 LOYAL, representing 28.00% of total supply.",
+   "type": "wallet_holding",
+   "subject": "team",
+   "values": {
+    "role": "team"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loyal-c07",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "section": "8",
+   "sub": null,
+   "quote": "The pre-ICO angel allocation is 2,203,385 LOYAL, representing 10.50% of total supply.",
+   "type": "wallet_holding",
+   "subject": "pre-ICO angel",
+   "values": {
+    "role": "pre-ICO angel"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loyal-c13",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "section": "14",
+   "sub": null,
+   "quote": "Token / USDC Balance: 5,833,214 LOYAL and 392,210 USDC",
+   "type": "wallet_holding",
+   "subject": "Futarchy AMM LP",
+   "values": {
+    "addresses": [
+     "GxpJkPEsPmuRCCTNnfZaDKg4X3gf4ZPgmqgFqtibaPtK"
+    ],
+    "role": "Futarchy AMM LP"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "GxpJkPEsPmuRCCTNnfZaDKg4X3gf4ZPgmqgFqtibaPtK is not in the quote"
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loyal-c14",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "section": "14",
+   "sub": null,
+   "quote": "Token / USDC Balance: 2,055,257 LOYAL",
+   "type": "wallet_holding",
+   "subject": "Meteora LP",
+   "values": {
+    "addresses": [
+     "BGg7WsK98rhqtTp2uSKMa2yETqgwShFAjyf1RmYqCF7n"
+    ],
+    "role": "Meteora LP"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "BGg7WsK98rhqtTp2uSKMa2yETqgwShFAjyf1RmYqCF7n is not in the quote"
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loyal-c15",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "section": "14",
+   "sub": null,
+   "quote": "Total latest published POL balances: 7,888,471 LOYAL across Futarchy AMM LP and Meteora LP, plus 392,210 USDC in the Futarchy AMM LP.",
+   "type": "wallet_holding",
+   "subject": "protocol-owned liquidity",
+   "values": {
+    "addresses": [
+     "GxpJkPEsPmuRCCTNnfZaDKg4X3gf4ZPgmqgFqtibaPtK",
+     "BGg7WsK98rhqtTp2uSKMa2yETqgwShFAjyf1RmYqCF7n"
+    ],
+    "role": "protocol-owned liquidity"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "GxpJkPEsPmuRCCTNnfZaDKg4X3gf4ZPgmqgFqtibaPtK is not in the quote"
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "BGg7WsK98rhqtTp2uSKMa2yETqgwShFAjyf1RmYqCF7n is not in the quote"
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loyal-c16",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "section": "15",
+   "sub": "d",
+   "quote": "Number of tokens sold: 10,000,000 LOYAL, approximately 47.67% of total supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 10000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "loyal-c17",
+   "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
+   "slug": "loyal",
+   "section": "15",
+   "sub": "d",
+   "quote": "Number of tokens sold: 2,203,385 LOYAL, approximately 10.50% of total supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 2203385
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.066699,
+ "supplyNow": 20571713.223714,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T07:07:11.165Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta/top_holders",
+    "status": 200,
+    "ms": 111,
+    "at": "2026-12-03T07:07:11.165Z",
+    "sha256": "cdedffd80e146447bca7bd1791588b1d65fc527683e26e5f31b473a12f1e9c83",
+    "excerpt": "{\"data\":{\"id\":\"solana_LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T07:05:20.450Z\",\"holders\":[{\"rank\":1,\"address\":\"9D6ceZNbP5LaYoCco9DFixhnhDV8ngK8ojF9mLsroqx3\",\"label\":null,\"amount\":\"8076923.0\",\"percentage\":\"39.2623\",\"value\":\"537444.69\"},{\"rank\":2,\"address\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"label\":null,\"amount\":\"7497197.866617\",\"percentage\":\"36.4442\",\"value\":\"498869.33\"},{\"rank\":3,\"address\":\"BkLPRby6BRT4i1iLqUbvRpyPgptkydZc1VC4k5mxm4R1\",\"label\":null,\"amount\":\"2142857.0\",\"percentage\":\"10.4165\",\"value\":\"142587.36\"},{\"r…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "9D6ceZNbP5LaYoCco9DFixhnhDV8ngK8ojF9mLsroqx3",
+     "label": null,
+     "amount": 8076923,
+     "percent": 39.2623,
+     "usd": 537444.69,
+     "owner": "pbPPQH7jyKoSLu8QYs3rSY3YkDRXEBojKbTgnUg7NDS",
+     "ask": false
+    },
+    {
+     "rank": 3,
+     "address": "BkLPRby6BRT4i1iLqUbvRpyPgptkydZc1VC4k5mxm4R1",
+     "label": null,
+     "amount": 2142857,
+     "percent": 10.4165,
+     "usd": 142587.36,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 5,
+     "address": "DPGXnygHY5VpYqi8ceUK3rTNX8nKZ5N8fD3Hyd8pPFSS",
+     "label": null,
+     "amount": 387674.845355,
+     "percent": 1.8845,
+     "usd": 25796.18,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 2,
+   "checked": 10
+  },
+  "supplyBreakdown": {
+   "at": "2026-12-03T07:07:11.533Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Supply breakdown (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/coins/loyal/supply_breakdown",
+    "status": 200,
+    "ms": 83,
+    "at": "2026-12-03T07:07:11.533Z",
+    "sha256": "dfa7ff5a8ec13688a05175182d4c1bacbbfcc042b610bd9835b5bd7e2b55a176",
+    "excerpt": "{\"id\":\"loyal\",\"symbol\":\"loyal\",\"name\":\"Loyal\",\"supply_data\":{\"total_supply\":20571713.223714,\"circulating_supply\":4997592.357097,\"outstanding_supply\":0.0,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-03T07:05:50.000Z\"},\"non_circulating_wallets\":[]}",
+    "cached": false
+   },
+   "cgWallets": 0,
+   "declared": [
+    {
+     "address": "AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE",
+     "role": "Main treasury / operational funds",
+     "balance": 7497197.866617
+    },
+    {
+     "address": "92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa",
+     "role": "Operating expenses / working capital",
+     "balance": 5218.306814
+    }
+   ],
+   "cgNonCirculating": null,
+   "declaredSum": 7502416.173431
+  }
+ }
+}

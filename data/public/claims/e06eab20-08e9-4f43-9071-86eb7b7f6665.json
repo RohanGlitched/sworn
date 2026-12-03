@@ -1,0 +1,300 @@
+{
+ "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+ "slug": "drift",
+ "extractedAt": "2026-12-02T09:31:25.065Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v1",
+ "inputTokens": 16446,
+ "outputTokens": 1343,
+ "responseSha256": "cbc9e744881a751431f2b3e90af137b0ecdc23a3bb68d3736855e825b46e39d5",
+ "kept": [
+  {
+   "id": "drift-c01",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "4",
+   "sub": "(c)",
+   "quote": "The DRIFT mint authority and freeze authority are both null, so no party can mint or freeze DRIFT.",
+   "type": "mint_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "drift-c02",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "4",
+   "sub": "(c)",
+   "quote": "The DRIFT mint authority and freeze authority are both null, so no party can mint or freeze DRIFT.",
+   "type": "freeze_authority",
+   "subject": null,
+   "values": {
+    "stated": "none"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "drift-c03",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,000,000,000 tokens.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 1000000000,
+    "asOf": "2024-05-16"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "drift-c04",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "The only tokens unlocked at launch were the airdrop tokens, made up of the 100,000,000 Launch Airdrop and a 20,000,000 bonus funded from the ecosystem allocation, for 120,000,000 in total.",
+   "type": "supply_at_launch",
+   "subject": "initial circulating",
+   "values": {
+    "amount": 120000000,
+    "role": "initial circulating"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "drift-c06",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "6",
+   "sub": "(d)",
+   "quote": "The ticker is DRIFT, an SPL token on Solana with mint address DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7.",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "drift-c07",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "6",
+   "sub": "(e)",
+   "quote": "Circulating supply was about 726,134,160 DRIFT as of 2026-10-12",
+   "type": "circulating_supply",
+   "subject": null,
+   "values": {
+    "amount": 726134160,
+    "asOf": "2026-10-12"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "drift-c08",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "7",
+   "sub": null,
+   "quote": "Per-address allocations are held in the open-source merkle distributor program at E7HtfkEMhmn9uwL7EFNydcXBWy5WCYN1vFmKKjipEH1x",
+   "type": "declared_address",
+   "subject": "merkle distributor program",
+   "values": {
+    "address": "E7HtfkEMhmn9uwL7EFNydcXBWy5WCYN1vFmKKjipEH1x",
+    "role": "merkle distributor program"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "drift-c05",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "6",
+   "sub": "(b)",
+   "quote": "Category: Ecosystem Development and Trading Rewards Allocation: 43% Tokens: 430,000,000 DRIFT Category: Launch Airdrop Allocation: 10% Tokens: 100,000,000 DRIFT Category: Protocol Development Allocation: 25% Tokens: 250,000,000 DRIFT Category: Strategic Participants Allocation: 22% Tokens: 220,000,000 DRIFT",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Ecosystem Development and Trading Rewards",
+      "amount": 430000000,
+      "percent": 43
+     },
+     {
+      "label": "Launch Airdrop",
+      "amount": 100000000,
+      "percent": 10
+     },
+     {
+      "label": "Protocol Development",
+      "amount": 250000000,
+      "percent": 25
+     },
+     {
+      "label": "Strategic Participants",
+      "amount": 220000000,
+      "percent": 22
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": false,
+      "note": "not found in the filing text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "drift-c09",
+   "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
+   "slug": "drift",
+   "section": "13",
+   "sub": null,
+   "quote": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7 | Solana | Direct token issuance",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as drift-c06"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 9,
+  "kept": 7,
+  "struck": 2,
+  "sweep": 0
+ }
+}

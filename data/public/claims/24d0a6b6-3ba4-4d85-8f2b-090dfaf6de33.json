@@ -1,0 +1,160 @@
+{
+ "filingId": "24d0a6b6-3ba4-4d85-8f2b-090dfaf6de33",
+ "slug": "ai-rig-complex",
+ "extractedAt": "2026-12-02T11:39:41.186Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 7947,
+ "outputTokens": 720,
+ "responseSha256": "2b598ebe4f2e106a90f8862f80006b2995869dc6915ef85bd001d2427c11692e",
+ "kept": [
+  {
+   "id": "ai-rig-complex-c01",
+   "filingId": "24d0a6b6-3ba4-4d85-8f2b-090dfaf6de33",
+   "slug": "ai-rig-complex",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "The maximum supply of ARC is 999,998,319 tokens.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 999998319
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ai-rig-complex-c03",
+   "filingId": "24d0a6b6-3ba4-4d85-8f2b-090dfaf6de33",
+   "slug": "ai-rig-complex",
+   "section": "6",
+   "sub": "(f)",
+   "quote": "The 4.5% team allocation (45 million ARC) is locked in escrow and vests over 12 months from TGE",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 45000000,
+    "vestMonths": 12
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ai-rig-complex-c04",
+   "filingId": "24d0a6b6-3ba4-4d85-8f2b-090dfaf6de33",
+   "slug": "ai-rig-complex",
+   "section": "13",
+   "sub": null,
+   "quote": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump | Solana",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ],
+ "struck": [
+  {
+   "id": "ai-rig-complex-c02",
+   "filingId": "24d0a6b6-3ba4-4d85-8f2b-090dfaf6de33",
+   "slug": "ai-rig-complex",
+   "section": "6",
+   "sub": "(a)",
+   "quote": "90% (approximately 900 million ARC) entered open circulation through bonding-curve trading on Pump.fun",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "bonding-curve trading on Pump.fun",
+      "amount": 900000000,
+      "percent": 90
+     },
+     {
+      "label": "Prize Pool and Treasury",
+      "amount": 550000000,
+      "percent": 5.5
+     },
+     {
+      "label": "retained by the team and locked in escrow",
+      "amount": 45000000,
+      "percent": 4.5
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Prize Pool and Treasury\" amount = 550000000 is not in the quote"
+     }
+    ]
+   },
+   "parts": [
+    "90% (approximately 900 million ARC) entered open circulation through bonding-curve trading on Pump.fun",
+    "5.5% (approximately 55 million ARC) was allocated to the Prize Pool and Treasury",
+    "4.5% (45 million ARC) was retained by the team and locked in escrow."
+   ]
+  }
+ ],
+ "stats": {
+  "returned": 6,
+  "kept": 3,
+  "struck": 1,
+  "sweep": 0
+ }
+}

@@ -1,0 +1,832 @@
+{
+ "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+ "slug": "avici",
+ "ruledAt": "2026-12-03T13:16:31.831Z",
+ "runId": "run-20261203T130504Z",
+ "counts": {
+  "holds": 3,
+  "differs": 0,
+  "breached": 0,
+  "changed": 0,
+  "doesnt_add_up": 0,
+  "cant_check": 4,
+  "under_review": 0
+ },
+ "classes": {
+  "substantiveHolds": 2,
+  "identity": 1,
+  "existence": 2,
+  "coingecko": 0
+ },
+ "rulings": [
+  {
+   "claimId": "avici-c02",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "rule": "W-201",
+   "ruleVersion": 5,
+   "checkedAt": "2026-12-03T13:16:23.572Z",
+   "verdict": "cant_check",
+   "headline": "Never held AVICI directly",
+   "said": "spending-limit authorised wallet 5Xmg…9D7g holds AVICI for this role.",
+   "shows": "Never held AVICI directly",
+   "note": "The wallet holds 0 AVICI at slot 476,984,300 and its token accounts show no AVICI movements. The filing labels it \"spending-limit authorised wallet\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 48,
+     "at": "2026-12-03T13:16:14.939Z",
+     "slot": 476984300,
+     "sha256": "44acdaf254c20473cf0708d257f166de5c749a8d460310b227c501ee83844619",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984300},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":91337830,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":425}\n",
+     "cached": false,
+     "letter": "A"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g",
+      {
+       "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 265,
+     "at": "2026-12-03T13:16:15.205Z",
+     "slot": 476984300,
+     "sha256": "544b1f0d3f71aa3a27fc365553eee4b7a0dfd5cce40a60b21432bc8cdd1f54db",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476984300,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":426}",
+     "cached": false,
+     "letter": "B"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g/balances?networks=solana",
+     "status": 200,
+     "ms": 684,
+     "at": "2026-12-03T13:16:15.889Z",
+     "sha256": "8d2fedc844e293fd646902d48646937f40a022462c0e460ae4a91efaf01cbbff",
+     "excerpt": "{\"data\":{\"id\":\"5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g\",\"total_value_usd\":\"5.76311308221788\",\"total_holdings\":2,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"5.76311308221788\",\"holdings\":2,\"last_updated_at\":\"2026-12-03T13:16:06Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"91337830\",\"balance\":\"0.09133783\",\"price_usd\":\"63.0639529227\",\"value_usd\":\"5…",
+     "cached": false,
+     "letter": "C"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "The holder's own signatures (to find token accounts it closed or replaced)",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 7002,
+     "at": "2026-12-03T13:16:22.939Z",
+     "sha256": "997fc7c190abca5af9e5ca680f13a6ca3256f5d651fb4a9a4cf2f0012af7a79c",
+     "excerpt": "366 transactions read",
+     "cached": false,
+     "letter": "D"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-03T13:16:22.994Z",
+     "excerpt": "0 balance changes",
+     "letter": "E"
+    }
+   ],
+   "decidedBy": [],
+   "evidenceRoot": "8addddff909ee31c4725e996b49ef99a6005266aeff723ed265a956a2b958732",
+   "rulingHash": "344da05db9799bacfac951275e61b696b603d96ae8fd47e3ed35ad98e6e34de5"
+  },
+  {
+   "claimId": "avici-c03",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "rule": "W-201",
+   "ruleVersion": 5,
+   "checkedAt": "2026-12-03T13:16:28.733Z",
+   "verdict": "cant_check",
+   "headline": "Never held AVICI directly",
+   "said": "spending-limit authorised wallet G7qs…iBiQ holds AVICI for this role.",
+   "shows": "Never held AVICI directly",
+   "note": "The wallet holds 0 AVICI at slot 476,984,340 and its token accounts show no AVICI movements. The filing labels it \"spending-limit authorised wallet\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "explanationRequested": false,
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 46,
+     "at": "2026-12-03T13:16:23.040Z",
+     "slot": 476984336,
+     "sha256": "088efc917b973cb1b6b134a1937b35b5024920242470d5ea6a7c8a6ae64aab7a",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984336},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":19834493,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":429}\n",
+     "cached": false,
+     "letter": "F"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ",
+      {
+       "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 253,
+     "at": "2026-12-03T13:16:23.825Z",
+     "slot": 476984340,
+     "sha256": "904f8ab7d5e46d76aa76cc0666e0f187e21ec012106100fb03d2a813de4ec8ff",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476984340,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":432}",
+     "cached": false,
+     "letter": "G"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ/balances?networks=solana",
+     "status": 200,
+     "ms": 1203,
+     "at": "2026-12-03T13:16:25.028Z",
+     "sha256": "8d35e325870aa1b37e03dd204f8ec4e0ab716c48d84fcd548f5c57633f306b7d",
+     "excerpt": "{\"data\":{\"id\":\"G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ\",\"total_value_usd\":\"7.17665783906561\",\"total_holdings\":2,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"7.17665783906561\",\"holdings\":2,\"last_updated_at\":\"2026-12-03T13:16:06Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"token_type\":\"spl\",\"name\":\"USD Coin\",\"symbol\":\"USDC\",\"decimals\":6,\"coingecko_coin_id\":\"usd-coin\",\"balance_raw\":\"5948677\",\"balance\":\"5.948677\",\"price_usd\":\"0.9961570121\",\"val…",
+     "cached": false,
+     "letter": "H"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "The holder's own signatures (to find token accounts it closed or replaced)",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 3702,
+     "at": "2026-12-03T13:16:28.731Z",
+     "sha256": "341d662aedea8f726ea653128f548dad258ef8ea347b7670dfac3f721165c92a",
+     "excerpt": "13 transactions read",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-03T13:16:28.733Z",
+     "excerpt": "0 balance changes",
+     "letter": "J"
+    }
+   ],
+   "decidedBy": [],
+   "evidenceRoot": "94f6c5c1a758484b3a54011cd6b8a6876d225c4da949dbd465f00109702b57e1",
+   "rulingHash": "9db2f031b7c7ad633e43c0a997192ecf9f2b704479a8c158c53668a1ecf75211"
+  },
+  {
+   "claimId": "avici-c04",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:16:29.031Z",
+   "verdict": "cant_check",
+   "class": "existence",
+   "explanationRequested": false,
+   "headline": "Address exists (role not checked)",
+   "said": "Futarchy program upgrade authority: 6awyHM…Msb4sf.",
+   "shows": "An account exists at 6awyHM…Msb4sf, owned by the System program (a plain wallet), at slot 476,984,337. Sworn found no on-chain record of the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 252,
+     "at": "2026-12-03T13:16:23.292Z",
+     "slot": 476984337,
+     "sha256": "62098f50f969dfbe160d6b8f8c3d383a1e79b3b12b3f57b9da0860dd5d2a9212",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984337},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":7773899475,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":430}\n",
+     "cached": false,
+     "letter": "K"
+    }
+   ],
+   "slot": 476984337,
+   "decidedBy": [],
+   "rulingHash": "a034c1361089d1e93f588d90df7f92eb4e1c2ede77d3ca8b6c30c0c9e6c85311"
+  },
+  {
+   "claimId": "avici-c05",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "rule": "W-205",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T13:16:29.303Z",
+   "verdict": "cant_check",
+   "class": "existence",
+   "explanationRequested": false,
+   "headline": "Address exists (role not checked)",
+   "said": "administrator address: CWGawa…zesgY2.",
+   "shows": "An account exists at CWGawa…zesgY2, owned by the System program (a plain wallet), at slot 476,984,339. Sworn found no on-chain record of the role the filing gives it.",
+   "note": "Existence is not the role. This ruling is not counted with Holds.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "CWGawadYU8CzRVBecnJymNw97H7E3ndDinV5sMzesgY2",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 279,
+     "at": "2026-12-03T13:16:23.571Z",
+     "slot": 476984339,
+     "sha256": "1d6076f3a15a4d4d28592c6108aaf47e3fc50f94299e9fb078a3e58e1ac88230",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984339},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1493388797,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":431}\n",
+     "cached": false,
+     "letter": "L"
+    }
+   ],
+   "slot": 476984339,
+   "decidedBy": [],
+   "rulingHash": "d85d8bc9d3cd9d43b233ee837705a68a0a651bf18bda1bea7ac06526af8a5ae7"
+  },
+  {
+   "claimId": "avici-c06",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:29.542Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "No freeze authority",
+   "said": "There is no freeze authority.",
+   "shows": "No freeze authority on the mint at slot 476,984,304. Coingecko token info agrees (freeze_authority: null).",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 46,
+     "at": "2026-12-03T13:16:15.935Z",
+     "slot": 476984304,
+     "sha256": "d0cce3c0d1cd5791463e6bbe7eb2c551e45777d6fc0b627a1a7f3d2f9c541f73",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984304},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498711000\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":427}\n",
+     "cached": false,
+     "letter": "Q"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta/info",
+     "status": 200,
+     "ms": 238,
+     "at": "2026-12-03T13:16:29.541Z",
+     "sha256": "67ecae2d4438e851564fea9796cf1b0e7156f7ffabaee8767de08df048ba0d24",
+     "excerpt": "{\"data\":{\"id\":\"solana_BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\",\"name\":\"Avici\",\"symbol\":\"AVICI\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/70082/large/avici.png?1760532923\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/70082/thumb/avici.png?1760532923\",\"small\":\"https://coin-images.coingecko.com/coins/images/70082/small/avici.png?1760532923\",\"large\":\"https://coin-images.coingecko.com/coins/images/70082/large/avici.png?1760532923\"},\"banner_image_url\":\"https:/…",
+     "cached": false,
+     "letter": "R"
+    }
+   ],
+   "slot": 476984304,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "031881bff0868b9ada09afa6bde687c5d96547e6fb19227d705ef91c1c751332",
+   "rulingHash": "6bc805d428dda086a18a995d506da29493dbf80b0baee938ed952e99661b9462"
+  },
+  {
+   "claimId": "avici-c07",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:29.542Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "headline": "Mint authority DGgY…622G",
+   "said": "A mint authority exists (held).",
+   "shows": "Mint authority is DGgYoU…2j622G at slot 476,984,304. Sources disagree: Coingecko says mint_authority null. The chain is followed.",
+   "tolerance": "exact",
+   "note": "Coingecko and the chain disagree.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 46,
+     "at": "2026-12-03T13:16:15.935Z",
+     "slot": 476984304,
+     "sha256": "d0cce3c0d1cd5791463e6bbe7eb2c551e45777d6fc0b627a1a7f3d2f9c541f73",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984304},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498711000\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":427}\n",
+     "cached": false,
+     "letter": "Q"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta/info",
+     "status": 200,
+     "ms": 238,
+     "at": "2026-12-03T13:16:29.541Z",
+     "sha256": "67ecae2d4438e851564fea9796cf1b0e7156f7ffabaee8767de08df048ba0d24",
+     "excerpt": "{\"data\":{\"id\":\"solana_BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\",\"name\":\"Avici\",\"symbol\":\"AVICI\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/70082/large/avici.png?1760532923\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/70082/thumb/avici.png?1760532923\",\"small\":\"https://coin-images.coingecko.com/coins/images/70082/small/avici.png?1760532923\",\"large\":\"https://coin-images.coingecko.com/coins/images/70082/large/avici.png?1760532923\"},\"banner_image_url\":\"https:/…",
+     "cached": false,
+     "letter": "R"
+    }
+   ],
+   "slot": 476984304,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "031881bff0868b9ada09afa6bde687c5d96547e6fb19227d705ef91c1c751332",
+   "rulingHash": "5267e6b4e95c99a259b3ef54e7678f10df74932c1612be7668f78e68634bd670"
+  },
+  {
+   "claimId": "avici-c11",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "rule": "T-001",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-03T13:16:29.542Z",
+   "verdict": "holds",
+   "explanationRequested": false,
+   "class": "identity",
+   "headline": "SPL Token mint, 12,899,498.71 AVICI on chain",
+   "said": "The token's mint on Solana is BANKJm…UAmeta.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to avici, slot 476,984,304.",
+   "tolerance": "exact",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 46,
+     "at": "2026-12-03T13:16:15.935Z",
+     "slot": 476984304,
+     "sha256": "d0cce3c0d1cd5791463e6bbe7eb2c551e45777d6fc0b627a1a7f3d2f9c541f73",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984304},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498711000\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":427}\n",
+     "cached": false,
+     "letter": "Q"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta/info",
+     "status": 200,
+     "ms": 238,
+     "at": "2026-12-03T13:16:29.541Z",
+     "sha256": "67ecae2d4438e851564fea9796cf1b0e7156f7ffabaee8767de08df048ba0d24",
+     "excerpt": "{\"data\":{\"id\":\"solana_BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\",\"name\":\"Avici\",\"symbol\":\"AVICI\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/70082/large/avici.png?1760532923\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/70082/thumb/avici.png?1760532923\",\"small\":\"https://coin-images.coingecko.com/coins/images/70082/small/avici.png?1760532923\",\"large\":\"https://coin-images.coingecko.com/coins/images/70082/large/avici.png?1760532923\"},\"banner_image_url\":\"https:/…",
+     "cached": false,
+     "letter": "R"
+    }
+   ],
+   "slot": 476984304,
+   "decidedBy": [
+    "chain"
+   ],
+   "evidenceRoot": "031881bff0868b9ada09afa6bde687c5d96547e6fb19227d705ef91c1c751332",
+   "rulingHash": "ba8d3cd923d62516445a7c466abc6bf0852c1914e4864ba4ca66a00380afa90b"
+  }
+ ],
+ "struck": [
+  {
+   "id": "avici-c01",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(b)",
+   "quote": "Permissionless proposals require 1,500,000 AVICI in aggregate stake to activate.",
+   "type": "wallet_holding",
+   "subject": "permissionless proposals activation stake",
+   "values": {
+    "role": "permissionless proposals activation stake",
+    "total": 1500000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c09",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "6",
+   "sub": null,
+   "quote": "AVICI | 2025-10-18 | Public ICO | Public / Sale | 0.7751937984496124 | 10000000 | 1 | 10000000 | 0 | 0 | 0 | 1 | No | Distributed pro rata to MetaDAO public-sale participants; 100% unlocked at TGE with no time-based vesting. Team and Foundation allocation at TGE: 0 AVICI.",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Public ICO",
+      "amount": 10000000,
+      "percent": 77.51937984496124
+     },
+     {
+      "label": "Futarchy AMM Liquidity",
+      "amount": 2000000,
+      "percent": 15.503875968992247
+     },
+     {
+      "label": "Meteora Liquidity",
+      "amount": 900000,
+      "percent": 6.976744186046507
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Futarchy AMM Liquidity\" amount = 2000000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Futarchy AMM Liquidity\" percent = 15.503875968992247 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Liquidity\" amount = 900000 is not in the quote"
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "row \"Meteora Liquidity\" percent = 6.976744186046507 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c10",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "12",
+   "sub": "(c)",
+   "quote": "AVICI-001 authorizes up to 8,240,000 performance-based team tokens. Tokens are earned only if specified 60-day TWAP price milestones are achieved; unearned tokens are not minted, and earned tokens cannot be accessed before January 3, 2029.",
+   "type": "wallet_lock",
+   "subject": null,
+   "values": {
+    "until": "2029-01-03"
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": false,
+      "note": "no address given for an address claim"
+     },
+     {
+      "rule": "G5 the quote says what the claim type says",
+      "ok": false,
+      "note": "a wallet lock claim whose quote never says so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "avici-c08",
+   "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
+   "slug": "avici",
+   "section": "3",
+   "sub": "(d)",
+   "quote": "a separate, approved team reward arrangement exists under AVICI-001, authorising up to 8,240,000 performance-based AVICI tokens subject to specified milestones and release restrictions.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 8240000
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  }
+ ],
+ "priceUsd": 0.23287,
+ "supplyNow": 12899498.711,
+ "seal": {
+  "sealId": "S-498973",
+  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "cluster": "devnet",
+  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+ },
+ "findings": {
+  "topHolders": {
+   "at": "2026-12-03T13:16:29.684Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Top holders (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta/top_holders",
+    "status": 200,
+    "ms": 141,
+    "at": "2026-12-03T13:16:29.684Z",
+    "sha256": "32ebc91e592a0636569ebe4fe79f0a87f6a5c81f61e4f710ba95969507aa2e4c",
+    "excerpt": "{\"data\":{\"id\":\"solana_BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:10:25.725Z\",\"holders\":[{\"rank\":1,\"address\":\"3D854kknnQhu9xVaRNV154oZ9oN2WF3tXsq3LDu7fFMn\",\"label\":\"LP\",\"amount\":\"2456469.623398\",\"percentage\":\"19.0431\",\"value\":\"570241.12\"},{\"rank\":2,\"address\":\"HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC\",\"label\":null,\"amount\":\"907106.283458\",\"percentage\":\"7.0321\",\"value\":\"210574.27\"},{\"rank\":3,\"address\":\"9Bj3pMccscMMCFhRGG5E2KGpdJ8H683YjKctULtYG5i\",\"label\":null,\"amount\":\"650009.145483\",\"percentage\":\"5.039\",\"value\":\"150892.13\"…",
+    "cached": false
+   },
+   "undeclared": [
+    {
+     "rank": 1,
+     "address": "3D854kknnQhu9xVaRNV154oZ9oN2WF3tXsq3LDu7fFMn",
+     "label": "LP",
+     "amount": 2456469.623398,
+     "percent": 19.0431,
+     "usd": 570241.12,
+     "owner": "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
+     "ask": false
+    },
+    {
+     "rank": 2,
+     "address": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+     "label": null,
+     "amount": 907106.283458,
+     "percent": 7.0321,
+     "usd": 210574.27,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 3,
+     "address": "9Bj3pMccscMMCFhRGG5E2KGpdJ8H683YjKctULtYG5i",
+     "label": null,
+     "amount": 650009.145483,
+     "percent": 5.039,
+     "usd": 150892.13,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 4,
+     "address": "FcioWooHUG3M91CaZ5MFsaFS7ZUydjtdnjiDnFntWQMn",
+     "label": null,
+     "amount": 575082.483488,
+     "percent": 4.4582,
+     "usd": 133498.77,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 6,
+     "address": "iywC5y6BSZPtC7nX1HMDkvRFd2bTWgCEnMLdmJotJX6",
+     "label": null,
+     "amount": 365000.558623,
+     "percent": 2.8296,
+     "usd": 84730.67,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 7,
+     "address": "DZ38ya1yb56QrVYmaj4ztvTdens1Kx3tcbychkR8KpZk",
+     "label": null,
+     "amount": 286355.678563,
+     "percent": 2.2199,
+     "usd": 66474.17,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 8,
+     "address": "4Au5ivSdaLENGxFd67FpkpFHbdw7z9C5vvZyH6dCTDSp",
+     "label": null,
+     "amount": 204891.559064,
+     "percent": 1.5884,
+     "usd": 47563.21,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 9,
+     "address": "4b69L9bg1THKd5WDfNRmPgJqiEJunRzsLuPFNSju6sQa",
+     "label": null,
+     "amount": 175300.903634,
+     "percent": 1.359,
+     "usd": 40694.09,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    },
+    {
+     "rank": 10,
+     "address": "APMoxMY3JYqU1oiMszxA4PfRKRPE43Q6N3eDJRmrQ9xZ",
+     "label": null,
+     "amount": 171500.887203,
+     "percent": 1.3295,
+     "usd": 39811.96,
+     "owner": "11111111111111111111111111111111",
+     "ask": true
+    }
+   ],
+   "declaredInTop": 1,
+   "checked": 10
+  },
+  "supplyBreakdown": {
+   "at": "2026-12-03T13:16:31.830Z",
+   "exhibit": {
+    "source": "coingecko",
+    "label": "Supply breakdown (Coingecko)",
+    "url": "https://pro-api.coingecko.com/api/v3/coins/avici/supply_breakdown",
+    "status": 200,
+    "ms": 91,
+    "at": "2026-12-03T13:16:31.830Z",
+    "sha256": "4c1eee5f79eae58cd7cc4b2807725bbe01233f6361e9bf6bbce1eb2b1bae7557",
+    "excerpt": "{\"id\":\"avici\",\"symbol\":\"avici\",\"name\":\"Avici\",\"supply_data\":{\"total_supply\":12899498.711,\"circulating_supply\":12899498.71099,\"outstanding_supply\":0.0,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-03T13:15:10.000Z\"},\"non_circulating_wallets\":[]}",
+    "cached": false
+   },
+   "cgWallets": 0,
+   "declared": [
+    {
+     "address": "5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g",
+     "role": "spending-limit authorised wallet",
+     "balance": 0
+    },
+    {
+     "address": "G7qs9MUFquwnSFtrDU6261KtovKRg8GS4s6bFbmLiBiQ",
+     "role": "spending-limit authorised wallet",
+     "balance": 0
+    }
+   ],
+   "cgNonCirculating": null,
+   "declaredSum": 0,
+   "cgCirculating": 12899498.71099,
+   "cgTotal": 12899498.711,
+   "impliedNonCirculating": 0.000009998679161071777
+  },
+  "cgVsChain": {
+   "at": "2026-12-03T12:05:24.090Z",
+   "chainSupply": 12899498.711,
+   "cgTotal": 12899498.711,
+   "cgCirculating": 12899498.71099,
+   "totalGapPercent": 0,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/avici?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 204,
+     "at": "2026-12-03T12:05:24.090Z",
+     "sha256": "9c5017d5c62e080639720301512d1f962fa49aa806c30f8b6fb7f37dcfa6c722",
+     "excerpt": "{\"id\":\"avici\",\"symbol\":\"avici\",\"name\":\"Avici\",\"web_slug\":\"avici\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Solana Ecosystem\",\"Payment Solutions\",\"MetaDAO Launchpad\",\"Neobank\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"desc…",
+     "cached": true
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 46,
+     "at": "2026-12-03T13:16:15.935Z",
+     "slot": 476984304,
+     "sha256": "d0cce3c0d1cd5791463e6bbe7eb2c551e45777d6fc0b627a1a7f3d2f9c541f73",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984304},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498711000\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":427}\n",
+     "cached": false,
+     "letter": "Q"
+    }
+   ]
+  }
+ }
+}
