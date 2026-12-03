@@ -22,7 +22,7 @@ const FAMILIES = [
 ] as const;
 const famOf = (rule: string) => (rule[0] === "H" ? "W" : rule[0]);
 
-const WORD: Record<Verdict, string> = { holds: "Holds", differs: "Differs", breached: "Breached", changed: "Changed", doesnt_add_up: "Doesn't add up", cant_check: "Can't check" };
+const WORD: Record<Verdict, string> = { holds: "Holds", differs: "Differs", breached: "Breached", changed: "Changed", doesnt_add_up: "Doesn't add up", cant_check: "Can't check", under_review: "Under review" };
 const TALLY: { v: Verdict; label: string }[] = [
   { v: "holds", label: "hold" },
   { v: "differs", label: "differ" },
@@ -308,7 +308,7 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
     const col = (n: string) => cs.getPropertyValue(n).trim() || "#ccc";
     const ink = col("--glass-ink");
     const dim = col("--glass-dim");
-    const vc: Record<Verdict, string> = { holds: col("--g-holds"), differs: col("--g-differs"), breached: col("--g-differs"), changed: col("--g-changed"), doesnt_add_up: col("--g-dau"), cant_check: col("--g-cant") };
+    const vc: Record<Verdict, string> = { holds: col("--g-holds"), differs: col("--g-differs"), breached: col("--g-differs"), changed: col("--g-changed"), doesnt_add_up: col("--g-dau"), cant_check: col("--g-cant"), under_review: col("--g-cant") };
     const S = sim.current;
     const top = 20;
     const LH = Math.max(24, (H - top - 6) / 4);

@@ -113,7 +113,10 @@ export type Verdict =
   | "breached"
   | "changed"
   | "doesnt_add_up"
-  | "cant_check";
+  | "cant_check"
+  // Public view only: the ruling has a notice under review, so its verdict and finding are
+  // withheld (lib/core/gate.ts). No verifier ever returns it.
+  | "under_review";
 
 export const VERDICT_WORD: Record<Verdict, string> = {
   holds: "Holds",
@@ -122,7 +125,11 @@ export const VERDICT_WORD: Record<Verdict, string> = {
   changed: "Changed since filing",
   doesnt_add_up: "Doesn't add up",
   cant_check: "Can't check",
+  under_review: "Under review",
 };
+
+/** An empty tally of every verdict. */
+export const zeroCounts = (): Record<Verdict, number> => ({ holds: 0, differs: 0, breached: 0, changed: 0, doesnt_add_up: 0, cant_check: 0, under_review: 0 });
 
 export interface Exhibit {
   letter?: string; // assigned per ruling page
@@ -170,7 +177,9 @@ export interface Ruling {
   // Token movements of a declared wallet, largest first (W-201 on empty or emptied wallets).
   timeline?: TimelineRow[];
   // Coingecko-decided extras on a declared wallet: outflows since the filing date, in USD.
-  moved?: { since: string; transfers: number; tokens: number; usd?: number; toDeclared: number; capped: boolean } | null;
+  moved?: { since: string; transfers: number; tokens: number; usd?: number; toDeclared: number; burned?: number; capped: boolean } | null;
+  // Public view only: the notice that withholds this ruling while it is under review.
+  withheld?: { notice: string } | null;
 }
 
 export interface TimelineRow {

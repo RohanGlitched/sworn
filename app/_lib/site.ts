@@ -10,7 +10,7 @@ import type { BenchFiling, BenchCall } from "@/components/bench/types";
 import type { PaletteItem } from "@/components/Palette";
 
 export const VERDICT_ORDER: Verdict[] = ["differs", "breached", "doesnt_add_up", "changed", "holds", "cant_check"];
-export const SEVERITY: Record<Verdict, number> = { differs: 0, breached: 0, doesnt_add_up: 1, changed: 2, holds: 3, cant_check: 4 };
+export const SEVERITY: Record<Verdict, number> = { differs: 0, breached: 0, doesnt_add_up: 1, changed: 2, holds: 3, cant_check: 4, under_review: 1 };
 
 export const RULE_TITLES: Record<string, string> = {
   "T-001": "Mint identity",
@@ -50,7 +50,7 @@ export const daysBetween = (a: string, b: string) => Math.round((Date.parse(b.le
 export async function siteFacts() {
   const [reg, notices, seal, health] = await Promise.all([getRegister(), getNotices(), getSeal(), getHealth()]);
   const rows = reg.rows.filter((r) => !r.meta.demo);
-  const counts: Record<Verdict, number> = { holds: 0, differs: 0, breached: 0, changed: 0, doesnt_add_up: 0, cant_check: 0 };
+  const counts: Record<Verdict, number> = { holds: 0, differs: 0, breached: 0, changed: 0, doesnt_add_up: 0, cant_check: 0, under_review: 0 };
   let identity = 0;
   let existence = 0;
   let substantive = 0;

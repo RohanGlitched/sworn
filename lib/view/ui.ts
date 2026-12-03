@@ -8,6 +8,7 @@ export const STAMP_WORD: Record<Verdict, string> = {
   changed: "Changed",
   doesnt_add_up: "Doesn't add up",
   cant_check: "Can't check",
+  under_review: "Under review",
 };
 
 export const VERDICT_LONG: Record<Verdict, string> = {
@@ -17,6 +18,7 @@ export const VERDICT_LONG: Record<Verdict, string> = {
   changed: "Changed since filing",
   doesnt_add_up: "Doesn't add up",
   cant_check: "Can't check",
+  under_review: "Under review",
 };
 
 /** Fixed rotation per claim (-2deg to +2deg) so a stamp sits the same way on every load. */
