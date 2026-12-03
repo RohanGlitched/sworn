@@ -4,7 +4,21 @@
 import { log, store } from "./context";
 import type { FilingMeta } from "../lib/core/types";
 
+/** Credits this run may spend: what is left of the month's share, spread over the hours left, with room for a full refresh. */
+export function runCapFor(used: number, share: number, now = new Date()): number {
+  const end = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1);
+  const hoursLeft = Math.max(1, (end - now.getTime()) / 3600_000);
+  const perHour = Math.max(0, share - used) / hoursLeft;
+  return Math.round(Math.min(300, Math.max(15, perHour * 3)));
+}
+
 export async function hourlyRun(only?: string[], trigger = process.env.SWORN_TRIGGER || "trigger: schedule (hourly)") {
+  if (!process.env.CG_RUN_CAP) {
+    const credits = (await store.readJSON<Record<string, number>>("state", "credits.json").catch(() => null)) ?? {};
+    const cap = runCapFor(credits[new Date().toISOString().slice(0, 7)] ?? 0, Number(process.env.CG_MONTHLY_SHARE || 60000));
+    process.env.CG_RUN_CAP = String(cap);
+    await log({ actor: "scheduler", action: `Coingecko cap for this run: ${cap} credits`, reason: "what is left of the monthly share, spread over the hours left" });
+  }
   const { examineFiling, writeRegister } = await import("./examiner");
   const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
   let filings = 0;

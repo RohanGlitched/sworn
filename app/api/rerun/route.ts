@@ -14,7 +14,10 @@ export async function POST(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
   if (!(await ipAllowed(ip))) return Response.json({ error: "You have used today's re-runs from this address. The hourly worker keeps re-checking the stored claims." }, { status: 429 });
   try {
-    for await (const r of runClaims(slug, [claimId])) return Response.json({ ruling: r.ruling, live: r.live, reason: r.reason });
+    for await (const r of runClaims(slug, [claimId])) {
+      if (r.timedOut) return Response.json({ error: r.reason, timedOut: true, ruling: r.ruling }, { status: 504 });
+      return Response.json({ ruling: r.ruling, live: r.live, reason: r.reason });
+    }
     return Response.json({ error: "No such claim in this filing." }, { status: 404 });
   } catch (e) {
     return Response.json({ error: (e as Error).message }, { status: 500 });

@@ -125,7 +125,7 @@ async function main() {
         console.log("usage: npm run worker -- ingest|discover|read|examine|notices|seal|eval [slug|all] [--force]");
     }
   } finally {
-    const acct = await flushAccounting({ lastJob: cmd, lastJobMs: Date.now() - started });
+    const acct = await flushAccounting({ lastJob: cmd, lastJobMs: Date.now() - started, lastTrigger: process.env.SWORN_TRIGGER || "trigger: manual (CLI)" });
     console.log(
       `done in ${((Date.now() - started) / 1000).toFixed(1)} s · Coingecko credits this run ${acct.creditsThisRun} (today ${acct.creditsToday}, month ${acct.creditsMonth}) · cached CG ${totals.cgCached} · RPC ${totals.rpcCalls} (+${totals.rpcCached} cached) · tokens in/out ${totals.inputTokens}/${totals.outputTokens}`,
     );

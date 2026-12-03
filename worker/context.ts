@@ -1,5 +1,6 @@
 // Run context for worker jobs: run id, agent log, call accounting, Coingecko file cache.
 import path from "node:path";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { loadEnv } from "../lib/core/env";
 import { onCgCall, setPersistentCache, type CgCallRecord } from "../lib/core/cg";
 import { onRpcCall, setPersistentTxCache, type RpcCallRecord } from "../lib/core/rpc";
@@ -25,6 +26,13 @@ setInterval(() => {
 }, 180_000).unref();
 
 let pending: LogCall[] = [];
+// Each queue lane runs its jobs in their own context, so two jobs at once keep their own run id
+// and their own list of calls (the log entry of one never carries the calls of the other).
+const jobCtx = new AsyncLocalStorage<{ runId: string; pending: LogCall[] }>();
+export function inJobContext<T>(runId: string, fn: () => Promise<T>): Promise<T> {
+  return jobCtx.run({ runId, pending: [] }, fn);
+}
+const sink = () => jobCtx.getStore()?.pending ?? pending;
 export const totals = { cgCredits: 0, cgCalls: 0, cgCached: 0, rpcCalls: 0, rpcCached: 0, inputTokens: 0, outputTokens: 0, lamports: 0 };
 
 onCgCall((r: CgCallRecord) => {
@@ -33,21 +41,29 @@ onCgCall((r: CgCallRecord) => {
     totals.cgCalls++;
     totals.cgCredits += r.credits;
   }
-  pending.push({ kind: "coingecko", what: r.path, status: r.status, ms: r.ms, credits: r.credits, cached: r.cached, sha256: r.sha256 });
+  sink().push({ kind: "coingecko", what: r.path, status: r.status, ms: r.ms, credits: r.credits, cached: r.cached, sha256: r.sha256 });
 });
 onRpcCall((r: RpcCallRecord) => {
   if (r.cached) totals.rpcCached++;
   else totals.rpcCalls++;
-  pending.push({ kind: "solana-rpc", what: r.method, ms: r.ms, cached: r.cached, sha256: r.sha256, status: r.ok ? 200 : 0 });
+  sink().push({ kind: "solana-rpc", what: r.method, ms: r.ms, cached: r.cached, sha256: r.sha256, status: r.ok ? 200 : 0 });
 });
 
 /** Drop calls a job logs itself, so the next entry of another job doesn't list them. */
 export function untrackCalls(pred: (c: LogCall) => boolean) {
-  pending = pending.filter((c) => !pred(c));
+  const j = jobCtx.getStore();
+  if (j) j.pending = j.pending.filter((c) => !pred(c));
+  else pending = pending.filter((c) => !pred(c));
 }
 
 /** Take the calls made since the last log entry. */
 export function takeCalls(): LogCall[] {
+  const j = jobCtx.getStore();
+  if (j) {
+    const c = j.pending;
+    j.pending = [];
+    return c;
+  }
   const c = pending;
   pending = [];
   return c;
@@ -71,7 +87,7 @@ export async function log(e: Omit<LogEntry, "at" | "runId" | "calls"> & { calls?
   const entry: LogEntry = {
     at: new Date().toISOString(),
     ...e,
-    runId: e.runId ?? currentRun ?? runId,
+    runId: e.runId ?? jobCtx.getStore()?.runId ?? currentRun ?? runId,
     calls: calls.length ? calls : undefined,
     cost: { ...(e.cost ?? {}), credits: (e.cost?.credits ?? 0) + credits || undefined },
   };

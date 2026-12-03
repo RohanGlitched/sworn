@@ -3,6 +3,7 @@
 import { Gate, TtlCache, sleep } from "./gate";
 import { sha256Hex } from "./hash";
 import { CG_BASE, env } from "./env";
+import { checkDeadline, fetchSignal } from "./deadline";
 import type { Exhibit } from "./types";
 
 export interface CgResult<T = any> {
@@ -127,6 +128,19 @@ export async function cg<T = any>(path: string, label: string, opts: { fresh?: b
     }
   }
 
+  // Per-run spend cap (the worker sets CG_RUN_CAP for each run from what is left of the month's
+  // share): past it, nothing more is bought; a stale answer is served if there is one.
+  const runCap = Number(env("CG_RUN_CAP", "0")) || 0;
+  if (runCap > 0 && creditsThisProcess >= runCap) {
+    const old = memory.stale(k) ?? persistent?.get(k);
+    if (old) {
+      const r = fromCache(old, true);
+      r.error = `This run's Coingecko cap (${runCap} credits) is spent. Showing the response from ${old.at}.`;
+      return r;
+    }
+    return { ok: false, status: 0, data: null, error: `This run's Coingecko cap (${runCap} credits) is spent; the check waits for the next run.`, exhibit: { source: "coingecko", label, url: keyFree, at: new Date().toISOString() } };
+  }
+
   const key = env("COINGECKO_API_KEY");
   if (!key) {
     return {
@@ -140,6 +154,7 @@ export async function cg<T = any>(path: string, label: string, opts: { fresh?: b
 
   let lastStatus = 0;
   for (let attempt = 0; attempt < 4; attempt++) {
+    checkDeadline();
     const started = Date.now();
     let status = 0;
     let body = "";
@@ -148,7 +163,7 @@ export async function cg<T = any>(path: string, label: string, opts: { fresh?: b
       const res = await gate.run(() =>
         fetch(url, {
           headers: { [keyHeader(base)]: key, accept: "application/json" },
-          signal: AbortSignal.timeout(timeoutFor(path, attempt)),
+          signal: fetchSignal(timeoutFor(path, attempt)),
           cache: "no-store",
         }),
       );
@@ -156,6 +171,7 @@ export async function cg<T = any>(path: string, label: string, opts: { fresh?: b
       body = await res.text();
       retryAfter = Number(res.headers.get("retry-after") || 0);
     } catch (e) {
+      checkDeadline();
       status = 0;
       body = "";
     }

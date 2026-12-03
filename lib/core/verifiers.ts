@@ -571,7 +571,18 @@ export async function holdingOf(addr: string, ctx: VerifyCtx): Promise<Holding> 
   }
   const tb = await ctx.fx.tokenBalance(holder, ctx.meta.mint);
   ex.push(tb.exhibit);
-  const cgb = await ctx.fx.cgBalances(holder);
+  let cgb = await ctx.fx.cgBalances(holder);
+  // The worker keeps Coingecko answers for hours to stay inside its credit share; a wallet that
+  // moved since then would look like a disagreement between the sources. When the cached answer
+  // and the chain differ, ask Coingecko again past the cache (one credit) before comparing.
+  if (cgb.ok && cgb.exhibit.cached && tb.bal) {
+    const first = (cgb.data?.data?.attributes?.balances ?? []).find((b: any) => b.address === ctx.meta.mint);
+    const v = first ? Number(first.balance) : 0;
+    if (Math.abs(v - tb.bal.total) > Math.max(1, tb.bal.total * 0.01)) {
+      const again = await ctx.fx.cgBalancesFresh(holder);
+      if (again.ok) cgb = again;
+    }
+  }
   let cgBalance: number | null = null;
   if (cgb.ok) {
     const row = (cgb.data?.data?.attributes?.balances ?? []).find((b: any) => b.address === ctx.meta.mint);

@@ -2,6 +2,7 @@
 import { Gate, TtlCache, sleep } from "./gate";
 import { sha256Hex } from "./hash";
 import { SOLANA_RPC } from "./env";
+import { checkDeadline, fetchSignal } from "./deadline";
 import type { Exhibit } from "./types";
 
 export interface RpcResult<T = any> {
@@ -94,6 +95,7 @@ export async function rpc<T = any>(
   }
   let lastErr = "";
   for (let attempt = 0; attempt < 4; attempt++) {
+    checkDeadline();
     const started = Date.now();
     try {
       const res = await gate.run(() =>
@@ -101,7 +103,7 @@ export async function rpc<T = any>(
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ jsonrpc: "2.0", id: idSeq++, method, params }),
-          signal: AbortSignal.timeout(10_000),
+          signal: fetchSignal(10_000),
           cache: "no-store",
         }),
       );
@@ -121,6 +123,7 @@ export async function rpc<T = any>(
       }
       return mk(body, at, ms, false);
     } catch (e) {
+      checkDeadline();
       lastErr = "Solana RPC didn't answer in 10 s.";
       emit({ method, ms: Date.now() - started, ok: false, cached: false, at: new Date().toISOString() });
       await sleep(400 * 2 ** attempt);

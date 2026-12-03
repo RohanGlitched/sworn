@@ -10,7 +10,9 @@
 //   npx tsx worker/daemon.ts
 import os from "node:os";
 import { spawn } from "node:child_process";
-import { flushAccounting, jobRunId, log, runId, setRun, store } from "./context";
+import { flushAccounting, inJobContext, jobRunId, log, runId, store } from "./context";
+import { hourlyAlarm, lastSlot, type Alarm } from "./daemon-alarm";
+import { checkDeadline, DeadlineError, withDeadline } from "../lib/core/deadline";
 import { demoKeysPresent, demoToken, reExamineLock, slot, stageAndCure, runs, warmLock } from "./demo";
 import { AccountWatcher } from "./watcher";
 import { MainnetWatcher, type WatchTarget } from "./mainwatch";
@@ -34,7 +36,6 @@ const state = {
   lastHourly: null as null | LastHourly,
   lastDaily: null as null | { at: string; added: string[]; error?: string },
   lastDemo: null as null | { at: string; id: string; error?: string },
-  current: null as null | string,
   jobs: 0,
   hourlyRunning: null as null | { startedAt: string; pid?: number },
 };
@@ -57,22 +58,44 @@ function hourlyMinutesLeft(): number | null {
   return Math.max(1, Math.round((typical - (Date.now() - Date.parse(state.hourlyRunning.startedAt))) / 60_000));
 }
 
-// ---------------------------------------------------------------- the queue: one job at a time
-let chain: Promise<unknown> = Promise.resolve();
+// ---------------------------------------------------------------- the queue: three lanes
+// One job at a time inside a lane, the lanes side by side: the demonstration (and the devnet
+// watcher) never waits behind a mainnet re-rule or the daily sweep. Every job has a hard time
+// limit; every RPC and Coingecko call inside it reads the same deadline and stops with it.
+type Lane = "demo" | "watch" | "daily";
+const lanes: Record<Lane, { chain: Promise<unknown>; current: string | null; phase: string | null; ctl: AbortController | null }> = {
+  demo: { chain: Promise.resolve(), current: null, phase: null, ctl: null },
+  watch: { chain: Promise.resolve(), current: null, phase: null, ctl: null },
+  daily: { chain: Promise.resolve(), current: null, phase: null, ctl: null },
+};
+const laneOf = (name: string): Lane => (/^(demo|warm|watcher)$/.test(name) ? "demo" : name === "daily" ? "daily" : "watch");
+const LIMIT_MS: Record<string, number> = { demo: 4 * 60_000, warm: 3 * 60_000, watcher: 4 * 60_000, "mainnet-watch": 10 * 60_000, "watcher-load": 5 * 60_000, "mainnet-watch-load": 5 * 60_000, daily: 90 * 60_000 };
+const currentJob = () => lanes.demo.current ?? lanes.watch.current ?? lanes.daily.current;
+
 function job<T>(name: string, fn: () => Promise<T>): Promise<T> {
-  const next = chain.then(async () => {
-    state.current = name;
+  const L = lanes[laneOf(name)];
+  const next = L.chain.then(async () => {
+    L.current = name;
+    L.phase = null;
+    L.ctl = new AbortController();
+    const limit = LIMIT_MS[name] ?? 10 * 60_000;
     // each job's log entries form their own run, named by the job ("watcher", "demo", "daily")
-    setRun(jobRunId(/^(mainnet-watch|watcher)/.test(name) ? "watcher" : name));
+    const run = jobRunId(/^(mainnet-watch|watcher)/.test(name) ? "watcher" : name);
     try {
-      return await fn();
+      return await withDeadline(limit, name, () => inJobContext(run, fn), L.ctl);
+    } catch (e) {
+      if (e instanceof DeadlineError) {
+        await log({ runId: run, actor: "scheduler", action: `job "${name}" stopped`, reason: "job time limit", outputs: `${(e as Error).message} Its work is picked up by the next run; nothing else was waiting on it.` }).catch(() => {});
+      }
+      throw e;
     } finally {
-      setRun(null);
-      state.current = null;
+      L.current = null;
+      L.phase = null;
+      L.ctl = null;
       state.jobs++;
     }
   });
-  chain = next.catch(() => {});
+  L.chain = next.catch(() => {});
   return next;
 }
 
@@ -89,23 +112,39 @@ let hourlyAt = nextAt(5);
 let dailyAt = nextAt(30, 3);
 
 /** A worker command in a fresh process (the hourly run; the sweep's ingest and read). */
-function child(args: string[], env: Record<string, string> = {}): Promise<number> {
+const HOURLY_LIMIT_MS = 50 * 60_000;
+function child(args: string[], env: Record<string, string> = {}, limitMs = 90 * 60_000): Promise<number> {
   return new Promise((resolve) => {
     const p = spawn(process.execPath, [...process.execArgv, "worker/run.ts", ...args], { cwd: process.cwd(), env: { ...process.env, ...env }, stdio: "inherit" });
     if (args[0] === "hourly" && state.hourlyRunning) state.hourlyRunning.pid = p.pid;
-    p.on("exit", (code) => resolve(code ?? 1));
+    // a child that outlives its limit is killed: it can never hold the schedule
+    const timer = setTimeout(() => {
+      console.error(`child ${args[0]} passed its ${Math.round(limitMs / 60_000)} min limit; killing it`);
+      p.kill("SIGKILL");
+    }, limitMs);
+    p.on("exit", (code) => {
+      clearTimeout(timer);
+      resolve(code ?? 1);
+    });
   });
 }
 
 /** The hourly run in its own process, so the queue (demonstration, watchers) never waits on it. */
 async function hourly(trigger = "trigger: schedule (hourly)") {
   if (state.hourlyRunning) return;
-  // a watcher re-rule in the queue seals too; two seals at once would race on the register
-  while (state.current === "mainnet-watch") await new Promise((r) => setTimeout(r, 5_000));
+  // The hourly run re-rules every filing, so a watcher re-rule has nothing the hourly won't redo:
+  // it is stopped (unless it is already sealing), and the hourly waits at most 2 minutes for the
+  // lane to clear. The schedule is never held by the watcher.
+  const w = lanes.watch;
+  if (w.current && w.phase !== "seal") {
+    await log({ actor: "scheduler", action: `stopped "${w.current}" so the hourly run can start`, reason: "the hourly run re-rules every filing and takes the register's seal; a watcher job never holds it" }).catch(() => {});
+    w.ctl?.abort();
+  }
+  for (let i = 0; i < 120 && w.current; i++) await new Promise((r) => setTimeout(r, 1_000));
   const t0 = Date.now();
   state.hourlyRunning = { startedAt: new Date(t0).toISOString() };
   await heartbeat().catch(() => {});
-  const code = await child(["hourly"], { SWORN_TRIGGER: trigger });
+  const code = await child(["hourly"], { SWORN_TRIGGER: trigger }, HOURLY_LIMIT_MS);
   const r = await store.readJSON<Partial<LastHourly>>("state", "daemon/last-hourly.json").catch(() => null);
   const fresh = !!r?.at && Date.parse(r.at) >= t0;
   state.lastHourly = {
@@ -160,7 +199,7 @@ async function daily() {
 // ---------------------------------------------------------------- demonstration
 let watcher: AccountWatcher | null = null;
 async function pollRequests() {
-  if (!watcher || state.current) return;
+  if (!watcher || lanes.demo.current) return;
   const q = (await store.readJSON<DemoRequest[]>("state", "demo/requests.json")) ?? [];
   const next = q.find((r) => r.status === "queued");
   if (!next) return;
@@ -193,7 +232,16 @@ async function pollRequests() {
     }
     state.lastDemo = { at: new Date().toISOString(), id: run.id, error: run.error };
     await saveState();
-    await flushAccounting({ lastJob: "demo" });
+    await flushAccounting({ lastJob: "demo", lastTrigger: "trigger: request from /demo (Stage the breach)" });
+  }).catch(async (e) => {
+    // a stuck or failed run is closed out on the request, never left "running"
+    const q4 = (await store.readJSON<DemoRequest[]>("state", "demo/requests.json").catch(() => null)) ?? [];
+    const me = q4.find((x) => x.id === next.id);
+    if (me && me.status === "running") {
+      me.status = "done";
+      me.why = (e as Error).message.slice(0, 200);
+      await store.writeJSON("state", "demo/requests.json", q4).catch(() => {});
+    }
   });
 }
 
@@ -216,8 +264,13 @@ function ruleWatched(changed: WatchTarget[]) {
       return;
     }
     const trigger = "trigger: watcher (a declared wallet's token account changed on mainnet)";
+    lanes.watch.phase = "examine";
     const { examineFiling, writeRegister } = await import("./examiner");
-    for (const [slug, only] of bySlug) await examineFiling(slug, { only, stage: true, fresh: true, trigger }).catch(() => {});
+    for (const [slug, only] of bySlug) await examineFiling(slug, { only, stage: true, fresh: true, trigger }).catch((e) => {
+      if (e instanceof DeadlineError) throw e;
+    });
+    checkDeadline(); // a stopped job never reaches the seal
+    lanes.watch.phase = "seal"; // from here the hourly run waits for it: the seal and the register go out together
     const { sealChanged, sealNotices } = await import("./notary");
     await sealChanged();
     await writeRegister();
@@ -228,20 +281,35 @@ function ruleWatched(changed: WatchTarget[]) {
     const { regateAll } = await import("./publish");
     await regateAll();
     await writeRegister();
-    await flushAccounting({ lastJob: "mainnet-watch" });
+    await flushAccounting({ lastJob: "mainnet-watch", lastTrigger: trigger });
   }).catch(() => {});
 }
 
-// ---------------------------------------------------------------- heartbeat
+// ---------------------------------------------------------------- heartbeat and alarms
+let lastAlarmKey = "";
+async function publishAlarm(a: Alarm | null) {
+  const key = a ? `${a.kind}|${a.since}` : "";
+  if (key === lastAlarmKey) return;
+  lastAlarmKey = key;
+  const h = (await store.readJSON<Record<string, any>>("public", "health.json").catch(() => null)) ?? {};
+  await store.writeJSON("public", "health.json", { ...h, alarm: a, alarmCheckedAt: new Date().toISOString() }).catch(() => {});
+  if (a) await log({ actor: "scheduler", action: `alarm: ${a.kind.replace("_", " ")}`, reason: "hourly watchdog", outputs: a.message }).catch(() => {});
+}
+
 async function heartbeat() {
   const last = (await runs())[0];
+  const alarm = hourlyAlarm(Date.now(), state.lastHourly?.startedAt ?? null, state.hourlyRunning, state.lastHourly?.ms ?? 10 * 60_000);
+  await publishAlarm(alarm);
   await store.writeJSON("public", "heartbeat.json", {
+    alarm,
+    hourlyDueAt: new Date(lastSlot()).toISOString(),
+    lanes: { demo: lanes.demo.current, watch: lanes.watch.current, daily: lanes.daily.current },
     at: new Date().toISOString(),
     host: process.env.SWORN_HOST_LABEL || os.hostname(),
     runId,
     startedAt,
     uptimeS: Math.round(process.uptime()),
-    current: state.current,
+    current: currentJob(),
     jobs: state.jobs,
     hourlyRunning: state.hourlyRunning ? { startedAt: state.hourlyRunning.startedAt, minutesLeft: hourlyMinutesLeft() } : null,
     lastHourly: state.lastHourly,
@@ -263,13 +331,16 @@ async function main() {
     reason: "trigger: service start (systemd)",
     outputs: `hourly at :05 UTC in its own process (next ${hourlyAt.toISOString()}), daily sweep 03:30 UTC, heartbeat 60 s, demo requests every 3 s, declared wallets on mainnet every 2 min`,
   });
+  // A slot missed while the service was down or stuck is made up at once, not at the next :05.
+  const missed = !state.hourlyRunning && (!state.lastHourly || Date.parse(state.lastHourly.startedAt) < lastSlot());
+  if (missed && Date.now() - lastSlot() > 5 * 60_000) setTimeout(() => hourly("trigger: catch-up (the scheduled run did not start)").catch(() => {}), 20_000);
   const tok = await demoToken();
   if (tok && demoKeysPresent()) {
     watcher = new AccountWatcher(tok.wallets.team.tokenAccount, (src) => {
       // A change nobody staged: rule it anyway.
       job("watcher", async () => {
         const r = await reExamineLock(`trigger: watcher (team token account changed, seen by ${src})`);
-        await flushAccounting({ lastJob: "watcher" });
+        await flushAccounting({ lastJob: "watcher", lastTrigger: `trigger: watcher (team token account changed, seen by ${src})` });
         return r;
       }).catch(() => {});
     });

@@ -12,6 +12,8 @@ import { filingAnswerText, tgeDateFrom } from "../core/filing";
 import type { Claim, FilingMeta, Ruling, RulingSet } from "../core/types";
 import type { FilingContext } from "../core/verifiers";
 import { getFiling } from "./data";
+import { DeadlineError, withDeadline } from "../core/deadline";
+import { asksExplanation, withheldRuling } from "../core/publication";
 
 export const HERO_SLUG = "jito";
 /** The six claims the landing sheet checks live (SPEC §6.7): a truthful mix. */
@@ -87,7 +89,11 @@ export interface LiveResult {
   ruling: Ruling;
   live: boolean; // false when the stored ruling was served (cap reached or a source failed)
   reason?: string;
+  /** The check ran past its time limit (60 s); the stored ruling is shown. */
+  timedOut?: boolean;
 }
+
+export const RERUN_LIMIT_MS = 60_000;
 
 /**
  * Run claims of one filing now. Yields each result as it lands, in the order given.
@@ -122,11 +128,22 @@ export async function* runClaims(slug: string, claimIds: string[]): AsyncGenerat
     }
     const v = routeClaim(c);
     try {
-      const d = await v.run(c, ctx);
+      const d = await withDeadline(RERUN_LIMIT_MS, "This check", () => v.run(c, ctx));
       const r: Ruling = { claimId: c.id, filingId: meta.filingId, slug, rule: v.code, ruleVersion: v.version, checkedAt: new Date().toISOString(), ...d };
       r.rulingHash = hashRuling(r);
+      // The publication gate applies to a fresh result as it does to a stored one: a finding that
+      // asks the issuer for an explanation is not shown until its notice is checked by hand.
+      if (asksExplanation(r)) {
+        yield { claimId: id, ruling: withheldRuling(r, "a notice being filed"), live: false, reason: "Under review: a finding on this claim is published only after a hand check and 48 hours' notice to the issuer." };
+        continue;
+      }
       yield { claimId: id, ruling: r, live: true };
     } catch (e) {
+      if (e instanceof DeadlineError) {
+        const last = storedOf(id);
+        if (last) yield { claimId: id, ruling: last, live: false, timedOut: true, reason: "This check took longer than 60 seconds, so it was stopped. Showing the stored ruling of " + last.checkedAt + "." };
+        continue;
+      }
       const last = storedOf(id);
       if (last) yield { claimId: id, ruling: { ...last, error: (e as Error).message }, live: false, reason: "A source did not answer. Showing the stored ruling of " + last.checkedAt + "." };
     }

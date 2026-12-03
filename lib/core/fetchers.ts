@@ -22,6 +22,13 @@ export interface Movement extends Partial<Omit<TxMovement, "change" | "counterpa
   counterparty: string | null; // the other owner with the largest opposite change (null for a burn)
 }
 
+/**
+ * `fresh` (the watcher re-reading right after a chain change) applies only to Coingecko's
+ * current-state reads. A transfer or trade walk, a price history or a chart is never forced past
+ * the cache: a busy wallet's walk is dozens of pages, and the months already read cannot change.
+ */
+export const freshAllowed = (path: string) => /\/onchain\/wallets\/[^/]+\/balances|\/supply_breakdown|\/top_holders|\/tokens\/[^/]+\/info|\/simple\/price|^\/coins\/[^/?]+\?/.test(path);
+
 export class Fetchers {
   private memo = new Map<string, Promise<any>>();
   constructor(public opts: FetcherOpts = {}) {}
@@ -38,7 +45,12 @@ export class Fetchers {
   }
   private cgCall(key: string, path: string, label: string, fresh = this.opts.fresh): Promise<CgResult> {
     if (this.opts.noCg) return Promise.resolve(this.cgOff(label, path));
-    return this.once(key, () => cg(path, label, { fresh }));
+    return this.once(key, () => cg(path, label, { fresh: !!fresh && freshAllowed(path) }));
+  }
+  /** The wallet's Coingecko balances again, past the cache (one credit): used when a cached read disagrees with the chain. */
+  cgBalancesFresh(addr: string) {
+    if (this.opts.noCg) return Promise.resolve(this.cgOff("Wallet token balances", cgPaths.walletBalances(addr)));
+    return this.once("balF:" + addr, () => cg(cgPaths.walletBalances(addr), "Wallet token balances (read again, past the cache)", { fresh: true }));
   }
 
   mint(mint: string): Promise<{ info: MintInfo | null; exhibit: Exhibit; error?: string }> {

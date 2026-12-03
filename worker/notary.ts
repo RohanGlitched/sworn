@@ -61,7 +61,11 @@ export async function sendMemo(memo: string): Promise<{ tx: string; slot: number
     ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 1_000 }),
     new TransactionInstruction({ programId: MEMO_PROGRAM, keys: [{ pubkey: kp.publicKey, isSigner: true, isWritable: false }], data: Buffer.from(memo, "utf8") }),
   );
-  const sig = await sendAndConfirmTransaction(conn, tx, [kp], { commitment: "confirmed" });
+  // a devnet confirmation that never arrives must not hold a seal (and the lane behind it) forever
+  const sig = await Promise.race([
+    sendAndConfirmTransaction(conn, tx, [kp], { commitment: "confirmed" }),
+    new Promise<never>((_, rej) => setTimeout(() => rej(new Error("Devnet did not confirm the memo within 90 s.")), 90_000).unref()),
+  ]);
   const st = await conn.getTransaction(sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
   const fee = st?.meta?.fee ?? 0;
   totals.lamports += fee;

@@ -2,6 +2,7 @@
 // Coingecko-decided findings that are not claims of the filing (undeclared large holders,
 // declared non-circulating wallets vs Coingecko's supply breakdown).
 import { hashRulingObject } from "../lib/core/hash";
+import { DeadlineError } from "../lib/core/deadline";
 import { cg, cgPaths } from "../lib/core/cg";
 import { Fetchers } from "../lib/core/fetchers";
 import { REGISTRY } from "../lib/core/registry";
@@ -117,6 +118,7 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
       const d = await v.run(c, ctx);
       r = { claimId: c.id, filingId: meta.filingId, slug, rule: v.code, ruleVersion: v.version, checkedAt: new Date().toISOString(), ...d };
     } catch (e) {
+      if (e instanceof DeadlineError) throw e; // the job's time is up: stop, keep what the last run published
       const last = prev?.rulings.find((x) => x.claimId === c.id);
       r = last
         ? { ...last, error: "Not checked at this run: a source failed. Showing the ruling from " + last.checkedAt + "." }
