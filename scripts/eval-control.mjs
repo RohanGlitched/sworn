@@ -92,6 +92,10 @@ async function mintFacts(mint) {
   return f;
 }
 async function walletBalance(owner, mint) {
+  // a filing may give the token account itself rather than its owner
+  const acc = await rpc("getAccountInfo", [owner, { encoding: "jsonParsed", commitment: "confirmed" }]);
+  const parsed = acc.value?.data?.parsed;
+  if (parsed?.type === "account" && parsed.info.mint === mint) return { slot: acc.context.slot, accounts: 1, balance: parsed.info.tokenAmount.uiAmount ?? 0, address: "is itself the token account" };
   const r = await rpc("getTokenAccountsByOwner", [owner, { mint }, { encoding: "jsonParsed", commitment: "confirmed" }]);
   return { slot: r.context.slot, accounts: r.value.length, balance: r.value.reduce((s, a) => s + (a.account.data.parsed.info.tokenAmount.uiAmount ?? 0), 0) };
 }
@@ -144,14 +148,25 @@ const host = LOCATION === "global" ? "aiplatform.googleapis.com" : `${LOCATION}-
 const URL_ = `https://${host}/v1/projects/${PROJECT}/locations/${LOCATION}/publishers/google/models/${MODEL}:generateContent`;
 let spent = { inTok: 0, outTok: 0 };
 const costNow = () => (spent.inTok * PRICE.in + spent.outTok * PRICE.out) / 1e6;
+const CACHE = path.join(ROOT, "data/state/eval-work/control-answers.json");
+const cached = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
 async function ask(it) {
+  const key = it.id + ":" + MODEL;
+  if (cached[key]) return cached[key];
+  const a = await ask1(it);
+  cached[key] = a;
+  mkdirSync(path.dirname(CACHE), { recursive: true });
+  writeFileSync(CACHE, JSON.stringify(cached));
+  return a;
+}
+async function ask1(it) {
   if (costNow() > HARD_CAP_USD * 0.9) throw new Error("budget guard: estimated spend passed 90% of the cap");
   const body = { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: "user", parts: [{ text: userOf(it) }] }], generationConfig: { temperature: 0, maxOutputTokens: 2048, responseMimeType: "application/json", responseSchema: SCHEMA, thinkingConfig: { thinkingLevel: "low" } } };
   const go = async () => fetch(URL_, { method: "POST", headers: { authorization: "Bearer " + (await accessToken()), "content-type": "application/json" }, body: JSON.stringify(body) });
   let r = await go();
   let text = await r.text();
   if (r.status === 400 && /thinking/i.test(text)) { delete body.generationConfig.thinkingConfig; r = await go(); text = await r.text(); }
-  if (r.status === 429 || r.status >= 500) { await new Promise((x) => setTimeout(x, 4000)); r = await go(); text = await r.text(); }
+  for (let i = 1; i <= 5 && (r.status === 429 || r.status >= 500); i++) { await new Promise((x) => setTimeout(x, 10000 * i)); r = await go(); text = await r.text(); }
   if (r.status !== 200) throw new Error(`Vertex ${r.status}: ${text.slice(0, 200)}`);
   const j = JSON.parse(text);
   spent.inTok += j.usageMetadata?.promptTokenCount ?? 0;
