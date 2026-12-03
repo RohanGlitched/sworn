@@ -17,62 +17,112 @@ interface Status {
 const s1 = (ms?: number) => (typeof ms === "number" ? `${(ms / 1000).toFixed(ms < 1000 ? 2 : 1)} s` : "");
 const t = (iso?: string) => (iso ? iso.slice(11, 19) : "");
 
-export function BreachDemo({ initial, amount }: { initial: DemoRun[]; amount: string }) {
+export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; amount: string; medianMs?: number }) {
   const [st, setSt] = useState<Status | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // the request this visitor just made: while it is set the panel shows only that run
+  const [mine, setMine] = useState<{ id: string; at: number } | null>(null);
+  const [myRun, setMyRun] = useState<DemoRun | null>(null);
+  const [myState, setMyState] = useState<string>("queued");
+  const [tick, setTick] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch("/api/demo/status");
+      const r = await fetch(`/api/demo/status?x=${Date.now()}`, { cache: "no-store" });
       if (r.ok) setSt(await r.json());
     } catch {}
   }, []);
+  const poll = useCallback(async (id: string) => {
+    try {
+      const r = await fetch(`/api/demo/status?run=${encodeURIComponent(id)}&x=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) return;
+      const j = await r.json();
+      setSt(j);
+      if (j.request) setMyState(j.request.status);
+      if (j.run) setMyRun(j.run);
+    } catch {}
+  }, []);
   const runs = st?.runs ?? initial;
-  const run = runs[0] ?? null;
-  const active = !!st && (st.pending.length > 0 || (!!run && !run.cureRuledAt && !run.error && Date.now() - Date.parse(run.sentAt ?? run.requestedAt ?? "0") < 15 * 60_000));
+  const run: DemoRun | null = mine ? myRun : (runs[0] ?? null);
+  const mineDone = !!mine && (!!myRun?.cureRuledAt || !!myRun?.error || myState === "refused" || (myState === "done" && !!myRun));
+  const active = mine
+    ? !mineDone
+    : !!st && (st.pending.length > 0 || (!!run && !run.cureRuledAt && !run.error && Date.now() - Date.parse(run.sentAt ?? run.requestedAt ?? "0") < 15 * 60_000));
 
   useEffect(() => {
     load();
   }, [load]);
   useEffect(() => {
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(load, active ? 5000 : 45_000);
+    if (mine && !mineDone) {
+      timer.current = setTimeout(() => {
+        poll(mine.id);
+        setTick((n) => n + 1);
+      }, 1000);
+    } else {
+      timer.current = setTimeout(load, active ? 5000 : 45_000);
+    }
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [st, active, load]);
+  }, [st, tick, active, mine, mineDone, load, poll]);
+  // when a run finishes, read the plain status once for the next free slot
+  useEffect(() => {
+    if (mineDone) load();
+  }, [mineDone, load]);
+  // a slot opens at a clock time: re-render then, so the button does not wait for the next poll
+  const nextAtMs = st?.slot.nextAt ? Date.parse(st.slot.nextAt) : null;
+  useEffect(() => {
+    if (!nextAtMs || nextAtMs <= Date.now()) return;
+    const h = setTimeout(() => setTick((n) => n + 1), Math.min(nextAtMs - Date.now() + 200, 2_000_000));
+    return () => clearTimeout(h);
+  }, [nextAtMs]);
+  const slotOk = !!st && (st.slot.ok || (nextAtMs !== null && nextAtMs <= Date.now()));
 
   async function stage() {
     setBusy(true);
     setMsg(null);
+    // clear the previous run at once: the panel is about this press only
+    setMyRun(null);
+    setMyState("queued");
     try {
-      const r = await fetch("/api/demo/stage", { method: "POST" });
+      const r = await fetch("/api/demo/stage", { method: "POST", cache: "no-store" });
       const j = await r.json();
-      if (j.queued) setMsg(`Queued as ${j.request?.id ?? "a new request"}. ${j.note ? j.note + " " : ""}Each step below fills in as it happens.`);
-      else setMsg(j.error ?? j.why ?? "Not queued.");
-      await load();
+      if (j.queued && j.request?.id) {
+        setMine({ id: j.request.id, at: Date.now() });
+        setMsg(`Sent as ${j.request.id}. ${j.note ? j.note + " " : ""}Each step fills in as it happens.`);
+        poll(j.request.id);
+      } else {
+        setMine(null);
+        setMsg(j.error ?? j.why ?? "Not queued.");
+        await load();
+      }
     } catch {
+      setMine(null);
       setMsg("The request did not reach the server. Check your connection and press again.");
     } finally {
       setBusy(false);
     }
   }
+  const elapsed = mine && !mineDone ? Math.max(0, (Date.now() - mine.at) / 1000) : null;
+  const mySeal = mine && run?.ms?.seal ? run.ms.seal : null;
 
   const online = st?.worker?.online;
-  const live = active && run && !run.cureRuledAt;
-  const steps: { k: string; ic: IconName; c: string; done: boolean; time?: string; body: ReactNode }[] = run
+  const shown: DemoRun | null = run ?? (mine ? ({ id: mine.id, trigger: "public" } as DemoRun) : null);
+  const live = active && !!shown && !shown.cureRuledAt;
+  const steps: { k: string; ic: IconName; c: string; done: boolean; time?: string; body: ReactNode }[] = shown
     ? [
         {
           k: "Lock broken",
           ic: "lock",
           c: "var(--v-breached)",
-          done: !!run.stageTx,
-          time: t(run.confirmedAt),
-          body: run.stageTx ? (
+          done: !!shown.stageTx,
+          time: t(shown.confirmedAt),
+          body: shown.stageTx ? (
             <>
-              {amount} EXHBT leave the locked team wallet. <a href={explorerTx(run.stageTx, "devnet")}>Transaction</a>
+              {amount} EXHBT leave the locked team wallet. <a href={explorerTx(shown.stageTx, "devnet")}>Transaction</a>
             </>
           ) : (
             "The worker sends the transfer from Sworn's own devnet wallet."
@@ -82,19 +132,19 @@ export function BreachDemo({ initial, amount }: { initial: DemoRun[]; amount: st
           k: "Watcher sees it",
           ic: "eye",
           c: "var(--tx-2)",
-          done: !!run.detectedAt,
-          time: run.detectedAt ? `+${s1(run.ms?.detect === 0 ? run.ms?.detectFromSend : run.ms?.detect)}` : undefined,
-          body: run.detectedAt ? `Through ${run.detectedBy === "subscription" ? "the account subscription" : "the 20-second poll"}${run.ms?.detect === 0 ? ", before the sender's own confirmation came back" : ""}.` : "Account subscription, with a 20-second poll behind it.",
+          done: !!shown.detectedAt,
+          time: shown.detectedAt ? `+${s1(shown.ms?.detect === 0 ? shown.ms?.detectFromSend : shown.ms?.detect)}` : undefined,
+          body: shown.detectedAt ? `Through ${shown.detectedBy === "subscription" ? "the account subscription" : "the 20-second poll"}${shown.ms?.detect === 0 ? ", before the sender's own confirmation came back" : ""}.` : "Account subscription, with a 20-second poll behind it.",
         },
         {
           k: "Ruled Breached, notice filed",
           ic: "gavel",
           c: "var(--v-breached)",
-          done: !!run.noticeId,
-          time: run.noticeId ? `+${s1(run.ms?.notice)}` : undefined,
-          body: run.noticeId ? (
+          done: !!shown.noticeId,
+          time: shown.noticeId ? `+${s1(shown.ms?.notice)}` : undefined,
+          body: shown.noticeId ? (
             <>
-              W-202 ruled the lock broken. <Link href={`/notices/${run.noticeId}`}>Notice {run.noticeId}</Link>
+              W-202 ruled the lock broken. <Link href={`/notices/${shown.noticeId}`}>Notice {shown.noticeId}</Link>
             </>
           ) : (
             "W-202 re-rules the lock claim."
@@ -104,11 +154,11 @@ export function BreachDemo({ initial, amount }: { initial: DemoRun[]; amount: st
           k: "Sealed on Solana devnet",
           ic: "seal",
           c: "var(--accent-tx)",
-          done: !!run.sealTx,
-          time: run.sealTx ? `+${s1(run.ms?.seal)}` : undefined,
-          body: run.sealTx ? (
+          done: !!shown.sealTx,
+          time: shown.sealTx ? `+${s1(shown.ms?.seal)}` : undefined,
+          body: shown.sealTx ? (
             <>
-              The notice&apos;s hash in a memo. <a href={explorerTx(run.sealTx, "devnet")}>Memo</a>
+              The notice&apos;s hash in a memo. <a href={explorerTx(shown.sealTx, "devnet")}>Memo</a>
             </>
           ) : (
             "The notice's hash goes into a devnet memo."
@@ -118,11 +168,11 @@ export function BreachDemo({ initial, amount }: { initial: DemoRun[]; amount: st
           k: "Cured",
           ic: "check",
           c: "var(--v-holds)",
-          done: !!run.cureTx,
-          time: run.cureTx ? t(run.curedAt) : undefined,
-          body: run.cureTx ? (
+          done: !!shown.cureTx,
+          time: shown.cureTx ? t(shown.curedAt) : undefined,
+          body: shown.cureTx ? (
             <>
-              Tokens sent back{run.cureVerdict ? ", the lock holds again and the notice is marked cured" : ""}. <a href={explorerTx(run.cureTx, "devnet")}>Transaction</a>
+              Tokens sent back{shown.cureVerdict ? ", the lock holds again and the notice is marked cured" : ""}. <a href={explorerTx(shown.cureTx, "devnet")}>Transaction</a>
             </>
           ) : (
             "Two minutes later the tokens go back."
@@ -132,14 +182,14 @@ export function BreachDemo({ initial, amount }: { initial: DemoRun[]; amount: st
     : [];
   const next = steps.findIndex((x) => !x.done);
   const label = busy
-    ? "Queuing"
+    ? "Sending"
     : active
-      ? "A staging is running"
+      ? "Running, back in about 2 min"
       : !st
         ? "Stage the breach"
         : !online
           ? "Worker not answering"
-          : !st.slot.ok
+          : !slotOk
             ? `Next slot at ${st.slot.nextAt ? st.slot.nextAt.slice(11, 16) + " UTC" : "later"}`
             : "Stage the breach";
 
@@ -157,21 +207,32 @@ export function BreachDemo({ initial, amount }: { initial: DemoRun[]; amount: st
         <div className="who">
           <b>{live ? "A staged breach is running" : "Break the demonstration lock"}</b>
           <span>
-            {st && !st.slot.ok && !live ? st.slot.why : st?.worker?.hourly && online ? st.worker.hourly : `${amount} EXHBT out of a wallet the demo filing locks until 2027. Sworn's keys, not yours.`}
+            {st && !slotOk && !live ? st.slot.why : st?.worker?.hourly && online ? st.worker.hourly : `${amount} EXHBT out of a wallet the demo filing locks until 2027. Sworn's keys, not yours.`}
           </span>
         </div>
-        <button type="button" className="btn btn-primary" disabled={busy || !online || !st?.slot.ok || active} onClick={stage}>
+        <button type="button" className="btn btn-primary" disabled={busy || !online || !slotOk || active} onClick={stage}>
           <I name="play" />
           {label}
         </button>
       </div>
+      {mine && (elapsed !== null || mySeal) ? (
+        <p className="bd-msg bd-yours" role="status">
+          {mySeal ? (
+            <>
+              <b>Your run: {(mySeal / 1000).toFixed(1)} s</b> from the transfer to a sealed notice{medianMs ? <>, against a median of {(medianMs / 1000).toFixed(1)} s</> : null}.
+            </>
+          ) : (
+            <>Your run: {elapsed!.toFixed(0)} s since you pressed{medianMs ? <>, median to a sealed notice {(medianMs / 1000).toFixed(1)} s</> : null}.</>
+          )}
+        </p>
+      ) : null}
       {msg ? (
         <p className="bd-msg" role="status">
           {msg}
         </p>
       ) : null}
-      {run ? (
-        <ol className="bd-steps" aria-label={`${live ? "This run" : "The latest run"}, ${run.id}`}>
+      {shown ? (
+        <ol className="bd-steps" aria-label={`${live ? "This run" : "The latest run"}, ${shown.id}`}>
           {steps.map((x, i) => {
             const now = !x.done && i === next && live;
             return (

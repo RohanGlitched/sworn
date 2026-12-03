@@ -168,7 +168,7 @@ export default async function Home() {
               How the demonstration works <I name="arrow" />
             </Link>
           </div>
-          <BreachDemo initial={demo.runs} amount={fmt(STAGE_AMOUNT)} />
+          <BreachDemo initial={demo.runs} amount={fmt(STAGE_AMOUNT)} medianMs={lat?.seal?.median} />
         </div>
       </section>
 

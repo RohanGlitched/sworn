@@ -88,7 +88,7 @@ export default async function DemoPage() {
       <section className="pg-band">
         <div className="wrap dm-top">
           <div className="dm-live">
-            <BreachDemo initial={facts.runs} amount={fmtInt(STAGE_AMOUNT)} />
+            <BreachDemo initial={facts.runs} amount={fmtInt(STAGE_AMOUNT)} medianMs={lat?.seal?.median} />
             <p className="dm-src">
               Live status as JSON: <a className="ln" href="/api/demo/status">/api/demo/status</a>. Read from Solana devnet RPC; Coingecko does not index devnet tokens.
             </p>
