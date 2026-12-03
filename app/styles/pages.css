@@ -975,3 +975,13 @@ select {
 .page-top.is-short {
   padding-bottom: clamp(24px, 3vw, 40px);
 }
+/* 44 px hit areas at phone width: notice titles and transaction links */
+@media (max-width: 600px) {
+  .nt-title a,
+  .nt-hash a,
+  .note-box a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

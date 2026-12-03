@@ -1865,3 +1865,42 @@ kbd {
 .chapter.motion + .sec {
   padding-top: 8px;
 }
+
+/* who reads the register: all four on wide screens; two and a fold on phones */
+.who-fold {
+  display: none;
+}
+@media (max-width: 760px) {
+  .who-more {
+    display: none;
+  }
+  .who-fold {
+    display: block;
+    margin-top: 22px;
+  }
+  .who-fold > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 620;
+    cursor: pointer;
+  }
+  .who-fold[open] > summary {
+    margin-bottom: 18px;
+  }
+}
+/* the seal's number: an inked lowlight so it reads on the embossed centre */
+.blind-seal .bs-hi text.bs-id {
+  stroke: rgba(40, 36, 28, 0.55);
+  stroke-width: 1.1px;
+  paint-order: stroke fill;
+}
+/* phones: each example quote is cut to three lines; the full words are one tap away on the ruling */
+@media (max-width: 600px) {
+  .vd-q {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}

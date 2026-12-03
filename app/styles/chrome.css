@@ -484,3 +484,19 @@ kbd {
   }
 }
 
+/* at phone width the footer is three short groups of inline links; the machine-readable links live in the docs */
+@media (max-width: 520px) {
+  .foot-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 28px 0;
+  }
+  .foot-cols > :nth-child(4) {
+    display: none;
+  }
+  .foot-cols ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+}
