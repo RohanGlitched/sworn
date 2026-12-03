@@ -16,7 +16,7 @@ KEYS='^(COINGECKO_API_KEY|COINGECKO_BASE|COINGECKO_PLAN|SOLANA_RPC_URL|NOTARY_CL
 grep -E "$KEYS" "$APP/.env.local" > "$DROP/env" || true
 {
   echo "STORE_DRIVER=gcs"
-  echo "CG_CACHE_MIN_TTL_MS=${CG_CACHE_MIN_TTL_MS:-21600000}"
+  echo "CG_CACHE_MIN_TTL_MS=${CG_CACHE_MIN_TTL_MS:-43200000}"
   echo "SWORN_HOST_LABEL=$VM"
   grep -q '^SITE_URL=' "$DROP/env" || echo "SITE_URL=https://sworn-three.vercel.app"
   grep -q '^GCS_BUCKET=' "$DROP/env" || echo "GCS_BUCKET=sworn-register-1948"
