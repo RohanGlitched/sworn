@@ -989,3 +989,131 @@
 .chip-awake .awake-led {
   margin-top: 0;
 }
+
+/* ---------- R3: the bench is paper in both themes ----------
+   A carbon-copy slip on a cream ground, the call lines typed in mono, and the verifier modules as
+   index cards. Nothing on it is black, in either theme. */
+.bench {
+  --g-holds: var(--blue);
+  --g-differs: var(--red);
+  --g-dau: var(--violet);
+  --g-changed: var(--graphite);
+  --g-cant: #7a5c00;
+  --v-holds: var(--blue);
+  --v-differs: var(--red);
+  --v-dau: var(--violet);
+  --v-changed: var(--graphite);
+  --v-cant: #7a5c00;
+  --v-review: #3f4b5b;
+  --panel: #efeadf;
+  --panel-2: #f2ede3;
+  --panel-key: #f8f5ee;
+  --panel-edge: rgba(27, 33, 48, 0.14);
+  --room-deep: #ddd6c6;
+  --glass: #fbf9f4;
+  --glass-ink: #1b2130;
+  --glass-dim: #555b69;
+  --fg: #1b2130;
+  --fg-2: #3c4354;
+  --fg-3: #565c6a;
+  --line: rgba(27, 33, 48, 0.16);
+  --line-2: rgba(27, 33, 48, 0.32);
+  --focus: #1f4fd1;
+  color: var(--fg);
+  background: #efeadf;
+  border-radius: 3px;
+  box-shadow: 0 1px 0 #c9c3b3, 0 26px 50px -26px rgba(0, 0, 0, 0.6);
+}
+.bench a {
+  color: var(--fg);
+}
+.b-col {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.b-card {
+  background: var(--panel-key);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+/* the slip: carbon-copy blue ruling on cream, a red rule under its head */
+.b-screen {
+  background:
+    linear-gradient(var(--glass), var(--glass)) top / 100% 40px no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 21px, rgba(34, 65, 127, 0.09) 21px 22px),
+    var(--glass);
+  box-shadow: inset 0 0 0 1px var(--panel-edge), 0 1px 2px rgba(27, 33, 48, 0.1);
+  border-radius: 2px;
+}
+.b-screen::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  height: 1px;
+  background: rgba(179, 35, 47, 0.45);
+}
+.b-screen.flag {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--g-differs) 60%, transparent), 0 1px 2px rgba(27, 33, 48, 0.1);
+}
+.b-screen[data-v="doesnt_add_up"].flag {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--g-dau) 60%, transparent), 0 1px 2px rgba(27, 33, 48, 0.1);
+}
+.b-route > span {
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+/* the four verifier modules: index cards, no inner black box, no status dot */
+.b-mod {
+  border-radius: 2px;
+  background:
+    linear-gradient(rgba(179, 35, 47, 0.4), rgba(179, 35, 47, 0.4)) 0 34px / 100% 1px no-repeat,
+    var(--glass);
+  box-shadow: inset 0 0 0 1px var(--panel-edge), 0 1px 2px rgba(27, 33, 48, 0.08);
+}
+.b-mod.busy {
+  box-shadow: inset 0 0 0 1.5px var(--fg), 0 1px 2px rgba(27, 33, 48, 0.08);
+}
+.b-mod-led {
+  display: none;
+}
+.b-mod-g {
+  min-height: 72px;
+  padding: 4px 0 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--fg);
+}
+.b-mod.idle .b-mod-g {
+  color: var(--fg-3);
+}
+.b-led[data-on] {
+  background: #1e7a46;
+  box-shadow: none;
+}
+.b-key {
+  background: var(--panel-key);
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--panel-edge), 0 1px 0 rgba(27, 33, 48, 0.14);
+}
+.b-speed {
+  background: #e2dccd;
+}
+.b-speed button {
+  color: var(--fg-2);
+}
+.b-speed button.on {
+  background: var(--fg);
+  color: #f8f5ee;
+}
+.b-slips > li:not(.b-slip-empty) {
+  filter: drop-shadow(0 1px 2px rgba(27, 33, 48, 0.22));
+}
+.b-slip {
+  background: #fffdf8;
+}
+.b-bus-in {
+  box-shadow: inset 0 0 0 1px var(--panel-edge);
+}
+.b-lanes {
+  box-shadow: inset -1px 0 0 var(--line);
+}

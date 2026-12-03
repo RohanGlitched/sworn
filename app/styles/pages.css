@@ -965,3 +965,13 @@ select {
   margin: 0;
   padding: 0 20px 16px;
 }
+
+/* counts inside filter chips are read, so they keep body contrast (agent log, notices) */
+.reg-chips .chip .faint {
+  color: var(--fg-2);
+  opacity: 1;
+}
+/* an under-review notice page is short: no dead band before the footer */
+.page-top.is-short {
+  padding-bottom: clamp(24px, 3vw, 40px);
+}

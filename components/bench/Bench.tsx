@@ -326,7 +326,8 @@ export function Bench({ initial, autoplay = true, compact = false }: { initial: 
       ctx.moveTo(x, top - 4);
       ctx.lineTo(x, H);
       ctx.stroke();
-      ctx.globalAlpha = 0.75;
+      // the time ticks are read, not decoration: full ink for contrast on the slip
+      ctx.globalAlpha = 1;
       ctx.fillStyle = dim;
       ctx.fillText(`${+(t / 1000).toFixed(1)} s`, x + 4, 9);
     }

@@ -114,7 +114,7 @@ export default async function NoticePage({ params }: { params: Promise<{ id: str
 /** A notice about a real issuer before its hand check: its number and filing, nothing more. */
 function UnderReviewPage({ n }: { n: Notice }) {
   return (
-    <section className="page-top">
+    <section className="page-top is-short">
       <div className="wrap">
         <p className="crumb">
           <Link href="/notices">Notices</Link> / {n.id}
