@@ -196,7 +196,7 @@ Not ours: produced by a local test clone, superseded. The register's own seals c
 | | |
 |---|---|
 | ![Home: the register as an app window, with the Streamflow ruling open](docs/screens/home.png) | ![A filing: claims list, ruling, evidence timeline and seal proof](docs/screens/filing-streamflow.png) |
-| ![The register: filters, status groups and a detail panel](docs/screens/register.png) | ![Notices: under review, withdrawn with the reason, demonstration](docs/screens/notices.png) |
+| ![The register: filters, status groups and a detail panel](docs/screens/register.png) | ![Accuracy and errata: what Sworn got wrong, and the evaluation](docs/screens/accuracy.png) |
 | ![Stage the breach on devnet](docs/screens/demo.png) | ![The agent console: heartbeat, last run and the log](docs/screens/agent.png) |
 | ![Docs: rules, verifiers, data sources and the API](docs/screens/docs.png) | |
 
