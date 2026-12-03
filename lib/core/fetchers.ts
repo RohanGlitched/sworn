@@ -4,7 +4,7 @@ import { PublicKey } from "@solana/web3.js";
 import { cg, cgPaths, transferWindows, type CgResult, type TransferQuery } from "./cg";
 import { BPF_UPGRADEABLE, getAccountOwner, getMint, getParsed, getSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
 import type { Exhibit } from "./types";
-import { movementOf, type TxMovement } from "./txparse";
+import { movementsOf, type TxMovement } from "./txparse";
 
 export interface FetcherOpts {
   fresh?: boolean;
@@ -56,6 +56,16 @@ export class Fetchers {
   }
   cgTokenInfo(mint: string) {
     return this.cgCall("info:" + mint, cgPaths.tokenInfo(mint), "Onchain token info (authorities, holders)");
+  }
+  cgMarketChartRange(id: string, fromIso: string, days: number) {
+    const from = Math.floor(Date.parse(fromIso + "T00:00:00Z") / 1000);
+    return this.cgCall(`mcr:${id}:${from}:${days}`, cgPaths.marketChartRange(id, from, from + days * 86400), "Market chart over a range (price, market cap, volume)");
+  }
+  cgSimplePrice(ids: string[]) {
+    return this.cgCall("sp:" + ids.join(","), cgPaths.simplePrice(ids), "USD prices");
+  }
+  cgExchangeVolume(id: string, days: number) {
+    return this.cgCall(`exv:${id}:${days}`, cgPaths.exchangeVolumeChart(id, days), "Exchange volume chart (BTC per day)");
   }
   cgHistory(id: string, isoDate: string) {
     const [y, m, d] = isoDate.split("-");
@@ -231,16 +241,22 @@ export class Fetchers {
   /**
    * Full movement history of `holder`'s balance of `mint`, oldest first: every signature on its
    * token accounts (paged to the end, newest first), each transaction's token-balance change for
-   * the holder, with burns told apart from transfers. A transaction the RPC doesn't return is
-   * asked for again; if it still can't be read it is listed in `missing`, and the history is not
+   * the holder, with burns told apart from transfers (a transaction that does both gives two
+   * legs). Token accounts the holder closed or replaced are found through the holder's own
+   * signatures (the newest `ownerScan`), so they are not missing from the rebuild. Transactions
+   * in the same slot keep their order in the block. A transaction the RPC doesn't return is asked
+   * for again; if it still can't be read it is listed in `missing`, and the history is not
    * complete. Capped at `maxTx` transactions (then `capped` is true and older history is missing).
    */
-  history(holder: string, mint: string, accounts: string[], maxTx = 1200) {
+  history(holder: string, mint: string, accounts: string[], maxTx = 1200, ownerScan = 1000) {
     return this.once("hist:" + holder + mint + ":" + maxTx, async () => {
       const exhibits: Exhibit[] = [];
-      const sigs: { signature: string; blockTime: number | null; slot: number; err: unknown }[] = [];
+      type Sig = { signature: string; blockTime: number | null; slot: number; err: unknown; ord?: number };
+      const sigs: Sig[] = [];
       let capped = false;
-      for (const acc of accounts) {
+      let ord = 0;
+      const readAccount = async (acc: string, label: string) => {
+        const got: Sig[] = [];
         let before: string | undefined;
         for (let page = 0; ; page++) {
           if (page >= 25) {
@@ -248,18 +264,44 @@ export class Fetchers {
             break;
           }
           const r = await getSignatures(acc, 1000, before, this.url);
-          if (page === 0) exhibits.push({ ...r.exhibit, label: "Every signature on the wallet's token account" });
+          if (page === 0) exhibits.push({ ...r.exhibit, label });
           if (!r.ok) {
             capped = true; // a page we couldn't read: older history unknown
             break;
           }
-          const got = (r.result ?? []) as typeof sigs;
-          sigs.push(...got);
-          if (got.length < 1000) break;
-          before = got[got.length - 1].signature;
+          const list = (r.result ?? []) as Sig[];
+          got.push(...list);
+          if (list.length < 1000) break;
+          before = list[list.length - 1].signature;
         }
+        // the RPC lists newest first, and within one slot by descending position in the block
+        for (const g of got.reverse()) sigs.push({ ...g, ord: ord++ });
+      };
+      const known = new Set(accounts);
+      for (const acc of accounts) await readAccount(acc, "Every signature on the wallet's token account");
+      // Closed or replaced token accounts: the holder's own signatures name them in their balances.
+      const closedFound: string[] = [];
+      if (ownerScan > 0 && !accounts.includes(holder)) {
+        const r = await getSignatures(holder, Math.min(1000, ownerScan), undefined, this.url);
+        if (r.ok) {
+          const seen = new Set(sigs.map((x) => x.signature));
+          const own = ((r.result ?? []) as Sig[]).filter((x) => !x.err && !seen.has(x.signature));
+          for (const s of own) {
+            const t = await this.tx(s.signature);
+            const keys: string[] = (t.tx?.transaction?.message?.accountKeys ?? []).map((k: any) => (typeof k === "string" ? k : k.pubkey));
+            for (const b of [...(t.tx?.meta?.preTokenBalances ?? []), ...(t.tx?.meta?.postTokenBalances ?? [])]) {
+              const acc = keys[b.accountIndex];
+              if (b.mint === mint && b.owner === holder && acc && !known.has(acc)) {
+                known.add(acc);
+                closedFound.push(acc);
+              }
+            }
+          }
+          exhibits.push({ ...r.exhibit, label: "The holder's own signatures (to find token accounts it closed or replaced)", excerpt: `${own.length} transactions read${closedFound.length ? `; ${closedFound.length} other token account${closedFound.length === 1 ? "" : "s"} of this mint found` : ""}` });
+        }
+        for (const acc of closedFound) await readAccount(acc, "Every signature on a token account the holder closed or replaced");
       }
-      const uniq = [...new Map(sigs.filter((s) => !s.err).map((s) => [s.signature, s])).values()].sort((a, b) => (a.blockTime ?? 0) - (b.blockTime ?? 0) || a.slot - b.slot);
+      const uniq = [...new Map(sigs.filter((s) => !s.err).map((s) => [s.signature, s])).values()].sort((a, b) => a.slot - b.slot || (a.ord ?? 0) - (b.ord ?? 0));
       let use = uniq;
       if (uniq.length > maxTx) {
         capped = true;
@@ -278,9 +320,20 @@ export class Fetchers {
           missing.push(s.signature);
           continue;
         }
-        const m = movementOf(t.tx, holder, mint, decimals);
-        if (!m) continue;
-        moves.push({ at: new Date((s.blockTime ?? 0) * 1000).toISOString(), tx: s.signature, slot: s.slot, ...m });
+        for (const m of movementsOf(t.tx, holder, mint, decimals)) moves.push({ at: new Date((s.blockTime ?? 0) * 1000).toISOString(), tx: s.signature, slot: s.slot, ...m });
+      }
+      // Same slot, several transactions: chain them by the balances the chain recorded.
+      for (let i = 1; i < moves.length; i++) {
+        const a = moves[i - 1];
+        const b = moves[i];
+        if (a.slot !== b.slot || a.tx === b.tx || typeof a.absAfter !== "number" || typeof b.absAfter !== "number") continue;
+        if (a.accountsTouched?.length !== 1 || b.accountsTouched?.length !== 1 || a.accountsTouched[0] !== b.accountsTouched[0]) continue;
+        const fitsAB = Math.abs(a.absAfter + b.change - b.absAfter) < 1e-6 * Math.max(1, Math.abs(b.absAfter));
+        const fitsBA = Math.abs(b.absAfter + a.change - a.absAfter) < 1e-6 * Math.max(1, Math.abs(a.absAfter));
+        if (!fitsAB && fitsBA) {
+          moves[i - 1] = b;
+          moves[i] = a;
+        }
       }
       exhibits.push({
         source: "solana-rpc",
@@ -288,9 +341,9 @@ export class Fetchers {
         method: "getTransaction",
         url: exhibits[0]?.url,
         at: new Date().toISOString(),
-        excerpt: `${moves.length} transactions changed the balance${moves.some((m) => m.kind === "burn") ? ` (${moves.filter((m) => m.kind === "burn").length} burn${moves.filter((m) => m.kind === "burn").length === 1 ? "" : "s"})` : ""}${capped ? `; newest ${use.length} of ${uniq.length} read` : ""}${missing.length ? `; ${missing.length} could not be read` : ""}`,
+        excerpt: `${moves.length} balance changes${moves.some((m) => m.kind === "burn") ? ` (${moves.filter((m) => m.kind === "burn").length} burn${moves.filter((m) => m.kind === "burn").length === 1 ? "" : "s"})` : ""}${closedFound.length ? `, ${closedFound.length} closed or replaced token account${closedFound.length === 1 ? "" : "s"} included` : ""}${capped ? `; newest ${use.length} of ${uniq.length} read` : ""}${missing.length ? `; ${missing.length} could not be read` : ""}`,
       });
-      return { moves, exhibits, capped, total: uniq.length, missing };
+      return { moves, exhibits, capped, total: uniq.length, missing, closedAccounts: closedFound };
     });
   }
 

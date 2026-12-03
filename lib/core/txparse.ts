@@ -9,6 +9,7 @@ const SQUADS_V4 = "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf";
 export interface TxMovement {
   change: number; // signed change of the holder's balance of this mint
   counterparty: string | null; // the other owner with the largest opposite change (null for a burn)
+  counterpartyAccount?: string | null; // that owner's token account in the tx (where the tokens landed)
   kind: "in" | "out" | "burn";
   burned: number; // tokens of this mint burned from the holder's token accounts
   absAfter: number | null; // the holder's balance in the accounts this tx touched, after it
@@ -49,8 +50,8 @@ const STRM_DISC: Record<string, string> = {
 };
 
 /** Streamflow instructions in the tx, by discriminator (the log line is the fallback). */
-export function streamflowOps(tx: any): { op: string; data: Buffer | null }[] {
-  const out: { op: string; data: Buffer | null }[] = [];
+export function streamflowOps(tx: any): { op: string; data: Buffer | null; accounts: string[] }[] {
+  const out: { op: string; data: Buffer | null; accounts: string[] }[] = [];
   for (const ix of allInstructions(tx)) {
     if (ix?.programId !== STREAMFLOW_PROGRAM || typeof ix.data !== "string") continue;
     let data: Buffer | null = null;
@@ -58,7 +59,7 @@ export function streamflowOps(tx: any): { op: string; data: Buffer | null }[] {
       data = Buffer.from(bs58.decode(ix.data));
     } catch {}
     const op = data && data.length >= 8 ? STRM_DISC[data.subarray(0, 8).toString("hex")] : undefined;
-    out.push({ op: op ?? "instruction", data });
+    out.push({ op: op ?? "instruction", data, accounts: (ix.accounts ?? []).map((k: any) => (typeof k === "string" ? k : k.pubkey)) });
   }
   if (out.some((o) => o.op === "instruction")) {
     // fall back on the program's own log lines
@@ -110,19 +111,31 @@ export function decodeStreamflowCreate(b: Buffer | null): StreamflowSchedule | n
 }
 
 /**
- * The movement of `holder`'s balance of `mint` in one transaction, or null when it didn't
- * change. A drop matched by a burn instruction on the holder's own token accounts is a burn:
- * it has no counterparty, and is never read as tokens leaving for another wallet.
+ * Streamflow Create's accounts, by position: 0 sender, 1 sender token account, 2 recipient,
+ * 3 metadata, 4 escrow tokens, 5 recipient token account, 6 streamflow_treasury, … A stream whose
+ * sender is also its recipient, or that its sender may cancel, is revocable by the issuer.
  */
-export function movementOf(tx: any, holder: string, mint: string, decimals = 9): TxMovement | null {
+export function streamflowParties(op: { accounts: string[] } | null | undefined): { sender: string; recipient: string; escrow: string | null; treasury: string | null } | null {
+  const a = op?.accounts ?? [];
+  if (a.length < 3) return null;
+  return { sender: a[0], recipient: a[2], escrow: a[4] ?? null, treasury: a[6] ?? null };
+}
+
+/**
+ * Every movement of `holder`'s balance of `mint` in one transaction (empty when it didn't
+ * change). A drop matched by a burn instruction on the holder's own token accounts is a burn:
+ * it has no counterparty, and is never read as tokens leaving for another wallet. A transaction
+ * that both burns and transfers is split into a burn leg and a transfer leg.
+ */
+export function movementsOf(tx: any, holder: string, mint: string, decimals = 9): TxMovement[] {
   const meta = tx?.meta;
-  if (!meta) return null;
+  if (!meta) return [];
   const keys = keysOf(tx);
   const pre = (meta.preTokenBalances ?? []).filter((b: any) => b.mint === mint);
   const post = (meta.postTokenBalances ?? []).filter((b: any) => b.mint === mint);
   const amt = (list: any[], owner: string) => list.filter((b) => b.owner === owner).reduce((x, b) => x + Number(b.uiTokenAmount?.uiAmountString ?? 0), 0);
   const change = amt(post, holder) - amt(pre, holder);
-  if (Math.abs(change) < 1e-12) return null;
+  if (Math.abs(change) < 1e-12) return [];
   const mine = [...pre, ...post].filter((b: any) => b.owner === holder).map((b: any) => keys[b.accountIndex]).filter(Boolean);
   const accountsTouched = [...new Set<string>(mine)];
   const burned = burnedIn(tx, mint, decimals, accountsTouched);
@@ -137,19 +150,54 @@ export function movementOf(tx: any, holder: string, mint: string, decimals = 9):
       counterparty = o;
     }
   }
-  const isBurn = change < 0 && burned > 0 && burned >= -change * 0.99;
+  let counterpartyAccount: string | null = null;
+  if (counterparty) {
+    const accs = [...pre, ...post].filter((b: any) => b.owner === counterparty);
+    let bigger = -1;
+    for (const b of accs) {
+      const idx = b.accountIndex;
+      const p0 = Number(pre.find((x: any) => x.accountIndex === idx)?.uiTokenAmount?.uiAmountString ?? 0);
+      const p1 = Number(post.find((x: any) => x.accountIndex === idx)?.uiTokenAmount?.uiAmountString ?? 0);
+      if (Math.abs(p1 - p0) > bigger) {
+        bigger = Math.abs(p1 - p0);
+        counterpartyAccount = keys[idx] ?? null;
+      }
+    }
+  }
   const ops = streamflowOps(tx).map((o) => o.op);
   const squads = keys.includes(SQUADS_V4);
   const via = ops.length ? `Streamflow ${ops[0]}` : squads ? "Squads" : undefined;
-  return {
-    change,
-    counterparty: isBurn ? null : counterparty,
-    kind: isBurn ? "burn" : change > 0 ? "in" : "out",
-    burned,
-    absAfter: post.length || pre.length ? amt(post, holder) : null,
-    accountsTouched,
-    via,
-  };
+  const absAfter = post.length || pre.length ? amt(post, holder) : null;
+  const base = { burned, absAfter, accountsTouched, ...(via ? { via } : {}) };
+  if (change < 0 && burned > 0 && burned >= -change * 0.99)
+    return [{ change, counterparty: null, counterpartyAccount: null, kind: "burn", ...base }];
+  if (change < 0 && burned > 0) {
+    // part burned, part sent: two legs, burn first (the balance after the burn is not recorded)
+    return [
+      { change: -burned, counterparty: null, counterpartyAccount: null, kind: "burn", ...base, absAfter: null },
+      { change: change + burned, counterparty, counterpartyAccount, kind: "out", ...base },
+    ];
+  }
+  return [{ change, counterparty, counterpartyAccount, kind: change > 0 ? "in" : "out", ...base }];
+}
+
+/** One movement per transaction (the sum of its legs), for callers that want a single row. */
+export function movementOf(tx: any, holder: string, mint: string, decimals = 9): TxMovement | null {
+  const legs = movementsOf(tx, holder, mint, decimals);
+  if (!legs.length) return null;
+  if (legs.length === 1) return legs[0];
+  const out = legs.find((l) => l.kind !== "burn")!;
+  return { ...out, change: legs.reduce((s, l) => s + l.change, 0), absAfter: out.absAfter };
+}
+
+/** Program log instruction names in a tx, e.g. ["NewDistributor"] (for naming a program account). */
+export function logInstructions(tx: any): string[] {
+  const out: string[] = [];
+  for (const l of (tx?.meta?.logMessages ?? []) as string[]) {
+    const m = l.match(/^Program log: Instruction: (\w+)/);
+    if (m) out.push(m[1]);
+  }
+  return out;
 }
 
 /** The balance of one token account (by address) before and after the tx, and its mint/owner. */
