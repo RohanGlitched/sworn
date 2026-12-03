@@ -2,7 +2,7 @@ import "server-only";
 import { getStore } from "../core/store";
 import type { Block } from "../core/filing";
 import { NOTICE_FILES, publicView } from "../core/notices";
-import { countsOf, scrubText, withheldRuling } from "../core/publication";
+import { countsOf, scrubEntry, scrubText, withheldRuling } from "../core/publication";
 import type { Claim, FilingMeta, LogEntry, Notice, Ruling, RulingSet, Seal, Verdict } from "../core/types";
 import { zeroCounts } from "../core/types";
 
@@ -130,9 +130,9 @@ export function gateRulingSet(set: RulingSet, review: Map<string, string[]>): Ru
 }
 
 /** Claim ids withheld on a filing, for the history and the log. */
-export async function withheldClaims(): Promise<{ claimId: string; headline: string; notice: string }[]> {
+export async function withheldClaims(): Promise<{ claimId: string; headline: string; notice: string; slug: string }[]> {
   const idx = await getIndex();
-  const out: { claimId: string; headline: string; notice: string }[] = [];
+  const out: { claimId: string; headline: string; notice: string; slug: string }[] = [];
   const review = await reviewNotices();
   for (const m of idx) {
     if (!review.has(m.slug)) continue;
@@ -142,7 +142,7 @@ export async function withheldClaims(): Promise<{ claimId: string; headline: str
     for (const r of gated.rulings) {
       if (r.verdict !== "under_review") continue;
       const orig = raw.rulings.find((x) => x.claimId === r.claimId);
-      out.push({ claimId: r.claimId, headline: orig && orig.verdict !== "under_review" ? orig.headline : "", notice: r.withheld?.notice ?? "" });
+      out.push({ claimId: r.claimId, headline: orig && orig.verdict !== "under_review" ? orig.headline : "", notice: r.withheld?.notice ?? "", slug: m.slug });
     }
   }
   return out;
@@ -185,7 +185,6 @@ export async function getLog(day?: string): Promise<LogEntry[]> {
   if (!d) return [];
   const text = (await store().readText("public", `log/${d}.jsonl`)) ?? "";
   const held = await withheldClaims();
-  const scrub = (t: string | undefined) => (held.length ? scrubText(t, held) : t);
   return text
     .split("\n")
     .filter(Boolean)
@@ -193,7 +192,7 @@ export async function getLog(day?: string): Promise<LogEntry[]> {
       try {
         const e = JSON.parse(l) as LogEntry;
         if (!held.length) return e;
-        return { ...e, outputs: scrub(e.outputs), subject: e.subject, action: scrub(e.action) ?? e.action, reason: scrub(e.reason) ?? e.reason };
+        return scrubEntry({ ...e, reason: scrubText(e.reason, held) ?? e.reason }, held);
       } catch {
         return null;
       }

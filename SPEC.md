@@ -105,14 +105,9 @@ All values from the saved responses in `spikes/2026-12-02/responses/` or the RPC
 
 Additional facts measured: Coingecko `supply_breakdown.non_circulating_wallets` is `[]` for JTO, RAY, MET, JUP: Coingecko does not list issuers' non-circulating wallets, which filings declare (a data-partner angle, §5). CG wallet transfers returns Solana SPL transfers with tx hash, from/to, amount, block (verified on the Jito Foundation tx). CG `/onchain/wallets/{a}/balances` needs `?networks=solana` (path without `/networks/solana/`). `holders_chart?days=30` returns daily holder counts. `trades` returns the last 300 trades with `tx_from_address` (buyback detection by sender). WebSocket channels (Analyst: 10 connections, 100 subs/channel, 0.1 credit per message): CGSimplePrice, OnchainSimpleTokenPrice, OnchainTrade, OnchainOHLCV, OnchainPoolStats. No wallet-transfer stream, so the sub-minute watcher uses Solana RPC (§3.6).
 
-### 1.4 The Jito "827.9M vs 532.9M" note: what is actually true
+### 1.4 Allocation-table findings (withheld)
 
-The RESEARCH note's framing was wrong; there is a real inconsistency, but a different one:
-
-- §7(b) lists four recipient categories: 100,000,000 + 250,000,000 + 232,857,143 + 245,000,000 = **827,857,143**, against the **1,000,000,000** launch supply in §7(a). **172,142,857 JTO (17.2%) is assigned to no category.**
-- Jito's own docs (jito.network/docs/governance/the-jito-governance-token-jto) list **Investors 16.2% = 162,142,857** and Community Growth 342,857,143 (= 100M airdrop + **242,857,143**). So the filing omits the investor allocation entirely (consistent with §15 "Jito does not disclose" prior sales) and its DAO figure is **10,000,000 lower** than the docs imply. 827,857,143 + 162,142,857 = 990,000,000: 10M still unaccounted.
-- 532,857,143 is the stated **initial float**, a different quantity, so "827.9M vs 532.9M" is not a contradiction. The float cannot be reconstructed from the listed categories (100 + 250 + 232.857 = 582.857M; 1B − 245M − 162.143M = 592.857M); the filing gives no derivation. Ruling: Doesn't add up (allocation sum), Can't check (float derivation).
-- J6 "136M of 245M vested as of Q1 2026": 27.76 months after TGE, a 3-year vest including a 12-month cliff gives 188.9M; a 12-month cliff then 36 months gives 107.3M. 136M fits neither alone; post-TGE grants are mixed in. Ruling: Can't check (needs grant dates), arithmetic shown.
+Findings on filings whose notices are still under review are not published in this repository. They appear on the site only after a hand check and 48 hours' notice to the issuer.
 
 
 Defamation discipline: only Differs/Doesn't add up/Breached carry "explanation requested"; wording is "the filing says X; the chain shows Y at slot Z"; every real-issuer notice is hand-checked before it is public; every ruling page carries a right-of-reply (§3.8).
@@ -403,12 +398,13 @@ Desktop landing, first screen (1440):
   ┌────────────────────────────────────────────────────┐A┐   margin column
   │ In the matter of the Jito token (JTO)              │ │   ─────────────────────────────
   │ Token Transparency Filing, filed 18 June 2026      │B│   §7  ┌──────────────┐
-  │ Ruling 0001, checked live                          │ │   ────│ DOESN'T ADD UP│ 827,857,143
-  │                                                    │C│       └──────────────┘ of 1,000,000,000
-  │ §7(b) Initial airdrop was 100,000,000 tokens. Jito │ │       listed; 172,142,857 unassigned
-  │ Foundation received 250,000,000 tokens, the DAO ...│D│
-  │ ══════════════════════════════════════════════     │ │   §11 ┌──────┐
-  │ ~~~~~~~~~~~~~~~~~~~~~~                             │ │       └──────┘ tx 2doLj7…  Exhibit B
+  │ (example ruling, text omitted)                     │
+  │ (example ruling, text omitted)                     │
+  │ (example ruling, text omitted)                     │
+  │ (example ruling, text omitted)                     │
+  │ (example ruling, text omitted)                     │
+  │ (example ruling, text omitted)                     │
+  │ (example ruling, text omitted)                     │
   │ §11 DAO Treasury Wallet 5eosr…mGTF  DAO            │ │   §11 ┌─────┐ 210,135,743.88 JTO
   │ ──────────────────────────                         │ │   ────│ HOLDS│ slot 476,508,413  Exh. C
   │ §19 jtojtome…f9mCL  Direct token issuance          │ │       └─────┘
@@ -430,10 +426,11 @@ Desktop landing, first screen (1440):
  │ ┌──────────────────────────┐ │
  │ │ Jito token (JTO)         │ │
  │ │ Filing of 18 June 2026   │ │
- │ │ §11 Foundation Wallet    │ │
+ │ │ §11 Declared wallet      │ │
  │ │ HLkss…c8Fo               │ │
  │ │ ~~~~~~~~~~~~             │ │
- │ │ 17 Dec 2025   Exhibit B ▸│ │  (exhibit opens a bottom sheet)
+ │ │ [RULING] headline        │ │  ruling inline under its claim
+ │ │ <date>        Exhibit B ▸│ │  (exhibit opens a bottom sheet)
  │ │ §11 DAO Treasury ...     │ │
  │ │ [HOLDS] 210.1M JTO       │ │
  │ │ + 4 more claims          │ │
@@ -455,7 +452,7 @@ Desktop landing, first screen (1440):
 3. **Seal (after the last claim):** the blind seal embosses in the sheet's lower right: a radial light sweep across a relief SVG (once, 600 ms). Under it: "Sealed on Solana, 14:22:07 UTC" linking to the memo tx; a "Verify" button recomputes the hash in the browser.
 4. **Interaction:** hover/focus a claim → its margin ruling and tab highlight together; click a ruling or tab → exhibit panel unfolds from the tab (desktop: overlays the margin; mobile: bottom sheet) showing the exact call (copyable URL or RPC JSON body), status, time, slot, response excerpt, response sha256, and "Re-run this check".
 5. **Failure states:** a source that times out stamps "NOT CHECKED NOW" in graphite with the last good ruling and its age; the stream never leaves an empty slot. Reduced motion: all stamps placed at once, no sweep, seal static.
-6. Which claims: J9 mint authority (Holds), J3 supply (Holds + note), J2 DAO treasury (Holds), J1 Foundation wallet (Differs), J5 allocation sum (Doesn't add up), J7 MM loans (Can't check, yellow tab). A truthful mix, not a hit piece.
+6. Which claims: a mix of Holds, Can't check and one under review. A truthful mix, not a hit piece.
 
 ### 6.8 Motion rules
 
@@ -592,8 +589,8 @@ Keys only in Secret Manager / Vercel env; `.vercelignore` for `.env*` (U7). Re-r
 |---|---|---|
 | 0:00–0:12 | Blockworks filing footer zoom: "reviews completeness only and does not verify..." | "Two hundred token issuers have sworn disclosures. Nobody checks them." |
 | 0:12–0:40 | Landing: the Jito sheet checks itself live; stamps land; seal embosses | "Sworn reads the filing, pulls every checkable claim, and checks each against Coingecko and the Solana chain." |
-| 0:40–1:05 | Click the Foundation wallet ruling → exhibit B: the exact Coingecko call and RPC tx; Explorer tab | "The declared foundation wallet has held zero JTO since December 2025. Every number links to the exact call." |
-| 1:05–1:20 | Allocation sum: 827,857,143 of 1,000,000,000; redline | "And the filing's own table leaves 172 million tokens unassigned." |
+| 0:40–1:05 | Click a ruling → exhibit B: the exact Coingecko call and RPC tx; Explorer tab | "Every number links to the exact call." |
+| 1:05–1:20 | A claim that does not add up, redlined | "And the filing's own table does not add up." |
 | 1:20–1:55 | /demo: press "Stage the breach"; split screen: Explorer tx, notice arrives (timer on screen), memo seal | "Watch it catch an insider move. Demonstration token, our own wallets. Notice in N seconds, sealed on mainnet." |
 | 1:55–2:15 | Agent log: today's docket, reasons, costs | "It runs on its own: discovers filings, re-checks hourly, logs why it did each thing and what it cost." |
 | 2:15–2:30 | Eval / control: model alone vs Sworn | "Ask the model alone and it guesses. Sworn rules only on data." |

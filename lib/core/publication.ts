@@ -6,7 +6,7 @@
 //
 // A withheld ruling keeps its claim id, rule and sealed rulingHash (so the Merkle proof still
 // verifies), and shows only "Under review" with the notice number.
-import type { Notice, Ruling, RulingSet, Verdict } from "./types";
+import type { LogEntry, Notice, Ruling, RulingSet, Verdict } from "./types";
 import { zeroCounts } from "./types";
 
 /** claimId -> notice id, for every real notice that is open and not yet checked by hand. */
@@ -82,3 +82,27 @@ export function scrubText(text: string | undefined, withheld: { claimId: string;
   }
   return out;
 }
+
+export type Withheld = { claimId: string; headline: string; slug?: string; notice?: string };
+
+/**
+ * Scrub one public log line: a withheld claim's finding goes (claim ids and notice numbers stay).
+ * The verdict word in a filed-notice reason, and the Differs / Doesn't add up / Breached / Changed
+ * tallies of a filing that has a withheld claim, are removed too.
+ */
+export function scrubEntry(e: LogEntry, withheld: Withheld[]): LogEntry {
+  const ids = new Set(withheld.map((w) => w.claimId));
+  const notices = withheld.map((w) => w.notice).filter((n): n is string => !!n && n.startsWith("N-"));
+  const slugs = new Set(withheld.map((w) => w.slug).filter(Boolean));
+  const out: LogEntry = { ...e, outputs: scrubText(e.outputs, withheld), action: scrubText(e.action, withheld) ?? e.action };
+  const about = (e.subject && ids.has(e.subject)) || notices.some((n) => e.action.includes(n));
+  if (about && out.reason) out.reason = out.reason.replace(/[A-Z]-\d{3} ruled [^;·]*/g, "ruled (withheld: under review)");
+  if (e.actor === "examiner" && e.subject && slugs.has(e.subject) && /^ruled \d+/.test(e.action) && out.outputs)
+    out.outputs = out.outputs
+      .split(" · ")
+      .map((part, i) => (i === 0 ? part.split(", ").filter((x) => !/^\d+ (Differs|Breached|Doesn't add up|Changed since filing)$/.test(x)).join(", ") : part))
+      .filter((x) => x !== "")
+      .join(" · ");
+  return out;
+}
+

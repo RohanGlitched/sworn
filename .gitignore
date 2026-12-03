@@ -18,3 +18,7 @@ playwright-report/
 *keypair*.json
 .keys/
 .vercel
+
+# judge reports and other working files: never public
+judging/
+concepts/

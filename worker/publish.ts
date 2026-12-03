@@ -4,7 +4,7 @@
 //    explanation shows only "Under review" until its notice is checked by hand
 //  · public/rulings/history/…        earlier verdicts, gated the same way
 //  · public/log/<day>.jsonl          log lines that name a withheld claim or repeat its finding are scrubbed
-import { gateMap, gateSet, scrubText, type GateMap } from "../lib/core/publication";
+import { gateMap, gateSet, scrubEntry, type GateMap, type Withheld } from "../lib/core/publication";
 import { NOTICE_FILES } from "../lib/core/notices";
 import type { FilingMeta, LogEntry, Notice, RulingSet } from "../lib/core/types";
 import { store } from "./context";
@@ -63,11 +63,11 @@ export async function regateAll(): Promise<{ withheld: number; rewritten: number
   const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
   const gate = await currentGate();
   let rewritten = 0;
-  const withheld: { claimId: string; headline: string }[] = [];
+  const withheld: Withheld[] = [];
   for (const m of index) {
     const full = await readFull(m.filingId);
     if (!full) continue;
-    if (!m.demo) for (const r of full.rulings) if (gate.has(r.claimId)) withheld.push({ claimId: r.claimId, headline: r.headline });
+    if (!m.demo) for (const r of full.rulings) if (gate.has(r.claimId)) withheld.push({ claimId: r.claimId, headline: r.headline, slug: m.slug, notice: gate.get(r.claimId) });
     const pub = m.demo ? full : gateSet(full, gate);
     const before = await store.readText("public", FULL(m.filingId));
     const after = JSON.stringify(pub, null, 2);
@@ -100,7 +100,7 @@ export async function regateAll(): Promise<{ withheld: number; rewritten: number
 }
 
 /** Scrub the public log of withheld claims' findings (claim ids stay; the finding goes). */
-export async function scrubLogs(withheld: { claimId: string; headline: string }[]): Promise<number> {
+export async function scrubLogs(withheld: Withheld[]): Promise<number> {
   if (!withheld.length) return 0;
   let n = 0;
   for (const k of await store.list("public", "log")) {
@@ -112,11 +112,10 @@ export async function scrubLogs(withheld: { claimId: string; headline: string }[
       if (!l.trim()) return l;
       try {
         const e = JSON.parse(l) as LogEntry;
-        const o2 = scrubText(e.outputs, withheld);
-        const a2 = scrubText(e.action, withheld);
-        if (o2 !== e.outputs || a2 !== e.action) {
+        const s2 = scrubEntry(e, withheld);
+        if (JSON.stringify(s2) !== JSON.stringify(e)) {
           changed = true;
-          return JSON.stringify({ ...e, outputs: o2, action: a2 });
+          return JSON.stringify(s2);
         }
       } catch {}
       return l;
