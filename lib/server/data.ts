@@ -2,7 +2,7 @@ import "server-only";
 import { getStore } from "../core/store";
 import type { Block } from "../core/filing";
 import { NOTICE_FILES, publicView } from "../core/notices";
-import { countsOf, scrubEntry, scrubText, withheldRuling } from "../core/publication";
+import { countsOf, heldId, scrubEntry, scrubText, withheldRuling } from "../core/publication";
 import type { Claim, FilingMeta, LogEntry, Notice, Ruling, RulingSet, Seal, Verdict } from "../core/types";
 import { zeroCounts } from "../core/types";
 
@@ -69,7 +69,12 @@ export async function getBlocks(slug: string) {
   return (await store().readJSON<Block[]>("public", `filings/${slug}/blocks.json`)) ?? [];
 }
 export async function getClaims(filingId: string) {
-  return store().readJSON<ClaimsFile>("public", `claims/${filingId}.json`);
+  const c = await store().readJSON<ClaimsFile>("public", `claims/${filingId}.json`);
+  if (!c) return c;
+  // a held claim's id and text are not served: the site shows only how many are held
+  const held = new Set((await withheldClaims()).filter((w) => w.filingId === filingId).map((w) => w.claimId));
+  if (!held.size) return c;
+  return { ...c, kept: c.kept.filter((k: any) => !held.has(k.id)), struck: c.struck.filter((k: any) => !held.has(k.id)) };
 }
 export async function getRulings(filingId: string): Promise<RulingSet | null> {
   const set = await store().readJSON<RulingSet>("public", `rulings/${filingId}.json`);
@@ -130,20 +135,20 @@ export function gateRulingSet(set: RulingSet, review: Map<string, string[]>): Ru
 }
 
 /** Claim ids withheld on a filing, for the history and the log. */
-export async function withheldClaims(): Promise<{ claimId: string; headline: string; notice: string; slug: string }[]> {
+export async function withheldClaims(): Promise<{ claimId: string; headline: string; notice: string; slug: string; filingId: string }[]> {
   const idx = await getIndex();
-  const out: { claimId: string; headline: string; notice: string; slug: string }[] = [];
+  const out: { claimId: string; headline: string; notice: string; slug: string; filingId: string }[] = [];
   const review = await reviewNotices();
   for (const m of idx) {
     if (!review.has(m.slug)) continue;
     const raw = await store().readJSON<RulingSet>("public", `rulings/${m.filingId}.json`);
     if (!raw) continue;
     const gated = gateRulingSet(raw, review);
-    for (const r of gated.rulings) {
-      if (r.verdict !== "under_review") continue;
-      const orig = raw.rulings.find((x) => x.claimId === r.claimId);
-      out.push({ claimId: r.claimId, headline: orig && orig.verdict !== "under_review" ? orig.headline : "", notice: r.withheld?.notice ?? "", slug: m.slug });
-    }
+    gated.rulings.forEach((r, i) => {
+      if (r.verdict !== "under_review") return;
+      const orig = raw.rulings[i]; // the gate keeps the order: the stored row holds the real claim id
+      out.push({ claimId: orig.claimId, headline: orig.verdict !== "under_review" ? orig.headline : "", notice: r.withheld?.notice ?? "", slug: m.slug, filingId: m.filingId });
+    });
   }
   return out;
 }
@@ -231,7 +236,7 @@ export async function getHistory(filingId: string): Promise<{ ruledAt: string; v
   const out = [];
   for (const k of keys.sort().reverse().slice(0, 20)) {
     const h = await store().readJSON<{ ruledAt: string; verdicts: [string, string, string][] }>("public", k);
-    if (h) out.push({ ...h, verdicts: h.verdicts.map(([id, v, hash]) => [id, held.has(id) ? "under_review" : v, hash] as [string, string, string]) });
+    if (h) out.push({ ...h, verdicts: h.verdicts.map(([id, v, hash]) => (held.has(id) ? [heldId(hash), "under_review", hash] : [id, v, hash]) as [string, string, string]) });
   }
   return out;
 }

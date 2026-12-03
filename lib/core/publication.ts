@@ -44,9 +44,12 @@ export function asksExplanation(r: Pick<Ruling, "verdict" | "explanationRequeste
   return r.verdict === "changed" && !!r.explanationRequested;
 }
 
+/** A withheld row's public id: the real claim id says which claim is held, so it never leaves the worker. */
+export const heldId = (rulingHash: string | undefined) => `held-${(rulingHash ?? "").slice(0, 8)}`;
+
 export function withheldRuling(r: Ruling, notice: string): Ruling {
   return {
-    claimId: r.claimId,
+    claimId: heldId(r.rulingHash),
     filingId: r.filingId,
     slug: r.slug,
     // no rule code and no rule version: either would say what the finding is about
@@ -88,7 +91,7 @@ export function scrubText(text: string | undefined, withheld: { claimId: string;
     if (w.headline && w.headline.length > 8 && out.includes(w.headline)) out = out.split(w.headline).join("(withheld: under review)");
     // "x-c7: Holds → Differs (W-201)" or "x-c7 differs …" up to the next separator
     const re = new RegExp(`${w.claimId.replace(/[-]/g, "\\-")}\\b[^;·|\\n]*`, "g");
-    out = out.replace(re, `${w.claimId} (withheld: under review)`);
+    out = out.replace(re, "a claim (withheld: under review)");
   }
   return out;
 }
@@ -96,7 +99,7 @@ export function scrubText(text: string | undefined, withheld: { claimId: string;
 export type Withheld = { claimId: string; headline: string; slug?: string; notice?: string };
 
 /**
- * Scrub one public log line: a withheld claim's finding goes (claim ids and notice numbers stay).
+ * Scrub one public log line: a withheld claim's finding goes (a claim id is replaced, notice numbers stay).
  * The verdict word in a filed-notice reason, and the Differs / Doesn't add up / Breached / Changed
  * tallies of a filing that has a withheld claim, are removed too.
  */
@@ -105,6 +108,7 @@ export function scrubEntry(e: LogEntry, withheld: Withheld[]): LogEntry {
   const notices = withheld.map((w) => w.notice).filter((n): n is string => !!n && n.startsWith("N-"));
   const slugs = new Set(withheld.map((w) => w.slug).filter(Boolean));
   const out: LogEntry = { ...e, outputs: scrubText(e.outputs, withheld), action: scrubText(e.action, withheld) ?? e.action };
+  if (e.subject && ids.has(e.subject)) out.subject = "a held claim";
   const about = (e.subject && ids.has(e.subject)) || notices.some((n) => e.action.includes(n));
   if (about && out.reason) out.reason = out.reason.replace(/[A-Z]-\d{3} ruled [^;·]*/g, "ruled (withheld: under review)");
   if (e.actor === "examiner" && e.subject && slugs.has(e.subject) && /^ruled \d+/.test(e.action) && out.outputs)

@@ -4,7 +4,7 @@
 //    explanation shows only "Under review" until its notice is checked by hand
 //  · public/rulings/history/…        earlier verdicts, gated the same way
 //  · public/log/<day>.jsonl          log lines that name a withheld claim or repeat its finding are scrubbed
-import { gateMap, gateSet, scrubEntry, type GateMap, type Withheld } from "../lib/core/publication";
+import { gateMap, gateSet, heldId, scrubEntry, type GateMap, type Withheld } from "../lib/core/publication";
 import { NOTICE_FILES } from "../lib/core/notices";
 import type { FilingMeta, LogEntry, Notice, RulingSet } from "../lib/core/types";
 import { store } from "./context";

@@ -40,7 +40,7 @@ export async function runEval() {
     const rows = ls.map((l) => {
       const k = kept.find((c) => keyMatches(c, l));
       const s = !k ? struck.find((c) => keyMatches(c, l)) : undefined;
-      return { ...l, result: k ? (k.source === "rules" ? "found by rules" : "found") : s ? "struck by guard" : "missed", claimId: k?.id ?? s?.id ?? null };
+      return { ...l, result: k ? (k.source === "rules" ? "found by rules" : "found") : s ? "struck by guard" : "missed" };
     });
     const f = rows.filter((r) => r.result === "found" || r.result === "found by rules").length;
     foundByRules += rows.filter((r) => r.result === "found by rules").length;

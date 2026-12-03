@@ -183,7 +183,7 @@ describe("the publication gate", () => {
   });
   it("scrubs a withheld finding out of a log line", () => {
     const w = [{ claimId: "x-c7", headline: "0 TST since 3 Mar 2026; 12M left" }];
-    expect(scrubText("x-c7: Holds → Differs (W-201); x-c8: Holds", w)).toBe("x-c7 (withheld: under review); x-c8: Holds");
+    expect(scrubText("x-c7: Holds → Differs (W-201); x-c8: Holds", w)).toBe("a claim (withheld: under review); x-c8: Holds");
     expect(scrubText("ruled: 0 TST since 3 Mar 2026; 12M left", w)).toBe("ruled: (withheld: under review)");
   });
 });

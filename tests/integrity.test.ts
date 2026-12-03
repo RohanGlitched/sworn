@@ -74,3 +74,12 @@ describe("the committed register data", async () => {
     }
   });
 });
+
+describe("a withheld row never carries its claim id", () => {
+  it("uses an opaque id built from the ruling hash", () => {
+    const r = { claimId: "acme-c7", filingId: "f", slug: "acme", rule: "W-201", ruleVersion: 3, verdict: "differs", headline: "h", said: "s", shows: "x", exhibits: [], checkedAt: "t", rulingHash: "abcdef0123456789" } as unknown as Ruling;
+    const w = withheldRuling(r, "N-0042");
+    expect(w.claimId).toBe("held-abcdef01");
+    expect(JSON.stringify(w)).not.toContain("acme-c7");
+  });
+});
