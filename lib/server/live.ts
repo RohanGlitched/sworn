@@ -114,6 +114,12 @@ export async function* runClaims(slug: string, claimIds: string[]): AsyncGenerat
   for (const id of claimIds) {
     const c = f.claims.kept.find((x: Claim) => x.id === id);
     if (!c) continue;
+    // a claim whose notice is under review is never re-run in public: its finding stays withheld
+    const held = storedOf(id);
+    if (held?.verdict === "under_review") {
+      yield { claimId: id, ruling: held, live: false, reason: "Under review: this claim's notice is published only after a hand check and 48 hours' notice to the issuer." };
+      continue;
+    }
     const v = routeClaim(c);
     try {
       const d = await v.run(c, ctx);
