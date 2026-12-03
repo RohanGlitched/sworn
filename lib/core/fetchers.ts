@@ -2,7 +2,7 @@
 // plus the exhibit(s) that prove it. Memoised per examiner run by exact request.
 import { PublicKey } from "@solana/web3.js";
 import { cg, cgPaths, transferWindows, type CgResult, type TransferQuery } from "./cg";
-import { BPF_UPGRADEABLE, getAccountOwner, getMint, getParsed, getSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
+import { BPF_UPGRADEABLE, getAccountOwner, getMint, getParsed, getSignatures, pagedSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
 import type { Exhibit } from "./types";
 import { movementsOf, type TxMovement } from "./txparse";
 
@@ -268,24 +268,10 @@ export class Fetchers {
       let capped = false;
       let ord = 0;
       const readAccount = async (acc: string, label: string) => {
-        const got: Sig[] = [];
-        let before: string | undefined;
-        for (let page = 0; ; page++) {
-          if (page >= 25) {
-            capped = true;
-            break;
-          }
-          const r = await getSignatures(acc, 1000, before, this.url);
-          if (page === 0) exhibits.push({ ...r.exhibit, label });
-          if (!r.ok) {
-            capped = true; // a page we couldn't read: older history unknown
-            break;
-          }
-          const list = (r.result ?? []) as Sig[];
-          got.push(...list);
-          if (list.length < 1000) break;
-          before = list[list.length - 1].signature;
-        }
+        const pg = await pagedSignatures(acc, 25, this.url);
+        if (pg.exhibit) exhibits.push({ ...pg.exhibit, label });
+        if (!pg.ok || !pg.complete) capped = true; // a page we couldn't read, or the page cap: older history unknown
+        const got: Sig[] = pg.sigs;
         // the RPC lists newest first, and within one slot by descending position in the block
         for (const g of got.reverse()) sigs.push({ ...g, ord: ord++ });
       };
@@ -372,26 +358,10 @@ export class Fetchers {
   /** Every signature of an address, oldest first (paged to the end, at most `maxPages` pages). */
   allSignatures(addr: string, maxPages = 10) {
     return this.once("allsig:" + addr, async () => {
-      const out: { signature: string; blockTime: number | null; slot: number; err: unknown }[] = [];
-      let before: string | undefined;
-      let complete = true;
-      let exhibit: Exhibit | null = null;
-      for (let page = 0; ; page++) {
-        if (page >= maxPages) {
-          complete = false;
-          break;
-        }
-        const r = await getSignatures(addr, 1000, before, this.url);
-        if (!exhibit) exhibit = { ...r.exhibit, label: "Every signature of the address (its transaction history)" };
-        if (!r.ok) {
-          complete = false;
-          break;
-        }
-        const got = (r.result ?? []) as typeof out;
-        out.push(...got);
-        if (got.length < 1000) break;
-        before = got[got.length - 1].signature;
-      }
+      const pg = await pagedSignatures(addr, maxPages, this.url);
+      const out = pg.sigs.slice();
+      const complete = pg.ok && pg.complete;
+      const exhibit: Exhibit | null = pg.exhibit ? { ...pg.exhibit, label: "Every signature of the address (its transaction history)" } : null;
       out.reverse();
       return { sigs: out, complete, exhibit: { ...(exhibit as Exhibit), excerpt: `${out.length} signatures${complete ? "" : " (more not read)"}` } };
     });

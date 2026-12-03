@@ -2,7 +2,7 @@
 import { Gate, TtlCache, sleep } from "./gate";
 import { sha256Hex } from "./hash";
 import { SOLANA_RPC } from "./env";
-import { checkDeadline, fetchSignal } from "./deadline";
+import { checkDeadline, DeadlineError, fetchSignal } from "./deadline";
 import type { Exhibit } from "./types";
 
 export interface RpcResult<T = any> {
@@ -23,7 +23,7 @@ export interface RpcCallRecord {
 }
 
 // Public RPC allows ~100 req / 10 s per IP. Stay well under: 3 in flight, 120 ms spacing.
-const gate = new Gate(3, 120);
+const gate = new Gate(3, Number(process.env.RPC_SPACING_MS || 250));
 const cache = new TtlCache<{ body: string; at: string; ms: number }>(600);
 // Confirmed transactions never change: a separate, larger cache so the hourly run re-reads none.
 const txCache = new TtlCache<{ body: string; at: string; ms: number }>(4000);
@@ -36,6 +36,11 @@ export function clearRpcCache() {
 let txDisk: { get: (k: string) => any; set: (k: string, v: any) => void } | null = null;
 export function setPersistentTxCache(c: typeof txDisk) {
   txDisk = c;
+}
+/** Signature lists survive the process too, so a wallet's history is read once and only extended after that. */
+let sigDisk: { get: (k: string) => any; set: (k: string, v: any) => void } | null = null;
+export function setPersistentSigCache(c: typeof sigDisk) {
+  sigDisk = c;
 }
 export function onRpcCall(fn: (r: RpcCallRecord) => void) {
   listeners.push(fn);
@@ -256,4 +261,85 @@ export const SYSTEM_PROGRAM = "11111111111111111111111111111111";
 export function short(a: string, n = 4): string {
   if (!a || a.length <= n * 2 + 1) return a;
   return a.slice(0, n) + "…" + a.slice(-n);
+}
+
+export type SigRow = { signature: string; blockTime: number | null; slot: number; err: unknown };
+interface SigStore {
+  sigs: [string, number | null, number, unknown][];
+  complete: boolean;
+}
+
+/**
+ * Every signature of an address, newest first. Older pages never change, so the list is kept: a run
+ * reads the newest page, finds the first signature it already holds and splices the old list on; a list
+ * that was cut short by the page cap is extended from its oldest end. A first read of a busy wallet
+ * costs many pages once; every later read costs one.
+ */
+export async function pagedSignatures(addr: string, maxPages: number, url?: string): Promise<{ ok: boolean; complete: boolean; sigs: SigRow[]; exhibit: Exhibit | null; pages: number }> {
+  const key = "sigs:" + addr + "|" + (url ?? "");
+  const stored: SigStore | null = sigDisk?.get(key) ?? null;
+  const index = new Map<string, number>();
+  stored?.sigs.forEach((x, i) => index.set(x[0], i));
+  const fresh: SigRow[] = [];
+  let sigs: SigRow[] = fresh;
+  let complete = false;
+  const keep = (list: SigRow[], done: boolean) => sigDisk?.set(key, { sigs: list.map((x) => [x.signature, x.blockTime, x.slot, x.err]), complete: done } satisfies SigStore);
+  let exhibit: Exhibit | null = null;
+  let before: string | undefined;
+  let pages = 0;
+  let spliceAt = -1;
+  let reachedEnd = false;
+  let ok = true;
+  try {
+    for (;;) {
+      if (pages >= maxPages) break;
+      const r = await getSignatures(addr, 1000, before, url);
+      pages++;
+      if (!exhibit) exhibit = r.exhibit;
+      if (!r.ok) {
+        ok = false;
+        break;
+      }
+      const list = (r.result ?? []) as SigRow[];
+      const hit = list.findIndex((x) => index.has(x.signature));
+      if (hit >= 0) {
+        fresh.push(...list.slice(0, hit));
+        spliceAt = index.get(list[hit].signature)!;
+        break;
+      }
+      fresh.push(...list);
+      if (list.length < 1000) {
+        reachedEnd = true;
+        break;
+      }
+      before = list[list.length - 1].signature;
+    }
+    sigs = fresh;
+    complete = reachedEnd;
+    if (spliceAt >= 0 && stored) {
+      sigs = fresh.concat(stored.sigs.slice(spliceAt).map(([signature, blockTime, slot, err]) => ({ signature, blockTime, slot, err })));
+      complete = stored.complete;
+      // a list that stopped short of the wallet's first transaction grows from its oldest end
+      while (ok && !complete && pages < maxPages) {
+        const last = sigs[sigs.length - 1]?.signature;
+        const r = await getSignatures(addr, 1000, last, url);
+        pages++;
+        if (!r.ok) {
+          ok = false;
+          break;
+        }
+        const list = (r.result ?? []) as SigRow[];
+        sigs.push(...list);
+        if (list.length < 1000) complete = true;
+      }
+    }
+    if (ok && sigs.length && sigDisk) sigDisk.set(key, { sigs: sigs.map((x) => [x.signature, x.blockTime, x.slot, x.err]), complete } satisfies SigStore);
+    else if (!ok && !stored && sigs.length && sigDisk) sigDisk.set(key, { sigs: sigs.map((x) => [x.signature, x.blockTime, x.slot, x.err]), complete: false } satisfies SigStore);
+  } catch (e) {
+    // a deadline mid-walk keeps what was read, so the next run goes on from there
+    if (e instanceof DeadlineError && !stored && fresh.length) keep(fresh, false);
+    else if (e instanceof DeadlineError && stored && spliceAt >= 0 && sigs.length > stored.sigs.length - spliceAt) keep(sigs, complete);
+    throw e;
+  }
+  return { ok, complete, sigs, exhibit, pages };
 }

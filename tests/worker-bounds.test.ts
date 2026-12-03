@@ -88,3 +88,39 @@ describe("hourly order and budget", () => {
     expect(examineOrder(["a", "b", "c", "d", "e"], seen)).toEqual(["e", "c", "b", "d", "a"]);
   });
 });
+
+describe("pagedSignatures", () => {
+  it("reads a long history once, then only the newest page", async () => {
+    const rpcMod = await import("../lib/core/rpc");
+    const mk = (a: number, b: number) => Array.from({ length: b - a }, (_, i) => ({ signature: "s" + (b - 1 - i), blockTime: 1, slot: b - 1 - i, err: null }));
+    let chain = mk(0, 2003); // newest first: s2002 .. s0
+    let calls = 0;
+    const real = globalThis.fetch;
+    globalThis.fetch = (async (_u: any, init: any) => {
+      calls++;
+      const body = JSON.parse(init.body);
+      const cfg = body.params[1];
+      const start = cfg.before ? chain.findIndex((x) => x.signature === cfg.before) + 1 : 0;
+      return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: chain.slice(start, start + cfg.limit) }), { status: 200 });
+    }) as any;
+    const store: Record<string, any> = {};
+    rpcMod.setPersistentSigCache({ get: (k) => store[k], set: (k, v) => (store[k] = v) });
+    try {
+      const a = await rpcMod.pagedSignatures("WalletX", 25, "https://rpc.test");
+      expect(a.sigs.length).toBe(2003);
+      expect(a.complete).toBe(true);
+      expect(a.pages).toBe(3);
+      chain = [...mk(2003, 2005), ...chain]; // two new transactions
+      rpcMod.clearRpcCache();
+      calls = 0;
+      const b = await rpcMod.pagedSignatures("WalletX", 25, "https://rpc.test");
+      expect(calls).toBe(1);
+      expect(b.sigs.length).toBe(2005);
+      expect(b.sigs[0].signature).toBe("s2004");
+      expect(b.sigs[2004].signature).toBe("s0");
+      expect(b.complete).toBe(true);
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
+});

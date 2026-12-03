@@ -3,7 +3,7 @@ import path from "node:path";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { loadEnv } from "../lib/core/env";
 import { onCgCall, setPersistentCache, type CgCallRecord } from "../lib/core/cg";
-import { onRpcCall, setPersistentTxCache, type RpcCallRecord } from "../lib/core/rpc";
+import { onRpcCall, setPersistentTxCache, setPersistentSigCache, type RpcCallRecord } from "../lib/core/rpc";
 import { fileCache, getStore, dataRoot } from "../lib/core/store";
 import type { LogCall, LogEntry } from "../lib/core/types";
 
@@ -18,10 +18,14 @@ setPersistentCache({ get: (k) => cgFile.get(k), set: (k, v) => cgFile.set(k, v) 
 // Confirmed transactions never change: kept on disk so each hourly process re-reads none of them.
 const txFile = fileCache(path.join(dataRoot(), "state", "cache", "tx.json"));
 setPersistentTxCache({ get: (k) => txFile.get(k), set: (k, v) => txFile.set(k, v) });
+// A wallet's signature list: read once, then only extended (see pagedSignatures).
+const sigFile = fileCache(path.join(dataRoot(), "state", "cache", "sigs.json"));
+setPersistentSigCache({ get: (k) => sigFile.get(k), set: (k, v) => sigFile.set(k, v) });
 // written every few minutes too, so a long run that is stopped keeps what it read
 setInterval(() => {
   try {
     txFile.flush();
+    sigFile.flush();
   } catch {}
 }, 180_000).unref();
 
@@ -100,6 +104,7 @@ export async function log(e: Omit<LogEntry, "at" | "runId" | "calls"> & { calls?
 export async function flushAccounting(extra: Record<string, unknown> = {}) {
   cgFile.flush();
   txFile.flush();
+  sigFile.flush();
   const credits = (await store.readJSON<Record<string, number>>("state", "credits.json")) ?? {};
   const d = today();
   const m = d.slice(0, 7);
