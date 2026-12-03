@@ -78,13 +78,27 @@ async function main() {
           await sealChanged();
         }
         await writeRegister();
+        const { regateAll } = await import("./publish");
+        const g = await regateAll();
+        if (g.rewritten) await writeRegister();
         break;
       }
       case "hourly": {
         // The daemon runs this in a child process so the demonstration and the watcher never wait on it.
         const { hourlyRun } = await import("./hourly");
         const r = await hourlyRun(target ? target.split(",") : undefined);
-        await store.writeJSON("state", "daemon/last-hourly.json", { at: new Date().toISOString(), ms: Date.now() - started, filings: r.filings, credits: totals.cgCredits });
+        // The daemon reads this into its heartbeat (lastHourly): proof the hourly loop completes.
+        await store.writeJSON("state", "daemon/last-hourly.json", {
+          startedAt: new Date(started).toISOString(),
+          at: new Date().toISOString(),
+          ms: Date.now() - started,
+          filings: r.filings,
+          reruled: r.filings,
+          sealId: r.sealId,
+          noticesAdded: r.noticesAdded,
+          withheld: r.withheld,
+          credits: totals.cgCredits,
+        });
         break;
       }
       case "notices": {

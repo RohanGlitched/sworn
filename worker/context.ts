@@ -41,6 +41,11 @@ onRpcCall((r: RpcCallRecord) => {
   pending.push({ kind: "solana-rpc", what: r.method, ms: r.ms, cached: r.cached, sha256: r.sha256, status: r.ok ? 200 : 0 });
 });
 
+/** Drop calls a job logs itself, so the next entry of another job doesn't list them. */
+export function untrackCalls(pred: (c: LogCall) => boolean) {
+  pending = pending.filter((c) => !pred(c));
+}
+
 /** Take the calls made since the last log entry. */
 export function takeCalls(): LogCall[] {
   const c = pending;
@@ -50,13 +55,23 @@ export function takeCalls(): LogCall[] {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-export async function log(e: Omit<LogEntry, "at" | "runId" | "calls"> & { calls?: LogCall[] }) {
+/** A run id for one job of the daemon: its log entries group as their own run, named by the job. */
+export function jobRunId(job: string, at = new Date()): string {
+  return "run-" + at.toISOString().replace(/[-:]/g, "").replace(/\..*/, "") + "Z-" + job;
+}
+let currentRun: string | null = null;
+/** Log entries written until the next call belong to this run (null: the process's own run). */
+export function setRun(id: string | null) {
+  currentRun = id;
+}
+
+export async function log(e: Omit<LogEntry, "at" | "runId" | "calls"> & { calls?: LogCall[]; runId?: string }) {
   const calls = e.calls ?? takeCalls();
   const credits = calls.reduce((s, c) => s + (c.kind === "coingecko" ? c.credits ?? 0 : 0), 0);
   const entry: LogEntry = {
     at: new Date().toISOString(),
-    runId,
     ...e,
+    runId: e.runId ?? currentRun ?? runId,
     calls: calls.length ? calls : undefined,
     cost: { ...(e.cost ?? {}), credits: (e.cost?.credits ?? 0) + credits || undefined },
   };

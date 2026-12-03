@@ -10,15 +10,28 @@
 //   npx tsx worker/daemon.ts
 import os from "node:os";
 import { spawn } from "node:child_process";
-import { flushAccounting, log, runId, store } from "./context";
+import { flushAccounting, jobRunId, log, runId, setRun, store } from "./context";
 import { demoKeysPresent, demoToken, reExamineLock, slot, stageAndCure, runs, warmLock } from "./demo";
 import { AccountWatcher } from "./watcher";
 import { MainnetWatcher, type WatchTarget } from "./mainwatch";
 import type { DemoRequest } from "../lib/core/demo";
 
 const startedAt = new Date().toISOString();
+/** The last completed hourly run, as the child wrote it (state/daemon/last-hourly.json). */
+interface LastHourly {
+  startedAt: string;
+  at: string;
+  ms: number;
+  filings: number;
+  reruled: number;
+  sealId: string | null;
+  noticesAdded?: number;
+  withheld?: number;
+  credits: number;
+  error?: string;
+}
 const state = {
-  lastHourly: null as null | { at: string; ms: number; filings: number; credits: number; error?: string },
+  lastHourly: null as null | LastHourly,
   lastDaily: null as null | { at: string; added: string[]; error?: string },
   lastDemo: null as null | { at: string; id: string; error?: string },
   current: null as null | string,
@@ -49,9 +62,12 @@ let chain: Promise<unknown> = Promise.resolve();
 function job<T>(name: string, fn: () => Promise<T>): Promise<T> {
   const next = chain.then(async () => {
     state.current = name;
+    // each job's log entries form their own run, named by the job ("watcher", "demo", "daily")
+    setRun(jobRunId(/^(mainnet-watch|watcher)/.test(name) ? "watcher" : name));
     try {
       return await fn();
     } finally {
+      setRun(null);
       state.current = null;
       state.jobs++;
     }
@@ -90,12 +106,25 @@ async function hourly(trigger = "trigger: schedule (hourly)") {
   state.hourlyRunning = { startedAt: new Date(t0).toISOString() };
   await heartbeat().catch(() => {});
   const code = await child(["hourly"], { SWORN_TRIGGER: trigger });
-  const r = await store.readJSON<{ at: string; ms: number; filings: number; credits: number }>("state", "daemon/last-hourly.json").catch(() => null);
-  const fresh = !!r && Date.parse(r.at) >= t0;
-  state.lastHourly = { at: new Date().toISOString(), ms: Date.now() - t0, filings: fresh ? r!.filings : 0, credits: fresh ? r!.credits : 0, ...(code ? { error: `hourly run exited with code ${code}` } : {}) };
+  const r = await store.readJSON<Partial<LastHourly>>("state", "daemon/last-hourly.json").catch(() => null);
+  const fresh = !!r?.at && Date.parse(r.at) >= t0;
+  state.lastHourly = {
+    startedAt: new Date(t0).toISOString(),
+    at: new Date().toISOString(),
+    ms: Date.now() - t0,
+    filings: fresh ? r!.filings ?? 0 : 0,
+    reruled: fresh ? r!.reruled ?? r!.filings ?? 0 : 0,
+    sealId: fresh ? r!.sealId ?? null : null,
+    noticesAdded: fresh ? r!.noticesAdded : undefined,
+    withheld: fresh ? r!.withheld : undefined,
+    credits: fresh ? r!.credits ?? 0 : 0,
+    ...(code ? { error: `hourly run exited with code ${code}` } : !fresh ? { error: "hourly run wrote no result" } : {}),
+  };
   state.hourlyRunning = null;
   await saveState();
   await heartbeat().catch(() => {});
+  // filings and token accounts may be new since the watcher loaded: rebuild its targets
+  if (mainWatch) job("watcher-load", () => mainWatch!.load()).catch(() => {});
   // the declared wallets may have moved while the child ran: rule what the watcher saw meanwhile
   const seen = [...deferred.values()];
   deferred.clear();
@@ -113,6 +142,11 @@ async function daily() {
       await child(["read", r.added.join(",")]);
       const { examineFiling, writeRegister } = await import("./examiner");
       for (const s of r.added) await examineFiling(s, { trigger }).catch(() => {});
+      await writeRegister();
+      const { fileNotices } = await import("./crier");
+      await fileNotices({ trigger, only: r.added });
+      const { regateAll } = await import("./publish");
+      await regateAll();
       await writeRegister();
     }
     state.lastDaily = { at: new Date().toISOString(), added: r.added };
@@ -190,6 +224,10 @@ function ruleWatched(changed: WatchTarget[]) {
     const { fileNotices } = await import("./crier");
     await fileNotices({ trigger, only: [...bySlug.keys()] });
     await sealNotices({ only: [...bySlug.keys()] });
+    // new notices give withheld rulings their numbers
+    const { regateAll } = await import("./publish");
+    await regateAll();
+    await writeRegister();
     await flushAccounting({ lastJob: "mainnet-watch" });
   }).catch(() => {});
 }

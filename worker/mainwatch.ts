@@ -4,7 +4,8 @@
 // and the daemon then seals and publishes it together with the register.
 import { getTokenBalance, rpc, short } from "../lib/core/rpc";
 import type { Claim, FilingMeta } from "../lib/core/types";
-import { log, store } from "./context";
+import { jobRunId, log, store, takeCalls, untrackCalls } from "./context";
+import type { LogCall } from "../lib/core/types";
 import { tokenAmount } from "./watcher";
 
 export interface WatchTarget {
@@ -46,10 +47,13 @@ export class MainnetWatcher {
       }
     }
     this.targets = out.slice(0, 200);
+    takeCalls(); // the per-wallet reads above are summarised, not listed one by one (load runs in the daemon's queue)
     await log({
+      runId: jobRunId("watcher"),
+      calls: [],
       actor: "watcher",
       action: `watching ${this.targets.length} token accounts of declared wallets on mainnet`,
-      reason: "watcher: the wallets real filings declare, read-only; getMultipleAccounts every 2 minutes; a change re-rules that claim",
+      reason: "the wallets real filings declare, read-only; one getMultipleAccounts call every 2 minutes; a change re-rules that claim; rebuilt after every hourly run",
       outputs: `${new Set(this.targets.map((t) => t.claimId)).size} claims in ${new Set(this.targets.map((t) => t.slug)).size} filings`,
     });
   }
@@ -68,9 +72,13 @@ export class MainnetWatcher {
 
   async poll() {
     const changed: WatchTarget[] = [];
+    // this poll's own calls: the shared call list may hold another job's calls at this moment
+    const mine: LogCall[] = [];
     for (let i = 0; i < this.targets.length; i += 100) {
       const chunk = this.targets.slice(i, i + 100);
       const r = await rpc<any>("getMultipleAccounts", [chunk.map((t) => t.account), { encoding: "base64", commitment: "confirmed" }], `Watched token accounts (${chunk.length})`, { ttlMs: 1 });
+      mine.push({ kind: "solana-rpc", what: "getMultipleAccounts", ms: r.exhibit.ms, cached: false, sha256: r.exhibit.sha256, status: r.ok ? 200 : 0 });
+      untrackCalls((c) => c.what === "getMultipleAccounts" && c.sha256 === r.exhibit.sha256);
       if (!r.ok || !r.result) {
         this.errors++;
         return;
@@ -91,7 +99,15 @@ export class MainnetWatcher {
     for (const t of due) this.ruledAt.set(t.claimId, Date.now());
     this.changes += due.length;
     this.lastChangeAt = this.lastPollAt;
-    await log({ actor: "watcher", action: "a declared wallet's balance changed on mainnet", reason: "watcher: token account changed (getMultipleAccounts poll)", outputs: due.map((t) => `${t.slug} ${t.role} ${short(t.owner)}`).join("; ") });
+    await log({
+      actor: "watcher",
+      action: `${due.length === 1 ? "a declared wallet's balance" : `${due.length} declared wallets' balances`} changed on mainnet`,
+      reason: "a declared wallet's token account changed (found by the 2-minute poll)",
+      // the wallet, the token account that changed and its new raw amount, per claim
+      outputs: due.map((t) => `${t.slug} ${t.claimId} ${t.role}: wallet ${short(t.owner)}, token account ${short(t.account)} now ${t.last}`).join("; "),
+      calls: mine,
+      runId: jobRunId("watcher"),
+    });
     this.onChange(due);
   }
 
