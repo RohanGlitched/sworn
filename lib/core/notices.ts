@@ -14,8 +14,12 @@ export const NOTICE_FILES = {
 /** Where an issuer (or anyone) writes about a notice. No email address is published. */
 export const CONTACT_URL = "https://github.com/RohanGlitched/sworn/issues";
 
-/** A contact address, shown only when the operator sets CONTACT_EMAIL (server side). None is invented. */
-export const contactEmail = (): string | null => (typeof process !== "undefined" && process.env.CONTACT_EMAIL ? process.env.CONTACT_EMAIL : null);
+/** Where an issuer replies: a public GitHub issue from the template (env CONTACT_URL overrides). */
+export const ISSUER_REPLY_URL_DEFAULT = "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md";
+export const issuerReplyUrl = (): string => (typeof process !== "undefined" && process.env.CONTACT_URL ? process.env.CONTACT_URL : ISSUER_REPLY_URL_DEFAULT);
+export const ISSUER_REPLY_LABEL = "Issuers reply here";
+/** No email address is ever published or kept: always null (kept so older imports still compile). */
+export const contactEmail = (): string | null => null;
 
 /** A real notice that has not been checked by hand stays under review: not public yet. */
 export function underReview(n: Pick<Notice, "demo" | "status" | "review">): boolean {
