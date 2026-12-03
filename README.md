@@ -165,6 +165,13 @@ The slowest runs are cold-cache ones: devnet RPC reads of the lock wallet's hist
 
 The latest 10 runs, with their transactions, are in [`/api/demo/status`](https://sworn-three.vercel.app/api/demo/status); every run is in `data/public/demo/runs.json`.
 
+## For agent builders
+
+- **`GET /api/check/{mint}`** answers "is this token's filing holding up?" from published rulings only (never live Coingecko or chain calls). It returns counts per verdict and the open notices; rulings held for hand-check appear only as a count, with status `not_final`.
+- **MCP, read-only, at `/api/mcp`:** `check_token`, `get_ruling`, `list_notices` and `get_seal`. All go through the same gated projection as the site.
+- **Issuer reply Blink, `/api/actions/reply/{notice}`:** a Solana Action that lets an issuer answer a notice with a devnet memo they sign themselves. It was run end to end with an external signer: [5AFoopT9...F11VnBuJ on devnet](https://explorer.solana.com/tx/5AFoopT9xCLtsSabcTczWC2nudDqCov7Yhud5rqnbZ5morEZeMmoKiQnTb8banQiTfTR3ovy7peozbANF11VnBuJ?cluster=devnet) (record in `docs/actions-e2e-proof.json`).
+- **Control-arm evaluation:** on the 36 of 42 claims whose truth can be read, Sworn is right on 31 (86%) and the same model with no tools on 24 (67%). Sworn's five misses are stated in [docs/EVAL.md](docs/EVAL.md): a launch or cap figure raised by 20 to 25 percent still passed rule S-101, which has since been changed. Data: `/api/eval`.
+
 ## Legal care
 
 - Every ruling and notice carries: *"A Sworn ruling is an automated comparison of a published filing with public chain and market data. It is not a legal finding, an audit opinion or investment advice."*

@@ -276,3 +276,13 @@ UI agent, backend notes handled: `ReplyHow` now links "Issuers reply here" (`iss
 - **Jito audit.** A withheld ruling that said "Never held" came from a failed holder-signature read that the fetcher did not mark (fixed in `fetchers.history`). Nine public rulings (plus the withheld one) say "Never held"; none says "No outflows" or "No account": avici-c02, avici-c03, credible-finance-c07, jurassic-finance-c06/c08/c09, metaplex-c13, umbra-c07 (umbra-c07 shows no signature exhibit at all). They are re-ruled by the next hourly run on the new rules.
 - **Notary.** Signs only with `NOTARY_ENABLED=1` (VM only); each root memo names the previous root (`:prev:<16 hex>`). Two stray memos by a local clone (epoch hours 498980 and 498981, 208 leaves) are documented in the README as not ours.
 - **README.** Every count comes from `scripts/readme-stats.ts` (live APIs, demo filing excluded); run `npx tsx scripts/readme-stats.ts` after each deploy, `--check` to verify.
+
+
+## Agent (4 Dec 2026)
+
+- **Guard G9.** Checks role, controller, counterparty and row labels against the quote (80 characters), so a model cannot attach an invented role to a real address.
+- **Reader v3.** Filing text is fenced as untrusted data in the prompt; hidden comments and zero-width text are dropped before the model sees it. `tests/injection.test.ts` has 13 injection tests; a live injection run is in `docs/EVAL.md`.
+- **Critic pass.** A second bounded model call flags rulings for a hand check and logs why; it cannot change a verdict.
+- **Control-arm eval.** 42 claims, the same model with no tools against Sworn: Sworn right on 31 of 36 readable claims (86.1%), the control on 24 (66.7%). Five misses are kept in the write-up (S-101 passed raised launch figures); rerun after the S-101 change is pending. Files: `docs/EVAL.md`, `data/public/eval.json`, `data/public/eval-control.json`. Cost about $0.14.
+- **Interfaces.** `GET /api/check/{mint}`, MCP at `/api/mcp` (read-only), and the issuer-reply Blink; the Blink was proved on devnet with an external signer: `5AFoopT9xCLtsSabcTczWC2nudDqCov7Yhud5rqnbZ5morEZeMmoKiQnTb8banQiTfTR3ovy7peozbANF11VnBuJ` (`docs/actions-e2e-proof.json`).
+- **Held claims (owner decision, 4 Dec).** N-0001 and N-0004 reasons stay withheld. A withheld row has an opaque id (`held-` plus eight hex of its ruling hash); `/api/rulings/{slug}` lists no held rows and returns `heldForHandCheck`; the claims file served by the site omits held claims; eval rows carry no claim ids. The committed `data/public` snapshot still holds the old ids until the worker's next publish rewrites it.
