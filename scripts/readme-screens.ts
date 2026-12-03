@@ -1,16 +1,20 @@
 // README screens into docs/screens/ (1440 wide, light). Usage: npx tsx scripts/readme-screens.ts [baseUrl]
 import { chromium } from "@playwright/test";
+import fs from "node:fs";
 async function main() {
-  const base = process.argv[2] ?? "http://localhost:3101";
+  const base = process.argv[2] ?? "https://sworn-three.vercel.app";
   const b = await chromium.launch();
+  fs.mkdirSync("docs/screens", { recursive: true });
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: "light", reducedMotion: "reduce" });
   const pg = await ctx.newPage();
   const shots: [string, string, ((p: typeof pg) => Promise<void>)?][] = [
-    ["home", "/", async (p) => { await p.getByText("All 6 claims checked").first().waitFor({ timeout: 90_000 }).catch(() => {}); }],
+    ["home", "/"],
     ["register", "/register"],
-    ["ruling-streamflow", "/filings/streamflow#streamflow-c08", async (p) => { await p.locator("#streamflow-c08").scrollIntoViewIfNeeded(); await p.mouse.wheel(0, -120); }],
+    ["filing-streamflow", "/filings/streamflow"],
     ["notices", "/notices"],
-    ["demo", "/demo", async (p) => { await p.getByText("Stage the breach").first().scrollIntoViewIfNeeded(); await p.mouse.wheel(0, -200); }],
+    ["docs", "/docs"],
+    ["accuracy", "/accuracy"],
+    ["demo", "/demo", async (p) => { await p.getByText("Break the demonstration lock").first().scrollIntoViewIfNeeded(); await p.mouse.wheel(0, -200); }],
     ["agent", "/agent"],
   ];
   for (const [name, path, act] of shots) {

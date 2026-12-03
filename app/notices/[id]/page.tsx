@@ -232,6 +232,17 @@ export default async function NoticePage({ params }: { params: Promise<{ id: str
                 {n.demo ? "None: this is Sworn's own demonstration token." : "None yet."} <ReplyHow mail={mail} />
               </p>
             </div>
+            {n.demo || n.underReview ? null : (
+              <p className="nd-onchain">
+                <a className="btn btn-ghost btn-sm" href={`https://dial.to/?action=${encodeURIComponent(`solana-action:${SITE_URL}/api/actions/reply/${n.id}`)}`} rel="noopener">
+                  <I name="seal" />
+                  Reply on-chain
+                </a>{" "}
+                <span className="faint tiny">
+                  The issuer signs a short devnet memo with its own wallet; it is public and tagged to this notice. <a className="ln" href={`/api/actions/reply/${n.id}`}>The action card as JSON</a>.
+                </span>
+              </p>
+            )}
           </section>
           <div className="pg-attrib">{n.demo ? <p className="attrib">Read from Solana devnet RPC. Coingecko does not index devnet tokens.</p> : <Attribution />}</div>
         </article>

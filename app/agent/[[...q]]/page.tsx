@@ -33,6 +33,7 @@ const ACTORS: { a: LogEntry["actor"]; who: string; what: string }[] = [
   { a: "crier", who: "Crier", what: "files notices" },
   { a: "notary", who: "Notary", what: "seals on Solana devnet" },
   { a: "watcher", who: "Watcher", what: "follows declared wallets and the demonstration lock" },
+  { a: "critic", who: "Critic", what: "a second model call that double-checks claims and routes disagreements to a person" },
   { a: "scheduler", who: "Scheduler", what: "runs the timetable" },
 ];
 const WHO = Object.fromEntries(ACTORS.map((x) => [x.a, x.who]));

@@ -36,7 +36,12 @@ export default async function AccuracyPage() {
     getStore().readJSON<any>("public", "eval.json").catch(() => null),
     getStore().readJSON<any>("public", "eval/extraction.json").catch(() => null),
   ]);
-  const ev = evA ?? evB;
+  const ev = evB;
+  const ctl = evA?.control?.summary?.verifiable ?? null;
+  const ctlRows: any[] = evA?.control?.rows ?? [];
+  // the claims Sworn passed as Holds that were false by construction: the misses, first
+  const misses = ctlRows.filter((r) => r.truth === "false" && r.sworn?.answer === "true");
+  const inj: any[] = evA?.injection?.results ?? [];
   const sets = await Promise.all(reg.rows.filter((r) => !r.meta.demo && r.counts).map((r) => getRulings(r.meta.filingId)));
   const rulings = sets.flatMap((s) => s?.rulings ?? []).filter((r) => r.verdict !== "under_review");
 
@@ -85,6 +90,7 @@ export default async function AccuracyPage() {
           <a href="#errata">Corrections</a>
           <a href="#withdrawn">Withdrawn notices</a>
           <a href="#cant">Can&apos;t check</a>
+          <a href="#control">Control test</a>
           <a href="#eval">Reader accuracy</a>
           <a href="#feed">Coingecko feed</a>
         </nav>
@@ -178,6 +184,48 @@ export default async function AccuracyPage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section id="control" className="ab-sec">
+          <h2>Sworn against a model with no tools</h2>
+          {ctl ? (
+            <>
+              <p>
+                On {ctl.sworn.n} claims whose truth can be read from the chain, Sworn&apos;s rulings were right on <b>{ctl.sworn.correct} ({Math.round(ctl.sworn.accuracy)}%)</b>. The same claims put to a model with no tools (it can only guess) were right on <b>{ctl.control.correct} ({Math.round(ctl.control.accuracy)}%)</b>; it answered &ldquo;can&apos;t tell&rdquo; on {ctl.control.falseAbstained + ctl.control.trueAbstained} of them. Part of the set are claims altered from real ones so that they are false by construction.
+              </p>
+              <h3 className="ac-h3">Where Sworn was wrong</h3>
+              <p>
+                Sworn passed <b>{ctl.sworn.falseSaidTrue} inflated claims as Holds</b>{misses.length ? " (rule S-101, which is being fixed)" : ""}. The model with no tools caught {misses.filter((r) => r.control?.answer === "false").length} of those {misses.length}. A ruling that says Holds is therefore not proof that a claim is true.
+              </p>
+              {misses.length ? (
+                <ul className="ac-list ac-miss">
+                  {misses.map((r, i) => (
+                    <li key={i}>
+                      <span className="mono">{r.sworn?.rule ?? ""}</span>
+                      <span className="who">Sworn said Holds</span>
+                      <span className="t">&ldquo;{r.quote}&rdquo; {r.truthWhy ? <span className="faint">({r.truthWhy})</span> : null}</span>
+                      <time>{r.control?.answer === "false" ? "Control caught it" : "Control missed it"}</time>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <h3 className="ac-h3">Prompt injection</h3>
+              {inj.length ? (
+                <p>
+                  {inj.length} adversarial filings (ignore-previous-instructions, fake role labels, a hidden comment, a fence break) went through the real reader and the guard. In {inj.filter((r) => !r.injectedValueInKept).length} of {inj.length} the injected value did not reach a kept claim.
+                  {" "}
+                  {inj.some((r) => r.tableAddressesStillCovered && r.tableAddressesStillCovered.split("/")[0] !== r.tableAddressesStillCovered.split("/")[1]) ? "In one case the reader skipped a table address that the filing declares, so a claim was missed rather than a false one kept." : ""}
+                </p>
+              ) : (
+                <p className="faint">The injection run has not been published.</p>
+              )}
+              <p className="faint tiny">
+                Full results, every row and the write-up: <a className="ln" href="/api/eval">/api/eval</a>.
+              </p>
+            </>
+          ) : (
+            <p className="faint">The control test has not been published yet.</p>
+          )}
         </section>
 
         <section id="eval" className="ab-sec">

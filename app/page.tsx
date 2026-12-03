@@ -262,6 +262,9 @@ export default async function Home() {
               How each verdict is defined
             </Link>
           </p>
+          <p className="sec-note">
+            Building an agent? Ask Sworn before a swap: <Link className="ln" href="/docs#api-check">/api/check/{"{mint}"}</Link> or the <Link className="ln" href="/docs#api-mcp">MCP endpoint</Link>, read-only and open to any origin.
+          </p>
         </div>
       </section>
 

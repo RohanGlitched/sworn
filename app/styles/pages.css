@@ -2566,3 +2566,24 @@
   letter-spacing: 0;
   color: var(--tx-3);
 }
+.ac-h3 {
+  margin: 28px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tx-1);
+}
+.ac-miss li {
+  grid-template-columns: 76px 130px 1fr auto;
+}
+@media (max-width: 640px) {
+  .ac-miss li {
+    grid-template-columns: 1fr;
+  }
+}
+.nd-onchain {
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
