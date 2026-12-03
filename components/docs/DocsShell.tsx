@@ -13,7 +13,60 @@ interface Hit {
   id: string;
   title: string;
   label?: string;
+  where: string; // "In the Data sources table: " or ""
+  el: HTMLElement;
+  target: string; // the id the hash is set to
   snip: [string, string, string]; // before, the match, after
+}
+
+/** One searchable piece of prose: a paragraph, a list item, a definition, or a table row named by its table. */
+interface Unit {
+  section: string;
+  target: string;
+  where: string;
+  text: string;
+  el: HTMLElement;
+}
+
+const flat = (el: HTMLElement) => {
+  const c = el.cloneNode(true) as HTMLElement;
+  c.querySelectorAll("button, .api-out, .narrow, pre, svg").forEach((x) => x.remove());
+  return (c.textContent ?? "").replace(/\s+/g, " ").trim();
+};
+
+function unitsOf(root: HTMLElement): Unit[] {
+  const out: Unit[] = [];
+  for (const s of root.querySelectorAll<HTMLElement>("[data-doc]")) {
+    let target = s.id;
+    let heading = s.querySelector("h2")?.textContent?.replace(/^Rule \d+\.\s*/, "").trim() ?? "";
+    // walk the section in reading order; headings set where a hit jumps to and how a table is named
+    for (const el of s.querySelectorAll<HTMLElement>("h3, p, li, dt, tr, .doc-verdicts > div")) {
+      if (el.closest(".api-out, .narrow, pre")) continue;
+      if (el.tagName === "H3") {
+        if (el.id) target = el.id;
+        heading = (el.textContent ?? "").trim();
+        continue;
+      }
+      // a list item or paragraph inside something already indexed is skipped
+      if (el.tagName === "P" && el.closest("li, dd, .doc-verdicts > div")) continue;
+      if (el.tagName === "LI" && el.querySelector("li")) continue;
+      let text = flat(el);
+      let where = "";
+      if (el.tagName === "DT") {
+        const dd = el.nextElementSibling as HTMLElement | null;
+        text = `${text}: ${dd ? flat(dd) : ""}`;
+      }
+      if (el.tagName === "TR") {
+        if (el.closest("thead") || el.querySelector("th:only-child")) continue;
+        const cells = [...el.querySelectorAll<HTMLElement>("td, th")].map(flat).filter(Boolean);
+        text = cells.join(", ");
+        const cap = el.closest("table")?.querySelector("caption")?.textContent?.trim();
+        where = `In the ${cap || heading} table: `;
+      }
+      if (text.length > 1) out.push({ section: s.id, target, where, text, el });
+    }
+  }
+  return out;
 }
 
 /** Three panes: sections and search on the left, the text, and what is on this page on the right. */
@@ -21,31 +74,15 @@ export function DocsShell({ sections, children }: { sections: DocSection[]; chil
   const [active, setActive] = useState(sections[0]?.id ?? "");
   const [sub, setSub] = useState<string | null>(null);
   const [q, setQ] = useState("");
-  const [index, setIndex] = useState<{ id: string; text: string }[]>([]);
+  const [index, setIndex] = useState<Unit[]>([]);
+  const [sel, setSel] = useState(0);
   const [menu, setMenu] = useState(false);
   const body = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
 
-  // index the rendered text once, so the search reads exactly what the page says
+  // index the rendered prose once, so the search reads exactly what the page says (no code, no raw tables)
   useEffect(() => {
-    const el = body.current;
-    if (!el) return;
-    setIndex(
-      [...el.querySelectorAll<HTMLElement>("[data-doc]")].map((s) => {
-        const c = s.cloneNode(true) as HTMLElement;
-        // a space after anything laid out as its own box (blocks, grid and flex items, stamps),
-        // so "Differs" and "The data shows" in two boxes never run together
-        const live = [...s.querySelectorAll<HTMLElement>("*")];
-        const copy = [...c.querySelectorAll<HTMLElement>("*")];
-        live.forEach((x, i) => {
-          const d = getComputedStyle(x).display;
-          if (d !== "inline" && copy[i]) copy[i].append(" ");
-          else if (x.parentElement && /flex|grid/.test(getComputedStyle(x.parentElement).display) && copy[i]) copy[i].append(" ");
-        });
-        c.querySelectorAll("button, .api-out, .narrow").forEach((x) => x.remove());
-        return { id: s.id, text: (c.textContent ?? "").replace(/\s+/g, " ").trim() };
-      }),
-    );
+    if (body.current) setIndex(unitsOf(body.current));
   }, []);
 
   // which section and subsection are being read
@@ -91,28 +128,55 @@ export function DocsShell({ sections, children }: { sections: DocSection[]; chil
     return () => window.removeEventListener("keydown", on);
   }, []);
 
-  const hits: Hit[] = useMemo(() => {
+  const { hits, total } = useMemo(() => {
     const t = q.trim().toLowerCase();
-    if (t.length < 2) return [];
+    if (t.length < 2) return { hits: [] as Hit[], total: 0 };
     const words = t.split(/\s+/);
     const out: (Hit & { score: number })[] = [];
-    for (const s of index) {
-      const meta = sections.find((x) => x.id === s.id);
-      const low = s.text.toLowerCase();
+    for (const u of index) {
+      const meta = sections.find((x) => x.id === u.section);
+      const low = u.text.toLowerCase();
       if (!words.every((w) => low.includes(w))) continue;
       const at = low.indexOf(words[0]);
       const end = at + words[0].length;
       // start and end the snippet on word boundaries
-      let from = Math.max(0, at - 56);
-      if (from > 0) from = s.text.indexOf(" ", from) + 1 || from;
-      let to = Math.min(s.text.length, end + 100);
-      if (to < s.text.length) to = s.text.lastIndexOf(" ", to) > end ? s.text.lastIndexOf(" ", to) : to;
-      const snip: Hit["snip"] = [(from ? "… " : "") + s.text.slice(from, at), s.text.slice(at, end), s.text.slice(end, to) + (to < s.text.length ? " …" : "")];
-      const score = (meta?.title.toLowerCase().includes(t) ? 10 : 0) + words.reduce((n, w) => n + low.split(w).length - 1, 0);
-      out.push({ id: s.id, title: meta?.title ?? s.id, label: meta?.label, snip, score });
+      let from = Math.max(0, at - 48);
+      if (from > 0) from = u.text.indexOf(" ", from) + 1 || from;
+      let to = Math.min(u.text.length, end + 90);
+      if (to < u.text.length) to = u.text.lastIndexOf(" ", to) > end ? u.text.lastIndexOf(" ", to) : to;
+      const snip: Hit["snip"] = [(from ? "… " : "") + u.text.slice(from, at), u.text.slice(at, end), u.text.slice(end, to) + (to < u.text.length ? " …" : "")];
+      const score = (meta?.title.toLowerCase().includes(t) ? 10 : 0) + words.reduce((n, w) => n + low.split(w).length - 1, 0) + (u.where ? 0 : 0.5);
+      out.push({ id: `${u.section}-${out.length}`, title: meta?.title ?? u.section, label: meta?.label, where: u.where, el: u.el, target: u.target, snip, score });
     }
-    return out.sort((a, b) => b.score - a.score).slice(0, 8);
+    out.sort((a, b) => b.score - a.score);
+    return { hits: out.slice(0, 8), total: out.length };
   }, [q, index, sections]);
+
+  useEffect(() => setSel(0), [q]);
+
+  const go = (h: Hit) => {
+    setQ("");
+    setMenu(false);
+    history.replaceState(null, "", `#${h.target}`);
+    // a result inside a folded table (phones) opens its fold first
+    for (let d = h.el.closest("details"); d; d = d.parentElement?.closest("details") ?? null) (d as HTMLDetailsElement).open = true;
+    h.el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    h.el.classList.add("doc-found");
+    setTimeout(() => h.el.classList.remove("doc-found"), 2200);
+  };
+  const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!hits.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSel((i) => (i + 1) % hits.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSel((i) => (i - 1 + hits.length) % hits.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      go(hits[Math.min(sel, hits.length - 1)]);
+    }
+  };
 
   const groups = Array.from(new Set(sections.map((s) => s.group)));
   const cur = sections.find((s) => s.id === active);
@@ -124,24 +188,44 @@ export function DocsShell({ sections, children }: { sections: DocSection[]; chil
           <label htmlFor="dq" className="sr-only">
             Search the docs
           </label>
-          <input ref={search} id="dq" type="search" className="field" placeholder="Search the docs" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
+          <input
+            ref={search}
+            id="dq"
+            type="search"
+            className="field"
+            placeholder="Search the docs"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={onKey}
+            autoComplete="off"
+            role="combobox"
+            aria-expanded={hits.length > 0}
+            aria-controls="dq-hits"
+            aria-activedescendant={hits.length ? `dq-${sel}` : undefined}
+          />
           <kbd aria-hidden="true">/</kbd>
         </div>
         {q.trim().length >= 2 && (
-          <div className="dn-hits" role="status" aria-live="polite">
+          <div className="dn-hits">
+            <p className="dn-count small soft" role="status" aria-live="polite">
+              {total ? `${total} result${total === 1 ? "" : "s"}${total > hits.length ? `, the best ${hits.length} shown` : ""}. Arrow keys to choose, Enter to jump.` : ""}
+            </p>
             {hits.length ? (
-              <ol>
-                {hits.map((h) => (
-                  <li key={h.id}>
+              <ol id="dq-hits" role="listbox" aria-label="Results">
+                {hits.map((h, i) => (
+                  <li key={h.id} id={`dq-${i}`} role="option" aria-selected={i === sel}>
                     <a
-                      href={`#${h.id}`}
-                      onClick={() => {
-                        setQ("");
-                        setMenu(false);
+                      href={`#${h.target}`}
+                      className={i === sel ? "is-sel" : undefined}
+                      onMouseEnter={() => setSel(i)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        go(h);
                       }}
                     >
                       <b>{h.label ? `${h.label}. ${h.title}` : h.title}</b>
                       <span>
+                        {h.where}
                         {h.snip[0]}
                         <mark>{h.snip[1]}</mark>
                         {h.snip[2]}

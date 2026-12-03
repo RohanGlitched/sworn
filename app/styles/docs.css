@@ -63,8 +63,20 @@
   text-decoration: none;
 }
 .dn-hits a:hover,
-.dn-hits a:focus-visible {
+.dn-hits a:focus-visible,
+.dn-hits a.is-sel {
   background: var(--panel-key);
+}
+.dn-hits a.is-sel {
+  box-shadow: inset 3px 0 0 var(--fg);
+}
+.dn-hits .dn-count:empty {
+  display: none;
+}
+/* where a search result lands: a brief highlighter stroke */
+.doc-found {
+  background: color-mix(in srgb, #e8c547 38%, transparent);
+  transition: background-color 1.6s ease-out;
 }
 .dn-hits b {
   display: block;
