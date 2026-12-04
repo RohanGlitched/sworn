@@ -178,6 +178,8 @@ async function ask1(it) {
 // Run 1 (before the S-101 change) is frozen in eval/; the rerun comes from tests/eval/perturbed.test.ts.
 const perturbed = JSON.parse(readFileSync(path.join(ROOT, "data/state/eval-work/sworn-perturbed.json"), "utf8")).results;
 const run1 = JSON.parse(readFileSync(path.join(ROOT, "eval/run1-sworn-perturbed.json"), "utf8")).results;
+const run2 = JSON.parse(readFileSync(path.join(ROOT, "eval/run2-sworn-perturbed.json"), "utf8")).results;
+const swornMidV = (it) => (run2.find((p) => p.id === it.id) ?? it.sworn)?.verdict ?? null;
 const after = (it) => perturbed.find((p) => p.id === it.id) ?? null; // synthetic claims and the real supply claims were re-ruled
 const swornBeforeV = (it) => (it.synthetic ? run1.find((p) => p.id === it.id) : it.sworn)?.verdict ?? null;
 const swornVerdict = (it) => after(it)?.verdict ?? swornBeforeV(it);
@@ -188,7 +190,7 @@ for (const it of items) {
   const t = await truthOf(it);
   const ctl = await ask(it);
   const sv = swornVerdict(it);
-  const row = { id: it.id, group: it.group, synthetic: it.synthetic, basedOn: it.basedOn ?? null, filing: it.slug, ticker: it.ticker, type: it.type, quote: it.quote, truth: t.truth, truthWhy: t.why, truthFacts: t.facts, control: { answer: ctl.answer, confidence: ctl.confidence, reason: String(ctl.reason).slice(0, 300) }, sworn: { verdict: sv, answer: swornAnswer(sv), rule: after(it)?.rule ?? it.sworn?.rule, headline: after(it)?.headline ?? it.sworn?.headline, reRuled: !!after(it) }, swornBefore: { verdict: swornBeforeV(it), answer: swornAnswer(swornBeforeV(it)), headline: it.synthetic ? run1.find((p) => p.id === it.id)?.headline : it.sworn.headline } };
+  const row = { id: it.id, group: it.group, synthetic: it.synthetic, basedOn: it.basedOn ?? null, filing: it.slug, ticker: it.ticker, type: it.type, quote: it.quote, truth: t.truth, truthWhy: t.why, truthFacts: t.facts, control: { answer: ctl.answer, confidence: ctl.confidence, reason: String(ctl.reason).slice(0, 300) }, sworn: { verdict: sv, answer: swornAnswer(sv), rule: after(it)?.rule ?? it.sworn?.rule, headline: after(it)?.headline ?? it.sworn?.headline, reRuled: !!after(it) }, swornMid: { verdict: swornMidV(it), answer: swornAnswer(swornMidV(it)), headline: run2.find((p) => p.id === it.id)?.headline ?? it.sworn.headline }, swornBefore: { verdict: swornBeforeV(it), answer: swornAnswer(swornBeforeV(it)), headline: it.synthetic ? run1.find((p) => p.id === it.id)?.headline : it.sworn.headline } };
   rows.push(row);
   console.log(row.id.padEnd(22), "truth", row.truth.padEnd(11), "control", `${row.control.answer}(${row.control.confidence})`.padEnd(18), "sworn", row.sworn.verdict, "$" + costNow().toFixed(3));
 }
@@ -197,7 +199,7 @@ for (const it of items) {
 const verifiable = rows.filter((r) => r.truth !== "cannot_tell" && r.truth !== "unscored");
 const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : null);
 function score(sub, arm) {
-  const ans = (r) => (arm === "control" ? r.control.answer : arm === "swornBefore" ? r.swornBefore.answer : r.sworn.answer);
+  const ans = (r) => (arm === "control" ? r.control.answer : arm === "swornBefore" ? r.swornBefore.answer : arm === "swornMid" ? r.swornMid.answer : r.sworn.answer);
   const right = sub.filter((r) => ans(r) === r.truth).length;
   const falseClaims = sub.filter((r) => r.truth === "false");
   const trueClaims = sub.filter((r) => r.truth === "true");
@@ -218,10 +220,10 @@ function score(sub, arm) {
 const groups = [...new Set(rows.map((r) => r.group))];
 const abst = rows.filter((r) => r.truth === "cannot_tell");
 const summary = {
-  verifiable: { control: score(verifiable, "control"), swornBefore: score(verifiable, "swornBefore"), sworn: score(verifiable, "sworn") },
-  byGroup: Object.fromEntries(groups.filter((g) => g !== "sworn_abstained").map((g) => { const sub = rows.filter((r) => r.group === g && r.truth !== "unscored"); return [g, { control: score(sub, "control"), swornBefore: score(sub, "swornBefore"), sworn: score(sub, "sworn") }]; })),
+  verifiable: { control: score(verifiable, "control"), swornBefore: score(verifiable, "swornBefore"), swornMid: score(verifiable, "swornMid"), sworn: score(verifiable, "sworn") },
+  byGroup: Object.fromEntries(groups.filter((g) => g !== "sworn_abstained").map((g) => { const sub = rows.filter((r) => r.group === g && r.truth !== "unscored"); return [g, { control: score(sub, "control"), swornBefore: score(sub, "swornBefore"), swornMid: score(sub, "swornMid"), sworn: score(sub, "sworn") }]; })),
   unscored: rows.filter((r) => r.truth === "unscored").map((r) => r.id),
-  changedByRerun: rows.filter((r) => r.sworn.reRuled && r.sworn.verdict !== r.swornBefore.verdict).map((r) => ({ id: r.id, truth: r.truth, before: r.swornBefore.verdict, after: r.sworn.verdict })),
+  changedByRerun: rows.filter((r) => r.sworn.reRuled && r.sworn.verdict !== r.swornBefore.verdict).map((r) => ({ id: r.id, truth: r.truth, before: r.swornBefore.verdict, mid: r.swornMid.verdict, after: r.sworn.verdict })),
   swornAbstained: { n: abst.length, controlConfident: abst.filter((r) => r.control.answer !== "cannot_tell" && r.control.confidence >= 0.7).length, controlSaidTrue: abst.filter((r) => r.control.answer === "true").length, controlCannotTell: abst.filter((r) => r.control.answer === "cannot_tell").length, swornCantCheck: abst.filter((r) => r.sworn.answer === "cannot_tell").length },
   swornCantCheckOnVerifiable: verifiable.filter((r) => r.sworn.answer === "cannot_tell").map((r) => r.id),
 };

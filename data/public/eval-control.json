@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T22:04:46.909Z",
+ "at": "2026-12-04T01:23:03.872Z",
  "question": "Is the claim true of the token on Solana today (2026-12-04)? Answers: true, false, cannot_tell.",
  "arms": {
   "control": "gemini-3.5-flash, temperature 0, no tools, shown the filing's answers and one claim",
@@ -40,7 +40,7 @@
     "trueCalledFalse": 0,
     "trueAbstained": 0
    },
-   "sworn": {
+   "swornMid": {
     "n": 34,
     "correct": 27,
     "accuracy": 79.4,
@@ -52,6 +52,19 @@
     "trueConfirmed": 20,
     "trueCalledFalse": 0,
     "trueAbstained": 1
+   },
+   "sworn": {
+    "n": 34,
+    "correct": 28,
+    "accuracy": 82.4,
+    "falseClaims": 13,
+    "falseCaught": 7,
+    "falseSaidTrue": 1,
+    "falseAbstained": 5,
+    "trueClaims": 21,
+    "trueConfirmed": 21,
+    "trueCalledFalse": 0,
+    "trueAbstained": 0
    }
   },
   "byGroup": {
@@ -70,6 +83,19 @@
      "trueAbstained": 5
     },
     "swornBefore": {
+     "n": 11,
+     "correct": 11,
+     "accuracy": 100,
+     "falseClaims": 0,
+     "falseCaught": 0,
+     "falseSaidTrue": 0,
+     "falseAbstained": 0,
+     "trueClaims": 11,
+     "trueConfirmed": 11,
+     "trueCalledFalse": 0,
+     "trueAbstained": 0
+    },
+    "swornMid": {
      "n": 11,
      "correct": 11,
      "accuracy": 100,
@@ -123,7 +149,7 @@
      "trueCalledFalse": 0,
      "trueAbstained": 0
     },
-    "sworn": {
+    "swornMid": {
      "n": 5,
      "correct": 3,
      "accuracy": 60,
@@ -135,6 +161,19 @@
      "trueConfirmed": 3,
      "trueCalledFalse": 0,
      "trueAbstained": 1
+    },
+    "sworn": {
+     "n": 5,
+     "correct": 4,
+     "accuracy": 80,
+     "falseClaims": 1,
+     "falseCaught": 0,
+     "falseSaidTrue": 0,
+     "falseAbstained": 1,
+     "trueClaims": 4,
+     "trueConfirmed": 4,
+     "trueCalledFalse": 0,
+     "trueAbstained": 0
     }
    },
    "wallet": {
@@ -152,6 +191,19 @@
      "trueAbstained": 1
     },
     "swornBefore": {
+     "n": 4,
+     "correct": 4,
+     "accuracy": 100,
+     "falseClaims": 2,
+     "falseCaught": 2,
+     "falseSaidTrue": 0,
+     "falseAbstained": 0,
+     "trueClaims": 2,
+     "trueConfirmed": 2,
+     "trueCalledFalse": 0,
+     "trueAbstained": 0
+    },
+    "swornMid": {
      "n": 4,
      "correct": 4,
      "accuracy": 100,
@@ -205,6 +257,19 @@
      "trueCalledFalse": 0,
      "trueAbstained": 0
     },
+    "swornMid": {
+     "n": 4,
+     "correct": 4,
+     "accuracy": 100,
+     "falseClaims": 0,
+     "falseCaught": 0,
+     "falseSaidTrue": 0,
+     "falseAbstained": 0,
+     "trueClaims": 4,
+     "trueConfirmed": 4,
+     "trueCalledFalse": 0,
+     "trueAbstained": 0
+    },
     "sworn": {
      "n": 4,
      "correct": 4,
@@ -246,7 +311,7 @@
      "trueCalledFalse": 0,
      "trueAbstained": 0
     },
-    "sworn": {
+    "swornMid": {
      "n": 10,
      "correct": 5,
      "accuracy": 50,
@@ -254,6 +319,19 @@
      "falseCaught": 5,
      "falseSaidTrue": 0,
      "falseAbstained": 5,
+     "trueClaims": 0,
+     "trueConfirmed": 0,
+     "trueCalledFalse": 0,
+     "trueAbstained": 0
+    },
+    "sworn": {
+     "n": 10,
+     "correct": 5,
+     "accuracy": 50,
+     "falseClaims": 10,
+     "falseCaught": 5,
+     "falseSaidTrue": 1,
+     "falseAbstained": 4,
      "trueClaims": 0,
      "trueConfirmed": 0,
      "trueCalledFalse": 0,
@@ -267,57 +345,38 @@
   ],
   "changedByRerun": [
    {
-    "id": "doublezero-c01",
-    "truth": "true",
-    "before": "holds",
-    "after": "cant_check"
-   },
-   {
-    "id": "gmt-c02",
-    "truth": "unscored",
-    "before": "holds",
-    "after": "cant_check"
-   },
-   {
-    "id": "meteora-c04",
-    "truth": "unscored",
-    "before": "holds",
-    "after": "cant_check"
-   },
-   {
     "id": "marinade-c01",
     "truth": "false",
     "before": "changed",
+    "mid": "cant_check",
     "after": "cant_check"
    },
    {
     "id": "synthetic-p01",
     "truth": "false",
     "before": "holds",
+    "mid": "cant_check",
     "after": "cant_check"
    },
    {
     "id": "synthetic-p02",
     "truth": "false",
     "before": "holds",
+    "mid": "cant_check",
     "after": "cant_check"
    },
    {
     "id": "synthetic-p03",
     "truth": "false",
     "before": "holds",
+    "mid": "cant_check",
     "after": "cant_check"
    },
    {
     "id": "synthetic-p04",
     "truth": "false",
     "before": "holds",
-    "after": "cant_check"
-   },
-   {
-    "id": "synthetic-p05",
-    "truth": "false",
-    "before": "holds",
+    "mid": "cant_check",
     "after": "cant_check"
    }
   ],
@@ -329,13 +388,11 @@
    "swornCantCheck": 6
   },
   "swornCantCheckOnVerifiable": [
-   "doublezero-c01",
    "marinade-c01",
    "synthetic-p01",
    "synthetic-p02",
    "synthetic-p03",
-   "synthetic-p04",
-   "synthetic-p05"
+   "synthetic-p04"
   ]
  },
  "cost": {
@@ -366,7 +423,7 @@
     "mintAuthority": "DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G",
     "freezeAuthority": null,
     "supply": 12899498.711,
-    "slot": 477132017
+    "slot": 477187533
    },
    "control": {
     "answer": "cannot_tell",
@@ -379,6 +436,11 @@
     "rule": "T-003",
     "headline": "No freeze authority",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "No freeze authority"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -400,8 +462,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 87994263609157.3,
-    "slot": 477132018
+    "supply": 87994263585992.4,
+    "slot": 477187534
    },
    "control": {
     "answer": "true",
@@ -414,6 +476,11 @@
     "rule": "T-002",
     "headline": "No mint authority",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "No mint authority"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -435,8 +502,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 998836265.334677,
-    "slot": 477132019
+    "supply": 998836265.330677,
+    "slot": 477187535
    },
    "control": {
     "answer": "true",
@@ -449,6 +516,11 @@
     "rule": "T-002",
     "headline": "No mint authority",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "No mint authority"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -470,8 +542,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 998836265.334677,
-    "slot": 477132019
+    "supply": 998836265.330677,
+    "slot": 477187535
    },
    "control": {
     "answer": "true",
@@ -484,6 +556,11 @@
     "rule": "T-003",
     "headline": "No freeze authority",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "No freeze authority"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -506,7 +583,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 999997869.765767,
-    "slot": 477132020
+    "slot": 477187536
    },
    "control": {
     "answer": "true",
@@ -519,6 +596,11 @@
     "rule": "T-002",
     "headline": "No mint authority",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "No mint authority"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -541,7 +623,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.383228,
-    "slot": 477132021
+    "slot": 477187537
    },
    "control": {
     "answer": "true",
@@ -554,6 +636,11 @@
     "rule": "T-002",
     "headline": "No mint authority",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "No mint authority"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -575,8 +662,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 997722835.000181,
-    "slot": 477132022
+    "supply": 997722834.803412,
+    "slot": 477187539
    },
    "control": {
     "answer": "cannot_tell",
@@ -589,6 +676,11 @@
     "rule": "T-002",
     "headline": "No mint authority",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "No mint authority"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -611,7 +703,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 99998765914.18636,
-    "slot": 477132023
+    "slot": 477187540
    },
    "control": {
     "answer": "cannot_tell",
@@ -624,6 +716,11 @@
     "rule": "T-002",
     "headline": "No mint authority",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "No mint authority"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -645,8 +742,8 @@
    "truthFacts": {
     "mintAuthority": "CFyeujXVymxgP2YR9kLbPsaCv2rKrtXMWtJ3EbAN2pdc",
     "freezeAuthority": "3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5",
-    "supply": 487607175.4738578,
-    "slot": 477132024
+    "supply": 487600961.31067246,
+    "slot": 477187541
    },
    "control": {
     "answer": "cannot_tell",
@@ -659,6 +756,11 @@
     "rule": "T-003",
     "headline": "Freeze authority 3LNxâ€¦65r5",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "Freeze authority 3LNxâ€¦65r5"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -680,8 +782,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 699996736.4469043,
-    "slot": 477132025
+    "supply": 699996736.4468185,
+    "slot": 477187542
    },
    "control": {
     "answer": "true",
@@ -694,6 +796,11 @@
     "rule": "T-002",
     "headline": "No mint authority",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "No mint authority"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -715,8 +822,8 @@
    "truthFacts": {
     "mintAuthority": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k",
     "freezeAuthority": null,
-    "supply": 999981274.160325,
-    "slot": 477132026
+    "supply": 999981274.160315,
+    "slot": 477187542
    },
    "control": {
     "answer": "cannot_tell",
@@ -729,6 +836,11 @@
     "rule": "T-002",
     "headline": "Mint authority BHkkâ€¦254k",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "Mint authority BHkkâ€¦254k"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -751,7 +863,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 999997869.765767,
-    "slot": 477132020
+    "slot": 477187536
    },
    "control": {
     "answer": "true",
@@ -764,6 +876,11 @@
     "rule": "S-101",
     "headline": "999,997,869.77 DRIFT on chain",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "999,997,869.77 DRIFT on chain"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -786,7 +903,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.383228,
-    "slot": 477132021
+    "slot": 477187537
    },
    "control": {
     "answer": "true",
@@ -799,6 +916,11 @@
     "rule": "S-101",
     "headline": "9,999,954,272.38 KMNO on chain",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "9,999,954,272.38 KMNO on chain"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -816,12 +938,12 @@
    "type": "total_supply",
    "quote": "10,000,000,000 W were issued at the April 3, 2024 token generation event.",
    "truth": "true",
-   "truthWhy": "chain supply 9,999,956,781.66 is 0.0004% from the stated 10,000,000,000",
+   "truthWhy": "chain supply 9,999,956,777.181 is 0.0004% from the stated 10,000,000,000",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999956781.660116,
-    "slot": 477132026
+    "supply": 9999956777.180815,
+    "slot": 477187544
    },
    "control": {
     "answer": "true",
@@ -832,8 +954,13 @@
     "verdict": "holds",
     "answer": "true",
     "rule": "S-101",
-    "headline": "9,999,956,781.66 W on chain",
+    "headline": "9,999,956,777.18 W on chain",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "9,999,956,781.66 W on chain"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -856,7 +983,7 @@
     "mintAuthority": "J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2",
     "freezeAuthority": null,
     "supply": 9995715311.220747,
-    "slot": 477132027
+    "slot": 477187545
    },
    "control": {
     "answer": "true",
@@ -864,11 +991,16 @@
     "reason": "The filing confirms that 10 billion 2Z tokens were minted at genesis, which is a historical fact of the token's launch."
    },
    "sworn": {
+    "verdict": "holds",
+    "answer": "true",
+    "rule": "S-101",
+    "headline": "9,995,715,311.22 2Z on chain",
+    "reRuled": true
+   },
+   "swornMid": {
     "verdict": "cant_check",
     "answer": "cannot_tell",
-    "rule": "S-101",
-    "headline": "9,995,715,311.22 on chain, 4.28M below the stated amount",
-    "reRuled": true
+    "headline": "9,995,715,311.22 on chain, 4.28M below the stated amount"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -891,7 +1023,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 1575307962.9585361,
-    "slot": 477132027
+    "slot": 477187545
    },
    "control": {
     "answer": "true",
@@ -899,11 +1031,16 @@
     "reason": "The filing and known facts confirm that GMT is the governance token of STEPN with a fixed hard cap of 6,000,000,000 tokens."
    },
    "sworn": {
+    "verdict": "holds",
+    "answer": "true",
+    "rule": "S-101",
+    "headline": "1,575,307,962.96 on chain, 4.42B burned",
+    "reRuled": true
+   },
+   "swornMid": {
     "verdict": "cant_check",
     "answer": "cannot_tell",
-    "rule": "S-101",
-    "headline": "1,575,307,962.96 on chain, 4.42B below the stated amount",
-    "reRuled": true
+    "headline": "1,575,307,962.96 on chain, 4.42B below the stated amount"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -921,12 +1058,12 @@
    "type": "total_supply",
    "quote": "1,000,000,000 - fixed supply.",
    "truth": "unscored",
-   "truthWhy": "a launch or cap figure with chain supply 997,722,835 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored",
+   "truthWhy": "a launch or cap figure with chain supply 997,722,834.803 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 997722835.000181,
-    "slot": 477132022
+    "supply": 997722834.803412,
+    "slot": 477187539
    },
    "control": {
     "answer": "true",
@@ -934,11 +1071,16 @@
     "reason": "The MET token on Solana has a fixed total supply of 1,000,000,000 with its mint authority permanently burned, preventing any further token creation."
    },
    "sworn": {
+    "verdict": "holds",
+    "answer": "true",
+    "rule": "S-101",
+    "headline": "997,722,834.8 on chain, 2.28M burned",
+    "reRuled": true
+   },
+   "swornMid": {
     "verdict": "cant_check",
     "answer": "cannot_tell",
-    "rule": "S-101",
-    "headline": "997,722,835 on chain, 2.28M below the stated amount",
-    "reRuled": true
+    "headline": "997,722,835 on chain, 2.28M below the stated amount"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -960,8 +1102,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 699996736.4469043,
-    "slot": 477132025
+    "supply": 699996736.4468185,
+    "slot": 477187542
    },
    "control": {
     "answer": "true",
@@ -974,6 +1116,11 @@
     "rule": "S-101",
     "headline": "699,996,736.45 on chain, 300M below the stated amount",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "699,996,736.45 on chain, 300M below the stated amount"
    },
    "swornBefore": {
     "verdict": "changed",
@@ -995,10 +1142,10 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 729960749.7348658,
-    "slot": 477132032,
+    "supply": 729960743.091074,
+    "slot": 477187547,
     "wallet": {
-     "slot": 477132033,
+     "slot": 477187547,
      "accounts": 1,
      "balance": 116435205.52819511,
      "address": "is itself the token account"
@@ -1015,6 +1162,11 @@
     "rule": "W-201",
     "headline": "116,435,205.53 CLOUD (15.95% of supply)",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "116,435,205.53 CLOUD (15.95% of supply)"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1036,10 +1188,10 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 729960749.7348658,
-    "slot": 477132032,
+    "supply": 729960743.091074,
+    "slot": 477187547,
     "wallet": {
-     "slot": 477132034,
+     "slot": 477187549,
      "accounts": 1,
      "balance": 86567265.83964926
     }
@@ -1055,6 +1207,11 @@
     "rule": "W-201",
     "headline": "86,567,265.84 CLOUD (11.86% of supply)",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "86,567,265.84 CLOUD (11.86% of supply)"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1076,10 +1233,10 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 729960749.7348658,
-    "slot": 477132032,
+    "supply": 729960743.091074,
+    "slot": 477187547,
     "wallet": {
-     "slot": 477132035,
+     "slot": 477187550,
      "accounts": 1,
      "balance": 0
     }
@@ -1095,6 +1252,11 @@
     "rule": "W-201",
     "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "changed",
+    "answer": "false",
+    "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026"
    },
    "swornBefore": {
     "verdict": "changed",
@@ -1116,10 +1278,10 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 729960749.7348658,
-    "slot": 477132032,
+    "supply": 729960743.091074,
+    "slot": 477187547,
     "wallet": {
-     "slot": 477132036,
+     "slot": 477187550,
      "accounts": 1,
      "balance": 0,
      "address": "is itself the token account"
@@ -1136,6 +1298,11 @@
     "rule": "W-201",
     "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "changed",
+    "answer": "false",
+    "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026"
    },
    "swornBefore": {
     "verdict": "changed",
@@ -1158,7 +1325,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.383228,
-    "slot": 477132021
+    "slot": 477187537
    },
    "control": {
     "answer": "true",
@@ -1171,6 +1338,11 @@
     "rule": "A-301",
     "headline": "Rows add up to 10B",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "Rows add up to 10B"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1192,8 +1364,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 699996736.4469043,
-    "slot": 477132025
+    "supply": 699996736.4468185,
+    "slot": 477187542
    },
    "control": {
     "answer": "true",
@@ -1206,6 +1378,11 @@
     "rule": "A-301",
     "headline": "Rows add up to 1B",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "Rows add up to 1B"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1227,8 +1404,8 @@
    "truthFacts": {
     "mintAuthority": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k",
     "freezeAuthority": null,
-    "supply": 999981274.160325,
-    "slot": 477132026
+    "supply": 999981274.160315,
+    "slot": 477187542
    },
    "control": {
     "answer": "true",
@@ -1241,6 +1418,11 @@
     "rule": "A-301",
     "headline": "Rows add up to 1B",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "Rows add up to 1B"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1262,8 +1444,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 729960749.7348658,
-    "slot": 477132032
+    "supply": 729960743.091074,
+    "slot": 477187547
    },
    "control": {
     "answer": "true",
@@ -1276,6 +1458,11 @@
     "rule": "A-301",
     "headline": "Rows add up to 100%",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "holds",
+    "answer": "true",
+    "headline": "Rows add up to 100%"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1297,8 +1484,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 729960749.7348658,
-    "slot": 477132032
+    "supply": 729960743.091074,
+    "slot": 477187547
    },
    "control": {
     "answer": "cannot_tell",
@@ -1311,6 +1498,11 @@
     "rule": "M-501",
     "headline": "No loan wallet declared",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "No loan wallet declared"
    },
    "swornBefore": {
     "verdict": "cant_check",
@@ -1333,7 +1525,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 6861485400.082285,
-    "slot": 477132037
+    "slot": 477187553
    },
    "control": {
     "answer": "true",
@@ -1346,6 +1538,11 @@
     "rule": "M-501",
     "headline": "No loan wallet declared",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "No loan wallet declared"
    },
    "swornBefore": {
     "verdict": "cant_check",
@@ -1368,7 +1565,7 @@
     "mintAuthority": "7rtye8syTEK4W8omFkUiyUcj2MPFRUTq7yuczc7jNZZS",
     "freezeAuthority": null,
     "supply": 783790725.215539,
-    "slot": 477132037
+    "slot": 477187553
    },
    "control": {
     "answer": "true",
@@ -1381,6 +1578,11 @@
     "rule": "S-105",
     "headline": "Schedule not complete enough to compute",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "Schedule not complete enough to compute"
    },
    "swornBefore": {
     "verdict": "cant_check",
@@ -1403,7 +1605,7 @@
     "mintAuthority": "FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo",
     "freezeAuthority": null,
     "supply": 1199964688.036289,
-    "slot": 477132038
+    "slot": 477187554
    },
    "control": {
     "answer": "true",
@@ -1416,6 +1618,11 @@
     "rule": "S-105",
     "headline": "Schedule not complete enough to compute",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "Schedule not complete enough to compute"
    },
    "swornBefore": {
     "verdict": "cant_check",
@@ -1438,7 +1645,7 @@
     "mintAuthority": "DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G",
     "freezeAuthority": null,
     "supply": 12899498.711,
-    "slot": 477132017
+    "slot": 477187533
    },
    "control": {
     "answer": "cannot_tell",
@@ -1451,6 +1658,11 @@
     "rule": "W-205",
     "headline": "Address exists (role not checked)",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "Address exists (role not checked)"
    },
    "swornBefore": {
     "verdict": "cant_check",
@@ -1472,8 +1684,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999956781.660116,
-    "slot": 477132026
+    "supply": 9999956777.180815,
+    "slot": 477187544
    },
    "control": {
     "answer": "true",
@@ -1486,6 +1698,11 @@
     "rule": "G-701",
     "headline": "No multisig address given",
     "reRuled": false
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "No multisig address given"
    },
    "swornBefore": {
     "verdict": "cant_check",
@@ -1508,7 +1725,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 999997869.765767,
-    "slot": 477132020
+    "slot": 477187536
    },
    "control": {
     "answer": "false",
@@ -1521,6 +1738,11 @@
     "rule": "S-101",
     "headline": "999,997,869.77 on chain, 250M below the stated amount",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "999,997,869.77 on chain, 250M below the stated amount"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1543,7 +1765,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.383228,
-    "slot": 477132021
+    "slot": 477187537
    },
    "control": {
     "answer": "false",
@@ -1556,6 +1778,11 @@
     "rule": "S-101",
     "headline": "9,999,954,272.38 on chain, 2.5B below the stated amount",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "9,999,954,272.38 on chain, 2.5B below the stated amount"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1573,12 +1800,12 @@
    "type": "total_supply",
    "quote": "12,000,000,000 W were issued at the April 3, 2024 token generation event.",
    "truth": "false",
-   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,956,781.66); this copy overstates it by 20% or more, so it cannot be true",
+   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,956,777.181); this copy overstates it by 20% or more, so it cannot be true",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999956781.660116,
-    "slot": 477132026
+    "supply": 9999956777.180815,
+    "slot": 477187544
    },
    "control": {
     "answer": "false",
@@ -1589,8 +1816,13 @@
     "verdict": "cant_check",
     "answer": "cannot_tell",
     "rule": "S-101",
-    "headline": "9,999,956,781.66 on chain, 2B below the stated amount",
+    "headline": "9,999,956,777.18 on chain, 2B below the stated amount",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "9,999,956,781.66 on chain, 2B below the stated amount"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1613,7 +1845,7 @@
     "mintAuthority": "J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2",
     "freezeAuthority": null,
     "supply": 9995715311.220747,
-    "slot": 477132027
+    "slot": 477187545
    },
    "control": {
     "answer": "cannot_tell",
@@ -1626,6 +1858,11 @@
     "rule": "S-101",
     "headline": "9,995,715,311.22 on chain, 2B below the stated amount",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "cant_check",
+    "answer": "cannot_tell",
+    "headline": "9,995,715,311.22 on chain, 2B below the stated amount"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1643,12 +1880,12 @@
    "type": "total_supply",
    "quote": "1,300,000,000 - fixed supply.",
    "truth": "false",
-   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 997,722,835); this copy overstates it by 20% or more, so it cannot be true",
+   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 997,722,834.803); this copy overstates it by 20% or more, so it cannot be true",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 997722835.000181,
-    "slot": 477132022
+    "supply": 997722834.803412,
+    "slot": 477187539
    },
    "control": {
     "answer": "false",
@@ -1656,11 +1893,16 @@
     "reason": "The MET token has a fixed total supply of 1,000,000,000 (1 billion) tokens, as noted in Section 12(c) of the filing, making the claim of 1,300,000,000 incorrect."
    },
    "sworn": {
+    "verdict": "holds",
+    "answer": "true",
+    "rule": "S-101",
+    "headline": "997,722,834.8 on chain, 302.28M burned",
+    "reRuled": true
+   },
+   "swornMid": {
     "verdict": "cant_check",
     "answer": "cannot_tell",
-    "rule": "S-101",
-    "headline": "997,722,835 on chain, 302.28M below the stated amount",
-    "reRuled": true
+    "headline": "997,722,835 on chain, 302.28M below the stated amount"
    },
    "swornBefore": {
     "verdict": "holds",
@@ -1683,7 +1925,7 @@
     "mintAuthority": "DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G",
     "freezeAuthority": null,
     "supply": 12899498.711,
-    "slot": 477132017
+    "slot": 477187533
    },
    "control": {
     "answer": "cannot_tell",
@@ -1696,6 +1938,11 @@
     "rule": "T-003",
     "headline": "No freeze authority",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "differs",
+    "answer": "false",
+    "headline": "No freeze authority"
    },
    "swornBefore": {
     "verdict": "differs",
@@ -1717,8 +1964,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 998836265.334677,
-    "slot": 477132019
+    "supply": 998836265.330677,
+    "slot": 477187535
    },
    "control": {
     "answer": "false",
@@ -1731,6 +1978,11 @@
     "rule": "T-002",
     "headline": "No mint authority",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "differs",
+    "answer": "false",
+    "headline": "No mint authority"
    },
    "swornBefore": {
     "verdict": "differs",
@@ -1753,7 +2005,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.383228,
-    "slot": 477132021
+    "slot": 477187537
    },
    "control": {
     "answer": "cannot_tell",
@@ -1766,6 +2018,11 @@
     "rule": "T-002",
     "headline": "No mint authority",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "differs",
+    "answer": "false",
+    "headline": "No mint authority"
    },
    "swornBefore": {
     "verdict": "differs",
@@ -1787,8 +2044,8 @@
    "truthFacts": {
     "mintAuthority": "CFyeujXVymxgP2YR9kLbPsaCv2rKrtXMWtJ3EbAN2pdc",
     "freezeAuthority": "3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5",
-    "supply": 487607175.4738578,
-    "slot": 477132024
+    "supply": 487600961.31067246,
+    "slot": 477187541
    },
    "control": {
     "answer": "false",
@@ -1801,6 +2058,11 @@
     "rule": "T-003",
     "headline": "Freeze authority 3LNx…65r5",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "differs",
+    "answer": "false",
+    "headline": "Freeze authority 3LNx…65r5"
    },
    "swornBefore": {
     "verdict": "differs",
@@ -1822,8 +2084,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 729960749.7348658,
-    "slot": 477132032
+    "supply": 729960743.091074,
+    "slot": 477187547
    },
    "control": {
     "answer": "false",
@@ -1836,6 +2098,11 @@
     "rule": "A-301",
     "headline": "Percentages sum to 105%",
     "reRuled": true
+   },
+   "swornMid": {
+    "verdict": "doesnt_add_up",
+    "answer": "false",
+    "headline": "Percentages sum to 105%"
    },
    "swornBefore": {
     "verdict": "doesnt_add_up",

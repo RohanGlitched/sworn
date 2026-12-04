@@ -1,0 +1,407 @@
+{
+ "at": "2026-12-03T21:54:37.169Z",
+ "results": [
+  {
+   "id": "synthetic-p01",
+   "basedOn": "drift-c03",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": false,
+   "verdict": "cant_check",
+   "headline": "999,997,869.77 on chain, 250M below the stated amount",
+   "shows": "999,997,869.77 on chain, 250M below the stated amount",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "aa3af9244f9b37d57e09c1f3e615a58d121cd01c3bde52145ff4bf71dbd4104e"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "34209a9467680b721e39dae17156831fe7b59e46233ae94283a263eb1ca37647"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p02",
+   "basedOn": "kamino-c09",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": false,
+   "verdict": "cant_check",
+   "headline": "9,999,954,272.38 on chain, 2.5B below the stated amount",
+   "shows": "9,999,954,272.38 on chain, 2.5B below the stated amount",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "8947933194e212e77ce8dbbef01334e237f9d30ac102240802633a9b4d0112e5"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/kamino?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "fa98e60c1e80939d44fe8588308aae2d935fd2ac01d8865c9adc16c57abe2902"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p03",
+   "basedOn": "wormhole-c01",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": false,
+   "verdict": "cant_check",
+   "headline": "9,999,956,781.66 on chain, 2B below the stated amount",
+   "shows": "9,999,956,781.66 on chain, 2B below the stated amount",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "62f30061cbed58e83ae6fe950aa6ab6bfc32f27703baecd4bd6a5334a9c3bf3e"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/wormhole?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "2b400d3e28a76bfdb4463233b790ba51ebbdb303fcee2f367d943f388d34fd41"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p04",
+   "basedOn": "doublezero-c01",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": false,
+   "verdict": "cant_check",
+   "headline": "9,995,715,311.22 on chain, 2B below the stated amount",
+   "shows": "9,995,715,311.22 on chain, 2B below the stated amount",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "efd84e85aeba4bbc66741238f0ad9d79edb0d70b0a085512f21c96242e044370"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/doublezero?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "e8322546d9bf30a7e7bbbda18a99ef7a92d97c86067f04594c3e3fade7ac49fe"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p05",
+   "basedOn": "meteora-c04",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": false,
+   "verdict": "cant_check",
+   "headline": "997,722,835 on chain, 302.28M below the stated amount",
+   "shows": "997,722,835 on chain, 302.28M below the stated amount",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "1e359b587023c5213260ffa4ac13dbdd4179ea5781486b80c4ae947b8e2d90b3"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/meteora?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "cd1512b5fa79340e2ee47b8a6fb229d213c691babc6811842dcaafce098f3f94"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p06",
+   "basedOn": "avici-c06",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "real": false,
+   "verdict": "differs",
+   "headline": "No freeze authority",
+   "shows": "No freeze authority on the mint at slot 477,129,180. Coingecko token info agrees (freeze_authority: null).",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "ac136e622e6b66ba40ee0e7b58c25d7580111b959b2ef6131ac09ef5fa61c9d0"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta/info",
+     "sha256": "15561f764bc63470e68d305f27991a6fa8cfc528144ad320b18627dbd4fff7f1"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p07",
+   "basedOn": "dogwifhat-c04",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "real": false,
+   "verdict": "differs",
+   "headline": "No mint authority",
+   "shows": "No mint authority on the mint at slot 477,129,184. Coingecko token info agrees (mint_authority: \"no\").",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "72c25304b55dbca9bc12b437dd635733ee71d82accf75fa658d7b8db2e90c3ef"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/info",
+     "sha256": "73ca18032f388636dfb4f589d7d7d5d6fe08f12fc1a8485f8c9aea8732d50bd0"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p08",
+   "basedOn": "kamino-c12",
+   "rule": "T-002",
+   "ruleVersion": 1,
+   "real": false,
+   "verdict": "differs",
+   "headline": "No mint authority",
+   "shows": "No mint authority on the mint at slot 477,129,166. Coingecko token info agrees (mint_authority: \"no\").",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "8947933194e212e77ce8dbbef01334e237f9d30ac102240802633a9b4d0112e5"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS/info",
+     "sha256": "d0f38ef593a2cd1c0ab7f3f750568638ac178996f0afad93c69e99ed0f38fa49"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p09",
+   "basedOn": "render-c02",
+   "rule": "T-003",
+   "ruleVersion": 1,
+   "real": false,
+   "verdict": "differs",
+   "headline": "Freeze authority 3LNx…65r5",
+   "shows": "Freeze authority is 3LNxAh…jE65r5 at slot 477,129,189. Coingecko token info agrees (freeze_authority: \"yes\").",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "f0557ad80cc2d3a671ac8f6f85819ecb1ba2a804d81c184ea8947f09b9ef5241"
+    },
+    {
+     "source": "coingecko",
+     "label": "Onchain token info (authorities, holders)",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof/info",
+     "sha256": "566509c838d6043ae0dc8e1742d9168d984cf10dfcfe4b7fe9b3eef0018a1dd5"
+    }
+   ]
+  },
+  {
+   "id": "synthetic-p10",
+   "basedOn": "cloud-c02",
+   "rule": "A-301",
+   "ruleVersion": 2,
+   "real": false,
+   "verdict": "doesnt_add_up",
+   "headline": "Percentages sum to 105%",
+   "shows": "By the filing's own numbers, the percentages add up to 105%.",
+   "exhibits": [
+    {
+     "source": "arithmetic",
+     "label": "Rows as written in the filing",
+     "url": null,
+     "sha256": null
+    }
+   ]
+  },
+  {
+   "id": "drift-c03",
+   "basedOn": "drift-c03",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": true,
+   "verdict": "holds",
+   "headline": "999,997,869.77 DRIFT on chain",
+   "shows": "Chain supply is 999,997,869.77 DRIFT at slot 477,129,163.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "aa3af9244f9b37d57e09c1f3e615a58d121cd01c3bde52145ff4bf71dbd4104e"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "34209a9467680b721e39dae17156831fe7b59e46233ae94283a263eb1ca37647"
+    }
+   ]
+  },
+  {
+   "id": "kamino-c09",
+   "basedOn": "kamino-c09",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": true,
+   "verdict": "holds",
+   "headline": "9,999,954,272.38 KMNO on chain",
+   "shows": "Chain supply is 9,999,954,272.38 KMNO at slot 477,129,166.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "8947933194e212e77ce8dbbef01334e237f9d30ac102240802633a9b4d0112e5"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/kamino?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "fa98e60c1e80939d44fe8588308aae2d935fd2ac01d8865c9adc16c57abe2902"
+    }
+   ]
+  },
+  {
+   "id": "wormhole-c01",
+   "basedOn": "wormhole-c01",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": true,
+   "verdict": "holds",
+   "headline": "9,999,956,781.66 W on chain",
+   "shows": "Chain supply is 9,999,956,781.66 W at slot 477,129,170.",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "62f30061cbed58e83ae6fe950aa6ab6bfc32f27703baecd4bd6a5334a9c3bf3e"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/wormhole?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "2b400d3e28a76bfdb4463233b790ba51ebbdb303fcee2f367d943f388d34fd41"
+    }
+   ]
+  },
+  {
+   "id": "doublezero-c01",
+   "basedOn": "doublezero-c01",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": true,
+   "verdict": "cant_check",
+   "headline": "9,995,715,311.22 on chain, 4.28M below the stated amount",
+   "shows": "9,995,715,311.22 on chain, 4.28M below the stated amount",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "efd84e85aeba4bbc66741238f0ad9d79edb0d70b0a085512f21c96242e044370"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/doublezero?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "e8322546d9bf30a7e7bbbda18a99ef7a92d97c86067f04594c3e3fade7ac49fe"
+    }
+   ]
+  },
+  {
+   "id": "gmt-c02",
+   "basedOn": "gmt-c02",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": true,
+   "verdict": "cant_check",
+   "headline": "1,575,307,962.96 on chain, 4.42B below the stated amount",
+   "shows": "1,575,307,962.96 on chain, 4.42B below the stated amount",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "ce5f87c35977431d102b0ca45ce6d592f340112c15d984814a5112d6d45494c7"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/stepn?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "04bd560d1c203570c2675f1b3efdee28303eab517c139037efdef63b52ac4deb"
+    }
+   ]
+  },
+  {
+   "id": "meteora-c04",
+   "basedOn": "meteora-c04",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": true,
+   "verdict": "cant_check",
+   "headline": "997,722,835 on chain, 2.28M below the stated amount",
+   "shows": "997,722,835 on chain, 2.28M below the stated amount",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "1e359b587023c5213260ffa4ac13dbdd4179ea5781486b80c4ae947b8e2d90b3"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/meteora?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "cd1512b5fa79340e2ee47b8a6fb229d213c691babc6811842dcaafce098f3f94"
+    }
+   ]
+  },
+  {
+   "id": "marinade-c01",
+   "basedOn": "marinade-c01",
+   "rule": "S-101",
+   "ruleVersion": 2,
+   "real": true,
+   "verdict": "cant_check",
+   "headline": "699,996,736.45 on chain, 300M below the stated amount",
+   "shows": "699,996,736.45 on chain, 300M below the stated amount",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "url": "https://api.mainnet-beta.solana.com",
+     "sha256": "3314e56a45b3cf459cf0a4d835142e9b6c2cb17b5f4543e7f4c1f13c4795afd2"
+    },
+    {
+     "source": "coingecko",
+     "label": "Coin record (supply, price)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/marinade?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "sha256": "df25eece680a39556700e3bd5501c27fbd1e41794b6774102e1a0a3f5bce12bd"
+    }
+   ]
+  }
+ ]
+}

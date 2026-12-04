@@ -25,6 +25,7 @@ describe.skipIf(!on)("perturbed claims through the verifiers", () => {
     // are found and S-101 needs them. For the real supply claims below that depend on a burn, do the same here.
     const walletsFirst = new Set(["marinade", "gmt", "meteora", "doublezero"]);
     const shared = new Map<string, VerifyCtx>();
+    const walletCap = new Set<string>();
     for (const p of [...set.perturbed, ...real]) {
       const meta = (await getMeta(p.slug))!;
       const claims = (await getClaims(meta.filingId))!;
@@ -34,10 +35,17 @@ describe.skipIf(!on)("perturbed claims through the verifiers", () => {
       if (p.real && walletsFirst.has(p.slug)) {
         if (!shared.has(p.slug)) {
           shared.set(p.slug, ctx);
+          // the pass is capped at 10 minutes per filing; past that the claim is ruled on what was read so far
+          const deadline = Date.now() + 600_000;
           for (const w of claims.kept.filter((k) => k.type === "declared_wallet")) {
+            const left = deadline - Date.now();
+            if (left <= 0) { console.log("wallet pass cut off at the 10 minute cap", p.slug); walletCap.add(p.slug); break; }
             try {
-              await routeClaim(w).run(w, ctx);
+              let timer: any;
+              const cap = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error("wallet pass cut off at the 10 minute cap")), left); });
+              try { await Promise.race([routeClaim(w).run(w, ctx), cap]); } finally { clearTimeout(timer); }
             } catch (e) {
+              if (/10 minute cap/.test((e as Error).message)) { walletCap.add(p.slug); console.log("wallet pass cut off at the 10 minute cap", p.slug); break; }
               console.log("wallet pass failed", w.id, (e as Error).message.slice(0, 80));
             }
           }
@@ -47,7 +55,7 @@ describe.skipIf(!on)("perturbed claims through the verifiers", () => {
       const v = routeClaim(c);
       try {
         const d = await v.run(c, ctx);
-        out.push({ id: p.id, basedOn: p.basedOn, rule: v.code, ruleVersion: v.version, real: !!p.real, verdict: d.verdict, headline: d.headline, shows: d.shows, exhibits: d.exhibits.map((e) => ({ source: e.source, label: e.label, url: e.url ?? null, sha256: e.sha256 ?? null })) });
+        out.push({ id: p.id, basedOn: p.basedOn, rule: v.code, ruleVersion: v.version, real: !!p.real, walletPassCapped: walletCap.has(p.slug) || undefined, verdict: d.verdict, headline: d.headline, shows: d.shows, exhibits: d.exhibits.map((e) => ({ source: e.source, label: e.label, url: e.url ?? null, sha256: e.sha256 ?? null })) });
       } catch (e) {
         out.push({ id: p.id, basedOn: p.basedOn, rule: v.code, error: (e as Error).message.slice(0, 200) });
       }
