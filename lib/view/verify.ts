@@ -47,8 +47,13 @@ export async function sha256Hex(s: string): Promise<string> {
 }
 
 export async function merkleRoot(leaves: string[]): Promise<string> {
-  if (!leaves.length) return sha256Hex("empty");
-  let level = await Promise.all(leaves.map((l) => sha256Hex("leaf:" + l)));
+  return rootFromNodes(await Promise.all(leaves.map((l) => sha256Hex("leaf:" + l))));
+}
+
+/** The root over first-level nodes (a leaf held for hand-check is published only as its node). */
+export async function rootFromNodes(nodes: string[]): Promise<string> {
+  if (!nodes.length) return sha256Hex("empty");
+  let level = nodes;
   while (level.length > 1) {
     const next: string[] = [];
     for (let i = 0; i < level.length; i += 2) next.push(i + 1 < level.length ? await sha256Hex("node:" + level[i] + level[i + 1]) : level[i]);
@@ -69,8 +74,9 @@ export async function verifySeal(rulings: { claimId: string; ruling: Record<stri
   const res = await fetch("/api/seal");
   if (!res.ok) return { ok: false, lines: [{ ok: false, text: "Could not load the seal from Sworn. Try again." }] };
   const seal = await res.json();
-  const leafHashes: string[] = seal.leaves.map((l: any) => l.rulingHash);
-  const leafSet = new Set(leafHashes);
+  // an open leaf names its claim and ruling hash; a held one is only { leaf, held: true } (its tree node)
+  const nodes: string[] = await Promise.all(seal.leaves.map(async (l: any) => (l.held && l.leaf ? l.leaf : await sha256Hex("leaf:" + (l.rulingHash ?? "")))));
+  const leafSet = new Set<string>(seal.leaves.filter((l: any) => !l.held).map((l: any) => l.rulingHash));
 
   // A withheld ruling (its notice is under review) is published without its wording, so its hash can't be
   // recomputed here. Its sealed hash is still checked as a leaf, and it still counts toward the root.
@@ -83,14 +89,12 @@ export async function verifySeal(rulings: { claimId: string; ruling: Record<stri
     if (h === rulingHash && leafSet.has(h)) matched++;
   }
   if (open.length) lines.push({ ok: matched === open.length, text: `${matched} of ${open.length} rulings on this page hash to a leaf of the seal.` });
-  if (held.length) {
-    const inSeal = held.filter(({ ruling }) => leafSet.has(String((ruling as any).rulingHash ?? ""))).length;
-    lines.push({ ok: inSeal === held.length, text: `${held.length} withheld while ${held.length === 1 ? "its notice is" : "their notices are"} under review: not recomputed, hash sealed (${inSeal} of ${held.length} found as leaves).` });
-  }
+  const heldLeaves = seal.leaves.filter((l: any) => l.held).length;
+  if (held.length || heldLeaves) lines.push({ text: `${heldLeaves} ${heldLeaves === 1 ? "leaf is" : "leaves are"} held for hand-check: sealed in the root as a hash only, with no claim id and no ruling hash. The wording is revealed after the hand check, and anyone can then check that it hashes to the sealed leaf.` });
 
-  const root = await merkleRoot(leafHashes);
+  const root = await rootFromNodes(nodes);
   const rootOk = root === seal.root;
-  lines.push({ ok: rootOk, text: rootOk ? `Root recomputed from ${leafHashes.length} leaves: ${root.slice(0, 16)}…, matches.` : `Root recomputed as ${root.slice(0, 16)}…, which does not match ${String(seal.root).slice(0, 16)}….` });
+  lines.push({ ok: rootOk, text: rootOk ? `Root recomputed from ${nodes.length} leaves: ${root.slice(0, 16)}…, matches.` : `Root recomputed as ${root.slice(0, 16)}…, which does not match ${String(seal.root).slice(0, 16)}….` });
 
   try {
     const r = await fetch(DEVNET_RPC, {

@@ -3,12 +3,12 @@
 // Usage: npx tsx scripts/verify-attestation.ts
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { evidenceRootOf, hashRulingObject, merkleRoot } from "../lib/core/hash";
+import { evidenceRootOf, hashRulingObject, leafNode, rootFromNodes, sealNodes } from "../lib/core/hash";
 import type { RulingSet, Seal } from "../lib/core/types";
 
 const pub = path.join(process.cwd(), "data", "public");
 const seal: Seal = JSON.parse(readFileSync(path.join(pub, "seals", "latest.json"), "utf8"));
-const leaves = new Set(seal.leaves.map((l) => l.rulingHash));
+const leaves = new Set(sealNodes(seal));
 
 let withheldN = 0;
 let ok = 0;
@@ -35,14 +35,14 @@ for (const f of readdirSync(path.join(pub, "rulings")).filter((x) => inRegister.
       continue;
     }
     const h = hashRulingObject(r as any);
-    if (h === r.rulingHash && leaves.has(h)) ok++;
+    if (h === r.rulingHash && leaves.has(leafNode(h))) ok++;
     else {
       bad++;
       console.log("mismatch", r.claimId, h === r.rulingHash ? "not in seal" : "hash differs");
     }
   }
 }
-const root = merkleRoot(seal.leaves.map((l) => l.rulingHash));
+const root = rootFromNodes(sealNodes(seal)); // a leaf held for hand-check is only its node, which is all the root needs
 console.log(`${ok} rulings hash to a seal leaf, ${bad} do not; ${withheldN} are under review (sealed, published after the hand check).`);
 console.log(`${evOk} rulings: evidence root recomputed from their exhibits' hashes and matches; ${evBad} do not; ${evNone} are older rulings with no evidence root.`);
 console.log(`root recomputed ${root === seal.root ? "matches" : "DOES NOT match"} ${seal.root}`);

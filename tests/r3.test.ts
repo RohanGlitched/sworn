@@ -168,7 +168,8 @@ describe("the publication gate", () => {
     expect(g.has("a-c4")).toBe(false);
     const pub = gateSet(set, g);
     const c1 = pub.rulings[0];
-    expect(c1).toMatchObject({ verdict: "under_review", headline: "Under review (N-0042)", said: "", exhibits: [], rulingHash: "h-a-c1", withheld: { notice: "N-0042" } });
+    expect(c1).toMatchObject({ verdict: "under_review", headline: "Under review (N-0042)", said: "", exhibits: [], withheld: { notice: "N-0042" } });
+    expect((c1 as any).rulingHash).toBeUndefined();
     expect(pub.rulings[2].headline).toBe("Under review");
     expect(pub.rulings[2].withheld).toEqual({ notice: "" });
     expect(JSON.stringify(pub)).not.toMatch(/a-c1 headline finding|a-c3 headline finding/);

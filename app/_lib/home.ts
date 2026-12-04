@@ -4,7 +4,7 @@ import "server-only";
 // revalidation time only, never per visitor.
 import { getFiling, getHeartbeat, getLog, getLogDays, getNotices, getRegister, getSeal } from "@/lib/server/data";
 import { getStore } from "@/lib/core/store";
-import { merkleProof } from "@/lib/core/hash";
+import { leafNode, proofFromNodes, sealNodes } from "@/lib/core/hash";
 import type { Exhibit, LogEntry, Ruling, Verdict } from "@/lib/core/types";
 import type { DemoRun } from "@/lib/core/demo";
 import { endpointOf } from "@/lib/server/stats";
@@ -147,8 +147,8 @@ function featuredFrom(f: NonNullable<Awaited<ReturnType<typeof getFiling>>>, r: 
     }
     feed.push(feedItem(e, m.coingeckoId, m.mint, T, supplyNow, r.slot ?? null, fmt));
   }
-  const leaves = seal?.leaves.map((l) => l.rulingHash) ?? [];
-  const i = r.rulingHash ? leaves.indexOf(r.rulingHash) : -1;
+  const leaves = sealNodes(seal);
+  const i = r.rulingHash ? leaves.indexOf(leafNode(r.rulingHash)) : -1;
   return {
     slug: m.slug,
     claimId: r.claimId,
@@ -181,7 +181,7 @@ function featuredFrom(f: NonNullable<Awaited<ReturnType<typeof getFiling>>>, r: 
     cmp,
     price: priceUsd ? { usd: priceUsd, delta: r.delta?.usd ?? null } : null,
     feed: feed.slice(0, 5),
-    proof: i >= 0 ? { index: i, steps: merkleProof(leaves, i) } : null,
+    proof: i >= 0 ? { index: i, steps: proofFromNodes(leaves, i) } : null,
     inSeal: i >= 0,
   };
 }

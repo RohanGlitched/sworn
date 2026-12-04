@@ -4,10 +4,50 @@
 //    explanation shows only "Under review" until its notice is checked by hand
 //  · public/rulings/history/…        earlier verdicts, gated the same way
 //  · public/log/<day>.jsonl          log lines that name a withheld claim or repeat its finding are scrubbed
-import { gateMap, gateSet, heldId, scrubEntry, type GateMap, type Withheld } from "../lib/core/publication";
+import { maskSeal } from "../lib/core/hash";
+import { gateMap, gateSet, heldId, newHeldSalt, scrubEntry, setHeldSalt, type GateMap, type Withheld } from "../lib/core/publication";
 import { NOTICE_FILES } from "../lib/core/notices";
-import type { FilingMeta, LogEntry, Notice, RulingSet } from "../lib/core/types";
+import type { FilingMeta, LogEntry, Notice, RulingSet, Seal } from "../lib/core/types";
 import { store } from "./context";
+
+/** The held-id salt is private: env HELD_SALT, else a random one kept in the state area (never in public or the repo). */
+export async function ensureHeldSalt(): Promise<void> {
+  if (process.env.HELD_SALT) return;
+  const f = await store.readJSON<{ salt: string }>("state", "held-salt.json");
+  if (f?.salt) return setHeldSalt(f.salt);
+  const salt = newHeldSalt();
+  await store.writeJSON("state", "held-salt.json", { salt });
+  setHeldSalt(salt);
+}
+
+/** A seal with every leaf open: the state copy, or the public one while it holds no held leaf. */
+export async function readFullSeal(name: string): Promise<Seal | null> {
+  const s = await store.readJSON<Seal>("state", `seals-full/${name}.json`);
+  if (s) return s;
+  const p = await store.readJSON<Seal>("public", `seals/${name}.json`);
+  return p && p.leaves.every((l) => l.claimId && l.rulingHash && !l.held) ? p : null;
+}
+
+/** Write a seal: the full one to state, the public one with each held claim's leaf as a hash only. */
+export async function writeSeal(name: string, full: Seal, gate: GateMap): Promise<boolean> {
+  await store.writeJSON("state", `seals-full/${name}.json`, full);
+  const pub = maskSeal(full as any, (id) => gate.has(id));
+  const before = await store.readText("public", `seals/${name}.json`);
+  if (before !== null && JSON.stringify(JSON.parse(before)) === JSON.stringify(pub)) return false;
+  await store.writeJSON("public", `seals/${name}.json`, pub);
+  return true;
+}
+
+/** Re-mask every published seal against the gate now: a claim newly held is hidden, a published one revealed. */
+export async function regateSeals(gate: GateMap): Promise<number> {
+  let n = 0;
+  for (const k of await store.list("public", "seals")) {
+    const name = k.replace(/^seals\//, "").replace(/\.json$/, "");
+    const full = await readFullSeal(name);
+    if (full && (await writeSeal(name, full, gate))) n++;
+  }
+  return n;
+}
 
 const FULL = (id: string) => `rulings/${id}.json`;
 
@@ -38,7 +78,7 @@ export async function currentGate(extra: RulingSet[] = []): Promise<GateMap> {
 
 function historyEntry(prev: RulingSet, gate: GateMap) {
   const g = gateSet(prev, gate);
-  return { ruledAt: prev.ruledAt, verdicts: g.rulings.map((r) => [r.claimId, r.verdict, r.rulingHash]) };
+  return { ruledAt: prev.ruledAt, verdicts: g.rulings.map((r) => [r.claimId, r.verdict, r.rulingHash ?? ""]) };
 }
 
 /**
@@ -46,6 +86,7 @@ function historyEntry(prev: RulingSet, gate: GateMap) {
  * it replaces is kept as a dated history entry (gated).
  */
 export async function publishSet(set: RulingSet, opts: { history?: boolean; gate?: GateMap } = {}) {
+  await ensureHeldSalt();
   const gate = opts.gate ?? (await currentGate([set]));
   if (opts.history) {
     const prev = await readFull(set.filingId);
@@ -60,6 +101,7 @@ export async function publishSet(set: RulingSet, opts: { history?: boolean; gate
  * public log. Files are written only when their content changes.
  */
 export async function regateAll(): Promise<{ withheld: number; rewritten: number }> {
+  await ensureHeldSalt();
   const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
   const gate = await currentGate();
   let rewritten = 0;
@@ -87,12 +129,15 @@ export async function regateAll(): Promise<{ withheld: number; rewritten: number
       if (!h) continue;
       let changed = false;
       const verdicts = h.verdicts.map(([id, v, hash]) => {
-        if (id.startsWith("held-")) return [id, v, hash] as [string, string, string];
+        if (id.startsWith("held-")) {
+          if (hash) changed = true;
+          return [id, v, ""] as [string, string, string]; // a held row's ruling hash is not public: it would join the row to its sealed leaf
+        }
         // a row that was withheld at the time (or is now) shows only its opaque id
         if (v === "under_review" || (gate.has(id) && v !== "under_review")) {
           everHeld.add(id);
           changed = true;
-          return [heldId(hash), "under_review", hash] as [string, string, string];
+          return [heldId(hash), "under_review", ""] as [string, string, string];
         }
         return [id, v, hash] as [string, string, string];
       });
@@ -106,6 +151,7 @@ export async function regateAll(): Promise<{ withheld: number; rewritten: number
   const seen = new Set(withheld.map((w) => w.claimId));
   for (const id of everHeld) if (!seen.has(id)) withheld.push({ claimId: id, headline: "" });
   rewritten += await scrubLogs(withheld);
+  rewritten += await regateSeals(gate);
   return { withheld: withheld.length, rewritten };
 }
 

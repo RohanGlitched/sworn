@@ -1,7 +1,8 @@
 // Integrity rules: what a withheld or never-reviewed notice may show, the notary's opt-in, and
 // C-102 (a finding about Coingecko's data, never about an issuer).
 import { describe, expect, it } from "vitest";
-import { asksExplanation, HELD, withheldRuling } from "../lib/core/publication";
+import { asksExplanation, gateSet, HELD, heldId, redactHeld, setHeldSalt, withheldRuling } from "../lib/core/publication";
+import { leafNode, maskSeal, merkleRoot, proofFromNodes, rootFromNodes, sealNodes, sha256Hex, verifyProof } from "../lib/core/hash";
 import { apiView, neverReviewed, publicView, STUB_REASON } from "../lib/core/notices";
 import type { Notice, Ruling } from "../lib/core/types";
 
@@ -75,11 +76,49 @@ describe("the committed register data", async () => {
   });
 });
 
-describe("a withheld row never carries its claim id", () => {
-  it("uses an opaque id built from the ruling hash", () => {
-    const r = { claimId: "acme-c7", filingId: "f", slug: "acme", rule: "W-201", ruleVersion: 3, verdict: "differs", headline: "h", said: "s", shows: "x", exhibits: [], checkedAt: "t", rulingHash: "abcdef0123456789" } as unknown as Ruling;
-    const w = withheldRuling(r, "N-0042");
-    expect(w.claimId).toBe("held-abcdef01");
-    expect(JSON.stringify(w)).not.toContain("acme-c7");
+describe("a withheld row never carries its claim id or ruling hash", () => {
+  const H = "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789";
+  const row = { claimId: "acme-c7", filingId: "f", slug: "acme", rule: "W-201", ruleVersion: 3, verdict: "differs", headline: "h", said: "s", shows: "x", exhibits: [], checkedAt: "t", rulingHash: H, evidenceRoot: "e".repeat(64) } as unknown as Ruling;
+  it("uses a salted opaque id and drops the ruling hash and evidence root", () => {
+    setHeldSalt("test-salt-not-in-the-repo");
+    const w = withheldRuling(row, "N-0042");
+    expect(w.claimId).toBe(`held-${sha256Hex("test-salt-not-in-the-repo" + H).slice(0, 8)}`);
+    expect(w.claimId).not.toBe(`held-${H.slice(0, 8)}`); // not a prefix of the ruling hash: it cannot be joined to a leaf
+    const j = JSON.stringify(w);
+    for (const x of ["acme-c7", H, "e".repeat(64), H.slice(0, 8)]) expect(j).not.toContain(x);
+    expect(withheldRuling(w, "N-0042").claimId).toBe(w.claimId); // an already-held row keeps its id
+  });
+  it("a public ruling that names a held claim says 'a claim held for hand check'", () => {
+    const other = { ...row, claimId: "acme-c8", verdict: "holds", rulingHash: "1".repeat(64), shows: 'allocates "Treasury" (acme-c7). The row duplicates acme-c7.' } as unknown as Ruling;
+    const set = gateSet({ slug: "acme", filingId: "f", ruledAt: "t", rulings: [row, other], counts: {} } as any, new Map([["acme-c7", "N-0042"]]));
+    const j = JSON.stringify(set);
+    expect(j).not.toContain("acme-c7");
+    expect(j).toContain("a claim held for hand check");
+    expect(redactHeld({ n: "see acme-c70" }, ["acme-c7"]).n).toBe("see acme-c70"); // only the whole id
+  });
+});
+
+describe("a seal publishes a held leaf as a hash only; the root and proofs still verify", () => {
+  const leaves = ["acme-c1", "acme-c2", "acme-c7", "acme-c9", "acme-c10"].map((c, i) => ({ claimId: c, rulingHash: sha256Hex("ruling" + i) }));
+  const full = { id: "S-1", root: merkleRoot(leaves.map((l) => l.rulingHash)), count: leaves.length, leaves, memo: "m", cluster: "devnet" as const, at: "t" };
+  const pub = maskSeal(full, (id) => id === "acme-c7");
+  it("no held claim id or ruling hash appears anywhere in the public seal", () => {
+    const j = JSON.stringify(pub);
+    expect(j).not.toContain("acme-c7\"");
+    expect(j).not.toContain(leaves[2].rulingHash);
+    expect(pub.leaves[2]).toEqual({ leaf: leafNode(leaves[2].rulingHash), held: true });
+    expect(pub.leaves[1]).toEqual(leaves[1]);
+  });
+  it("the root recomputes from the public seal, and every proof verifies, held or open", () => {
+    const nodes = sealNodes(pub as any);
+    expect(rootFromNodes(nodes)).toBe(full.root);
+    for (let i = 0; i < nodes.length; i++) {
+      const steps = proofFromNodes(nodes, i);
+      expect(verifyProof(leaves[i].rulingHash, steps, full.root)).toBe(true);
+    }
+  });
+  it("reveal later: the published preimage hashes to the sealed leaf", () => {
+    const held = (pub.leaves[2] as any).leaf;
+    expect(leafNode(leaves[2].rulingHash)).toBe(held);
   });
 });

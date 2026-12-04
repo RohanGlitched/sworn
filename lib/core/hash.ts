@@ -23,9 +23,13 @@ export function sha256Hex(input: string | Buffer): string {
  * sha256("node:" + left + right). An odd node is carried up unchanged.
  * The same rules are implemented in the browser verifier (lib/client/verify.ts).
  */
-export function merkleRoot(leaves: string[]): string {
-  if (leaves.length === 0) return sha256Hex("empty");
-  let level = leaves.map((l) => sha256Hex("leaf:" + l));
+/** The tree's first level for one ruling hash: sha256("leaf:" + hash). A held leaf is published as this value only. */
+export const leafNode = (hex: string): string => sha256Hex("leaf:" + hex);
+
+/** The root over first-level nodes (a withheld claim's leaf is known only as its node). */
+export function rootFromNodes(nodes: string[]): string {
+  if (nodes.length === 0) return sha256Hex("empty");
+  let level = nodes;
   while (level.length > 1) {
     const next: string[] = [];
     for (let i = 0; i < level.length; i += 2) {
@@ -37,14 +41,18 @@ export function merkleRoot(leaves: string[]): string {
   return level[0];
 }
 
+export function merkleRoot(leaves: string[]): string {
+  return rootFromNodes(leaves.map(leafNode));
+}
+
 export interface ProofStep {
   side: "left" | "right";
   hash: string;
 }
 
-export function merkleProof(leaves: string[], index: number): ProofStep[] {
+export function proofFromNodes(nodes: string[], index: number): ProofStep[] {
   const proof: ProofStep[] = [];
-  let level = leaves.map((l) => sha256Hex("leaf:" + l));
+  let level = nodes;
   let idx = index;
   while (level.length > 1) {
     const next: string[] = [];
@@ -59,6 +67,27 @@ export function merkleProof(leaves: string[], index: number): ProofStep[] {
     level = next;
   }
   return proof;
+}
+
+export function merkleProof(leaves: string[], index: number): ProofStep[] {
+  return proofFromNodes(leaves.map(leafNode), index);
+}
+
+/** A public seal leaf: an open one names its claim and ruling hash; a held one is only its node. */
+export type SealLeafLike = { claimId?: string; rulingHash?: string; leaf?: string; held?: boolean };
+
+/** The first-level node of every leaf of a (public) seal, held or open. */
+export const sealNodes = (seal: { leaves: SealLeafLike[] } | null | undefined): string[] =>
+  (seal?.leaves ?? []).map((l) => (l.leaf && l.held ? l.leaf : leafNode(l.rulingHash ?? "")));
+
+/**
+ * The public form of a seal: a claim held for hand-check appears only as { leaf, held: true } (no claim
+ * id, no ruling hash). The root and every proof still verify from the nodes. "Commit now, reveal later":
+ * once the claim is published, the full leaf (claim id and ruling hash) is shown, and anyone can check
+ * that it hashes to the node that was sealed.
+ */
+export function maskSeal<S extends { leaves: { claimId: string; rulingHash: string }[] }>(seal: S, held: (claimId: string) => boolean): Omit<S, "leaves"> & { leaves: SealLeafLike[] } {
+  return { ...seal, leaves: seal.leaves.map((l) => (held(l.claimId) ? { leaf: leafNode(l.rulingHash), held: true } : { claimId: l.claimId, rulingHash: l.rulingHash })) };
 }
 
 export function verifyProof(leaf: string, proof: ProofStep[], root: string): boolean {

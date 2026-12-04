@@ -2,7 +2,7 @@ import "server-only";
 import { getStore } from "../core/store";
 import type { Block } from "../core/filing";
 import { NOTICE_FILES, publicView } from "../core/notices";
-import { countsOf, heldId, scrubEntry, scrubText, withheldRuling } from "../core/publication";
+import { countsOf, heldId, redactHeld, scrubEntry, scrubText, withheldRuling } from "../core/publication";
 import type { Claim, FilingMeta, LogEntry, Notice, Ruling, RulingSet, Seal, Verdict } from "../core/types";
 import { zeroCounts } from "../core/types";
 
@@ -74,7 +74,8 @@ export async function getClaims(filingId: string) {
   // a held claim's id and text are not served: the site shows only how many are held
   const held = new Set((await withheldClaims()).filter((w) => w.filingId === filingId).map((w) => w.claimId));
   if (!held.size) return c;
-  return { ...c, kept: c.kept.filter((k: any) => !held.has(k.id)), struck: c.struck.filter((k: any) => !held.has(k.id)) };
+  // a struck claim's note may name the held claim it duplicates: that id is never served
+  return { ...c, kept: c.kept.filter((k: any) => !held.has(k.id)), struck: redactHeld(c.struck.filter((k: any) => !held.has(k.id)), [...held]) };
 }
 export async function getRulings(filingId: string): Promise<RulingSet | null> {
   const set = await store().readJSON<RulingSet>("public", `rulings/${filingId}.json`);

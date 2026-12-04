@@ -393,7 +393,8 @@ export interface Seal {
   id: string; // epoch hour or run id
   root: string;
   count: number;
-  leaves: { claimId: string; rulingHash: string }[];
+  /** An open leaf names its claim and ruling hash; a leaf held for hand-check is only { leaf, held: true } (lib/core/hash.ts maskSeal). */
+  leaves: { claimId?: string; rulingHash?: string; leaf?: string; held?: boolean }[];
   memo: string;
   cluster: "devnet" | "mainnet-beta";
   tx?: string;

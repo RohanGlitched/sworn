@@ -188,7 +188,7 @@ export function guardClaims(meta: FilingMeta, blocks: Block[], rawIn: RawClaim[]
         ? r.type + "|" + [v.date, v.otherDate].filter(Boolean).sort().join(",") + "|" + [v.months, v.otherMonths].filter((x) => x !== undefined && x !== null).sort().join(",")
         : r.type + "|" + JSON.stringify(sortKeys(cleanValues(v)));
     const dupOf = seen.get(dupKey);
-    if (dupOf) checks.push({ rule: "G7 not a duplicate", ok: false, note: `same type and values as ${dupOf}` });
+    if (dupOf) checks.push({ rule: "G7 not a duplicate", ok: false, note: "same type and values as an earlier claim in this filing" });
 
     const ok = checks.every((c) => c.ok);
     const id = `${meta.slug}-c${String(++n).padStart(2, "0")}`;

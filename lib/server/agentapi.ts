@@ -3,7 +3,7 @@ import "server-only";
 // notices, the latest seal. Everything here reads the gated public files (a ruling under review
 // is only ever "under_review" with its notice number), never Coingecko or the chain live.
 import { isPubkey } from "../core/address";
-import { merkleProof } from "../core/hash";
+import { leafNode, proofFromNodes, sealNodes } from "../core/hash";
 import { apiView } from "../core/notices";
 import { getFiling, getIndex, getNotices, getSeal } from "./data";
 import { SITE_URL } from "../../app/_lib/site";
@@ -68,8 +68,8 @@ export async function getRuling(claimId: string) {
   const r = f?.rulings?.rulings.find((x) => x.claimId === claimId);
   if (!f || !r) return null;
   const seal = await getSeal();
-  const leaves = seal?.leaves.map((l) => l.rulingHash) ?? [];
-  const i = r.rulingHash ? leaves.indexOf(r.rulingHash) : -1;
+  const leaves = sealNodes(seal);
+  const i = r.rulingHash ? leaves.indexOf(leafNode(r.rulingHash)) : -1;
   return {
     claimId: r.claimId,
     filing: { slug: f.meta.slug, issuer: f.meta.issuer, ticker: f.meta.ticker, mint: f.meta.mint },
@@ -83,7 +83,7 @@ export async function getRuling(claimId: string) {
     rulingHash: r.rulingHash ?? null,
     evidenceRoot: r.evidenceRoot ?? null,
     exhibits: (r.exhibits ?? []).map((e) => ({ source: e.source, label: e.label, url: e.url ?? null, explorer: e.explorer ?? null, sha256: e.sha256 ?? null, at: e.at })),
-    seal: i >= 0 && seal ? { id: seal.id, root: seal.root, tx: seal.tx ?? null, cluster: seal.cluster, index: i, steps: merkleProof(leaves, i) } : null,
+    seal: i >= 0 && seal ? { id: seal.id, root: seal.root, tx: seal.tx ?? null, cluster: seal.cluster, index: i, steps: proofFromNodes(leaves, i) } : null,
     page: `${SITE_URL}/filings/${f.meta.slug}`,
     disclaimer: NOT_ADVICE,
   };
@@ -105,7 +105,7 @@ export async function getSealView(claimId?: string) {
   if (!s) return null;
   const base = { id: s.id, root: s.root, count: s.count, memo: s.memo, cluster: s.cluster, tx: s.tx ?? null, at: s.at, explorer: s.tx ? `https://explorer.solana.com/tx/${s.tx}${s.cluster === "devnet" ? "?cluster=devnet" : ""}` : null, verify: `${SITE_URL}/docs#verify` };
   if (!claimId) return base;
-  const leaves = s.leaves.map((l) => l.rulingHash);
-  const i = s.leaves.findIndex((l) => l.claimId === claimId);
-  return { ...base, proof: i >= 0 ? { claimId, rulingHash: leaves[i], index: i, steps: merkleProof(leaves, i) } : null };
+  const nodes = sealNodes(s);
+  const i = s.leaves.findIndex((l) => l.claimId === claimId); // a held leaf has no claim id: it cannot be asked for by id
+  return { ...base, proof: i >= 0 ? { claimId, rulingHash: s.leaves[i].rulingHash, index: i, steps: proofFromNodes(nodes, i) } : null };
 }

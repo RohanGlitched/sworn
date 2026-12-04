@@ -300,7 +300,7 @@ export async function chapterData(slug: string, claimId: string) {
     verdict: r.verdict,
     headline: r.headline,
     rulingHash: r.rulingHash ?? "",
-    inSeal: !!seal?.leaves.some((l) => l.rulingHash === r.rulingHash),
+    inSeal: !!r.rulingHash && !!seal?.leaves.some((l) => l.rulingHash === r.rulingHash),
     exhibits: r.exhibits.map((e) => ({ source: e.source, label: e.label, name: callName(e), ms: e.ms ?? null, slot: e.slot ?? null, sha: e.sha256 ?? null, status: e.status ?? null, excerpt: e.source === "solana-rpc" && !e.sha256 ? e.excerpt ?? null : null })),
     peak: peak ? { at: peak.at, balance: peak.balanceAfter } : null,
     last: last ? { at: last.at, change: last.change, to: last.counterparty ?? null, toRole: last.counterpartyDeclared ?? null, burn: last.kind === "burn", balance: last.balanceAfter } : null,

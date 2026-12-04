@@ -1182,7 +1182,7 @@ const W201: VerifierDef = {
           ...withMoved,
           headline: `${fmtCompact(h.balance)}, more than the ${fmtCompact(bk[0].amount!)} ${bk[0].label} bucket`,
           said,
-          shows: `The wallet holds ${fmt(h.balance)} ${T(ctx)} at slot ${fmtInt(h.slot)}, ${fmt(h.balance - bk[0].amount!)} more than the ${fmt(bk[0].amount!)} the filing allocates to "${bk[0].label}" (${bk[0].claimId}).${filingBalText}${agreeNote(h, ctx)}${mv.text}`,
+          shows: `The wallet holds ${fmt(h.balance)} ${T(ctx)} at slot ${fmtInt(h.slot)}, ${fmt(h.balance - bk[0].amount!)} more than the ${fmt(bk[0].amount!)} the filing allocates to "${bk[0].label}".${filingBalText}${agreeNote(h, ctx)}${mv.text}`,
           note: "The wallet's label shares a word with one allocation bucket, and it holds more than that bucket. One wallet often holds several buckets; the filing doesn't say which this one holds, so the gap is not ruled a difference.",
           tolerance: "bucket + 5%",
         });

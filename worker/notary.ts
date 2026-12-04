@@ -7,7 +7,7 @@ import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, Transaction, Transact
 import { merkleRoot } from "../lib/core/hash";
 import type { FilingMeta, Notice, RulingSet, Seal } from "../lib/core/types";
 import { log, store, totals } from "./context";
-import { currentGate, publishSet, readFull } from "./publish";
+import { currentGate, ensureHeldSalt, publishSet, readFull, readFullSeal, writeSeal } from "./publish";
 
 export const MEMO_PROGRAM = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
 
@@ -103,6 +103,7 @@ export async function sealIdFor(root: string, now = Date.now()): Promise<string>
  * published unsealed and say so, and the next run seals them.
  */
 export async function sealChanged() {
+  await ensureHeldSalt();
   const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
   const staged = new Set((await store.readJSON<string[]>("state", "staged/index.json")) ?? []);
   const leaves: { claimId: string; rulingHash: string; filingId: string }[] = [];
@@ -116,7 +117,9 @@ export async function sealChanged() {
   }
   leaves.sort((a, b) => (a.claimId < b.claimId ? -1 : 1));
   const root = merkleRoot(leaves.map((l) => l.rulingHash));
-  const last = await store.readJSON<Seal>("public", "seals/latest.json");
+  // the last seal with every leaf open (the public one hides held leaves): state copy
+  const last = await readFullSeal("latest");
+  const gate = await currentGate(sets.map((x) => x.set));
   let seal: Seal;
   if (last && last.root === root && last.tx) {
     seal = last;
@@ -139,18 +142,17 @@ export async function sealChanged() {
       seal.error = (e as Error).message;
       await log({ actor: "notary", action: "seal failed; publishing unsealed, will retry next hour", reason: "notary.batch", outputs: seal.error.slice(0, 200) });
     }
-    if (notaryEnabled()) await store.writeJSON("public", `seals/${seal.id}.json`, seal);
+    if (notaryEnabled()) await writeSeal(seal.id, seal, gate);
   }
   // publish: staged sets go live with the seal; live sets get the new seal reference. Every set
   // goes out through the publication gate (a ruling that asks for an explanation shows only
   // "Under review" until its notice is checked by hand).
-  const gate = await currentGate(sets.map((x) => x.set));
   for (const { set: s, staged: wasStaged } of sets) {
     if (!wasStaged && !seal.tx) continue;
     s.seal = seal.tx ? { sealId: seal.id, tx: seal.tx, cluster: "devnet", root } : null;
     await publishSet(s, { history: wasStaged, gate });
   }
-  if (notaryEnabled() && (seal.tx || !last?.tx)) await store.writeJSON("public", "seals/latest.json", seal);
+  if (notaryEnabled() && (seal.tx || !last?.tx)) await writeSeal("latest", seal, gate);
   if (staged.size) await store.writeJSON("state", "staged/index.json", []);
   return seal;
 }

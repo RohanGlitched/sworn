@@ -4,8 +4,11 @@
 // The worker keeps the full rulings in the state area (state/rulings/<filingId>.json) and
 // publishes this projection to public/rulings/<filingId>.json.
 //
-// A withheld ruling keeps its claim id, rule and sealed rulingHash (so the Merkle proof still
-// verifies), and shows only "Under review" with the notice number.
+// A withheld ruling shows only "Under review" with the notice number (or "held for hand-check"): an
+// opaque id, no claim id, no rule, no ruling hash. Its Merkle leaf is published as a hash only
+// ({ leaf, held: true }, lib/core/hash.ts maskSeal), so the root still verifies; "commit now, reveal
+// later": the full leaf is shown once the claim is published.
+import { createHash, randomBytes } from "node:crypto";
 import type { LogEntry, Notice, Ruling, RulingSet, Verdict } from "./types";
 import { zeroCounts } from "./types";
 
@@ -44,12 +47,23 @@ export function asksExplanation(r: Pick<Ruling, "verdict" | "explanationRequeste
   return r.verdict === "changed" && !!r.explanationRequested;
 }
 
-/** A withheld row's public id: the real claim id says which claim is held, so it never leaves the worker. */
-export const heldId = (rulingHash: string | undefined) => `held-${(rulingHash ?? "").slice(0, 8)}`;
+/**
+ * The salt behind held ids: private (env HELD_SALT, or the worker's state file), never in the repo.
+ * Without it a held id (a prefix of a hash of the ruling hash) could be joined to the real ruling.
+ */
+let SALT: string | undefined = process.env.HELD_SALT || undefined;
+export const setHeldSalt = (s: string) => {
+  SALT = s;
+};
+export const newHeldSalt = () => randomBytes(32).toString("hex");
+
+/** A withheld row's public id: "held-" + the first 8 hex of sha256(salt + rulingHash). */
+export const heldId = (rulingHash: string | undefined) => `held-${createHash("sha256").update((SALT ??= newHeldSalt()) + (rulingHash ?? "")).digest("hex").slice(0, 8)}`;
+export const isHeldId = (id: string) => id.startsWith("held-");
 
 export function withheldRuling(r: Ruling, notice: string): Ruling {
   return {
-    claimId: heldId(r.rulingHash),
+    claimId: isHeldId(r.claimId) ? r.claimId : heldId(r.rulingHash),
     filingId: r.filingId,
     slug: r.slug,
     // no rule code and no rule version: either would say what the finding is about
@@ -64,8 +78,6 @@ export function withheldRuling(r: Ruling, notice: string): Ruling {
     explanationRequested: false,
     exhibits: [],
     checkedAt: r.checkedAt,
-    rulingHash: r.rulingHash,
-    evidenceRoot: r.evidenceRoot,
     withheld: { notice: notice.startsWith("N-") ? notice : "" },
   };
 }
@@ -79,8 +91,17 @@ export function countsOf(rulings: Pick<Ruling, "verdict">[]): Record<Verdict, nu
 /** The public projection of a ruling set. */
 export function gateSet<T extends RulingSet>(set: T, gate: GateMap): T {
   if (!set.rulings.some((r) => gate.has(r.claimId))) return { ...set, counts: { ...zeroCounts(), ...set.counts } };
-  const rulings = set.rulings.map((r) => (gate.has(r.claimId) ? withheldRuling(r, gate.get(r.claimId)!) : r));
+  const rulings = set.rulings.map((r) => (gate.has(r.claimId) ? withheldRuling(r, gate.get(r.claimId)!) : redactHeld(r, [...gate.keys()])));
   return { ...set, rulings, counts: countsOf(rulings) };
+}
+
+/** A public ruling or claim note never names a held claim: its id becomes "a claim held for hand check". */
+export function redactHeld<T>(value: T, heldIds: string[]): T {
+  if (!heldIds.length) return value;
+  // claim ids are lowercase letters, digits and hyphens: nothing to escape
+  const re = new RegExp("(?<![A-Za-z0-9-])(?:" + heldIds.join("|") + ")(?![A-Za-z0-9-])", "g");
+  const walk = (v: any): any => (typeof v === "string" ? v.replace(re, "a claim held for hand check") : Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v);
+  return walk(value);
 }
 
 /** Text that names a withheld claim, or repeats its finding, is replaced in public log lines. */

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { filingView } from "@/lib/server/view";
 import { getHistory, getNotices, getRegister, getSeal } from "@/lib/server/data";
-import { merkleProof } from "@/lib/core/hash";
+import { leafNode, proofFromNodes, sealNodes } from "@/lib/core/hash";
 import { fmtDate, fmtDateLong, fmtDateTimeUtc, fmtInt, fmtUsd } from "@/lib/core/numbers";
 import { explorerAccount, explorerTx, short } from "@/lib/view/ui";
 import { STANDING_DISCLAIMER, type Ruling, type Verdict } from "@/lib/core/types";
@@ -85,21 +85,21 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
   const alias: Record<string, string> = {};
   for (const [lead, all] of Object.entries(groups.lead)) for (const id of all) alias[id] = lead;
 
-  const leaves = seal?.leaves.map((l) => l.rulingHash) ?? [];
+  const leaves = sealNodes(seal);
   // a claim held for hand-check appears only as a count: no quote, section, headline or notice id leaves this page
   const publicLeads = leads.filter((id) => v.rulings[id]!.verdict !== "under_review");
   const heldN = order.filter((id) => v.rulings[id]!.verdict === "under_review").length;
   const items: RulingItem[] = publicLeads.map((id) => {
     const r = v.rulings[id]!;
     const c = v.claims[id];
-    const at = r.rulingHash ? leaves.indexOf(r.rulingHash) : -1;
+    const at = r.rulingHash ? leaves.indexOf(leafNode(r.rulingHash)) : -1;
     return {
       id,
       r,
       sect: sectOf(c),
       quote: c?.quote ?? r.said,
       group: groups.lead[id] ?? [id],
-      proof: at >= 0 ? { index: at, count: leaves.length, steps: merkleProof(leaves, at) } : null,
+      proof: at >= 0 ? { index: at, count: leaves.length, steps: proofFromNodes(leaves, at) } : null,
     };
   });
   // the list groups claims by verdict, most serious first
