@@ -157,38 +157,6 @@
       }
     },
     {
-      "id": "withheld-claim",
-      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-      "slug": "jito",
-      "section": "11",
-      "sub": null,
-      "quote": "Foundation Wallet | solana | HLksszpjGgiRb yumXyQe5Vpm JLuJEnf6YcRz ghyDc8Fo",
-      "type": "declared_wallet",
-      "subject": "Foundation Wallet",
-      "values": {
-        "address": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
-        "role": "Foundation Wallet"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G3 address is a valid Solana address written in the quote",
-            "ok": true
-          }
-        ]
-      },
-      "writtenAs": {
-        "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo"
-      }
-    },
-    {
       "id": "jito-c08",
       "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
       "slug": "jito",
