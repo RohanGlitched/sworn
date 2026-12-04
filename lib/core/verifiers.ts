@@ -2,7 +2,7 @@
 // returns a ruling by fixed rules. The model never takes part here.
 import type { AllocationRow, Claim, Exhibit, FilingMeta, Ruling, TimelineRow, Verdict } from "./types";
 import { Fetchers, squadsVault, decodeSquadsMultisig } from "./fetchers";
-import { fmt, fmtDate, fmtInt, fmtCompact, fmtUsd, monthsBetween, numbersIn } from "./numbers";
+import { fmt, fmtDate, fmtInt, fmtCompact, fmtUsd, monthsBetween, nOf, numbersIn } from "./numbers";
 import { short, SQUADS_V4_PROGRAM, TOKEN_PROGRAM, TOKEN_2022_PROGRAM, BPF_UPGRADEABLE, SYSTEM_PROGRAM, explorer } from "./rpc";
 import { PublicKey } from "@solana/web3.js";
 import { accountBalanceIn, closedIn, decodeStreamflowCreate, receiversIn, streamflowOps, streamflowParties } from "./txparse";
@@ -1515,13 +1515,13 @@ const W202: VerifierDef = {
     const burnedTotal = burnRows.reduce((s: number, x: any) => s + Number(x.amount), 0);
     const burnNote = burnRows.length ? ` ${fmt(burnedTotal)} ${T(ctx)} was burned from it (${burnRows.length} burn${burnRows.length === 1 ? "" : "s"}, Coingecko rows with no receiver); a burn is not a transfer.` : "";
     if (rows.length === 0 && t.capped)
-      return cant("Transfer history not read in full", said, t.exhibits.slice(0, 3), `Coingecko lists no outgoing ${T(ctx)} transfers in the ${(t as any).windowsRead ?? 0} of ${t.windows} monthly windows read in full; the page budget stopped the walk before the rest, so a quiet lock is not ruled Holds.${burnNote}`);
+      return cant("Transfer history not read in full", said, t.exhibits.slice(0, 3), `Coingecko lists no outgoing ${T(ctx)} transfers in the ${(t as any).windowsRead ?? 0} of ${nOf(t.windows, "monthly window")} read in full; the page budget stopped the walk before the rest, so a quiet lock is not ruled Holds.${burnNote}`);
     if (rows.length === 0 && burnRows.length)
-      return { verdict: "changed", explanationRequested: false, headline: `${fmtCompact(burnedTotal)} ${T(ctx)} burned from the lock`, said, shows: `Coingecko lists no outgoing ${T(ctx)} transfers to anyone between ${fmtDate(from)} and ${fmtDate(to)} (${t.windows} windows).${burnNote}`, exhibits: t.exhibits.slice(0, 3), tolerance: "zero outflows (burns counted apart)", note: "Burned tokens left supply; nobody received them. Nothing is asked of the issuer." } as Draft;
+      return { verdict: "changed", explanationRequested: false, headline: `${fmtCompact(burnedTotal)} ${T(ctx)} burned from the lock`, said, shows: `Coingecko lists no outgoing ${T(ctx)} transfers to anyone between ${fmtDate(from)} and ${fmtDate(to)} (${nOf(t.windows, "window")}).${burnNote}`, exhibits: t.exhibits.slice(0, 3), tolerance: "zero outflows (burns counted apart)", note: "Burned tokens left supply; nobody received them. Nothing is asked of the issuer." } as Draft;
     if (rows.length === 0 && (!t.ok || !t.exhibits.length))
       return cant("Can't check (read failed)", said, t.exhibits.slice(0, 1), `Coingecko's transfer list for the wallet was not read in full, so "no outflows" is not ruled. The next run reads it again.`);
     if (rows.length === 0)
-      return draft("holds", { headline: `No outflows since ${fmtDate(from)}`, said, shows: `Coingecko lists no outgoing ${T(ctx)} transfers from the wallet between ${fmtDate(from)} and ${fmtDate(to)} (${t.windows} windows).`, exhibits: t.exhibits.slice(0, 3), tolerance: "zero outflows" });
+      return draft("holds", { headline: `No outflows since ${fmtDate(from)}`, said, shows: `Coingecko lists no outgoing ${T(ctx)} transfers from the wallet between ${fmtDate(from)} and ${fmtDate(to)} (${nOf(t.windows, "window")}).`, exhibits: t.exhibits.slice(0, 3), tolerance: "zero outflows" });
     const total = rows.reduce((s: number, x: any) => s + Number(x.amount), 0);
     const first = rows.sort((a: any, b: any) => (a.block_timestamp > b.block_timestamp ? 1 : -1))[0];
     return draft("breached", {
@@ -1773,7 +1773,7 @@ const A301: VerifierDef = {
     const covered = amounts.length === rows.length && total ? amounts.reduce((s, x) => s + x, 0) / total : null;
     const rowsConsistent = !problems.some((p) => p.includes(" is ") && p.includes("% of "));
     if (covered !== null && covered < 0.6 && rowsConsistent)
-      return cant(`Part of the allocation: ${(covered * 100).toFixed(0)}% of supply`, said, ex, `These ${rows.length} rows cover ${fmt(amounts.reduce((s, x) => s + x, 0))} of ${fmt(total!)} ${T(ctx)}, and each row's percentage matches its amount. A table this partial is most likely one part of the allocation (such as the sale rounds), so the missing share is not ruled as unattributed.`);
+      return cant(`Part of the allocation: ${(covered * 100).toFixed(0)}% of supply`, said, ex, `${rows.length === 1 ? "This row covers" : `These ${rows.length} rows cover`} ${fmt(amounts.reduce((s, x) => s + x, 0))} of ${fmt(total!)} ${T(ctx)}, and each row's percentage matches its amount. A table this partial is most likely one part of the allocation (such as the sale rounds), so the missing share is not ruled as unattributed.`);
     const ctxNote = docsContext(rows, total, gapTokens, ctx, ex);
     // The issuer's own docs reconcile every row: lead with the likely cause, not the gap.
     const clerical = /transcription error in the filing is the likely cause/.test(ctxNote);
@@ -1880,7 +1880,7 @@ const A303: VerifierDef = {
   async run(c, ctx) {
     const v = c.values;
     const other = v.against;
-    const said = v.date && v.otherDate ? `§${c.section} gives ${fmtDate(v.date)}; §${other?.section} gives ${fmtDate(v.otherDate)}.` : `§${c.section} gives ${v.months} months; §${other?.section} gives ${v.otherMonths} months.`;
+    const said = v.date && v.otherDate ? `§${c.section} gives ${fmtDate(v.date)}; §${other?.section} gives ${fmtDate(v.otherDate)}.` : `§${c.section} gives ${nOf(v.months, "month")}; §${other?.section} gives ${nOf(v.otherMonths, "month")}.`;
     if (!other) return cant("Second passage missing", said);
     const ex = [filingExhibit(c, ctx), { source: "filing" as const, label: `Filing §${other.section} (the second passage)`, at: ctx.now.toISOString(), excerpt: other.quote }];
     const doc = ctx.context?.docs?.find((d) => d.vestingEnd);
@@ -1893,7 +1893,7 @@ const A303: VerifierDef = {
     const inner = v.date && v.otherDate ? selfCheck([c.quote, other.quote], [v.date, v.otherDate], ctx.tgeDate ?? null) : "";
     const passage = (q: string, iso?: string | null) => `"${aroundDate(q, iso)}"`;
     return draft("doesnt_add_up", {
-      headline: v.date ? `Two end dates: ${fmtDate(v.date)} and ${fmtDate(v.otherDate)}` : `${v.months} vs ${v.otherMonths} months`,
+      headline: v.date ? `Two end dates: ${fmtDate(v.date)} and ${fmtDate(v.otherDate)}` : `${v.months} vs ${nOf(v.otherMonths, "month")}`,
       said,
       shows: `By its own words the filing states this term twice, differently: §${c.section} ${passage(c.quote, v.date)} and §${other.section} ${passage(other.quote, v.otherDate)}.${inner}${docNote}`,
       exhibits: ex,
@@ -1962,7 +1962,7 @@ const V401: VerifierDef = {
     const b = v.grant * Math.min(1, Math.max(0, months - cliff) / v.vestMonths);
     const lo = Math.min(a, b);
     const hi = Math.max(a, b);
-    const ex = [arith(`grant ${fmt(v.grant)}, start ${start}, cliff ${cliff} months, vest ${v.vestMonths} months\n${months.toFixed(2)} months to ${asOf}\nband ${fmt(lo)} – ${fmt(hi)}`, ctx, "Schedule recomputed")];
+    const ex = [arith(`grant ${fmt(v.grant)}, start ${start}, cliff ${nOf(cliff, "month")}, vest ${nOf(v.vestMonths, "month")}\n${months.toFixed(2)} months to ${asOf}\nband ${fmt(lo)} – ${fmt(hi)}`, ctx, "Schedule recomputed")];
     if (v.amount >= lo * 0.99 && v.amount <= hi * 1.01) return draft("holds", { headline: `Inside the band ${fmtCompact(lo)}–${fmtCompact(hi)}`, said, shows: `The schedule gives ${fmt(lo)}–${fmt(hi)} vested by ${fmtDate(asOf)}.`, exhibits: ex, tolerance: "schedule band" });
     return cant(`Outside the band ${fmtCompact(lo)}–${fmtCompact(hi)}`, said, ex, `The schedule gives ${fmt(lo)}–${fmt(hi)} by ${fmtDate(asOf)}; grants made after launch could explain the difference.`);
   },
@@ -2000,7 +2000,7 @@ const M501: VerifierDef = {
     const who = v.counterparty ?? "A market maker";
     const lent = v.amount ?? v.total ?? null;
     const months = v.termMonths ?? v.vestMonths ?? null;
-    const terms = [lent ? fmt(lent) + " " + T(ctx) : "", v.percent !== undefined && v.percent !== null ? v.percent + "% of supply" : "", months ? `for ${months} months` : ""].filter(Boolean).join(", ");
+    const terms = [lent ? fmt(lent) + " " + T(ctx) : "", v.percent !== undefined && v.percent !== null ? v.percent + "% of supply" : "", months ? `for ${nOf(months, "month")}` : ""].filter(Boolean).join(", ");
     const said = terms ? `${who} was lent ${terms}.` : `${who} has a market-making agreement; the filing gives no size for it.`;
     const total = ctx.claims.find((x) => x.type === "total_supply" && x.values.amount && CEILING.test(x.quote))?.values.amount ?? null;
     let note = "";
@@ -2109,7 +2109,7 @@ const B601: VerifierDef = {
         const volUsd = days.reduce((s2, p) => s2 + Number(p[1]), 0) * btcUsd;
         low += volUsd * x.feeLow * (v.percent / 100);
         high += volUsd * x.feeHigh * (v.percent / 100);
-        parts.push(`${x.label}: ${fmtUsd(volUsd)} traded over ${days.length} days`);
+        parts.push(`${x.label}: ${fmtUsd(volUsd)} traded over ${nOf(days.length, "day")}`);
       }
       if (btc.exhibit) ex.push({ ...btc.exhibit, label: "BTC price in USD (Coingecko), to convert exchange volume" });
       if (!missing && high > 0) {

@@ -112,6 +112,15 @@ export function dateInText(iso: string, text: string): boolean {
   return false;
 }
 
+/** "wallet" or "wallets" for a count: plural(1, "wallet") is "wallet", plural(2, "wallet") is "wallets". */
+export function plural(n: number | null | undefined, one: string, many = one + "s"): string {
+  return n === 1 ? one : many;
+}
+/** A count and its noun: nOf(1, "claim") is "1 claim", nOf(3, "claim") is "3 claims". The number is printed as given. */
+export function nOf(n: number | null | undefined, one: string, many = one + "s"): string {
+  return `${n} ${plural(n, one, many)}`;
+}
+
 export function fmt(n: number | null | undefined, digits = 2): string {
   if (n === null || n === undefined || !Number.isFinite(n)) return "—";
   const abs = Math.abs(n);

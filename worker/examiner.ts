@@ -10,7 +10,7 @@ import { cg, cgPaths } from "../lib/core/cg";
 import { Fetchers } from "../lib/core/fetchers";
 import { REGISTRY } from "../lib/core/registry";
 import { declaredOwners, holdingOf, routeClaim, type FilingContext, type VerifyCtx } from "../lib/core/verifiers";
-import { fmt, fmtCompact, fmtUsd } from "../lib/core/numbers";
+import { fmt, fmtCompact, fmtUsd, nOf, plural } from "../lib/core/numbers";
 import { short, SYSTEM_PROGRAM, SQUADS_V4_PROGRAM } from "../lib/core/rpc";
 import { squadsVault } from "../lib/core/fetchers";
 import { VERDICT_WORD, zeroCounts, type Claim, type FilingMeta, type Findings, type Ruling, type RulingSet, type Verdict } from "../lib/core/types";
@@ -193,7 +193,7 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
   const summary = (Object.entries(counts) as [Verdict, number][]).filter(([, k]) => k).map(([v, k]) => `${k} ${VERDICT_WORD[v]}`).join(", ");
   await log({
     actor: "examiner",
-    action: `ruled ${opts.only ? opts.only.length + " of " + rulings.length : rulings.length} claims`,
+    action: `ruled ${opts.only ? opts.only.length + " of " + nOf(rulings.length, "claim") : nOf(rulings.length, "claim")}`,
     reason: opts.trigger ?? (prev ? "trigger: manual (CLI)" : "first ruling of a new filing version"),
     subject: slug,
     outputs: summary + (findings?.topHolders?.undeclared.length ? ` · ${findings.topHolders.undeclared.length} large holders not named in the filing` : "") + (changes.length ? ` · changed: ${changes.join("; ")}` : ""),
@@ -325,7 +325,7 @@ async function findingsFor(ctx: VerifyCtx, claims: Claim[]): Promise<Findings> {
     const T = ctx.meta.ticker;
     const exhibits = [{ ...coin.exhibit, label: "Coin record (Coingecko): total and circulating supply" }, mint.exhibit];
     if (implied === null || !supply || unread) {
-      out.nonCirculating = { at: coin.exhibit.at, rule: "C-102", verdict: "cant_check", headline: implied === null ? "Coingecko gives no total or circulating supply" : "A declared wallet's balance can't be read now", shows: implied === null ? "Coingecko's coin record has no total or circulating supply for this token, so its non-circulating figure can't be implied." : `${unread} of the ${counted.length} declared wallets could not be read at this run.`, cgTotal, cgCirculating: cgCirc, impliedNonCirculating: implied, declaredSum: sum, wallets: counted.map(({ address, role, balance }) => ({ address, role, balance })), gap: null, gapPercentOfSupply: null, gapUsd: null, exhibits };
+      out.nonCirculating = { at: coin.exhibit.at, rule: "C-102", verdict: "cant_check", headline: implied === null ? "Coingecko gives no total or circulating supply" : "A declared wallet's balance can't be read now", shows: implied === null ? "Coingecko's coin record has no total or circulating supply for this token, so its non-circulating figure can't be implied." : counted.length === 1 ? "The one declared wallet could not be read at this run." : `${unread} of the ${counted.length} declared wallets could not be read at this run.`, cgTotal, cgCirculating: cgCirc, impliedNonCirculating: implied, declaredSum: sum, wallets: counted.map(({ address, role, balance }) => ({ address, role, balance })), gap: null, gapPercentOfSupply: null, gapUsd: null, exhibits };
     } else {
       const gap = implied - sum;
       const gapPct = (gap / supply) * 100;
@@ -339,13 +339,14 @@ async function findingsFor(ctx: VerifyCtx, claims: Claim[]): Promise<Findings> {
       const big = Math.abs(gapPct) > 2 && (gapUsd === null || gapUsd > 50_000);
       const differs = overDeclared && big;
       const undeclared = !overDeclared && big;
-      const who = `${counted.length} wallet${counted.length === 1 ? "" : "s"} this filing declares as locked, team, treasury or reserve`;
+      const one = counted.length === 1;
+      const who = `${nOf(counted.length, "wallet")} this filing declares as locked, team, treasury or reserve`;
       out.nonCirculating = {
         at: coin.exhibit.at,
         rule: "C-102",
         verdict: differs ? "differs" : undeclared ? "cant_check" : "holds",
-        headline: differs ? `Coingecko implies ${fmtCompact(implied)} not circulating; declared wallets hold ${fmtCompact(sum)}` : undeclared ? `Coingecko counts ${fmtCompact(implied)} as not circulating; the filing declares wallets holding ${fmtCompact(sum)}` : `Coingecko's ${fmtCompact(implied)} not circulating matches the declared wallets' ${fmtCompact(sum)}`,
-        shows: `Coingecko lists ${fmt(cgTotal)} ${T} total and ${fmt(cgCirc)} circulating, so ${fmt(implied)} not circulating. The ${who} hold ${fmt(sum)} ${T} on chain now. The gap is ${fmt(Math.abs(gap))} ${T} (${Math.abs(gapPct).toFixed(2)}% of supply${gapUsd !== null ? `, about ${fmtUsd(gapUsd)}` : ""}). ${differs ? "The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating." : undeclared ? "Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one." : "Within 2% of supply."}`,
+        headline: differs ? `Coingecko implies ${fmtCompact(implied)} not circulating; ${one ? "the declared wallet holds" : "declared wallets hold"} ${fmtCompact(sum)}` : undeclared ? `Coingecko counts ${fmtCompact(implied)} as not circulating; the filing declares ${one ? "a wallet" : "wallets"} holding ${fmtCompact(sum)}` : `Coingecko's ${fmtCompact(implied)} not circulating matches the declared ${one ? "wallet's" : "wallets'"} ${fmtCompact(sum)}`,
+        shows: `Coingecko lists ${fmt(cgTotal)} ${T} total and ${fmt(cgCirc)} circulating, so ${fmt(implied)} not circulating. The ${who} ${plural(counted.length, "holds", "hold")} ${fmt(sum)} ${T} on chain now. The gap is ${fmt(Math.abs(gap))} ${T} (${Math.abs(gapPct).toFixed(2)}% of supply${gapUsd !== null ? `, about ${fmtUsd(gapUsd)}` : ""}). ${differs ? (one ? "The declared wallet holds more than Coingecko counts as not circulating: Coingecko may count some of its tokens as circulating." : "The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.") : undeclared ? "Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one." : "Within 2% of supply."}`,
         cgTotal,
         cgCirculating: cgCirc,
         impliedNonCirculating: implied,

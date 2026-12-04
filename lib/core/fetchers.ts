@@ -401,7 +401,7 @@ export class Fetchers {
       }
       exhibits.push({
         source: "solana-rpc",
-        label: `getTransaction, ${use.length} calls: token-balance change of the wallet in each`,
+        label: use.length === 1 ? "getTransaction, 1 call: token-balance change of the wallet" : `getTransaction, ${use.length} calls: token-balance change of the wallet in each`,
         method: "getTransaction",
         url: exhibits[0]?.url,
         at: new Date().toISOString(),
@@ -429,7 +429,7 @@ export class Fetchers {
       const complete = pg.ok && pg.complete;
       const exhibit: Exhibit | null = pg.exhibit ? { ...pg.exhibit, label: "Every signature of the address (its transaction history)" } : null;
       out.reverse();
-      return { sigs: out, complete, exhibit: { ...(exhibit as Exhibit), excerpt: `${out.length} signatures${complete ? "" : " (more not read)"}` } };
+      return { sigs: out, complete, exhibit: { ...(exhibit as Exhibit), excerpt: `${out.length} ${out.length === 1 ? "signature" : "signatures"}${complete ? "" : " (more not read)"}` } };
     });
   }
 }

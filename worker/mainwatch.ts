@@ -3,6 +3,7 @@
 // of them; nothing is ever signed or sent. A balance change re-rules that one claim (staged),
 // and the daemon then seals and publishes it together with the register.
 import { getTokenBalance, rpc, short } from "../lib/core/rpc";
+import { nOf } from "../lib/core/numbers";
 import type { Claim, FilingMeta } from "../lib/core/types";
 import { jobRunId, log, store, takeCalls, untrackCalls } from "./context";
 import type { LogCall } from "../lib/core/types";
@@ -79,9 +80,9 @@ export class MainnetWatcher {
       runId: jobRunId("watcher"),
       calls: [],
       actor: "watcher",
-      action: `watching ${this.targets.length} token accounts of declared wallets on mainnet`,
+      action: `watching ${nOf(this.targets.length, "token account")} of declared wallets on mainnet`,
       reason: "the wallets real filings declare, read-only; one getMultipleAccounts call every 2 minutes; a change re-rules that claim; rebuilt after every hourly run",
-      outputs: `${new Set(this.targets.map((t) => t.claimId)).size} claims in ${new Set(this.targets.map((t) => t.slug)).size} filings${failed ? `; ${failed} wallets could not be read (earlier accounts kept)` : ""}`,
+      outputs: `${nOf(new Set(this.targets.map((t) => t.claimId)).size, "claim")} in ${nOf(new Set(this.targets.map((t) => t.slug)).size, "filing")}${failed ? `; ${nOf(failed, "wallet")} could not be read (earlier accounts kept)` : ""}`,
     });
   }
 
