@@ -115,13 +115,19 @@ async function runLane(lane: "light" | "heavy", only: string[] | undefined, acc:
   const t0 = Date.now();
   const carried: string[] = [];
   for (const slug of mine) {
-    if (Date.now() - t0 > budget) {
+    // A filing starts only if it can get a useful slice of what is left, and never runs past the lane's budget
+    // (the daemon kills a phase that overruns its own limit, which loses the seal's turn).
+    const left = budget - (Date.now() - t0);
+    if (left < 120_000) {
       carried.push(slug);
       continue;
     }
     const s0 = Date.now();
+    const n0 = { cgMs: totals.cgMs, rpcMs: totals.rpcMs, cg: totals.cgLive, rpc: totals.rpcLive };
+    // where a filing's time went: network time on each source, and how many live (not cached) calls
+    const spent = () => `${Math.round((Date.now() - s0) / 1000)} s in all; ${totals.cgLive - n0.cg} live Coingecko calls (${Math.round((totals.cgMs - n0.cgMs) / 1000)} s), ${totals.rpcLive - n0.rpc} live Solana RPC calls (${Math.round((totals.rpcMs - n0.rpcMs) / 1000)} s)`;
     try {
-      await withDeadline(limit, "examining " + slug, () => examineFiling(slug, { trigger: trace.trigger, stage: true, only: undefined }));
+      await withDeadline(Math.min(limit, left), "examining " + slug, () => examineFiling(slug, { trigger: trace.trigger, stage: true, only: undefined }));
       acc.filings++;
       seen[slug] = { ok: true, at: new Date().toISOString(), ms: Date.now() - s0 };
     } catch (e) {
@@ -130,7 +136,7 @@ async function runLane(lane: "light" | "heavy", only: string[] | undefined, acc:
         // not a failure: the filing ran out of time and its progress is on disk
         seen[slug] = { ok: false, at: new Date().toISOString(), ms: Date.now() - s0, carried: (prev?.carried ?? 0) + 1 };
         carried.push(slug);
-        await log({ actor: "examiner", action: "carried over (time limit for this filing)", reason: `${trace.trigger} · its last ruling stays and its progress is kept on disk, so the next run resumes it`, subject: slug, outputs: (e as Error).message });
+        await log({ actor: "examiner", action: "carried over (time limit for this filing)", reason: `${trace.trigger} · its last ruling stays and its progress is kept on disk, so the next run resumes it`, subject: slug, outputs: `${(e as Error).message} ${spent()}.` });
       } else {
         seen[slug] = { ok: false, at: new Date().toISOString(), ms: Date.now() - s0, carried: prev?.carried };
         acc.failed.push(slug);

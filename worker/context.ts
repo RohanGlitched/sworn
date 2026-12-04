@@ -52,11 +52,13 @@ export function inJobContext<T>(runId: string, fn: () => Promise<T>): Promise<T>
   return jobCtx.run({ runId, pending: [] }, fn);
 }
 const sink = () => jobCtx.getStore()?.pending ?? pending;
-export const totals = { cgCredits: 0, cgCalls: 0, cgCached: 0, rpcCalls: 0, rpcCached: 0, inputTokens: 0, outputTokens: 0, lamports: 0 };
+export const totals = { cgMs: 0, rpcMs: 0, cgLive: 0, rpcLive: 0, cgCredits: 0, cgCalls: 0, cgCached: 0, rpcCalls: 0, rpcCached: 0, inputTokens: 0, outputTokens: 0, lamports: 0 };
 
 onCgCall((r: CgCallRecord) => {
   if (r.cached) totals.cgCached++;
   else {
+    totals.cgMs += r.ms;
+    totals.cgLive++;
     totals.cgCalls++;
     totals.cgCredits += r.credits;
   }
@@ -64,7 +66,11 @@ onCgCall((r: CgCallRecord) => {
 });
 onRpcCall((r: RpcCallRecord) => {
   if (r.cached) totals.rpcCached++;
-  else totals.rpcCalls++;
+  else {
+    totals.rpcCalls++;
+    totals.rpcLive++;
+    totals.rpcMs += r.ms;
+  }
   sink().push({ kind: "solana-rpc", what: r.method, ms: r.ms, cached: r.cached, sha256: r.sha256, status: r.ok ? 200 : 0 });
 });
 
