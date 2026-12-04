@@ -7,7 +7,7 @@ export function lastSlot(now = Date.now()): number {
   return d.getTime();
 }
 export interface Alarm {
-  kind: "hourly_late" | "hourly_overrunning" | "filing_stale" | "clerk_blocked" | "clerk_unreadable";
+  kind: "hourly_late" | "hourly_missed" | "hourly_overrunning" | "filing_stale" | "clerk_blocked" | "clerk_unreadable";
   since: string;
   message: string;
 }
@@ -21,5 +21,14 @@ export function hourlyAlarm(now: number, lastStartedAt: string | null, running: 
   }
   const started = lastStartedAt ? Date.parse(lastStartedAt) : 0;
   if (now - slot > 10 * 60_000 && started < slot) return { kind: "hourly_late", since: new Date(slot).toISOString(), message: `The ${new Date(slot).toISOString().slice(11, 16)} UTC hourly run has not started (${Math.round((now - slot) / 60_000)} min late).` };
+  return null;
+}
+
+/** No hourly lane has begun for 75 minutes (not running now): the schedule itself is broken. */
+export function hourlyMissedAlarm(now: number, lastBeganAt: string | null, running: unknown, startedMs = 0): Alarm | null {
+  if (running) return null;
+  const began = lastBeganAt ? Date.parse(lastBeganAt) : 0;
+  const age = now - Math.max(began, startedMs);
+  if (age > 75 * 60_000) return { kind: "hourly_missed", since: new Date(Math.max(began, startedMs) + 75 * 60_000).toISOString(), message: `No hourly run has started for ${Math.round(age / 60_000)} min (the schedule is due every 60).` };
   return null;
 }

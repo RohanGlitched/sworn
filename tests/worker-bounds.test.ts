@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkDeadline, DeadlineError, withDeadline, fetchSignal } from "../lib/core/deadline";
-import { hourlyAlarm, lastSlot } from "../worker/daemon-alarm";
+import { hourlyAlarm, hourlyMissedAlarm, lastSlot } from "../worker/daemon-alarm";
 import { runCapFor } from "../worker/hourly";
 import { freshAllowed } from "../lib/core/fetchers";
 
@@ -159,5 +159,16 @@ describe("pagedSignatures", () => {
     } finally {
       globalThis.fetch = real;
     }
+  });
+});
+
+describe("hourly missed alarm", () => {
+  const now = Date.parse("2026-12-04T10:00:00Z");
+  it("fires only after 75 minutes with no run begun and none running", () => {
+    expect(hourlyMissedAlarm(now, "2026-12-04T09:10:00Z", null)?.kind).toBeUndefined();
+    expect(hourlyMissedAlarm(now, "2026-12-04T08:30:00Z", null)?.kind).toBe("hourly_missed");
+    expect(hourlyMissedAlarm(now, "2026-12-04T08:30:00Z", { startedAt: "x" })).toBeNull();
+    // a freshly started daemon with no record gets 75 minutes of grace
+    expect(hourlyMissedAlarm(now, null, null, now - 10 * 60_000)).toBeNull();
   });
 });

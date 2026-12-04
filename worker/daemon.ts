@@ -11,7 +11,7 @@
 import os from "node:os";
 import { spawn } from "node:child_process";
 import { flushAccounting, inJobContext, jobRunId, log, runId, store } from "./context";
-import { hourlyAlarm, lastSlot, type Alarm } from "./daemon-alarm";
+import { hourlyAlarm, hourlyMissedAlarm, lastSlot, type Alarm } from "./daemon-alarm";
 import { checkDeadline, DeadlineError, withDeadline } from "../lib/core/deadline";
 import { demoKeysPresent, demoToken, reactToChange, slot, stageAndCure, runs, warmLock } from "./demo";
 import { AccountWatcher } from "./watcher";
@@ -42,17 +42,22 @@ const state = {
   lastDemo: null as null | { at: string; id: string; error?: string },
   jobs: 0,
   hourlyRunning: null as null | { startedAt: string; pid?: number },
+  /** When an hourly run last began, and how many times the current slot has been tried (survives restarts). */
+  lastBeganAt: null as null | string,
+  slotTries: null as null | { slot: number; n: number },
 };
 
 const STATE_KEY = "daemon/state.json";
 async function saveState() {
-  await store.writeJSON("state", STATE_KEY, { lastHourly: state.lastHourly, lastDaily: state.lastDaily, lastDemo: state.lastDemo }).catch(() => {});
+  await store.writeJSON("state", STATE_KEY, { lastHourly: state.lastHourly, lastDaily: state.lastDaily, lastDemo: state.lastDemo, lastBeganAt: state.lastBeganAt, slotTries: state.slotTries }).catch(() => {});
 }
 async function loadState() {
   const s = await store.readJSON<Partial<typeof state>>("state", STATE_KEY).catch(() => null);
   if (s?.lastHourly) state.lastHourly = s.lastHourly;
   if (s?.lastDaily) state.lastDaily = s.lastDaily;
   if (s?.lastDemo) state.lastDemo = s.lastDemo;
+  if (s?.lastBeganAt) state.lastBeganAt = s.lastBeganAt;
+  if (s?.slotTries) state.slotTries = s.slotTries;
 }
 
 /** Minutes the running hourly child probably has left, from the last run's duration. */
@@ -146,6 +151,8 @@ async function hourly(trigger = "trigger: schedule (hourly)") {
   for (let i = 0; i < 120 && w.current; i++) await new Promise((r) => setTimeout(r, 1_000));
   const t0 = Date.now();
   state.hourlyRunning = { startedAt: new Date(t0).toISOString() };
+  state.lastBeganAt = new Date(t0).toISOString();
+  await saveState();
   await heartbeat().catch(() => {});
   // Three phases, one process each, one after the other (the VM has 2 GB: the disk caches are
   // loaded once per process). A phase that is killed or fails never stops the next: the seal phase
@@ -329,7 +336,7 @@ const staleHoursLabel = () => String(Number(process.env.SWORN_STALE_ALARM_MS || 
 
 async function heartbeat() {
   const last = (await runs())[0];
-  const alarm = hourlyAlarm(Date.now(), state.lastHourly?.startedAt ?? null, state.hourlyRunning, state.lastHourly?.ms ?? 10 * 60_000) ?? (await staleAlarm()) ?? (await clerkAlarm());
+  const alarm = hourlyMissedAlarm(Date.now(), state.lastBeganAt, state.hourlyRunning, Date.parse(startedAt)) ?? hourlyAlarm(Date.now(), state.lastHourly?.startedAt ?? null, state.hourlyRunning, state.lastHourly?.ms ?? 10 * 60_000) ?? (await staleAlarm()) ?? (await clerkAlarm());
   await publishAlarm(alarm);
   await store.writeJSON("public", "heartbeat.json", {
     alarm,
@@ -362,9 +369,6 @@ async function main() {
     reason: "trigger: service start (systemd)",
     outputs: `hourly at :05 UTC in its own process (next ${hourlyAt.toISOString()}), daily sweep 03:30 UTC, heartbeat 60 s, demo requests every 3 s, declared wallets on mainnet every 2 min`,
   });
-  // A slot missed while the service was down or stuck is made up at once, not at the next :05.
-  const missed = !state.hourlyRunning && (!state.lastHourly || !(Date.parse(state.lastHourly.startedAt ?? state.lastHourly.at) >= lastSlot()));
-  if (missed && Date.now() - lastSlot() > 5 * 60_000) setTimeout(() => hourly("trigger: catch-up (the scheduled run did not start)").catch(() => {}), 20_000);
   const tok = await demoToken();
   if (tok && demoKeysPresent()) {
     watcher = new AccountWatcher(tok.wallets.team.tokenAccount, (src) => {
@@ -401,9 +405,14 @@ async function main() {
   setInterval(() => heartbeat().catch((e) => console.error("heartbeat", e.message)), 60_000);
   setInterval(() => pollRequests().catch((e) => console.error("requests", e.message)), 3_000);
   setInterval(() => {
-    if (Date.now() >= hourlyAt.getTime()) {
-      hourlyAt = nextAt(5);
-      hourly().catch(() => {});
+    if (Date.now() >= hourlyAt.getTime()) hourlyAt = nextAt(5);
+    // The slot is due and has not run: fire it (within 15 s of :05), or catch it up at once after a restart,
+    // a deploy or a killed run: never wait for the next :05. At most two tries per slot.
+    const slot = lastSlot();
+    const done = !!state.lastHourly && Date.parse(state.lastHourly.startedAt ?? state.lastHourly.at) >= slot;
+    if (!state.hourlyRunning && !done && process.uptime() > 25 && (state.slotTries?.slot !== slot || state.slotTries.n < 2)) {
+      state.slotTries = { slot, n: state.slotTries?.slot === slot ? state.slotTries.n + 1 : 1 };
+      hourly(Date.now() - slot < 90_000 ? "trigger: schedule (hourly)" : "trigger: catch-up (the scheduled run did not start)").catch(() => {});
     }
     if (Date.now() >= dailyAt.getTime()) {
       dailyAt = nextAt(30, 3);
