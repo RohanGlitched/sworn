@@ -80,6 +80,8 @@ Coingecko data is one of the sources behind 30 of the 255 public rulings (it dec
 
 <!--stats:evidence-->
 97 of the 255 public rulings carry an evidence root: a Merkle root over the hashes of the exhibits the ruling rests on, inside the sealed ruling hash. `npx tsx scripts/verify-attestation.ts` recomputes it. Rulings made before the root was added carry the ruling hash only; they are re-ruled hour by hour and gain one as they are.
+
+**Commit now, reveal later.** A ruling held for hand-check is still a leaf of the sealed Merkle root, but the public seal shows it only as its leaf hash (`{ leaf, held: true }`): no claim id and no ruling hash. The root and every other ruling's proof still verify from those hashes. When the claim is published, its claim id and ruling hash are shown, and anyone can check that they hash to the leaf that was sealed.
 <!--/stats:evidence-->
 
 <!--stats:seal-->
