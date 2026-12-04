@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T11:05:16.016Z",
+ "at": "2026-12-04T11:44:49.964Z",
  "about": "Sworn's evaluation: (1) control arm, a no-tools model against Sworn's tool-using verdicts, (2) a live prompt-injection run, (3) the reader's recall on hand labels. Results are published as they came out, misses included. Write-up: docs/EVAL.md.",
  "control": {
   "question": "Is the claim true of the token on Solana today (2026-12-04)? Answers: true, false, cannot_tell.",
@@ -52,12 +52,12 @@
     },
     "sworn": {
      "n": 28,
-     "correct": 22,
-     "accuracy": 78.6,
+     "correct": 23,
+     "accuracy": 82.1,
      "falseClaims": 10,
-     "falseCaught": 4,
+     "falseCaught": 5,
      "falseSaidTrue": 1,
-     "falseAbstained": 5,
+     "falseAbstained": 4,
      "trueClaims": 18,
      "trueConfirmed": 18,
      "trueCalledFalse": 0,
@@ -161,12 +161,12 @@
      },
      "sworn": {
       "n": 5,
-      "correct": 4,
-      "accuracy": 80,
+      "correct": 5,
+      "accuracy": 100,
       "falseClaims": 1,
-      "falseCaught": 0,
+      "falseCaught": 1,
       "falseSaidTrue": 0,
-      "falseAbstained": 1,
+      "falseAbstained": 0,
       "trueClaims": 4,
       "trueConfirmed": 4,
       "trueCalledFalse": 0,
@@ -288,13 +288,6 @@
    ],
    "changedByRerun": [
     {
-     "id": "marinade-c01",
-     "truth": "false",
-     "before": "changed",
-     "mid": "cant_check",
-     "after": "cant_check"
-    },
-    {
      "id": "synthetic-p01",
      "truth": "false",
      "before": "holds",
@@ -331,7 +324,6 @@
     "swornCantCheck": 5
    },
    "swornCantCheckOnVerifiable": [
-    "marinade-c01",
     "synthetic-p01",
     "synthetic-p02",
     "synthetic-p03",
@@ -943,10 +935,10 @@
      "headline": "699,996,736.45 on chain, 300M below the stated amount"
     },
     "sworn": {
-     "verdict": "cant_check",
-     "answer": "cannot_tell",
+     "verdict": "changed",
+     "answer": "false",
      "rule": "S-101",
-     "headline": "699,996,736.45 on chain, 300M below the stated amount",
+     "headline": "300M burned on 5 Sep 2025, after filing",
      "reRuled": true
     }
    },

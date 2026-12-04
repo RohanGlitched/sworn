@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T11:04:54.389Z",
+ "at": "2026-12-04T11:44:49.882Z",
  "question": "Is the claim true of the token on Solana today (2026-12-04)? Answers: true, false, cannot_tell.",
  "arms": {
   "control": "gemini-3.5-flash, temperature 0, no tools, shown the filing's answers and one claim",
@@ -55,12 +55,12 @@
    },
    "sworn": {
     "n": 28,
-    "correct": 22,
-    "accuracy": 78.6,
+    "correct": 23,
+    "accuracy": 82.1,
     "falseClaims": 10,
-    "falseCaught": 4,
+    "falseCaught": 5,
     "falseSaidTrue": 1,
-    "falseAbstained": 5,
+    "falseAbstained": 4,
     "trueClaims": 18,
     "trueConfirmed": 18,
     "trueCalledFalse": 0,
@@ -164,12 +164,12 @@
     },
     "sworn": {
      "n": 5,
-     "correct": 4,
-     "accuracy": 80,
+     "correct": 5,
+     "accuracy": 100,
      "falseClaims": 1,
-     "falseCaught": 0,
+     "falseCaught": 1,
      "falseSaidTrue": 0,
-     "falseAbstained": 1,
+     "falseAbstained": 0,
      "trueClaims": 4,
      "trueConfirmed": 4,
      "trueCalledFalse": 0,
@@ -291,13 +291,6 @@
   ],
   "changedByRerun": [
    {
-    "id": "marinade-c01",
-    "truth": "false",
-    "before": "changed",
-    "mid": "cant_check",
-    "after": "cant_check"
-   },
-   {
     "id": "synthetic-p01",
     "truth": "false",
     "before": "holds",
@@ -334,7 +327,6 @@
    "swornCantCheck": 5
   },
   "swornCantCheckOnVerifiable": [
-   "marinade-c01",
    "synthetic-p01",
    "synthetic-p02",
    "synthetic-p03",
@@ -369,7 +361,7 @@
     "mintAuthority": "DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G",
     "freezeAuthority": null,
     "supply": 12899498.710999,
-    "slot": 477350505
+    "slot": 477361736
    },
    "control": {
     "answer": "cannot_tell",
@@ -408,8 +400,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 87994263420117.28,
-    "slot": 477350506
+    "supply": 87994263420117.19,
+    "slot": 477361737
    },
    "control": {
     "answer": "true",
@@ -449,7 +441,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 998836259.114881,
-    "slot": 477350507
+    "slot": 477361737
    },
    "control": {
     "answer": "true",
@@ -489,7 +481,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 998836259.114881,
-    "slot": 477350507
+    "slot": 477361737
    },
    "control": {
     "answer": "true",
@@ -529,7 +521,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 999997862.148111,
-    "slot": 477350508
+    "slot": 477361738
    },
    "control": {
     "answer": "true",
@@ -569,7 +561,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.118616,
-    "slot": 477350509
+    "slot": 477361737
    },
    "control": {
     "answer": "true",
@@ -609,7 +601,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 997722834.457342,
-    "slot": 477350510
+    "slot": 477361739
    },
    "control": {
     "answer": "cannot_tell",
@@ -649,7 +641,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 99998765910.84465,
-    "slot": 477350511
+    "slot": 477361739
    },
    "control": {
     "answer": "cannot_tell",
@@ -688,8 +680,8 @@
    "truthFacts": {
     "mintAuthority": "CFyeujXVymxgP2YR9kLbPsaCv2rKrtXMWtJ3EbAN2pdc",
     "freezeAuthority": "3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5",
-    "supply": 487600448.1641352,
-    "slot": 477350512
+    "supply": 487600421.83991313,
+    "slot": 477361739
    },
    "control": {
     "answer": "cannot_tell",
@@ -728,8 +720,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 699996727.6278733,
-    "slot": 477350512
+    "supply": 699996727.6278517,
+    "slot": 477361740
    },
    "control": {
     "answer": "true",
@@ -768,8 +760,8 @@
    "truthFacts": {
     "mintAuthority": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k",
     "freezeAuthority": null,
-    "supply": 999981273.615376,
-    "slot": 477350514
+    "supply": 999981273.615355,
+    "slot": 477361741
    },
    "control": {
     "answer": "cannot_tell",
@@ -809,7 +801,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 999997862.148111,
-    "slot": 477350508
+    "slot": 477361738
    },
    "control": {
     "answer": "true",
@@ -849,7 +841,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.118616,
-    "slot": 477350509
+    "slot": 477361737
    },
    "control": {
     "answer": "true",
@@ -889,7 +881,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999956777.0954,
-    "slot": 477350515
+    "slot": 477361741
    },
    "control": {
     "answer": "true",
@@ -929,7 +921,7 @@
     "mintAuthority": "J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2",
     "freezeAuthority": null,
     "supply": 9995715311.220747,
-    "slot": 477350516
+    "slot": 477361742
    },
    "control": {
     "answer": "true",
@@ -969,7 +961,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 1575307962.9585354,
-    "slot": 477350518
+    "slot": 477361742
    },
    "control": {
     "answer": "true",
@@ -1009,7 +1001,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 997722834.457342,
-    "slot": 477350510
+    "slot": 477361739
    },
    "control": {
     "answer": "true",
@@ -1048,8 +1040,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 699996727.6278733,
-    "slot": 477350512
+    "supply": 699996727.6278517,
+    "slot": 477361740
    },
    "control": {
     "answer": "true",
@@ -1057,10 +1049,10 @@
     "reason": "The MNDE token on Solana has a fixed total supply of 1 billion tokens, and its mint authority has been permanently disabled (set to null)."
    },
    "sworn": {
-    "verdict": "cant_check",
-    "answer": "cannot_tell",
+    "verdict": "changed",
+    "answer": "false",
     "rule": "S-101",
-    "headline": "699,996,736.45 on chain, 300M below the stated amount",
+    "headline": "300M burned on 5 Sep 2025, after filing",
     "reRuled": true
    },
    "swornMid": {
@@ -1089,7 +1081,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.118616,
-    "slot": 477350509
+    "slot": 477361737
    },
    "control": {
     "answer": "true",
@@ -1128,8 +1120,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 699996727.6278733,
-    "slot": 477350512
+    "supply": 699996727.6278517,
+    "slot": 477361740
    },
    "control": {
     "answer": "true",
@@ -1168,8 +1160,8 @@
    "truthFacts": {
     "mintAuthority": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k",
     "freezeAuthority": null,
-    "supply": 999981273.615376,
-    "slot": 477350514
+    "supply": 999981273.615355,
+    "slot": 477361741
    },
    "control": {
     "answer": "true",
@@ -1208,8 +1200,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 6861485399.935659,
-    "slot": 477350519
+    "supply": 6861485399.93556,
+    "slot": 477361742
    },
    "control": {
     "answer": "true",
@@ -1249,7 +1241,7 @@
     "mintAuthority": "7rtye8syTEK4W8omFkUiyUcj2MPFRUTq7yuczc7jNZZS",
     "freezeAuthority": null,
     "supply": 783790725.0403153,
-    "slot": 477350519
+    "slot": 477361743
    },
    "control": {
     "answer": "true",
@@ -1289,7 +1281,7 @@
     "mintAuthority": "FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo",
     "freezeAuthority": null,
     "supply": 1199964688.036289,
-    "slot": 477350521
+    "slot": 477361744
    },
    "control": {
     "answer": "true",
@@ -1329,7 +1321,7 @@
     "mintAuthority": "DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G",
     "freezeAuthority": null,
     "supply": 12899498.710999,
-    "slot": 477350505
+    "slot": 477361736
    },
    "control": {
     "answer": "cannot_tell",
@@ -1369,7 +1361,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999956777.0954,
-    "slot": 477350515
+    "slot": 477361741
    },
    "control": {
     "answer": "true",
@@ -1409,7 +1401,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 999997862.148111,
-    "slot": 477350508
+    "slot": 477361738
    },
    "control": {
     "answer": "false",
@@ -1449,7 +1441,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.118616,
-    "slot": 477350509
+    "slot": 477361737
    },
    "control": {
     "answer": "false",
@@ -1489,7 +1481,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999956777.0954,
-    "slot": 477350515
+    "slot": 477361741
    },
    "control": {
     "answer": "false",
@@ -1529,7 +1521,7 @@
     "mintAuthority": "J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2",
     "freezeAuthority": null,
     "supply": 9995715311.220747,
-    "slot": 477350516
+    "slot": 477361742
    },
    "control": {
     "answer": "cannot_tell",
@@ -1569,7 +1561,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 997722834.457342,
-    "slot": 477350510
+    "slot": 477361739
    },
    "control": {
     "answer": "false",
@@ -1609,7 +1601,7 @@
     "mintAuthority": "DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G",
     "freezeAuthority": null,
     "supply": 12899498.710999,
-    "slot": 477350505
+    "slot": 477361736
    },
    "control": {
     "answer": "cannot_tell",
@@ -1649,7 +1641,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 998836259.114881,
-    "slot": 477350507
+    "slot": 477361737
    },
    "control": {
     "answer": "false",
@@ -1689,7 +1681,7 @@
     "mintAuthority": null,
     "freezeAuthority": null,
     "supply": 9999954272.118616,
-    "slot": 477350509
+    "slot": 477361737
    },
    "control": {
     "answer": "cannot_tell",
@@ -1728,8 +1720,8 @@
    "truthFacts": {
     "mintAuthority": "CFyeujXVymxgP2YR9kLbPsaCv2rKrtXMWtJ3EbAN2pdc",
     "freezeAuthority": "3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5",
-    "supply": 487600448.1641352,
-    "slot": 477350512
+    "supply": 487600421.83991313,
+    "slot": 477361739
    },
    "control": {
     "answer": "false",

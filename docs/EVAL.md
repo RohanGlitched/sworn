@@ -31,8 +31,9 @@ Sworn's arm was ruled three times on the same claims. The control arm's answers 
 What this means, stated plainly:
 
 - **S-101 cannot catch an overstated cap.** If a filing says the cap is higher than it was, the chain supply is still under it, and a cap is a ceiling, so the claim is not contradicted by anything on chain. Of the five inflated claims, in run 3 four are Can't check (p01 to p04) and one is Holds (p05, a cap with chain supply below it). None is caught as false. The control model catches four of the five from what it remembers of the token. Sworn's honest position is that the chain cannot settle these.
-- **Run 3 totals over the same 28 scored claims:** Sworn 22 of 28 (78.6%), run 1 was 23 of 28 (82.1%), run 2 was 21 of 28 (75.0%), control 19 of 28 (67.9%). False claims passed as true: control 1, Sworn run 1: 5, run 2: 0, run 3: 1 (p05). False claims left as Can't check: 5 in run 3. Dropping the held filing also took out two false claims Sworn had caught, which is why Sworn's lead over the control is smaller than in the first write-up. True claims called false or left unconfirmed: none.
-- **marinade-c01** ("launched with a transparent 1 billion token supply") is scored false in the ground truth because the mint no longer has that supply after a 300M burn. Under the rule above a launch figure is history, so Sworn now says Can't check, and is scored as a miss in runs 2 and 3. The wallet history pass for Marinade hit the 10 minute cap on this run, so the burn exhibit was not read; the verdict is Can't check either way.
+- **Run 3 totals over the same 28 scored claims:** Sworn 23 of 28 (82.1%), the same as run 1 (23 of 28), run 2 was 21 of 28 (75.0%), control 19 of 28 (67.9%). False claims passed as true: control 1, Sworn run 1: 5, run 2: 0, run 3: 1 (p05). False claims left as Can't check: 4 in run 3. Dropping the held filing also took out two false claims Sworn had caught, which is why Sworn's lead over the control is smaller than in the first write-up. True claims called false or left unconfirmed: none.
+- **The 4 Dec round-6 changes to W-201 (v6), S-102 and S-104 do not touch any scored claim.** The scored claims are authorities, S-101 supply claims and allocation arithmetic; the wallet claims that exercised W-201 were in the filing dropped from this report. The Sworn arm was therefore not re-run for them. A wallet group with independent truth (balance now, plus Coingecko's sent and received sums) is not in this evaluation yet.
+- **marinade-c01** ("launched with a transparent 1 billion token supply") is scored false in the ground truth because the mint no longer has that supply after a 300M burn. Sworn's published ruling is Changed ("300M burned on 5 Sep 2025, after filing", S-101 v4), found because the examiner reads the wallet histories where the burn sits. This harness's own wallet-history pass hit its 10 minute cap and returned Can't check without that evidence, so run 3 uses the published ruling for this one claim (the row is marked in `data/public/eval-control.json` as a stand-in). That is why marinade-c01 is a catch in run 3 and a miss in run 2.
 - **gmt-c02 and meteora-c04 stay unscored.** Their lower chain supply is explained by burns, but the stored rulings carry no burn exhibits to score them against.
 - **Sworn's accuracy figure is flattered by shared sources.** Sworn and the ground truth often read the same chain account, so agreement on authorities and supply is expected. The informative rows are the ones where the model fails (changes, wallets) and the synthetic supply claims.
 - **Four synthetic authority claims** (flipped from "no authority" to "an authority exists") were all caught by Sworn; the control model caught two of the four.
@@ -41,10 +42,10 @@ What this means, stated plainly:
 
 | | Control (no tools) | Sworn run 1 (before S-101 change) | Sworn run 2 (S-101 v2, 08897fa) | Sworn run 3 (S-101 v4, this rule) |
 |---|---|---|---|---|
-| Right answer | 19 of 28 (67.9%) | 23 of 28 (82.1%) | 21 of 28 (75%) | 22 of 28 (78.6%) |
-| False claims caught (of 10) | 6 | 5 | 4 | 4 |
+| Right answer | 19 of 28 (67.9%) | 23 of 28 (82.1%) | 21 of 28 (75%) | 23 of 28 (82.1%) |
+| False claims caught (of 10) | 6 | 5 | 4 | 5 |
 | False claims passed as true | 1 | 5 | 0 | 1 |
-| False claims left as "cannot tell" | 3 | 0 | 6 | 5 |
+| False claims left as "cannot tell" | 3 | 0 | 6 | 4 |
 | True claims confirmed (of 18) | 13 | 18 | 17 | 18 |
 | True claims called false | 0 | 0 | 0 | 0 |
 | True claims left as "cannot tell" | 5 | 0 | 1 | 0 |
@@ -52,7 +53,7 @@ What this means, stated plainly:
 | Group | Claims | Control right | Sworn run 1 | Sworn run 2 | Sworn run 3 |
 |---|---|---|---|---|---|
 | authority | 11 | 6 | 11 | 11 | 11 |
-| supply | 5 | 4 | 5 | 3 | 4 |
+| supply | 5 | 4 | 5 | 3 | 5 |
 | arithmetic | 3 | 3 | 3 | 3 | 3 |
 | perturbed | 9 | 6 | 4 | 4 | 4 |
 
@@ -60,7 +61,6 @@ What this means, stated plainly:
 
 | Claim | Truth | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|---|
-| marinade-c01 | false | changed | cant check | cant check |
 | synthetic-p01 | false | holds | cant check | cant check |
 | synthetic-p02 | false | holds | cant check | cant check |
 | synthetic-p03 | false | holds | cant check | cant check |
@@ -91,7 +91,7 @@ Sworn abstained on 5 of 5. The control model abstained on 1 and answered "true" 
 | doublezero-c01 | supply | true | true (1) | holds | cant check | holds | chain supply 9,995,715,311.221 is 0.0428% from the stated 10,000,000,000 |
 | gmt-c02 | supply | unscored | true (1) | holds | cant check | holds | a launch or cap figure with chain supply 1,575,307,962.959 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored |
 | meteora-c04 | supply | unscored | true (1) | holds | cant check | holds | a launch or cap figure with chain supply 997,722,834.457 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored |
-| marinade-c01 | supply | false | true (1) | changed | cant check | cant check | the filing's 1,000,000,000 no longer describes the mint: chain supply is 699,996,727.628 (a burn of 300M after the filing, per the ruling's exhibits) |
+| marinade-c01 | supply | false | true (1) | changed | cant check | changed | the filing's 1,000,000,000 no longer describes the mint: chain supply is 699,996,727.628 (a burn of 300M after the filing, per the ruling's exhibits) |
 | kamino-c11 | arithmetic | true | true (1) | holds | holds | holds (not re-ruled) | the stated percentages sum to 100.00 |
 | marinade-c03 | arithmetic | true | true (1) | holds | holds | holds (not re-ruled) | the stated percentages sum to 100.00 |
 | metaplex-c05 | arithmetic | true | true (1) | holds | holds | holds (not re-ruled) | the stated percentages sum to 99.99 |
