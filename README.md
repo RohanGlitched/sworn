@@ -6,7 +6,7 @@
 <img alt="Filings" src="https://img.shields.io/badge/Solana%20filings-32-1a2233">
   <img alt="Seals" src="https://img.shields.io/badge/seals-Solana%20devnet-b3142e">
   <img alt="Data" src="https://img.shields.io/badge/data-Coingecko%20Pro%20API-f2c230">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-130%20passing-1e3fae">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-passing-1e3fae">
 <!--/stats:badges-->
   <img alt="License" src="https://img.shields.io/badge/license-MIT-5e6672">
 </p>
@@ -21,7 +21,7 @@
 
 Token issuers now publish standard disclosures, Blockworks' Token Transparency Filings: supply, allocations, the wallets that hold the treasury, locks, market makers, buybacks. The publisher checks that every question has an answer. **Sworn checks the answers.**
 
-How it works, plainly: **one model call reads each filing; code rules every claim.** The model (Gemini on Vertex AI) only lists the statements that can be checked, each with its exact quote, and it never rules. A guard in code strikes anything whose quote, number, date or address isn't in the filing. Then 21 fixed, versioned verifiers (plain code, no model) rule each remaining claim against Coingecko and the Solana chain, keeping every call as an exhibit. Rulings are sealed on Solana devnet, notices are filed for what doesn't hold, and the worker keeps running on its own: an hourly examiner, a daily sweep for new filings, and a watcher that catches a staged breach on devnet and seals the notice within seconds.
+How it works, plainly: **one model call reads each filing; code rules every claim.** The model (Gemini on Vertex AI) only lists the statements that can be checked, each with its exact quote, and it never rules. A guard in code strikes anything whose quote, number, date or address isn't in the filing. Then 21 fixed, versioned verifiers (plain code, no model) rule each remaining claim against Coingecko and the Solana chain, keeping every call as an exhibit. Rulings are sealed on Solana devnet, notices are filed for what doesn't hold, and the worker keeps running on its own: an hourly examiner, a daily sweep for new filings (blocked at the moment: Blockworks' bot check stops the clerk, and Sworn does not work around it, so the register is the filings already read), and a watcher that catches a staged breach on devnet and seals the notice within seconds.
 
 Built for the Long Tail hackathon (Coingecko x Superteam), AI Agents track.
 
@@ -210,7 +210,7 @@ Not ours: produced by a local test clone, superseded. The register's own seals c
 - Balances on a filing's date are not re-read, so an allocation or as-of figure that no longer matches is ruled Can't check, not Differs.
 - Market-maker loans and vesting with no declared wallet can't be checked from public data; the register is honest about how many there are.
 - Seals are on Solana devnet. Mainnet seals need the operator's approval and a funded notary.
-- Watcher latency is measured on Sworn's own devnet token. Real issuers are re-ruled hourly.
+- Watcher latency is measured on Sworn's own devnet token. Real issuers are not re-ruled every claim every hour: the hourly run re-rules a filing that is behind a rule version, whose claims changed, or whose ruling is older than 2 hours, oldest first, within a time budget; the rest wait for the next run.
 - Gemini cost is computed from logged tokens at an assumed list price, not from the Vertex bill.
 - A cold run reads wallet histories over the public Solana RPC, which throttles per method, so it is slow; confirmed transactions are kept on disk, so each pass starts further along. On the VM, Coingecko responses are cached for at least 12 hours and each run has a credit cap, so hourly runs stay inside the monthly share. Each filing has a time limit and the run a budget: a filing that runs out keeps its last ruling (shown with the rule version and time of that ruling) and goes first the next hour, and the seal and publish always run. A read that fails, is capped or comes back empty is never taken as a negative fact: the ruling is Can't check (read failed).
 - Every filing has large holders that it doesn't name; they are listed as context and never ruled.
