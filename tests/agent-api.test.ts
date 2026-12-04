@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import { checkToken, getRuling, getSealView, listNotices } from "../lib/server/agentapi";
-import { getRegister } from "../lib/server/data";
+import { getFiling, getRegister } from "../lib/server/data";
 import { POST as mcp } from "../app/api/mcp/route";
 
 const rpc = (method: string, params?: any, id: any = 1) => mcp(new Request("http://x/api/mcp", { method: "POST", body: JSON.stringify({ jsonrpc: "2.0", id, method, params }) })).then((r) => r.json());
@@ -34,7 +34,7 @@ describe("check_token and Coingecko-data checks", () => {
       const dc = r.body.coingeckoDataChecks ?? [];
       if (!dc.length) continue;
       seen++;
-      const f: any = (await import("../lib/server/data")).getFiling ? await (await import("../lib/server/data")).getFiling(row.meta.slug) : null;
+      const f: any = await getFiling(row.meta.slug);
       const raw = f?.rulings?.counts ?? {};
       for (const d of dc) expect(r.body.rulings[d.verdict]).toBe(raw[d.verdict] - dc.filter((x: any) => x.verdict === d.verdict).length);
       expect(r.body.summary).not.toMatch(/Coingecko's data/);

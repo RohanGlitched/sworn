@@ -24,3 +24,12 @@ describe("critic", () => {
     expect(parseReviews("nonsense", ["a"])).toEqual([]);
   });
 });
+
+describe("the critic is wired", () => {
+  it("is called from the examiner (not only imported) and has a per-day cap", async () => {
+    const { readFileSync } = await import("node:fs");
+    const ex = readFileSync("worker/examiner.ts", "utf8");
+    expect(ex.match(/criticPass\(/g)?.length ?? 0).toBeGreaterThan(0);
+    expect(readFileSync("worker/critic.ts", "utf8")).toMatch(/per UTC day/);
+  });
+});

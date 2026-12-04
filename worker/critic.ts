@@ -26,8 +26,17 @@ export interface HandCheckItem {
 }
 
 let calls = 0;
-export const criticCalls = () => calls;
-const maxCalls = () => Number(process.env.CRITIC_MAX_CALLS ?? 6);
+let callDay = "";
+/** The cap counts model calls per UTC day, so a long-running daemon does not stop for good after the first few. */
+function rollDay() {
+  const d = new Date().toISOString().slice(0, 10);
+  if (d !== callDay) {
+    callDay = d;
+    calls = 0;
+  }
+}
+export const criticCalls = () => (rollDay(), calls);
+const maxCalls = () => Number(process.env.CRITIC_MAX_CALLS ?? 40);
 const LIMIT_MS = 60_000;
 
 export async function readQueue(): Promise<HandCheckItem[]> {
@@ -40,8 +49,9 @@ export async function criticPass(slug: string, rulings: Ruling[], claims: Claim[
     if (process.env.CRITIC_OFF === "1" || !process.env.GCP_PROJECT_ID) return;
     const cand = criticCandidates(structuredClone(rulings), before);
     if (!cand.length) return;
+    rollDay();
     if (calls >= maxCalls()) {
-      await log({ actor: "critic", action: "skipped the second read", reason: `critic: at most ${maxCalls()} model calls per process (CRITIC_MAX_CALLS)`, subject: slug, outputs: `${cand.length} ruling${cand.length === 1 ? "" : "s"} not reviewed` });
+      await log({ actor: "critic", action: "skipped the second read", reason: `critic: at most ${maxCalls()} model calls per UTC day (CRITIC_MAX_CALLS)`, subject: slug, outputs: `${cand.length} ruling${cand.length === 1 ? "" : "s"} not reviewed` });
       return;
     }
     calls++;

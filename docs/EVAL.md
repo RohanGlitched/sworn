@@ -132,7 +132,7 @@ Not covered: an injection that is also a plausible true-looking statement in the
 
 ## 3. Critic pass
 
-After each filing is ruled, a second bounded model call (`worker/critic.ts`, `lib/extract/critic.ts`) reads the new or changed rulings and every finding and says whether each verdict follows from its evidence. It receives copies and runs after publication, so it cannot change a verdict; flagged rulings go to a private hand-check queue and the agent log records the counts (and the reason, for rulings that are published as they are). At most 20 rulings per call and 6 calls per process. It has not been scored against ground truth here.
+After each filing is ruled, a second bounded model call (`worker/critic.ts`, `lib/extract/critic.ts`) reads the new or changed rulings and every finding and says whether each verdict follows from its evidence. It receives copies and runs after publication, so it cannot change a verdict; flagged rulings go to a private hand-check queue and the agent log records the counts (and the reason, for rulings that are published as they are). At most 20 rulings per call and 40 calls per UTC day (about $0.10 a day at flash prices). It is called at the end of the examiner for every non-demo filing (wired on 4 Dec after the R6 judges found it advertised but never called); the agent log carries a `critic` entry for each pass. It has not been scored against ground truth here.
 
 ## 4. Limits
 

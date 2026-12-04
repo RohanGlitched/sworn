@@ -3,6 +3,7 @@
 // declared non-circulating wallets vs Coingecko's supply breakdown).
 import { evidenceRootOf, hashRulingObject } from "../lib/core/hash";
 import { getPublicIds } from "../lib/core/pubids";
+import { ensurePublicIds } from "./publish";
 import { DeadlineError } from "../lib/core/deadline";
 import { asksExplanation } from "../lib/core/publication";
 import { cg, cgPaths } from "../lib/core/cg";
@@ -79,6 +80,7 @@ export async function stagedIds(): Promise<string[]> {
 }
 
 export async function examineFiling(slug: string, opts: { fresh?: boolean; only?: string[]; trigger?: string; stage?: boolean } = {}) {
+  await ensurePublicIds(); // rulings are hashed over their public form
   const meta = await store.readJSON<FilingMeta>("public", `filings/${slug}/meta.json`);
   const blocks = await store.readJSON<Block[]>("public", `filings/${slug}/blocks.json`);
   if (!meta || !blocks) throw new Error("Filing not ingested: " + slug);
@@ -183,6 +185,9 @@ export async function examineFiling(slug: string, opts: { fresh?: boolean; only?
   } else {
     await publishSet(set, { history: true });
   }
+  // The second read: new or changed non-Holds verdicts and findings are re-read by another model call. It gets copies, runs after
+  // publication and cannot change a verdict; its cap is per UTC day (worker/critic.ts).
+  if (!meta.demo && !opts.stage) await criticPass(slug, rulings, claimsFile.kept, new Map((prev?.rulings ?? []).map((x) => [x.claimId, x] as [string, Ruling | undefined])));
   if (mint.info) await store.writeJSON("public", `snapshots/${meta.mint}/${new Date().toISOString().slice(0, 10)}.json`, { at: new Date().toISOString(), slot: mint.info.slot, supply: mint.info.supply, mintAuthority: mint.info.mintAuthority, freezeAuthority: mint.info.freezeAuthority, label: "Sworn's own daily snapshot" });
 
   const summary = (Object.entries(counts) as [Verdict, number][]).filter(([, k]) => k).map(([v, k]) => `${k} ${VERDICT_WORD[v]}`).join(", ");
