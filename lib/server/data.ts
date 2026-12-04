@@ -2,6 +2,7 @@ import "server-only";
 import { getStore } from "../core/store";
 import type { Block } from "../core/filing";
 import { NOTICE_FILES, publicView } from "../core/notices";
+import { getPublicIds } from "../core/pubids";
 import { countsOf, heldId, redactHeld, scrubEntry, scrubText, withheldRuling } from "../core/publication";
 import type { Claim, FilingMeta, LogEntry, Notice, Ruling, RulingSet, Seal, Verdict } from "../core/types";
 import { zeroCounts } from "../core/types";
@@ -144,7 +145,7 @@ export async function withheldClaims(): Promise<{ claimId: string; headline: str
   if (now) {
     return now.map((id) => {
       const slug = id.replace(/-c\d+$/, "");
-      return { claimId: id, headline: "", notice: "", slug, filingId: idx.find((m) => m.slug === slug)?.filingId ?? "" };
+      return { claimId: getPublicIds()?.pub(id) ?? id, headline: "", notice: "", slug, filingId: idx.find((m) => m.slug === slug)?.filingId ?? "" };
     });
   }
   const out: { claimId: string; headline: string; notice: string; slug: string; filingId: string }[] = [];

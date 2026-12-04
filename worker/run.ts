@@ -127,6 +127,11 @@ async function main() {
         await fileNotices({ demo: true });
         break;
       }
+      case "rehash": {
+        const { rehashAll } = await import("./publish");
+        console.log(`${await rehashAll()} ruling hashes moved to version 3 (public claim ids)`);
+        break;
+      }
       case "seal": {
         const { sealChanged, sealNotices } = await import("./notary");
         await sealChanged();

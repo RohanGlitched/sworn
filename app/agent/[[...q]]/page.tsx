@@ -8,7 +8,7 @@ import { HOW_IT_WORKS } from "@/app/_lib/architecture";
 import { Beat } from "@/components/agent/Beat";
 import { RunReplay } from "@/components/agent/RunReplay";
 import { benchFiling } from "@/app/_lib/site";
-import { heroCase } from "@/app/_lib/hero";
+import { pickHero } from "@/app/_lib/heropick";
 import { getHealth, getHeartbeat, getLog, getLogDays, getRegister } from "@/lib/server/data";
 import { callStats } from "@/lib/server/stats";
 import { fmtDate, fmtDateTimeUtc, fmtInt, fmtTimeUtc } from "@/lib/core/numbers";
@@ -76,7 +76,7 @@ const CALLS_SHOWN = 12;
 export default async function AgentPage({ params }: { params: Promise<{ q?: string[] }> }) {
   const { q: seg = [] } = await params;
   if (seg.length > 3) notFound();
-  const slug = (await heroCase())?.slug ?? "jito";
+  const slug = (await pickHero())?.slug ?? "jito";
   const [days, health, hb, stats, bench, reg] = await Promise.all([getLogDays(), getHealth(), getHeartbeat(), callStats(), benchFiling(slug).then((b) => b ?? benchFiling("jito")), getRegister()]);
   const [day, second, third] = seg;
   if (day && !days.includes(day)) notFound();

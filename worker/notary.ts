@@ -7,7 +7,7 @@ import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, Transaction, Transact
 import { leafNode, merkleRoot } from "../lib/core/hash";
 import type { FilingMeta, Notice, RulingSet, Seal } from "../lib/core/types";
 import { log, store, totals } from "./context";
-import { currentGate, ensureHeldSalt, publishSet, readFull, readFullSeal, writeSeal } from "./publish";
+import { currentGate, ensureHeldSalt, ensurePublicIds, publishSet, readFull, readFullSeal, writeSeal } from "./publish";
 
 export const MEMO_PROGRAM = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
 
@@ -104,6 +104,7 @@ export async function sealIdFor(root: string, now = Date.now()): Promise<string>
  */
 export async function sealChanged() {
   await ensureHeldSalt();
+  await ensurePublicIds();
   const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
   const staged = new Set((await store.readJSON<string[]>("state", "staged/index.json")) ?? []);
   const leaves: { claimId: string; rulingHash: string; filingId: string }[] = [];

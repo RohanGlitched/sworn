@@ -23,8 +23,12 @@ const idRe = ids.length ? new RegExp(`(?<![A-Za-z0-9-])(?:${ids.join("|")})(?![A
 const hexRe = (h) => new RegExp(`(?<![0-9a-f])${h}`, "i");
 const prefixes = [...new Set(hashes.map((h) => h.slice(0, 8)))];
 
+// Internal claim ids ("<slug>-c<number>") must not appear at all: their numbering shows which claim is held. Slugs come from /api/rulings.
+let internalRe = null;
 function scan(where, body) {
   scanned++;
+  const im = internalRe?.exec(body);
+  if (im) fail(where, `internal-style claim id ${im[0]} (public ids carry no number)`);
   const m = idRe?.exec(body);
   if (m) fail(where, `held claim id ${m[0]}`);
   // an on-chain notice or withdrawal memo (sworn:v1:notice:<id>:<hash>) carries the ruling hash and cannot be changed: accepted
@@ -65,6 +69,7 @@ const rows = list?.filings ?? list?.rows ?? list ?? [];
 const slugs = (Array.isArray(rows) ? rows : []).map((r) => r.slug ?? r.meta?.slug).filter(Boolean);
 const mints = (Array.isArray(rows) ? rows : []).map((r) => r.mint ?? r.meta?.mint).filter(Boolean);
 console.log(`${slugs.length} filings`);
+internalRe = slugs.length ? new RegExp(`(?<![A-Za-z0-9-])(?:${slugs.join("|")})-c\d+(?![A-Za-z0-9-])`) : null;
 for (const s of slugs) {
   const r = json(await get(`/api/rulings/${s}`));
   if (r) for (const x of r.rulings ?? []) if (x.verdict === "under_review") fail(`/api/rulings/${s}`, "a held row is listed (only a count is allowed)");

@@ -85,7 +85,8 @@ export async function verifySeal(rulings: { claimId: string; ruling: Record<stri
   let matched = 0;
   for (const { ruling } of open) {
     const { rulingHash } = ruling as any;
-    const h = await sha256Hex(canonical(rulingContent(ruling as any)));
+    // version 3 commits to the ruling as served (public claim ids); version 2 (older seals) to the internal ids, which the page no longer carries
+    const h = await sha256Hex(canonical({ ...rulingContent(ruling as any), v: 3 }));
     if (h === rulingHash && leafSet.has(h)) matched++;
   }
   if (open.length && !seal.leavesWithheld) lines.push({ ok: matched === open.length, text: `${matched} of ${open.length} rulings on this page hash to a leaf of the seal.` });

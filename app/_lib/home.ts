@@ -8,7 +8,7 @@ import { leafNode, proofFromNodes, sealNodes } from "@/lib/core/hash";
 import type { Exhibit, LogEntry, Ruling, Verdict } from "@/lib/core/types";
 import type { DemoRun } from "@/lib/core/demo";
 import { endpointOf } from "@/lib/server/stats";
-import { heroCase } from "./hero";
+import { pickHero } from "./heropick";
 import { callName, RULE_TITLES, verdictExamples } from "./site";
 
 /** Rulings in the order the filing states the claims (public ids carry no number); claims with no text of their own follow. */
@@ -74,7 +74,7 @@ export interface Featured {
 
 /** Everything the hero's app window shows. */
 export async function heroWindow() {
-  const kase = await heroCase();
+  const kase = await pickHero();
   const [reg, seal, hb, latency, notices] = await Promise.all([getRegister(), getSeal(), getHeartbeat(), getStore().readJSON<any>("public", "demo/latency.json").catch(() => null), getNotices()]);
   const rows: HeroRow[] = reg.rows
     .filter((r) => !r.meta.demo)
@@ -88,8 +88,7 @@ export async function heroWindow() {
     const f = await getFiling(kase.slug);
     if (f?.rulings && f.claims) {
       const rulings = inDocumentOrder(f.rulings.rulings, f.claims.kept);
-      const pick = kase.claims.map((id) => rulings.find((r) => r.claimId === id)).filter(Boolean) as Ruling[];
-      const r = pick.find((x) => x.rule === "S-101" && x.verdict !== "holds") ?? pick.find((x) => x.verdict !== "holds" && x.verdict !== "cant_check") ?? pick[0];
+      const r = rulings.find((x) => x.claimId === kase.claimId);
       if (r) featured = featuredFrom(f, r, rulings, seal);
     }
   }
@@ -183,7 +182,8 @@ function featuredFrom(f: NonNullable<Awaited<ReturnType<typeof getFiling>>>, r: 
     sourceUrl: m.sourceUrl,
     model: f.claims!.model ?? "",
     cmp,
-    price: priceUsd ? { usd: priceUsd, delta: r.delta?.usd ?? null } : null,
+    // a burn is not a loss at today's price: show the price card without a dollar figure for it
+    price: priceUsd ? { usd: priceUsd, delta: /burn/i.test(r.headline) ? null : (r.delta?.usd ?? null) } : null,
     feed: feed.slice(0, 5),
     proof: i >= 0 ? { index: i, steps: proofFromNodes(leaves, i) } : null,
     inSeal: i >= 0,

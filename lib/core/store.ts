@@ -76,21 +76,39 @@ export function dataRoot(): string {
   return process.env.SWORN_DATA_DIR || path.join(process.cwd(), "data");
 }
 
+let _raw: Store | null = null;
 let _store: Store | null = null;
+/** The site (Vercel, or SWORN_PUBLIC_IDS=1) reads the public area with internal claim ids replaced by public ones. */
+const publicView = () => !!process.env.VERCEL || process.env.SWORN_PUBLIC_IDS === "1";
+/** The store with internal ids, for the worker and for the site's own private reads. */
+export function getRawStore(): Store {
+  if (!_raw) {
+    const s = getStore();
+    _raw = (s as any).raw ?? s;
+  }
+  return _raw!;
+}
 /** STORE_DRIVER=gcs with GCS_BUCKET: GCS first, committed files as the read fallback. Else local files. */
 export function getStore(): Store {
   if (_store) return _store;
+  _store = wrap(build());
+  return _store;
+}
+function wrap(s: Store): Store {
+  if (!publicView()) return s;
+  const { PublicIdStore } = require("./pubstore") as typeof import("./pubstore");
+  return new PublicIdStore(s);
+}
+function build(): Store {
   const driver = process.env.STORE_DRIVER || "local";
   const bucket = process.env.GCS_BUCKET || process.env.GCS_PUBLIC_BUCKET;
   if (driver === "gcs" && bucket) {
     // required lazily so the web bundle doesn't pull child_process into client code paths
     const { GcsStore, FallbackStore } = require("./gcs") as typeof import("./gcs");
-    _store = new FallbackStore(new GcsStore(bucket, { cacheMs: Number(process.env.STORE_CACHE_MS || (process.env.VERCEL ? 15000 : 0)) }), new LocalStore(dataRoot()));
-    return _store;
+    return new FallbackStore(new GcsStore(bucket, { cacheMs: Number(process.env.STORE_CACHE_MS || (process.env.VERCEL ? 15000 : 0)) }), new LocalStore(dataRoot()));
   }
   if (driver !== "local") console.warn("[store] STORE_DRIVER=" + driver + " needs GCS_BUCKET; using local files.");
-  _store = new LocalStore(dataRoot());
-  return _store;
+  return new LocalStore(dataRoot());
 }
 
 let _fresh: Store | null = null;
@@ -100,7 +118,7 @@ export function freshStore(): Store {
   const bucket = process.env.GCS_BUCKET || process.env.GCS_PUBLIC_BUCKET;
   if ((process.env.STORE_DRIVER || "local") === "gcs" && bucket) {
     const { GcsStore, FallbackStore } = require("./gcs") as typeof import("./gcs");
-    _fresh = new FallbackStore(new GcsStore(bucket, { cacheMs: 0 }), new LocalStore(dataRoot()));
+    _fresh = wrap(new FallbackStore(new GcsStore(bucket, { cacheMs: 0 }), new LocalStore(dataRoot())));
   } else _fresh = getStore();
   return _fresh;
 }

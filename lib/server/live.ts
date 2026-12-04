@@ -18,7 +18,7 @@ import { asksExplanation, HELD, withheldRuling } from "../core/publication";
 
 export const HERO_SLUG = "jito";
 /** The six claims the landing sheet checks live (SPEC §6.7): a truthful mix. */
-export const HERO_CLAIMS = ["jito-c02", "jito-c08", "jito-c09", "jito-c12"];
+export const HERO_CLAIMS = ["jito-9ff0b4", "jito-8a237b", "jito-248506", "jito-db79df"];
 
 const DAILY_CAP = () => Number(process.env.RERUN_DAILY_CAP || 600); // Coingecko credits per UTC day for web checks
 const PER_IP_CAP = () => Number(process.env.RERUN_PER_IP_CAP || 20); // re-runs per IP per UTC day

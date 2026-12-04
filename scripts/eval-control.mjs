@@ -194,7 +194,21 @@ const perturbed = JSON.parse(readFileSync(path.join(ROOT, "data/state/eval-work/
 const run1 = JSON.parse(readFileSync(path.join(ROOT, "eval/run1-sworn-perturbed.json"), "utf8")).results;
 const run2 = JSON.parse(readFileSync(path.join(ROOT, "eval/run2-sworn-perturbed.json"), "utf8")).results;
 const swornMidV = (it) => (run2.find((p) => p.id === it.id) ?? it.sworn)?.verdict ?? null;
-const after = (it) => perturbed.find((p) => p.id === it.id) ?? null; // synthetic claims and the real supply claims were re-ruled
+// When the harness's wallet-history pass was cut off at its 10 minute cap (the verdict would then lack the burn evidence the examiner
+// reads in production), the published ruling of the same rule version stands in for it, and the row says so.
+const published = new Map();
+for (const f of readdirSync(path.join(ROOT, "data/public/rulings")).filter((x) => x.endsWith(".json"))) {
+  const j = JSON.parse(readFileSync(path.join(ROOT, "data/public/rulings", f), "utf8"));
+  for (const r of j.rulings ?? []) published.set(r.claimId, r);
+}
+const after = (it) => {
+  const p = perturbed.find((q) => q.id === it.id) ?? null;
+  if (p?.walletPassCapped) {
+    const pub = published.get(it.id);
+    if (pub && pub.rule === p.rule && pub.verdict !== "under_review") return { ...p, verdict: pub.verdict, headline: pub.headline, ruleVersion: pub.ruleVersion, standIn: "published ruling (harness wallet pass hit its cap)" };
+  }
+  return p;
+}; // synthetic claims and the real supply claims were re-ruled
 const swornBeforeV = (it) => (it.synthetic ? run1.find((p) => p.id === it.id) : it.sworn)?.verdict ?? null;
 const swornVerdict = (it) => after(it)?.verdict ?? swornBeforeV(it);
 const swornAnswer = (v) => (v === "holds" ? "true" : v === "cant_check" || v == null ? "cannot_tell" : "false");

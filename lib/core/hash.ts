@@ -156,6 +156,8 @@ export function rulingContent(r: Record<string, any>): Record<string, unknown> {
 }
 
 /** A ruling's hash: sha256 of the canonical JSON of its content (rulingContent). */
-export function hashRulingObject(r: { rulingHash?: string } & Record<string, unknown>): string {
+export function hashRulingObject(r: { rulingHash?: string } & Record<string, unknown>, pid?: { publicize<T>(v: T): T } | null): string {
+  // version 3: the content is the ruling as the public sees it (claim ids replaced by their public ids), so what a page serves is what the seal commits to
+  if (pid) return sha256Hex(canonical({ ...rulingContent(pid.publicize(r) as any), v: 3 }));
   return sha256Hex(canonical(rulingContent(r)));
 }

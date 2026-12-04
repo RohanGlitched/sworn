@@ -7,8 +7,43 @@
 import { publicSeal } from "../lib/core/hash";
 import { gateMap, gateSet, heldId, newHeldSalt, scrubEntry, setHeldSalt, type GateMap, type Withheld } from "../lib/core/publication";
 import { NOTICE_FILES } from "../lib/core/notices";
+import { getPublicIds } from "../lib/core/pubids";
+import { loadPublicIds } from "../lib/core/pubstore";
+import { hashRulingObject } from "../lib/core/hash";
 import type { FilingMeta, LogEntry, Notice, RulingSet, Seal } from "../lib/core/types";
 import { store } from "./context";
+
+/** Public claim ids (lib/core/pubids.ts): load the private salt (created once) and the filing list, so rulings are hashed over their public form. */
+export async function ensurePublicIds() {
+  if (getPublicIds()) return getPublicIds()!;
+  return loadPublicIds(store, true);
+}
+
+/**
+ * One-off migration to ruling hash version 3 (the hash commits to the ruling as the public sees it, with public claim ids):
+ * recompute every stored ruling's hash and republish. The next seal then covers the new hashes.
+ */
+export async function rehashAll(): Promise<number> {
+  await ensureHeldSalt();
+  const pid = await loadPublicIds(store, true); // reload: the filing list may have changed
+  const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
+  const gate = await currentGate();
+  let n = 0;
+  for (const m of index) {
+    const full = await readFull(m.filingId);
+    if (!full) continue;
+    for (const r of full.rulings) {
+      const h = hashRulingObject(r as any, pid);
+      if (r.rulingHash !== h) {
+        r.rulingHash = h;
+        n++;
+      }
+    }
+    await store.writeJSON("state", FULL(m.filingId), full);
+    await store.writeJSON("public", FULL(m.filingId), m.demo ? full : gateSet(full, gate));
+  }
+  return n;
+}
 
 /** The held-id salt is private: env HELD_SALT, else a random one kept in the state area (never in public or the repo). */
 export async function ensureHeldSalt(): Promise<void> {
@@ -94,6 +129,7 @@ function historyEntry(prev: RulingSet, gate: GateMap) {
  */
 export async function publishSet(set: RulingSet, opts: { history?: boolean; gate?: GateMap } = {}) {
   await ensureHeldSalt();
+  await ensurePublicIds();
   const gate = opts.gate ?? (await currentGate([set]));
   if (opts.history) {
     const prev = await readFull(set.filingId);
