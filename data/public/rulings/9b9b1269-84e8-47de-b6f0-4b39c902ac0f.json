@@ -20,7 +20,7 @@
  },
  "rulings": [
   {
-   "claimId": "dogwifhat-c01",
+   "claimId": "dogwifhat-f815f2",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "rule": "T-001",
@@ -75,7 +75,7 @@
    "rulingHash": "4992822c1907d9ca950daae94b30d90551c28f1f3f714dc7cb7c31cc06cf05cf"
   },
   {
-   "claimId": "dogwifhat-c02",
+   "claimId": "dogwifhat-a372b3",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "rule": "S-101",
@@ -126,7 +126,7 @@
    "rulingHash": "2f530c038a2fa72e4c1ac7855ca7f27f9ab80ad2718ea1e2065ba5f52b5e9c7f"
   },
   {
-   "claimId": "dogwifhat-c03",
+   "claimId": "dogwifhat-f3ef13",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "rule": "S-102",
@@ -185,7 +185,7 @@
    "rulingHash": "10ef25fd11965212e5f1f659abe53406d3f381bd0f1d5214f719a55828655ca6"
   },
   {
-   "claimId": "dogwifhat-c04",
+   "claimId": "dogwifhat-412205",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "rule": "T-002",
@@ -239,7 +239,7 @@
    "rulingHash": "1c3adc5ada57df6f905964350b695e5793bca6c11a831fe6ee2b219c93cb86cf"
   },
   {
-   "claimId": "dogwifhat-c05",
+   "claimId": "dogwifhat-b65913",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "rule": "T-003",
@@ -293,7 +293,7 @@
    "rulingHash": "f9474d652cbb9210a6f5b2af4e47d9f0f0a641a1e93d54152685dba61156da85"
   },
   {
-   "claimId": "dogwifhat-c06",
+   "claimId": "dogwifhat-ae4092",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "rule": "S-101",
@@ -352,7 +352,7 @@
    "rulingHash": "724d108865cbc697c6d1517edeaf3c1f99a2045bee09c24bedb62bbd9f5ff8d9"
   },
   {
-   "claimId": "dogwifhat-c09",
+   "claimId": "dogwifhat-1ff7f8",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "rule": "S-104",
@@ -398,7 +398,7 @@
  ],
  "struck": [
   {
-   "id": "dogwifhat-c07",
+   "id": "dogwifhat-b01725",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "section": "6",
@@ -431,13 +431,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as dogwifhat-c02"
+      "note": "same type and values as dogwifhat-a372b3"
      }
     ]
    }
   },
   {
-   "id": "dogwifhat-c08",
+   "id": "dogwifhat-ad44e8",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "section": "6",
@@ -470,13 +470,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as dogwifhat-c03"
+      "note": "same type and values as dogwifhat-f3ef13"
      }
     ]
    }
   },
   {
-   "id": "dogwifhat-c10",
+   "id": "dogwifhat-09740d",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "section": "7",
@@ -509,13 +509,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as dogwifhat-c09"
+      "note": "same type and values as dogwifhat-1ff7f8"
      }
     ]
    }
   },
   {
-   "id": "dogwifhat-c11",
+   "id": "dogwifhat-390066",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "section": "11",
@@ -542,13 +542,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as dogwifhat-c01"
+      "note": "same type and values as dogwifhat-f815f2"
      }
     ]
    }
   },
   {
-   "id": "dogwifhat-c12",
+   "id": "dogwifhat-a4cd14",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "section": "11",
@@ -575,13 +575,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as dogwifhat-c06"
+      "note": "same type and values as dogwifhat-ae4092"
      }
     ]
    }
   },
   {
-   "id": "dogwifhat-c13",
+   "id": "dogwifhat-05f950",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "section": "12",
@@ -608,13 +608,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as dogwifhat-c06"
+      "note": "same type and values as dogwifhat-ae4092"
      }
     ]
    }
   },
   {
-   "id": "dogwifhat-c14",
+   "id": "dogwifhat-7dbe77",
    "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
    "slug": "dogwifhat",
    "section": "13",
@@ -641,7 +641,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as dogwifhat-c01"
+      "note": "same type and values as dogwifhat-f815f2"
      }
     ]
    }

@@ -20,7 +20,7 @@
  },
  "rulings": [
   {
-   "claimId": "render-c01",
+   "claimId": "render-aa3d3f",
    "filingId": "51290686-982d-483f-8f04-d38f3e614502",
    "slug": "render",
    "rule": "T-001",
@@ -75,7 +75,7 @@
    "rulingHash": "c281f2f4523f88ebb75e650b75f69319fdeabf86690a15d436184b17e7fc9ff3"
   },
   {
-   "claimId": "render-c02",
+   "claimId": "render-f1a759",
    "filingId": "51290686-982d-483f-8f04-d38f3e614502",
    "slug": "render",
    "rule": "T-003",
@@ -129,7 +129,7 @@
    "rulingHash": "35586cd1355bc5fdbe38b93cc7bb93778ade845b8362b1a9d459d5ae22c2d93c"
   },
   {
-   "claimId": "render-c05",
+   "claimId": "render-0286eb",
    "filingId": "51290686-982d-483f-8f04-d38f3e614502",
    "slug": "render",
    "rule": "S-101",
@@ -191,7 +191,7 @@
  ],
  "struck": [
   {
-   "id": "render-c03",
+   "id": "render-5bf719",
    "filingId": "51290686-982d-483f-8f04-d38f3e614502",
    "slug": "render",
    "section": "4",
@@ -214,13 +214,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as render-c02"
+      "note": "same type and values as render-f1a759"
      }
     ]
    }
   },
   {
-   "id": "render-c04",
+   "id": "render-c3b73a",
    "filingId": "51290686-982d-483f-8f04-d38f3e614502",
    "slug": "render",
    "section": "12",
@@ -243,7 +243,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as render-c02"
+      "note": "same type and values as render-f1a759"
      }
     ]
    }

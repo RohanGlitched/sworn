@@ -35,6 +35,9 @@ async function main() {
   const bucket = process.env.GCS_BUCKET;
   if (!bucket) throw new Error("GCS_BUCKET is not set");
   const dry = process.argv.includes("--dry");
+  // data/public in the repo is the public-id form of the register (scripts/publish-snapshot.ts): pushing it would overwrite the
+  // bucket's internal ids and held claims. The worker writes the bucket itself; this script is for a first seed only.
+  if (!dry && !process.argv.includes("--seed-empty-bucket")) throw new Error("Refusing to push data/ to the bucket: the committed snapshot is the public form. Use --dry, or --seed-empty-bucket for a bucket that holds no register.");
   const gcs = new GcsStore(bucket);
   let wrote = 0;
   let same = 0;

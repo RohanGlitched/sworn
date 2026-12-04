@@ -26,8 +26,13 @@ for (const f of existsSync(path.join(state, "rulings")) ? readdirSync(path.join(
 }
 const walk = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(path.join(d, n)).isDirectory() ? walk(path.join(d, n)) : [path.join(d, n)]));
 let bad = 0;
+// no committed file may carry an internal claim id "<slug>-c<n>" of a real filing: the numbers' gaps would show where a held claim sits
+const index: { slug: string; demo?: boolean }[] = JSON.parse(readFileSync(path.join(pub, "filings", "index.json"), "utf8"));
+const slugs = index.filter((m) => !m.demo).map((m) => m.slug.replace(/[^a-z0-9-]/g, ""));
+const internal = new RegExp(`(?<![A-Za-z0-9-])(?:${slugs.join("|")})-c[0-9]+(?![A-Za-z0-9-])`);
 for (const f of walk(pub)) {
   const t = readFileSync(f, "utf8");
+  if (internal.test(t)) (bad++, console.log("internal-style claim id in", path.relative(root, f)));
   for (const id of ids) if (new RegExp(`(?<![A-Za-z0-9-])${id}(?![A-Za-z0-9-])`).test(t)) (bad++, console.log("claim id in", path.relative(root, f)));
   for (const h of hashes) if (t.includes(h)) (bad++, console.log("ruling hash in", path.relative(root, f)));
 }

@@ -20,7 +20,7 @@
  },
  "rulings": [
   {
-   "claimId": "umbra-c01",
+   "claimId": "umbra-5812ce",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "rule": "W-205",
@@ -84,7 +84,7 @@
    "rulingHash": "30bf7bfafe381b6409410fd99f05e29a74f9d5896d16da794eff1a29cb9bb9c1"
   },
   {
-   "claimId": "umbra-c02",
+   "claimId": "umbra-a56e6b",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "rule": "W-205",
@@ -148,7 +148,7 @@
    "rulingHash": "85e51a5ba1a5804e64dbb6f5080931e491ce93f4bad01b0d22b11d31e6c3a356"
   },
   {
-   "claimId": "umbra-c03",
+   "claimId": "umbra-f5d994",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "rule": "W-205",
@@ -212,7 +212,7 @@
    "rulingHash": "c0bbe606c746e79d15f6a57a8261d7139ab3f098377a62691ccfde4047f5e382"
   },
   {
-   "claimId": "umbra-c04",
+   "claimId": "umbra-9392f5",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "rule": "T-001",
@@ -267,7 +267,7 @@
    "rulingHash": "a5e946eec0f6f52a6e4222f9c172756372f55ab4a83140249bcaf18fe0969272"
   },
   {
-   "claimId": "umbra-c05",
+   "claimId": "umbra-1a6671",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "rule": "T-003",
@@ -321,7 +321,7 @@
    "rulingHash": "f71077934a2dc53a487b462541c03c837771e0c6bcd16fe9164aba4569144cea"
   },
   {
-   "claimId": "umbra-c06",
+   "claimId": "umbra-328fa1",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "rule": "S-104",
@@ -354,7 +354,7 @@
    "rulingHash": "8ea1d0b0dc39f237b00f051baf57025d6d2c740964c2e849b5bf46a3adb7e871"
   },
   {
-   "claimId": "umbra-c07",
+   "claimId": "umbra-7df6bb",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "rule": "W-201",
@@ -460,7 +460,7 @@
  ],
  "struck": [
   {
-   "id": "umbra-c08",
+   "id": "umbra-1889c4",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "section": "6",
@@ -556,7 +556,7 @@
    }
   },
   {
-   "id": "umbra-c09",
+   "id": "umbra-f128dc",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "section": "9",
@@ -590,7 +590,7 @@
    }
   },
   {
-   "id": "umbra-c10",
+   "id": "umbra-cce9c2",
    "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
    "slug": "umbra",
    "section": "13",
@@ -617,7 +617,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as umbra-c04"
+      "note": "same type and values as umbra-9392f5"
      }
     ]
    }

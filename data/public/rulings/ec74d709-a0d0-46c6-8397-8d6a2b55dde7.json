@@ -20,7 +20,7 @@
  },
  "rulings": [
   {
-   "claimId": "metaplex-c02",
+   "claimId": "metaplex-80a030",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "T-002",
@@ -74,7 +74,7 @@
    "rulingHash": "e91985cb205d11b179ad80e7ac427a014e00adeb3adff5319a5eeb78c45b97a2"
   },
   {
-   "claimId": "metaplex-c03",
+   "claimId": "metaplex-a6ed83",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "S-101",
@@ -133,7 +133,7 @@
    "rulingHash": "2c453ad454b1a79b576e6f6920e93a586c1cc2967db9f2f88bdf4dfd4a88f9dd"
   },
   {
-   "claimId": "metaplex-c05",
+   "claimId": "metaplex-d9a732",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "A-301",
@@ -154,7 +154,7 @@
     },
     {
      "source": "filing",
-     "label": "Filing §7(a) (metaplex-c03)",
+     "label": "Filing §7(a) (metaplex-a6ed83)",
      "at": "2026-12-04T12:39:00.397Z",
      "excerpt": "1,000,000,000 $MPLX was issued at the time of TGE (September 19, 2022).",
      "letter": "F"
@@ -354,7 +354,7 @@
    "headline": "Moved to declared Foundation operational treasury 29 Jun 2026; then 138.63M MPLX now, 506.1K on the filing date",
    "said": "Foundation operational treasury 3uNC…7zEi holds MPLX for this role.",
    "shows": "The wallet holds 0 MPLX at slot 477,376,869. 138,126,083.42 of the 138,126,083.42 MPLX that left it since the filing went to wallets this filing also declares, for the same kind of role: 34,531,500 MPLX to FEb4…YUvs (declared: Foundation operational treasury) on 29 Jun 2026; 34,531,500 MPLX to FEb4…YUvs (declared: Foundation operational treasury) on 29 Jun 2026; 34,531,500 MPLX to FEb4…YUvs (declared: Foundation operational treasury) on 29 Jun 2026. FEb4…YUvs holds 138,632,232.32 MPLX now, at least the amount moved there.",
-   "note": "A move between two wallets of the same role that the same filing declares is internal, and the receiving wallet still holds the tokens. The receiving wallet's own ruling (metaplex-c08) shows the tokens did not stay there; see it for the transactions.",
+   "note": "A move between two wallets of the same role that the same filing declares is internal, and the receiving wallet still holds the tokens. The receiving wallet's own ruling (metaplex-8f1026) shows the tokens did not stay there; see it for the transactions.",
    "decidedBy": [
     "chain"
    ],
@@ -363,7 +363,7 @@
    "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
   },
   {
-   "claimId": "metaplex-c07",
+   "claimId": "metaplex-1c5875",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-201",
@@ -571,7 +571,7 @@
    "rulingHash": "ed607cedfce8f6a34ac0b09c8a620f92a2ce9d6b2a78d73b4aef1c775844f55c"
   },
   {
-   "claimId": "metaplex-c08",
+   "claimId": "metaplex-8f1026",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-201",
@@ -838,7 +838,7 @@
    "rulingHash": "47e05c5a48753d54cd3c78460754cf328b30c68183b32807bff8d74f4b49f571"
   },
   {
-   "claimId": "metaplex-c09",
+   "claimId": "metaplex-3eb124",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-201",
@@ -1105,7 +1105,7 @@
    "rulingHash": "f80ba5ccf15b04549f84007f3a41aa2fe78c5336f417a29872607084164cfc4d"
   },
   {
-   "claimId": "metaplex-c10",
+   "claimId": "metaplex-1acfa6",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-201",
@@ -1329,7 +1329,7 @@
    "rulingHash": "0ad6b32fa66c96c2b5f4983790cbdd28843b8b82eb568eaa78480bb0ae609c60"
   },
   {
-   "claimId": "metaplex-c11",
+   "claimId": "metaplex-1105e2",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-201",
@@ -1589,7 +1589,7 @@
    "rulingHash": "ec6f3d0d8b246c7645ff14b7767e8dc00eb5bad217ecd04d27061e56ccf8b42d"
   },
   {
-   "claimId": "metaplex-c12",
+   "claimId": "metaplex-9f9c62",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-201",
@@ -1813,7 +1813,7 @@
    "rulingHash": "39515a45365d2b2f438ee8e8d3b791ca358433bb38b8659fe196db58fed33faf"
   },
   {
-   "claimId": "metaplex-c13",
+   "claimId": "metaplex-bb4883",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-201",
@@ -1935,7 +1935,7 @@
    "rulingHash": "7bbb366a4c2e5bcfd1dd36c7eb33a4980b7587c013538b2706a372f20ddb3041"
   },
   {
-   "claimId": "metaplex-c14",
+   "claimId": "metaplex-99a6d4",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-201",
@@ -2186,7 +2186,7 @@
    "rulingHash": "8ba5a9c7b6ffb9ab95846e2d9e2631b6a054476a9b38253dc0aa3e682f966c76"
   },
   {
-   "claimId": "metaplex-c15",
+   "claimId": "metaplex-accb36",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "M-501",
@@ -2202,7 +2202,7 @@
    "rulingHash": "8725918a90acec0dc89da6cd17f58facdd5509eceb29474513f73b5ab1e12b02"
   },
   {
-   "claimId": "metaplex-c16",
+   "claimId": "metaplex-e7d309",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "M-501",
@@ -2218,7 +2218,7 @@
    "rulingHash": "68f4a50f5e9c26a8b1fd61d3929ade58c71d532460d8ead3ce6de47c725b60d9"
   },
   {
-   "claimId": "metaplex-c22",
+   "claimId": "metaplex-9f803c",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "T-001",
@@ -2273,7 +2273,7 @@
    "rulingHash": "f31111a7c7f7a8421b82d28249428648e3fbf3fc627a4d09e90d7c25afc1433b"
   },
   {
-   "claimId": "metaplex-c23",
+   "claimId": "metaplex-7f0bf8",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-205",
@@ -2317,7 +2317,7 @@
    "rulingHash": "6bcd35c3b8867c2132d949715646507079e9f4f7d827f137411c8ddf6329f31f"
   },
   {
-   "claimId": "metaplex-c24",
+   "claimId": "metaplex-20e7c6",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-205",
@@ -2361,7 +2361,7 @@
    "rulingHash": "9762736b36e44abf4aac3be99ce51c9f3627781207e8b8ec951c154268bf2007"
   },
   {
-   "claimId": "metaplex-c25",
+   "claimId": "metaplex-4574da",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-205",
@@ -2405,7 +2405,7 @@
    "rulingHash": "86d5671a66c20203c51615ee4ab6033986be5ccfe98c917a929adc0050ef2925"
   },
   {
-   "claimId": "metaplex-c26",
+   "claimId": "metaplex-c35ce4",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "rule": "W-205",
@@ -2512,7 +2512,7 @@
  ],
  "struck": [
   {
-   "id": "metaplex-c01",
+   "id": "metaplex-5b4ad9",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "section": "3",
@@ -2550,7 +2550,7 @@
    }
   },
   {
-   "id": "metaplex-c04",
+   "id": "metaplex-92079f",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "section": "7",
@@ -2579,7 +2579,7 @@
    }
   },
   {
-   "id": "metaplex-c17",
+   "id": "metaplex-03bad8",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "section": "14",
@@ -2617,7 +2617,7 @@
    }
   },
   {
-   "id": "metaplex-c18",
+   "id": "metaplex-edf3cd",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "section": "14",
@@ -2653,7 +2653,7 @@
    }
   },
   {
-   "id": "metaplex-c19",
+   "id": "metaplex-4b1685",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "section": "14",
@@ -2691,7 +2691,7 @@
    }
   },
   {
-   "id": "metaplex-c20",
+   "id": "metaplex-8a91c0",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "section": "15",
@@ -2724,7 +2724,7 @@
    }
   },
   {
-   "id": "metaplex-c21",
+   "id": "metaplex-9b68b4",
    "filingId": "ec74d709-a0d0-46c6-8397-8d6a2b55dde7",
    "slug": "metaplex",
    "section": "15",

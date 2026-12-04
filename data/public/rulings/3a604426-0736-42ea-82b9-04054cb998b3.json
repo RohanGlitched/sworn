@@ -20,7 +20,7 @@
  },
  "rulings": [
   {
-   "claimId": "helium-c01",
+   "claimId": "helium-00c22a",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "rule": "S-105",
@@ -37,7 +37,7 @@
    "rulingHash": "ff23d2a49b48b517c76634d72deeb7bed44d1edb031b03f11efce9e6dc4ff31c"
   },
   {
-   "claimId": "helium-c02",
+   "claimId": "helium-19fa59",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "rule": "G-701",
@@ -77,7 +77,7 @@
    "rulingHash": "78c2ee23c4a49fb89e15a3adfe01117ada81131cc2f805d6348a0c37c66a421d"
   },
   {
-   "claimId": "helium-c03",
+   "claimId": "helium-cafcba",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "rule": "T-001",
@@ -183,7 +183,7 @@
    "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
   },
   {
-   "claimId": "helium-c07",
+   "claimId": "helium-dd05f9",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "rule": "W-205",
@@ -246,7 +246,7 @@
    "rulingHash": "338f2fee0f28eaea726aecf3f53ccb1ae0d828e8fca54c1e1bcfb81e7c27bb00"
   },
   {
-   "claimId": "helium-c08",
+   "claimId": "helium-027a1c",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "rule": "W-205",
@@ -312,7 +312,7 @@
  ],
  "struck": [
   {
-   "id": "helium-c05",
+   "id": "helium-bed5ac",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "section": "11",
@@ -345,7 +345,7 @@
    }
   },
   {
-   "id": "helium-c06",
+   "id": "helium-84fc48",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "section": "13",
@@ -372,7 +372,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as helium-c03"
+      "note": "same type and values as helium-cafcba"
      }
     ]
    }

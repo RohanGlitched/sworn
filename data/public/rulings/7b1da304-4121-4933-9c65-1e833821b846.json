@@ -20,7 +20,7 @@
  },
  "rulings": [
   {
-   "claimId": "tensor-c01",
+   "claimId": "tensor-615ffb",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "rule": "T-001",
@@ -75,7 +75,7 @@
    "rulingHash": "eeaeb017d4dd66e0216626e0b6212a37ab91a96e30c4cf46f78b2e95b4e4ee4d"
   },
   {
-   "claimId": "tensor-c02",
+   "claimId": "tensor-859a54",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "rule": "G-701",
@@ -91,7 +91,7 @@
    "rulingHash": "18e0c84edf6c8faf1e02e39606d2535e3a8193dfffece32fe533b698195f0566"
   },
   {
-   "claimId": "tensor-c07",
+   "claimId": "tensor-0e7d02",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "rule": "S-101",
@@ -142,7 +142,7 @@
    "rulingHash": "d8dd349bb4b3ce4920cd6dfc51610e69773fd341c7eeb5f2fd153f84af43ed0b"
   },
   {
-   "claimId": "tensor-c10",
+   "claimId": "tensor-8715f7",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "rule": "S-103",
@@ -176,7 +176,7 @@
     },
     {
      "source": "filing",
-     "label": "Filing §6(a) (tensor-c07)",
+     "label": "Filing §6(a) (tensor-0e7d02)",
      "at": "2026-12-04T09:06:58.342Z",
      "excerpt": "TNSR launched with a total supply of 1,000,000,000 tokens.",
      "letter": "F"
@@ -189,7 +189,7 @@
    "rulingHash": "fed8088469e54ea9e1a0e5b6e4867d63f44af656c92cfb178adf5d42546540a2"
   },
   {
-   "claimId": "tensor-c11",
+   "claimId": "tensor-328381",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "rule": "S-105",
@@ -206,7 +206,7 @@
    "rulingHash": "18ba07980c5caf0b0a0d4f8dca7ffbf6b6d452cac62af580620fdb4185c68e92"
   },
   {
-   "claimId": "tensor-c13",
+   "claimId": "tensor-573143",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "rule": "S-105",
@@ -225,7 +225,7 @@
  ],
  "struck": [
   {
-   "id": "tensor-c03",
+   "id": "tensor-dc9935",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "3",
@@ -257,13 +257,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c02"
+      "note": "same type and values as tensor-859a54"
      }
     ]
    }
   },
   {
-   "id": "tensor-c04",
+   "id": "tensor-7f3385",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "4",
@@ -295,13 +295,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c02"
+      "note": "same type and values as tensor-859a54"
      }
     ]
    }
   },
   {
-   "id": "tensor-c05",
+   "id": "tensor-732535",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "4",
@@ -333,13 +333,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c02"
+      "note": "same type and values as tensor-859a54"
      }
     ]
    }
   },
   {
-   "id": "tensor-c06",
+   "id": "tensor-1f65ee",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "5",
@@ -371,13 +371,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c02"
+      "note": "same type and values as tensor-859a54"
      }
     ]
    }
   },
   {
-   "id": "tensor-c08",
+   "id": "tensor-3a3531",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "6",
@@ -433,7 +433,7 @@
    ]
   },
   {
-   "id": "tensor-c09",
+   "id": "tensor-a1eba4",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "6",
@@ -460,13 +460,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c07"
+      "note": "same type and values as tensor-0e7d02"
      }
     ]
    }
   },
   {
-   "id": "tensor-c12",
+   "id": "tensor-fb7015",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "6",
@@ -500,7 +500,7 @@
    }
   },
   {
-   "id": "tensor-c14",
+   "id": "tensor-7bbf5c",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "7",
@@ -534,7 +534,7 @@
    }
   },
   {
-   "id": "tensor-c15",
+   "id": "tensor-b89e83",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "13",
@@ -561,7 +561,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c01"
+      "note": "same type and values as tensor-615ffb"
      }
     ]
    }

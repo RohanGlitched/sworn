@@ -20,7 +20,7 @@
  },
  "rulings": [
   {
-   "claimId": "drift-c01",
+   "claimId": "drift-dbe8a9",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "rule": "T-002",
@@ -74,7 +74,7 @@
    "rulingHash": "6cd7f596f45f18652d82c1d4ff3284bd258bf98c4770b332fb9cc2380be0be09"
   },
   {
-   "claimId": "drift-c02",
+   "claimId": "drift-e3aa17",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "rule": "T-003",
@@ -128,7 +128,7 @@
    "rulingHash": "ecebca52d71b08556236cde7759c404a541d89730af90c192a08a1d8fcd61618"
   },
   {
-   "claimId": "drift-c03",
+   "claimId": "drift-eaea01",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "rule": "S-101",
@@ -182,7 +182,7 @@
    "rulingHash": "00bdda41e877de30739d1563134d61da962d37768a5c46d8a0748241cc0bd93b"
   },
   {
-   "claimId": "drift-c04",
+   "claimId": "drift-2ed5ad",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "rule": "S-104",
@@ -234,7 +234,7 @@
    "rulingHash": "550656c8a4153cc918d8bb674f450378e997c57580abbeddc74445a33e33f0ce"
   },
   {
-   "claimId": "drift-c06",
+   "claimId": "drift-e8c5a5",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "rule": "T-001",
@@ -289,7 +289,7 @@
    "rulingHash": "1ef73029868b2d0b1eee54a4918427b62df514e42c545ba7f7f8f01a6427ee8c"
   },
   {
-   "claimId": "drift-c07",
+   "claimId": "drift-28f159",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "rule": "S-102",
@@ -348,7 +348,7 @@
    "rulingHash": "55711e65c6a446263c6d398c68d812c113ef62836a03d8b02ee89a09f295ea77"
   },
   {
-   "claimId": "drift-c08",
+   "claimId": "drift-cfaea0",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "rule": "W-205",
@@ -414,7 +414,7 @@
  ],
  "struck": [
   {
-   "id": "drift-c05",
+   "id": "drift-35ad8b",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "section": "6",
@@ -460,7 +460,7 @@
    }
   },
   {
-   "id": "drift-c09",
+   "id": "drift-82302c",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "section": "13",
@@ -487,7 +487,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as drift-c06"
+      "note": "same type and values as drift-e8c5a5"
      }
     ]
    }

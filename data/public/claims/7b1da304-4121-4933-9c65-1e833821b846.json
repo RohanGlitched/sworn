@@ -10,7 +10,7 @@
  "responseSha256": "49acb6358332cc7391a582d192a135971d30f3b1b4aa1f9c26674b3591c7bb7a",
  "kept": [
   {
-   "id": "tensor-c01",
+   "id": "tensor-615ffb",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "1",
@@ -38,7 +38,7 @@
    }
   },
   {
-   "id": "tensor-c02",
+   "id": "tensor-859a54",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "1",
@@ -71,7 +71,7 @@
    }
   },
   {
-   "id": "tensor-c07",
+   "id": "tensor-0e7d02",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "6",
@@ -99,7 +99,7 @@
    }
   },
   {
-   "id": "tensor-c10",
+   "id": "tensor-8715f7",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "6",
@@ -133,7 +133,7 @@
    }
   },
   {
-   "id": "tensor-c11",
+   "id": "tensor-328381",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "6",
@@ -166,7 +166,7 @@
    }
   },
   {
-   "id": "tensor-c13",
+   "id": "tensor-573143",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "7",
@@ -201,7 +201,7 @@
  ],
  "struck": [
   {
-   "id": "tensor-c03",
+   "id": "tensor-dc9935",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "3",
@@ -233,13 +233,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c02"
+      "note": "same type and values as tensor-859a54"
      }
     ]
    }
   },
   {
-   "id": "tensor-c04",
+   "id": "tensor-7f3385",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "4",
@@ -271,13 +271,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c02"
+      "note": "same type and values as tensor-859a54"
      }
     ]
    }
   },
   {
-   "id": "tensor-c05",
+   "id": "tensor-732535",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "4",
@@ -309,13 +309,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c02"
+      "note": "same type and values as tensor-859a54"
      }
     ]
    }
   },
   {
-   "id": "tensor-c06",
+   "id": "tensor-1f65ee",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "5",
@@ -347,13 +347,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c02"
+      "note": "same type and values as tensor-859a54"
      }
     ]
    }
   },
   {
-   "id": "tensor-c08",
+   "id": "tensor-3a3531",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "6",
@@ -409,7 +409,7 @@
    ]
   },
   {
-   "id": "tensor-c09",
+   "id": "tensor-a1eba4",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "6",
@@ -436,13 +436,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c07"
+      "note": "same type and values as tensor-0e7d02"
      }
     ]
    }
   },
   {
-   "id": "tensor-c12",
+   "id": "tensor-fb7015",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "6",
@@ -476,7 +476,7 @@
    }
   },
   {
-   "id": "tensor-c14",
+   "id": "tensor-7bbf5c",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "7",
@@ -510,7 +510,7 @@
    }
   },
   {
-   "id": "tensor-c15",
+   "id": "tensor-b89e83",
    "filingId": "7b1da304-4121-4933-9c65-1e833821b846",
    "slug": "tensor",
    "section": "13",
@@ -537,7 +537,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as tensor-c01"
+      "note": "same type and values as tensor-615ffb"
      }
     ]
    }

@@ -20,7 +20,7 @@
  },
  "rulings": [
   {
-   "claimId": "p2p-protocol-c01",
+   "claimId": "p2p-protocol-a10d7a",
    "filingId": "4f94829f-726d-45cd-ad45-137f3e306da4",
    "slug": "p2p-protocol",
    "rule": "S-101",
@@ -74,7 +74,7 @@
    "rulingHash": "6778733e7360ebbcdf9b8de7d64f7e1e3f16bdca27e9b30feac8ec5ca5b1b46a"
   },
   {
-   "claimId": "p2p-protocol-c02",
+   "claimId": "p2p-protocol-dc0d5b",
    "filingId": "4f94829f-726d-45cd-ad45-137f3e306da4",
    "slug": "p2p-protocol",
    "rule": "S-104",
@@ -90,7 +90,7 @@
    "rulingHash": "a0a42db4e9322ca2ef78f4d8c4afaf689e492923c1bb045a2150e9fbcb7cf1d3"
   },
   {
-   "claimId": "p2p-protocol-c06",
+   "claimId": "p2p-protocol-8a12e9",
    "filingId": "4f94829f-726d-45cd-ad45-137f3e306da4",
    "slug": "p2p-protocol",
    "rule": "A-301",
@@ -112,7 +112,7 @@
     },
     {
      "source": "filing",
-     "label": "Filing §6(a) (p2p-protocol-c01)",
+     "label": "Filing §6(a) (p2p-protocol-a10d7a)",
      "at": "2026-12-04T09:08:01.541Z",
      "excerpt": "Total tokens issued at launch (TGE): 25,800,000 $P2P (fixed supply, no inflation). - Tokens unlocked at launch: 12,900,000 (50.00%). This comprises 10,000,000 public-sale tokens and 2,900,000 liquidity tokens. - Tokens locked at launch: 12,900,000 (50.00%).",
      "letter": "D"
@@ -122,7 +122,7 @@
    "rulingHash": "aff395c0c9bb3fe5b0678e0a00101f3b3aa071fbff2e8cbda323bc9d81dd0061"
   },
   {
-   "claimId": "p2p-protocol-c07",
+   "claimId": "p2p-protocol-27dd21",
    "filingId": "4f94829f-726d-45cd-ad45-137f3e306da4",
    "slug": "p2p-protocol",
    "rule": "T-001",
@@ -179,7 +179,7 @@
  ],
  "struck": [
   {
-   "id": "p2p-protocol-c03",
+   "id": "p2p-protocol-ae13d8",
    "filingId": "4f94829f-726d-45cd-ad45-137f3e306da4",
    "slug": "p2p-protocol",
    "section": "6",
@@ -225,7 +225,7 @@
    }
   },
   {
-   "id": "p2p-protocol-c04",
+   "id": "p2p-protocol-d8d596",
    "filingId": "4f94829f-726d-45cd-ad45-137f3e306da4",
    "slug": "p2p-protocol",
    "section": "6",
@@ -253,13 +253,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as p2p-protocol-c01"
+      "note": "same type and values as p2p-protocol-a10d7a"
      }
     ]
    }
   },
   {
-   "id": "p2p-protocol-c05",
+   "id": "p2p-protocol-a9b306",
    "filingId": "4f94829f-726d-45cd-ad45-137f3e306da4",
    "slug": "p2p-protocol",
    "section": "6",

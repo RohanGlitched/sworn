@@ -10,7 +10,7 @@
  "responseSha256": "d8d8876887634006b420999d2e81633dbfcaa3f40636c0dfce93f19b88005315",
  "kept": [
   {
-   "id": "helium-c01",
+   "id": "helium-00c22a",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "section": "1",
@@ -43,7 +43,7 @@
    }
   },
   {
-   "id": "helium-c02",
+   "id": "helium-19fa59",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "section": "3",
@@ -81,7 +81,7 @@
    }
   },
   {
-   "id": "helium-c03",
+   "id": "helium-cafcba",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "section": "6",
@@ -142,7 +142,7 @@
    }
   },
   {
-   "id": "helium-c07",
+   "id": "helium-dd05f9",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "section": "3",
@@ -168,7 +168,7 @@
    }
   },
   {
-   "id": "helium-c08",
+   "id": "helium-027a1c",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "section": "3",
@@ -196,7 +196,7 @@
  ],
  "struck": [
   {
-   "id": "helium-c05",
+   "id": "helium-bed5ac",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "section": "11",
@@ -229,7 +229,7 @@
    }
   },
   {
-   "id": "helium-c06",
+   "id": "helium-84fc48",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "section": "13",
@@ -256,7 +256,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as helium-c03"
+      "note": "same type and values as helium-cafcba"
      }
     ]
    }

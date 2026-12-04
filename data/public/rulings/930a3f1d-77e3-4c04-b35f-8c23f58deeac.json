@@ -20,7 +20,7 @@
  },
  "rulings": [
   {
-   "claimId": "cloud-c02",
+   "claimId": "cloud-c246da",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "rule": "A-301",
@@ -81,7 +81,7 @@
    }
   },
   {
-   "claimId": "cloud-c06",
+   "claimId": "cloud-4f9313",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "rule": "W-201",
@@ -244,7 +244,7 @@
    }
   },
   {
-   "claimId": "cloud-c08",
+   "claimId": "cloud-c3e58c",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "rule": "S-105",
@@ -261,7 +261,7 @@
    "rulingHash": "8580828da54c432cfc8586def40344ca78f5486f2b8009af6b543bd2ee97928d"
   },
   {
-   "claimId": "cloud-c09",
+   "claimId": "cloud-6410a0",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "rule": "M-501",
@@ -347,7 +347,7 @@
    "rulingHash": "94c17812534e4d3da27e52b7cc70fef33376a5df36b8588a06dab668a0ffcf75"
   },
   {
-   "claimId": "cloud-c10",
+   "claimId": "cloud-ec0458",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "rule": "M-501",
@@ -433,7 +433,7 @@
    "rulingHash": "0656e545c248896f6691fa7fd4aaa778aaf9cdd9cc992efaf305da33b34aaf1d"
   },
   {
-   "claimId": "cloud-c15",
+   "claimId": "cloud-9abb33",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "rule": "T-001",
@@ -490,7 +490,7 @@
  ],
  "struck": [
   {
-   "id": "cloud-c01",
+   "id": "cloud-984c14",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "section": "3",
@@ -519,7 +519,7 @@
    }
   },
   {
-   "id": "cloud-c03",
+   "id": "cloud-eade84",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "section": "8",
@@ -553,7 +553,7 @@
    }
   },
   {
-   "id": "cloud-c11",
+   "id": "cloud-6f51db",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "section": "18",
@@ -587,7 +587,7 @@
    }
   },
   {
-   "id": "cloud-c12",
+   "id": "cloud-978980",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "section": "18",
@@ -621,7 +621,7 @@
    }
   },
   {
-   "id": "cloud-c13",
+   "id": "cloud-fec5eb",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "section": "18",
@@ -649,13 +649,13 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as cloud-c06"
+      "note": "same type and values as cloud-4f9313"
      }
     ]
    }
   },
   {
-   "id": "cloud-c14",
+   "id": "cloud-9e2dc5",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "section": "18",
