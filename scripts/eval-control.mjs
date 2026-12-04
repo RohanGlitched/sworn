@@ -30,6 +30,7 @@ const TODAY = "2026-12-04";
 // Price assumption used only for the budget guard (USD per million tokens). The real cost is reported from token counts.
 const PRICE = { in: 0.3, out: 2.5 };
 const HARD_CAP_USD = 1.0;
+const STANDIN_CAVEAT = "Rows marked standIn use Sworn's published ruling (same rule) for the run-3 verdict: the harness's own wallet-history pass hit its 10 minute cap and returned Can't check without the burn exhibit the examiner reads in production. The Sworn arm is defined as the published ruling, so the stand-in is what Sworn says; the harness's own Can't check would score that row as a miss.";
 const set = JSON.parse(readFileSync(path.join(ROOT, "eval/control-set.json"), "utf8"));
 
 const filingText = (slug) => {
@@ -218,7 +219,7 @@ for (const it of items) {
   const t = await truthOf(it);
   const ctl = await ask(it);
   const sv = swornVerdict(it);
-  const row = { id: it.id, group: it.group, synthetic: it.synthetic, basedOn: it.basedOn ?? null, filing: it.slug, ticker: it.ticker, type: it.type, quote: it.quote, truth: t.truth, truthWhy: t.why, truthFacts: t.facts, control: { answer: ctl.answer, confidence: ctl.confidence, reason: String(ctl.reason).slice(0, 300) }, sworn: { verdict: sv, answer: swornAnswer(sv), rule: after(it)?.rule ?? it.sworn?.rule, headline: after(it)?.headline ?? it.sworn?.headline, reRuled: !!after(it) }, swornMid: { verdict: swornMidV(it), answer: swornAnswer(swornMidV(it)), headline: run2.find((p) => p.id === it.id)?.headline ?? it.sworn.headline }, swornBefore: { verdict: swornBeforeV(it), answer: swornAnswer(swornBeforeV(it)), headline: it.synthetic ? run1.find((p) => p.id === it.id)?.headline : it.sworn.headline } };
+  const row = { id: it.id, group: it.group, synthetic: it.synthetic, basedOn: it.basedOn ?? null, filing: it.slug, ticker: it.ticker, type: it.type, quote: it.quote, truth: t.truth, truthWhy: t.why, truthFacts: t.facts, control: { answer: ctl.answer, confidence: ctl.confidence, reason: String(ctl.reason).slice(0, 300) }, sworn: { verdict: sv, answer: swornAnswer(sv), rule: after(it)?.rule ?? it.sworn?.rule, headline: after(it)?.headline ?? it.sworn?.headline, reRuled: !!after(it), ...(after(it)?.standIn ? { standIn: after(it).standIn } : {}) }, swornMid: { verdict: swornMidV(it), answer: swornAnswer(swornMidV(it)), headline: run2.find((p) => p.id === it.id)?.headline ?? it.sworn.headline }, swornBefore: { verdict: swornBeforeV(it), answer: swornAnswer(swornBeforeV(it)), headline: it.synthetic ? run1.find((p) => p.id === it.id)?.headline : it.sworn.headline } };
   rows.push(row);
   console.log(row.id.padEnd(22), "truth", row.truth.padEnd(11), "control", `${row.control.answer}(${row.control.confidence})`.padEnd(18), "sworn", row.sworn.verdict, "$" + costNow().toFixed(3));
 }
@@ -262,7 +263,7 @@ const out = {
   question: `Is the claim true of the token on Solana today (${TODAY})? Answers: true, false, cannot_tell.`,
   arms: { control: `${MODEL}, temperature 0, no tools, shown the filing's answers and one claim`, sworn: "Sworn's published ruling (holds = true; differs, breached, changed, doesn't add up = false; can't check = cannot_tell). The synthetic claims were run through Sworn's verifiers live (tests/eval/perturbed.test.ts), skipping the reader." },
   groundTruth: "Chain reads anyone can repeat (mint account, token accounts by owner, arithmetic on the stated rows). A claim altered from a real one (synthetic) is false by construction: the original checks out and the copy overstates it. Each row lists the facts it was scored on.",
-  caveats: ["40-odd claims: percentages move by 2.4 points per claim; this is a demonstration, not a benchmark.", "Sworn and the truth often read the same chain account, so Sworn agreeing with the truth is expected on those rows; the finding is what the model cannot do without the read, and where Sworn misses.", "Claims were chosen by the agent-quality engineer from public rulings (those on filings with no ruling under review); the selection is frozen in eval/control-set.json and was not changed after scoring."],
+  caveats: ["40-odd claims: percentages move by 2.4 points per claim; this is a demonstration, not a benchmark.", "Sworn and the truth often read the same chain account, so Sworn agreeing with the truth is expected on those rows; the finding is what the model cannot do without the read, and where Sworn misses.", "Claims were chosen by the agent-quality engineer from public rulings (those on filings with no ruling under review); the selection is frozen in eval/control-set.json and was not changed after scoring.", ...(rows.some((r) => r.sworn.standIn) ? [STANDIN_CAVEAT] : [])],
   n: rows.length,
   summary,
   cost,

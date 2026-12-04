@@ -22,7 +22,7 @@ const out = {
 writeFileSync(path.join(ROOT, "data/public/eval.json"), JSON.stringify(out, null, 1) + "\n");
 
 const vv = (x) => (x ?? "none").replace("_", " ");
-const row = (r) => `| ${r.id} | ${r.group === "perturbed" ? "synthetic" : r.group.replace("_", " ")} | ${r.truth.replace("_", " ")} | ${r.control.answer.replace("_", " ")} (${r.control.confidence}) | ${vv(r.swornBefore.verdict)} | ${vv(r.swornMid.verdict)} | ${vv(r.sworn.verdict)}${r.sworn.reRuled ? "" : " (not re-ruled)"} | ${r.truthWhy.split("|").join("/")} |`;
+const row = (r) => `| ${r.id} | ${r.group === "perturbed" ? "synthetic" : r.group.replace("_", " ")} | ${r.truth.replace("_", " ")} | ${r.control.answer.replace("_", " ")} (${r.control.confidence}) | ${vv(r.swornBefore.verdict)} | ${vv(r.swornMid.verdict)} | ${vv(r.sworn.verdict)}${r.sworn.standIn ? " (stand-in: published ruling)" : r.sworn.reRuled ? "" : " (not re-ruled)"} | ${r.truthWhy.split("|").join("/")} |`;
 const L = [];
 const S = ctl.summary;
 L.push(`### Totals on the ${v.control.n} claims whose truth can be read`, ``, `| | Control (no tools) | Sworn run 1 (before S-101 change) | Sworn run 2 (S-101 v2, 08897fa) | Sworn run 3 (S-101 v4, this rule) |`, `|---|---|---|---|---|`);

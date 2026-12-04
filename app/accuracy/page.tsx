@@ -41,6 +41,8 @@ export default async function AccuracyPage() {
   const ctlRows: any[] = evA?.control?.rows ?? [];
   // the claims Sworn passed as Holds that were false by construction: the misses, first
   const misses = ctlRows.filter((r) => r.truth === "false" && r.sworn?.answer === "true");
+  // rows where the harness timed out and Sworn's published ruling stands in for its run-3 verdict (docs/EVAL.md)
+  const standIns = ctlRows.filter((r) => r.sworn?.standIn);
   const inj: any[] = evA?.injection?.results ?? [];
   const sets = await Promise.all(reg.rows.filter((r) => !r.meta.demo && r.counts).map((r) => getRulings(r.meta.filingId)));
   const rulings = sets.flatMap((s) => s?.rulings ?? []).filter((r) => r.verdict !== "under_review");
@@ -192,10 +194,26 @@ export default async function AccuracyPage() {
             <>
               <p>
                 On {ctl.sworn.n} claims whose truth can be read from the chain, Sworn&apos;s rulings were right on <b>{ctl.sworn.correct} ({Math.round(ctl.sworn.accuracy)}%)</b>. The same claims put to a model with no tools (it can only guess) were right on <b>{ctl.control.correct} ({Math.round(ctl.control.accuracy)}%)</b>; it answered &ldquo;can&apos;t tell&rdquo; on {ctl.control.falseAbstained + ctl.control.trueAbstained} of them. Part of the set are claims altered from real ones so that they are false by construction.
+                {standIns.length ? (
+                  <>
+                    {" "}
+                    For {standIns.length === 1 ? "one claim" : `${standIns.length} claims`} the test harness&apos;s own wallet-history read hit its time cap, so Sworn&apos;s published ruling stands in for {standIns.length === 1 ? "it" : "them"}; without {standIns.length === 1 ? "that stand-in" : "those stand-ins"} the figure is {ctl.sworn.correct - standIns.filter((r) => r.truth !== "unscored" && r.sworn?.answer === (r.truth === "true" ? "true" : "false")).length} of {ctl.sworn.n}.
+                  </>
+                ) : null}
               </p>
               <h3 className="ac-h3">Where Sworn was wrong</h3>
               <p>
-                Sworn passed <b>{ctl.sworn.falseSaidTrue} inflated claims as Holds</b>{misses.length ? " (rule S-101, which is being fixed)" : ""}. The model with no tools caught {misses.filter((r) => r.control?.answer === "false").length} of those {misses.length}. A ruling that says Holds is therefore not proof that a claim is true.
+                Sworn passed{" "}
+                <b>
+                  {ctl.sworn.falseSaidTrue} inflated {ctl.sworn.falseSaidTrue === 1 ? "claim" : "claims"} as Holds
+                </b>
+                {misses.length ? " (rule S-101, which is being fixed)" : ""}.{" "}
+                {misses.length === 1
+                  ? misses[0].control?.answer === "false"
+                    ? "The model with no tools caught it."
+                    : "The model with no tools missed it too."
+                  : `The model with no tools caught ${misses.filter((r) => r.control?.answer === "false").length} of those ${misses.length}.`}{" "}
+                A ruling that says Holds is therefore not proof that a claim is true.
               </p>
               {misses.length ? (
                 <ul className="ac-list ac-miss">

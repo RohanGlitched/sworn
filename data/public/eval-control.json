@@ -9,7 +9,8 @@
  "caveats": [
   "40-odd claims: percentages move by 2.4 points per claim; this is a demonstration, not a benchmark.",
   "Sworn and the truth often read the same chain account, so Sworn agreeing with the truth is expected on those rows; the finding is what the model cannot do without the read, and where Sworn misses.",
-  "Claims were chosen by the agent-quality engineer from public rulings (those on filings with no ruling under review); the selection is frozen in eval/control-set.json and was not changed after scoring."
+  "Claims were chosen by the agent-quality engineer from public rulings (those on filings with no ruling under review); the selection is frozen in eval/control-set.json and was not changed after scoring.",
+  "Rows marked standIn use Sworn's published ruling (same rule) for the run-3 verdict: the harness's own wallet-history pass hit its 10 minute cap and returned Can't check without the burn exhibit the examiner reads in production. The Sworn arm is defined as the published ruling, so the stand-in is what Sworn says; the harness's own Can't check would score that row as a miss. In run 3 this is one claim (Marinade's launch supply): 23 of 28 with the stand-in, 22 of 28 without it."
  ],
  "n": 35,
  "summary": {
@@ -1053,7 +1054,8 @@
     "answer": "false",
     "rule": "S-101",
     "headline": "300M burned on 5 Sep 2025, after filing",
-    "reRuled": true
+    "reRuled": true,
+    "standIn": "published ruling (harness wallet pass hit its cap)"
    },
    "swornMid": {
     "verdict": "cant_check",
