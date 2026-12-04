@@ -37,6 +37,8 @@ export class MainnetWatcher {
   lastChangeAt: string | null = null;
   changes = 0;
   dustIgnored = 0;
+  /** Wallets whose token accounts could not be read at the last load (their earlier targets were kept). */
+  loadFailed = 0;
   private lastRuleAt = 0;
   errors = 0;
   private timer: NodeJS.Timeout | null = null;
@@ -48,6 +50,7 @@ export class MainnetWatcher {
   async load() {
     const index = (await store.readJSON<FilingMeta[]>("public", "filings/index.json")) ?? [];
     const out: WatchTarget[] = [];
+    let failed = 0;
     for (const m of index) {
       if (m.demo || !m.mint) continue;
       const claims = await store.readJSON<{ kept: Claim[] }>("public", `claims/${m.filingId}.json`);
@@ -55,11 +58,22 @@ export class MainnetWatcher {
       for (const c of claims?.kept ?? []) {
         const a = c.values?.address as string | undefined;
         if (c.type !== "declared_wallet" || !a || a === m.mint) continue;
-        const { bal } = await getTokenBalance(a, m.mint).catch(() => ({ bal: null }));
+        let bal: Awaited<ReturnType<typeof getTokenBalance>>["bal"] = null;
+        // a failed read is never "no token accounts": it is retried, and the previous targets are kept if it still fails
+        for (let attempt = 0; attempt < 3 && !bal; attempt++) {
+          if (attempt) await new Promise((r) => setTimeout(r, 2000 * attempt));
+          bal = (await getTokenBalance(a, m.mint).catch(() => ({ bal: null }))).bal;
+        }
+        if (!bal) {
+          failed++;
+          out.push(...this.targets.filter((t) => t.claimId === c.id && t.owner === a));
+          continue;
+        }
         for (const acc of bal?.accounts ?? []) out.push({ slug: m.slug, claimId: c.id, role: String(c.values?.role ?? "wallet"), owner: a, mint: m.mint, account: acc.pubkey, last: acc.raw.toString(), ruledRaw: acc.raw.toString(), prevRaw: acc.raw.toString(), decimals: acc.decimals ?? 0, supply: set?.supplyNow ?? null, priceUsd: set?.priceUsd ?? null });
       }
     }
     this.targets = out.slice(0, 200);
+    this.loadFailed = failed;
     takeCalls(); // the per-wallet reads above are summarised, not listed one by one (load runs in the daemon's queue)
     await log({
       runId: jobRunId("watcher"),
@@ -67,7 +81,7 @@ export class MainnetWatcher {
       actor: "watcher",
       action: `watching ${this.targets.length} token accounts of declared wallets on mainnet`,
       reason: "the wallets real filings declare, read-only; one getMultipleAccounts call every 2 minutes; a change re-rules that claim; rebuilt after every hourly run",
-      outputs: `${new Set(this.targets.map((t) => t.claimId)).size} claims in ${new Set(this.targets.map((t) => t.slug)).size} filings`,
+      outputs: `${new Set(this.targets.map((t) => t.claimId)).size} claims in ${new Set(this.targets.map((t) => t.slug)).size} filings${failed ? `; ${failed} wallets could not be read (earlier accounts kept)` : ""}`,
     });
   }
 
@@ -133,6 +147,6 @@ export class MainnetWatcher {
   }
 
   status() {
-    return { accounts: this.targets.length, claims: new Set(this.targets.map((t) => t.claimId)).size, pollS: POLL_MS / 1000, lastPollAt: this.lastPollAt, lastChangeAt: this.lastChangeAt, changes: this.changes, dustIgnored: this.dustIgnored, errors: this.errors };
+    return { accounts: this.targets.length, claims: new Set(this.targets.map((t) => t.claimId)).size, pollS: POLL_MS / 1000, lastPollAt: this.lastPollAt, lastChangeAt: this.lastChangeAt, changes: this.changes, dustIgnored: this.dustIgnored, errors: this.errors, loadFailed: this.loadFailed };
   }
 }
