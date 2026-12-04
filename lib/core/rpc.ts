@@ -261,7 +261,7 @@ export async function getSignatures(addr: string, limit = 20, before?: string, u
 }
 
 export async function getTx(sig: string, url?: string) {
-  return rpc<any>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }], "Transaction " + short(sig), {
+  return rpc<any>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "confirmed" }], "Transaction " + short(sig), {
     ttlMs: 7 * 86400_000,
     url,
   });
