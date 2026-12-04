@@ -69,7 +69,7 @@ const rows = list?.filings ?? list?.rows ?? list ?? [];
 const slugs = (Array.isArray(rows) ? rows : []).map((r) => r.slug ?? r.meta?.slug).filter(Boolean);
 const mints = (Array.isArray(rows) ? rows : []).map((r) => r.mint ?? r.meta?.mint).filter(Boolean);
 console.log(`${slugs.length} filings`);
-internalRe = slugs.length ? new RegExp(`(?<![A-Za-z0-9-])(?:${slugs.join("|")})-c\d+(?![A-Za-z0-9-])`) : null;
+internalRe = slugs.length ? new RegExp(`(?<![A-Za-z0-9-])(?:${slugs.join("|")})-c[0-9]+(?![A-Za-z0-9-])`) : null;
 for (const s of slugs) {
   const r = json(await get(`/api/rulings/${s}`));
   if (r) for (const x of r.rulings ?? []) if (x.verdict === "under_review") fail(`/api/rulings/${s}`, "a held row is listed (only a count is allowed)");
