@@ -63,6 +63,13 @@ async function main() {
         break;
       }
       case "examine": {
+        {
+          const { holdHeavyLock } = await import("./heavylock");
+          if (!(await holdHeavyLock("examine " + (target ?? "all"), 15 * 60_000))) {
+            console.log("another heavy run (hourly lane or examine) is still going on this machine; not starting");
+            break;
+          }
+        }
         // Staged, then sealed and published together (pass --no-seal to leave them staged).
         const { examineFiling, writeRegister } = await import("./examiner");
         for (const slug of await slugsFor(target)) {
@@ -84,6 +91,13 @@ async function main() {
         break;
       }
       case "hourly": {
+        {
+          const { holdHeavyLock } = await import("./heavylock");
+          if (!(await holdHeavyLock("hourly " + (process.argv.find((a) => a.startsWith("--lane=")) ?? "all"), 10 * 60_000))) {
+            console.log("another heavy run is still going on this machine; this lane is skipped (its filings go first next run)");
+            break;
+          }
+        }
         // The daemon runs this in child processes (--lane=light, --lane=heavy, --lane=seal) so the
         // demonstration and the watcher never wait on it; with no lane it runs all three.
         const { hourlyRun } = await import("./hourly");

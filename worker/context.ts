@@ -4,7 +4,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { loadEnv } from "../lib/core/env";
 import { onCgCall, setPersistentCache, type CgCallRecord } from "../lib/core/cg";
 import { onRpcCall, setPersistentTxCache, setPersistentSigCache, type RpcCallRecord } from "../lib/core/rpc";
-import { fileCache, getStore, dataRoot } from "../lib/core/store";
+import { fileCache, shardCache, getStore, dataRoot } from "../lib/core/store";
 import { setWindowCheckpoint } from "../lib/core/fetchers";
 import type { LogCall, LogEntry } from "../lib/core/types";
 
@@ -17,10 +17,10 @@ export const runId = "run-" + new Date().toISOString().replace(/[-:]/g, "").repl
 const cgFile = fileCache(path.join(dataRoot(), "state", "cache", "coingecko.json"));
 setPersistentCache({ get: (k) => cgFile.get(k), set: (k, v) => cgFile.set(k, v) });
 // Confirmed transactions never change: kept on disk so each hourly process re-reads none of them.
-const txFile = fileCache(path.join(dataRoot(), "state", "cache", "tx.json"));
+const txFile = shardCache(path.join(dataRoot(), "state", "cache", "tx"));
 setPersistentTxCache({ get: (k) => txFile.get(k), set: (k, v) => txFile.set(k, v) });
 // A wallet's signature list: read once, then only extended (see pagedSignatures).
-const sigFile = fileCache(path.join(dataRoot(), "state", "cache", "sigs.json"));
+const sigFile = shardCache(path.join(dataRoot(), "state", "cache", "sigs"));
 setPersistentSigCache({ get: (k) => sigFile.get(k), set: (k, v) => sigFile.set(k, v) });
 /** Write the disk caches now (a finished transfer window, a stopped filing). */
 export function flushCaches() {

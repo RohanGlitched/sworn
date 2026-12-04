@@ -12,6 +12,8 @@ WorkingDirectory=__DIR__
 Environment=NODE_ENV=production
 Environment=NOTARY_ENABLED=1
 Environment=NODE_OPTIONS=--max-old-space-size=900
+MemoryHigh=900M
+MemoryMax=1100M
 ExecStart=/usr/bin/node __DIR__/node_modules/tsx/dist/cli.mjs worker/daemon.ts
 Restart=always
 RestartSec=10

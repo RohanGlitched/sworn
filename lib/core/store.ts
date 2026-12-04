@@ -1,6 +1,7 @@
 // One storage interface for the worker and the site: local JSON files (data/), or Google
 // Cloud Storage (lib/core/gcs.ts, keyless) with the committed files as the read fallback.
-import { promises as fs, existsSync, readFileSync, writeFileSync, mkdirSync, statSync, renameSync } from "node:fs";
+import { promises as fs, existsSync, readFileSync, writeFileSync, mkdirSync, statSync, renameSync, readdirSync, unlinkSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 
 export type Area = "public" | "state";
@@ -160,4 +161,105 @@ export function fileCache(file: string) {
       dirty = false;
     },
   };
+}
+
+
+/**
+ * A disk cache split into 256 small files by a hash of the key, loaded lazily (at most `maxLoaded` in
+ * memory), flushed per file and capped in total size (oldest files go first). It replaces one big JSON
+ * file that every process had to load whole. Same get/set/flush interface as fileCache.
+ */
+export function shardCache(dir: string, opts: { maxLoaded?: number; maxBytes?: number } = {}) {
+  const maxLoaded = opts.maxLoaded ?? 12;
+  const maxBytes = opts.maxBytes ?? 400 * 1024 * 1024;
+  const shardOf = (k: string) => createHash("sha1").update(k).digest("hex").slice(0, 2);
+  const fileOf = (id: string) => path.join(dir, id + ".json");
+  type Shard = { map: Record<string, any>; dirty: boolean; seenAt: number };
+  const loaded = new Map<string, Shard>(); // insertion order = least recently used first
+  const mt = (f: string) => {
+    try {
+      return statSync(f).mtimeMs;
+    } catch {
+      return 0;
+    }
+  };
+  const readDisk = (id: string): Record<string, any> | null => {
+    try {
+      return JSON.parse(readFileSync(fileOf(id), "utf8"));
+    } catch {
+      return null;
+    }
+  };
+  const write = (id: string, sh: Shard) => {
+    mkdirSync(dir, { recursive: true });
+    const f = fileOf(id);
+    if (existsSync(f) && mt(f) !== sh.seenAt) {
+      const disk = readDisk(id); // another process wrote it: keep what only the disk has
+      if (disk) for (const k of Object.keys(disk)) if (!(k in sh.map)) sh.map[k] = disk[k];
+    }
+    const tmp = f + "." + process.pid + ".tmp";
+    writeFileSync(tmp, JSON.stringify(sh.map));
+    renameSync(tmp, f);
+    sh.seenAt = mt(f);
+    sh.dirty = false;
+  };
+  const shard = (id: string): Shard => {
+    let sh = loaded.get(id);
+    if (sh) {
+      loaded.delete(id);
+      loaded.set(id, sh);
+      return sh;
+    }
+    sh = { map: readDisk(id) ?? {}, dirty: false, seenAt: mt(fileOf(id)) };
+    loaded.set(id, sh);
+    while (loaded.size > maxLoaded) {
+      const [oid, osh] = loaded.entries().next().value as [string, Shard];
+      loaded.delete(oid);
+      if (osh.dirty) {
+        try {
+          write(oid, osh);
+        } catch {}
+      }
+    }
+    return sh;
+  };
+  const trim = () => {
+    try {
+      const files = readdirSync(dir).filter((n) => n.endsWith(".json")).map((n) => ({ n, size: statSync(path.join(dir, n)).size, t: statSync(path.join(dir, n)).mtimeMs }));
+      let total = files.reduce((a, f) => a + f.size, 0);
+      for (const f of files.sort((a, b) => a.t - b.t)) {
+        if (total <= maxBytes) break;
+        unlinkSync(path.join(dir, f.n));
+        loaded.delete(f.n.slice(0, -5));
+        total -= f.size;
+      }
+    } catch {}
+  };
+  return {
+    get: (k: string) => shard(shardOf(k)).map[k],
+    set: (k: string, v: any) => {
+      const sh = shard(shardOf(k));
+      sh.map[k] = v;
+      sh.dirty = true;
+    },
+    flush: () => {
+      for (const [id, sh] of loaded) if (sh.dirty) write(id, sh);
+      trim();
+    },
+  };
+}
+
+/** One-time split of an old single-file cache into shards (run with the worker stopped). */
+export function splitIntoShards(oldFile: string, dir: string): number {
+  if (!existsSync(oldFile)) return 0;
+  const all = JSON.parse(readFileSync(oldFile, "utf8")) as Record<string, any>;
+  const sc = shardCache(dir, { maxLoaded: 300 });
+  let n = 0;
+  for (const k of Object.keys(all)) {
+    sc.set(k, all[k]);
+    n++;
+  }
+  sc.flush();
+  renameSync(oldFile, oldFile + ".old");
+  return n;
 }

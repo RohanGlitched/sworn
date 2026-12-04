@@ -26,7 +26,7 @@ export interface RpcCallRecord {
 const gate = new Gate(3, Number(process.env.RPC_SPACING_MS || 250));
 const cache = new TtlCache<{ body: string; at: string; ms: number }>(600);
 // Confirmed transactions never change: a separate, larger cache so the hourly run re-reads none.
-const txCache = new TtlCache<{ body: string; at: string; ms: number }>(4000);
+const txCache = new TtlCache<{ body: string; at: string; ms: number }>(1500);
 const listeners: ((r: RpcCallRecord) => void)[] = [];
 /** Drop cached RPC answers (the watcher re-reads the chain the moment an account changes). */
 export function clearRpcCache() {
