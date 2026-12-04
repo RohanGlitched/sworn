@@ -170,7 +170,7 @@ The latest 10 runs, with their transactions, are in [`/api/demo/status`](https:/
 - **`GET /api/check/{mint}`** answers "is this token's filing holding up?" from published rulings only (never live Coingecko or chain calls). It returns counts per verdict and the open notices; rulings held for hand-check appear only as a count, with status `not_final`.
 - **MCP, read-only, at `/api/mcp`:** `check_token`, `get_ruling`, `list_notices` and `get_seal`. All go through the same gated projection as the site.
 - **Issuer reply Blink, `/api/actions/reply/{notice}`:** a Solana Action that lets an issuer answer a notice with a devnet memo they sign themselves. It was run end to end with an external signer: [5AFoopT9...F11VnBuJ on devnet](https://explorer.solana.com/tx/5AFoopT9xCLtsSabcTczWC2nudDqCov7Yhud5rqnbZ5morEZeMmoKiQnTb8banQiTfTR3ovy7peozbANF11VnBuJ?cluster=devnet) (record in `docs/actions-e2e-proof.json`).
-- **Control-arm evaluation:** on the 36 of 42 claims whose truth can be read, Sworn is right on 31 (86%) and the same model with no tools on 24 (67%). Sworn's five misses are stated in [docs/EVAL.md](docs/EVAL.md): a launch or cap figure raised by 20 to 25 percent still passed rule S-101, which has since been changed. Data: `/api/eval`.
+- **Control-arm evaluation:** on the 34 scored claims whose truth can be read, Sworn is right on 28 (82%) and the same model with no tools on 22 (65%). Sworn's misses are stated in [docs/EVAL.md](docs/EVAL.md): it cannot catch an overstated hard cap (rule S-101 treats a cap as a ceiling), and the first run, before S-101 was changed, scored 29 of 34 and stays in the write-up beside the two later runs. Data: `/api/eval`.
 
 ## Legal care
 
