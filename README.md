@@ -6,7 +6,7 @@
 <img alt="Filings" src="https://img.shields.io/badge/Solana%20filings-32-1a2233">
   <img alt="Seals" src="https://img.shields.io/badge/seals-Solana%20devnet-b3142e">
   <img alt="Data" src="https://img.shields.io/badge/data-Coingecko%20Pro%20API-f2c230">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-159%20passing-1e3fae">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-161%20passing-1e3fae">
 <!--/stats:badges-->
   <img alt="License" src="https://img.shields.io/badge/license-MIT-5e6672">
 </p>
@@ -35,7 +35,7 @@ npm run dev         # http://localhost:3101, serving the committed register in d
 ```
 
 <!--stats:tests-->
-159 of 161 unit tests pass, in 18 files
+161 of 163 unit tests pass, in 19 files
 <!--/stats:tests-->.
 
 With no Coingecko key the site serves the committed rulings, and "Re-run this check" falls back to the stored ruling. One part of the agent runs end to end with no Coingecko key, because Coingecko doesn't index devnet tokens: re-rule Sworn's own demonstration filing against Solana devnet.
@@ -83,11 +83,11 @@ Coingecko data is one of the sources behind 22 of the 256 public rulings (it dec
 <!--/stats:evidence-->
 
 <!--stats:seal-->
-The latest seal is S-498997-2: 266 leaves, root `37951a55fbf0773d…`, devnet transaction `3Zk57vpdigwx…`.
+The latest seal is S-499007: 266 leaves, root `f26ec89e4627ae76…`, devnet transaction `5eqUwk8M5Wfe…`.
 <!--/stats:seal-->
 
 <!--stats:notices-->
-Notices: 8 about real issuers are under review (only the number and filing are public), 4 were withdrawn before any hand check (their text stays private; the withdrawal is sealed), and 35 are demonstration notices (D-series, on Sworn's own devnet token).
+Notices: 8 about real issuers are under review (only the number and filing are public), 4 were withdrawn before any hand check (their text stays private; the withdrawal is sealed), and 37 are demonstration notices (D-series, on Sworn's own devnet token).
 <!--/stats:notices-->
 A notice that is withdrawn before anyone has checked it by hand is kept as a stub: number, filing, dates and seals, never its text. Issuers reply through a public GitHub issue form (`CONTACT_URL`). Every notice and withdrawal is sealed on Solana devnet.
 
@@ -109,7 +109,7 @@ Findings that ask an issuer to explain something are not shown here or anywhere 
 | Examiner | 21 fixed, versioned verifiers check claims against Coingecko and Solana mainnet, every call kept as an exhibit | `lib/core/verifiers.ts` |
 | Crier | Files a notice for what doesn't hold. A notice about a real issuer stays under review (only its number and filing are public) until a hand check and 48 h notice to the issuer; an open notice is rebuilt from the current ruling on every run. Only a person withdraws a real notice; a degraded run never does | `worker/crier.ts` |
 | Notary | Seals every notice, withdrawal and cure at once, and a Merkle root of all rulings whenever they change, as Solana devnet memos; each root memo names the root before it, so seals form a chain. Signs only with `NOTARY_ENABLED=1`. Rulings are staged, sealed, then published together, so the register and its seal always match | `worker/notary.ts` |
-| Watcher | Follows the demonstration lock on devnet (account subscription plus a 20 s poll with backoff), and on mainnet the 53 token accounts held by 25 of the 41 wallets real filings declare (read-only, one getMultipleAccounts call every 2 minutes); re-rules a claim when its wallet changes | `worker/watcher.ts`, `worker/mainwatch.ts` |
+| Watcher | Follows the demonstration lock on devnet (account subscription plus a 20 s poll with backoff), and on mainnet every token account held by a wallet a real filing declares (read-only, one getMultipleAccounts call every 2 minutes; the list is rebuilt after each hourly run, and [/agent](https://sworn-three.vercel.app/agent) shows how many it polls now); re-rules a claim when its wallet changes | `worker/watcher.ts`, `worker/mainwatch.ts` |
 | Scheduler | One service on a small VM: the hourly run at :05 UTC in its own process, so a staged breach never waits for it; a queue for the daily sweep, the watchers and demo requests; a heartbeat every minute; its last runs survive a restart | `worker/daemon.ts`, `deploy/vm/` |
 
 Every job is logged with its trigger (schedule, watcher, a request from the site, or a manual run), every call it made, and what it cost: [/agent](https://sworn-three.vercel.app/agent).
@@ -150,15 +150,15 @@ Data provided by [Coingecko](https://www.coingecko.com/en/api). On-chain data pr
 [/demo](https://sworn-three.vercel.app/demo) stages a breach of Sworn's own demonstration filing on devnet. The watcher sees the token account change, W-202 rules Breached, the crier files a notice and the notary seals it; after the cure the ruling returns to Holds, the notice is marked cured and the cure is sealed. One staging every 10 minutes, 40 a day.
 
 <!--stats:demo-->
-Measured on the worker VM over 34 staged breaches, from the breach transaction's confirmation (commitment confirmed, as the sender saw it). These are the figures `/api/demo/status` shows now, and they include operator bench runs as well as runs started from the site; the split is on [/demo](https://sworn-three.vercel.app/demo).
+Measured on the worker VM over 36 staged breaches, from the breach transaction's confirmation (commitment confirmed, as the sender saw it). These are the figures `/api/demo/status` shows now, and they include operator bench runs as well as runs started from the site; the split is on [/demo](https://sworn-three.vercel.app/demo).
 
 | Step | Median | 90th pct | Slowest |
 |---|---|---|---|
 | Watcher sees the token account change | 0.36 s | 0.76 s | 1.11 s |
 | (the same, counted from sending the transaction) | 1.11 s | 1.70 s | 2.10 s |
-| W-202 rules Breached and the notice is filed | 3.59 s | 7.00 s | 45.56 s |
-| The notice's memo confirms on devnet | 4.84 s | 10.01 s | 46.64 s |
-| Watcher sees the cure | 0.24 s | 0.63 s | 1.01 s |
+| W-202 rules Breached and the notice is filed | 3.64 s | 7.95 s | 45.56 s |
+| The notice's memo confirms on devnet | 4.89 s | 10.44 s | 46.64 s |
+| Watcher sees the cure | 0.23 s | 0.63 s | 1.01 s |
 <!--/stats:demo-->
 
 The slowest runs are cold-cache ones: devnet RPC reads of the lock wallet's history, which the worker now reads when it starts. The hourly run has its own process, so a staging never waits for it. The worker both stages the transfer and watches for it; this measures the pipeline, not an outside observer.
@@ -229,5 +229,5 @@ tests/          vitest
 MIT licence.
 
 <!--stats:asof-->
-_Numbers in this README were generated by `scripts/readme-stats.ts` from sworn-three.vercel.app on 2026-12-04 13:48 UTC._
+_Numbers in this README were generated by `scripts/readme-stats.ts` from sworn-three.vercel.app on 2026-12-04 23:18 UTC._
 <!--/stats:asof-->
