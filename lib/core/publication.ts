@@ -92,7 +92,9 @@ export function countsOf(rulings: Pick<Ruling, "verdict">[]): Record<Verdict, nu
 export function gateSet<T extends RulingSet>(set: T, gate: GateMap): T {
   if (!set.rulings.some((r) => gate.has(r.claimId))) return { ...set, counts: { ...zeroCounts(), ...set.counts } };
   const rulings = set.rulings.map((r) => (gate.has(r.claimId) ? withheldRuling(r, gate.get(r.claimId)!) : redactHeld(r, [...gate.keys()])));
-  return { ...set, rulings, counts: countsOf(rulings) };
+  // the struck list's duplicate notes may name a held claim
+  const struck = set.struck ? redactHeld(set.struck, [...gate.keys()]) : set.struck;
+  return { ...set, rulings, struck, counts: countsOf(rulings) };
 }
 
 /** A public ruling or claim note never names a held claim: its id becomes "a claim held for hand check". */

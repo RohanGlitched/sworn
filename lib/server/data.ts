@@ -138,6 +138,15 @@ export function gateRulingSet(set: RulingSet, review: Map<string, string[]>): Ru
 /** Claim ids withheld on a filing, for the history and the log. */
 export async function withheldClaims(): Promise<{ claimId: string; headline: string; notice: string; slug: string; filingId: string }[]> {
   const idx = await getIndex();
+  // The worker keeps the claims held right now in the private state area (state/held-now.json): the public rulings
+  // carry only opaque ids, so this is the only way the site knows which claims (and which text) to leave out.
+  const now = await store().readJSON<string[]>("state", "held-now.json").catch(() => null);
+  if (now) {
+    return now.map((id) => {
+      const slug = id.replace(/-c\d+$/, "");
+      return { claimId: id, headline: "", notice: "", slug, filingId: idx.find((m) => m.slug === slug)?.filingId ?? "" };
+    });
+  }
   const out: { claimId: string; headline: string; notice: string; slug: string; filingId: string }[] = [];
   const review = await reviewNotices();
   for (const m of idx) {

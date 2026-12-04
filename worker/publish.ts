@@ -20,6 +20,13 @@ export async function ensureHeldSalt(): Promise<void> {
   setHeldSalt(salt);
 }
 
+/** The claims held right now, in state only: the site reads it to leave their text out (the public rulings carry opaque ids). */
+export async function writeHeldNow(gate: GateMap): Promise<void> {
+  const ids = [...gate.keys()].sort();
+  const before = await store.readJSON<string[]>("state", "held-now.json");
+  if (!before || JSON.stringify(before) !== JSON.stringify(ids)) await store.writeJSON("state", "held-now.json", ids);
+}
+
 /** A seal with every leaf open: the state copy, or the public one while it holds no held leaf. */
 export async function readFullSeal(name: string): Promise<Seal | null> {
   const s = await store.readJSON<Seal>("state", `seals-full/${name}.json`);
@@ -94,6 +101,7 @@ export async function publishSet(set: RulingSet, opts: { history?: boolean; gate
   }
   await store.writeJSON("state", FULL(set.filingId), set);
   await store.writeJSON("public", FULL(set.filingId), gateSet(set, gate));
+  await writeHeldNow(gate);
 }
 
 /**
@@ -152,6 +160,7 @@ export async function regateAll(): Promise<{ withheld: number; rewritten: number
   for (const id of everHeld) if (!seen.has(id)) withheld.push({ claimId: id, headline: "" });
   rewritten += await scrubLogs(withheld);
   rewritten += await regateSeals(gate);
+  await writeHeldNow(gate);
   return { withheld: withheld.length, rewritten };
 }
 
