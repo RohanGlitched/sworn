@@ -1,8 +1,8 @@
 {
  "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
  "slug": "flash-trade",
- "ruledAt": "2026-12-03T13:17:09.298Z",
- "runId": "run-20261203T130504Z",
+ "ruledAt": "2026-12-03T22:17:09.359Z",
+ "runId": "run-20261203T221608Z",
  "counts": {
   "holds": 6,
   "differs": 0,
@@ -25,7 +25,7 @@
    "slug": "flash-trade",
    "rule": "G-701",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:17:01.158Z",
+   "checkedAt": "2026-12-03T22:17:04.555Z",
    "verdict": "cant_check",
    "headline": "No multisig address given",
    "said": "A 3-of-7 multisig controls it.",
@@ -41,13 +41,13 @@
    "slug": "flash-trade",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:17:01.641Z",
+   "checkedAt": "2026-12-03T22:17:04.612Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "SPL Token mint, 1,199,964,688.07 FAF on chain",
+   "headline": "SPL Token mint, 1,199,964,688.04 FAF on chain",
    "said": "The token's mint on Solana is FAFxVx…DFjFAF.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to flash-trade, slot 476,984,515.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to flash-trade, slot 477,135,482.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -61,11 +61,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 69,
-     "at": "2026-12-03T13:17:01.227Z",
-     "slot": 476984515,
-     "sha256": "bb2bad6b2e7caac9981df92aa39c8b2d4004212a7bc33e4c29ef3f3f7425a952",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984515},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo\",\"supply\":\"1199964688065783\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":509}\n",
+     "ms": 55,
+     "at": "2026-12-03T22:17:04.611Z",
+     "slot": 477135482,
+     "sha256": "8eab305ab5f04c39ac270ef15a7825042f2baaf232e0c779548cb2c1b6dd1eba",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135482},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo\",\"supply\":\"1199964688036289\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":125}\n",
      "cached": false,
      "letter": "E"
     },
@@ -74,33 +74,34 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF/info",
      "status": 200,
-     "ms": 413,
-     "at": "2026-12-03T13:17:01.640Z",
-     "sha256": "ecc20bc7012633621a406603e457f11a1832c9884ef5c136b7fcc64aa62cec4c",
+     "ms": 199,
+     "at": "2026-12-03T14:06:59.575Z",
+     "sha256": "fa346e3069a2297d61131d7a9126278f2fd18f8c49c59774519181dad91247f0",
      "excerpt": "{\"data\":{\"id\":\"solana_FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\",\"type\":\"token\",\"attributes\":{\"address\":\"FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\",\"name\":\"Flash.Trade\",\"symbol\":\"FAF\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/55220/large/FAF_CIRCLE.png?1761289017\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/55220/thumb/FAF_CIRCLE.png?1761289017\",\"small\":\"https://coin-images.coingecko.com/coins/images/55220/small/FAF_CIRCLE.png?1761289017\",\"large\":\"https://coin-images.coingecko.com/coins/images/55220/large/FAF_CIRCLE.png?1761289017\"},\"ba…",
-     "cached": false,
+     "cached": true,
      "letter": "F"
     }
    ],
-   "slot": 476984515,
+   "slot": 477135482,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "ef911586010c0da0b579b5565738ff56412c7c359d41bbd3fef1edc325cea54a",
-   "rulingHash": "8710020e78da69d03e7964f2e23b61e1ee17e57e071392ba211a5355b0b58033"
+   "cgAsOf": "2026-12-03T14:06:59.575Z",
+   "evidenceRoot": "f48a230758135c487d627bf497b2a85a12d74572c87677cbedf83e1371c7e2f3",
+   "rulingHash": "1ea26a5b74b1051146d658ca3024ab52f5688088e90ce19f14c3b30c948d6bae"
   },
   {
    "claimId": "flash-trade-c03",
    "filingId": "3af2b5f1-439a-4b0d-a962-188c356acd9f",
    "slug": "flash-trade",
    "rule": "S-101",
-   "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:17:01.821Z",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T22:17:04.613Z",
    "verdict": "cant_check",
    "headline": "1.2B now, 199.96M above; mint authority live",
    "said": "Supply is 1,000,000,000 FAF.",
    "shows": "1.2B now, 199.96M above; mint authority live",
-   "note": "Chain supply is 1,199,964,688.07 FAF at slot 476,984,515, 199,964,688.07 more than stated (20.00%). The mint authority (FNX9…ALwo) can still mint, and neither Coingecko nor RPC gives supply on the filing date, so Sworn can't tell whether the tokens were minted before or after the filing.",
+   "note": "Chain supply is 1,199,964,688.04 FAF at slot 477,135,482, 199,964,688.04 more than stated (20.00%). The mint authority (FNX9…ALwo) can still mint, and neither Coingecko nor RPC gives supply on the filing date, so Sworn can't tell whether the tokens were minted before or after the filing.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -114,11 +115,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 69,
-     "at": "2026-12-03T13:17:01.227Z",
-     "slot": 476984515,
-     "sha256": "bb2bad6b2e7caac9981df92aa39c8b2d4004212a7bc33e4c29ef3f3f7425a952",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984515},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo\",\"supply\":\"1199964688065783\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":509}\n",
+     "ms": 55,
+     "at": "2026-12-03T22:17:04.611Z",
+     "slot": 477135482,
+     "sha256": "8eab305ab5f04c39ac270ef15a7825042f2baaf232e0c779548cb2c1b6dd1eba",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135482},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo\",\"supply\":\"1199964688036289\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":125}\n",
      "cached": false,
      "letter": "E"
     },
@@ -127,17 +128,18 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/flash-trade?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 178,
-     "at": "2026-12-03T13:17:01.819Z",
-     "sha256": "d959af8e9ceaf5ef1035c0c96d32cd754c97cd30a2aa2b84c5f51f4dea5e8ce9",
+     "ms": 148,
+     "at": "2026-12-03T14:06:59.724Z",
+     "sha256": "54c7877594232eb3fa42acb8868533565904981eef166b41e0485238d9ddfe02",
      "excerpt": "{\"id\":\"flash-trade\",\"symbol\":\"faf\",\"name\":\"Flash.Trade\",\"web_slug\":\"flash-trade\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Perpetuals\",\"Solana Ecosystem\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices…",
-     "cached": false,
+     "cached": true,
      "letter": "D"
     }
    ],
    "decidedBy": [],
-   "evidenceRoot": "340e8aa597a41b0cf1728533a0ab8361785f5f576ecc958cedd00778ac768902",
-   "rulingHash": "57f702d172f3aec6d0bc35ebf78fa3fb65c658603f0529502492d5751cbd8a61"
+   "cgAsOf": "2026-12-03T14:06:59.724Z",
+   "evidenceRoot": "ccd519e261379ef026d40f6713ebf1bae14d614e0d12186bb6fd09f4e33b195d",
+   "rulingHash": "35637e66d934ba6cf0bc2b1931957653e3a76c051c74924c67cc22617ee540df"
   },
   {
    "claimId": "flash-trade-c04",
@@ -145,12 +147,12 @@
    "slug": "flash-trade",
    "rule": "T-002",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:17:01.821Z",
+   "checkedAt": "2026-12-03T22:17:04.613Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Mint authority FNX9…ALwo",
    "said": "A mint authority exists (held).",
-   "shows": "Mint authority is FNX9Sa…9jALwo at slot 476,984,515. Coingecko token info agrees (mint_authority: \"yes\").",
+   "shows": "Mint authority is FNX9Sa…9jALwo at slot 477,135,482. Coingecko token info agrees (mint_authority: \"yes\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -164,11 +166,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 69,
-     "at": "2026-12-03T13:17:01.227Z",
-     "slot": 476984515,
-     "sha256": "bb2bad6b2e7caac9981df92aa39c8b2d4004212a7bc33e4c29ef3f3f7425a952",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984515},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo\",\"supply\":\"1199964688065783\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":509}\n",
+     "ms": 55,
+     "at": "2026-12-03T22:17:04.611Z",
+     "slot": 477135482,
+     "sha256": "8eab305ab5f04c39ac270ef15a7825042f2baaf232e0c779548cb2c1b6dd1eba",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135482},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo\",\"supply\":\"1199964688036289\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":125}\n",
      "cached": false,
      "letter": "E"
     },
@@ -177,20 +179,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF/info",
      "status": 200,
-     "ms": 413,
-     "at": "2026-12-03T13:17:01.640Z",
-     "sha256": "ecc20bc7012633621a406603e457f11a1832c9884ef5c136b7fcc64aa62cec4c",
+     "ms": 199,
+     "at": "2026-12-03T14:06:59.575Z",
+     "sha256": "fa346e3069a2297d61131d7a9126278f2fd18f8c49c59774519181dad91247f0",
      "excerpt": "{\"data\":{\"id\":\"solana_FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\",\"type\":\"token\",\"attributes\":{\"address\":\"FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\",\"name\":\"Flash.Trade\",\"symbol\":\"FAF\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/55220/large/FAF_CIRCLE.png?1761289017\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/55220/thumb/FAF_CIRCLE.png?1761289017\",\"small\":\"https://coin-images.coingecko.com/coins/images/55220/small/FAF_CIRCLE.png?1761289017\",\"large\":\"https://coin-images.coingecko.com/coins/images/55220/large/FAF_CIRCLE.png?1761289017\"},\"ba…",
-     "cached": false,
+     "cached": true,
      "letter": "F"
     }
    ],
-   "slot": 476984515,
+   "slot": 477135482,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "ef911586010c0da0b579b5565738ff56412c7c359d41bbd3fef1edc325cea54a",
-   "rulingHash": "d6aa1c90f82bb276ad42135c6f464ac380c8f63a8db251ee6d761c351d62a002"
+   "cgAsOf": "2026-12-03T14:06:59.575Z",
+   "evidenceRoot": "f48a230758135c487d627bf497b2a85a12d74572c87677cbedf83e1371c7e2f3",
+   "rulingHash": "bedfba1a0695d450452a150b46d328c3ce78885d036d4a3d2cfc5eecce056ffd"
   },
   {
    "claimId": "flash-trade-c06",
@@ -198,7 +201,7 @@
    "slug": "flash-trade",
    "rule": "S-105",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:17:01.821Z",
+   "checkedAt": "2026-12-03T22:17:04.613Z",
    "verdict": "cant_check",
    "headline": "Schedule not complete enough to compute",
    "said": "Schedule: 24-month vest.",
@@ -215,7 +218,7 @@
    "slug": "flash-trade",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T13:17:02.130Z",
+   "checkedAt": "2026-12-03T22:17:05.107Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "An account of Streamflow",
@@ -237,16 +240,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 54,
-     "at": "2026-12-03T13:17:01.875Z",
-     "slot": 476984519,
-     "sha256": "0db028526e25c9253b207b1e2e0e00b622e7ba28e58616cc96eabc6680499b05",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984519},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8574720,\"owner\":\"strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m\",\"rentEpoch\":18446744073709551615,\"space\":1104}},\"id\":510}\n",
+     "ms": 239,
+     "at": "2026-12-03T22:17:04.852Z",
+     "slot": 477135484,
+     "sha256": "c8a0cdda6de964bd15042e421d497624a9cc6f2a7d0b94c03214ac8c75d37f3e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135484},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8574720,\"owner\":\"strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m\",\"rentEpoch\":18446744073709551615,\"space\":1104}},\"id\":126}\n",
      "cached": false,
      "letter": "G"
     }
    ],
-   "slot": 476984519,
+   "slot": 477135484,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -259,7 +262,7 @@
    "slug": "flash-trade",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T13:17:02.618Z",
+   "checkedAt": "2026-12-03T22:17:05.607Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "An account of Streamflow",
@@ -281,16 +284,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 238,
-     "at": "2026-12-03T13:17:02.369Z",
-     "slot": 476984522,
-     "sha256": "9e416fc5d7e668c1b01460d156f79765e6ef6f1a926016310efdc82db9b2769e",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984522},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8574720,\"owner\":\"strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m\",\"rentEpoch\":18446744073709551615,\"space\":1104}},\"id\":512}\n",
+     "ms": 249,
+     "at": "2026-12-03T22:17:05.356Z",
+     "slot": 477135486,
+     "sha256": "571db853abf6ff3384401d508799e2bb9b82e6bf2b093fd7a9515f2807f19d1e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135486},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8574720,\"owner\":\"strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m\",\"rentEpoch\":18446744073709551615,\"space\":1104}},\"id\":128}\n",
      "cached": false,
      "letter": "H"
     }
    ],
-   "slot": 476984522,
+   "slot": 477135486,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -303,13 +306,13 @@
    "slug": "flash-trade",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T13:17:03.118Z",
+   "checkedAt": "2026-12-03T22:17:06.105Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Declared address: FV5ZUc…p1PBLm.",
-   "shows": "An account exists at FV5ZUc…p1PBLm, owned by the System program (a plain wallet), at slot 476,984,523. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at FV5ZUc…p1PBLm, owned by the System program (a plain wallet), at slot 477,135,489. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -327,16 +330,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 258,
-     "at": "2026-12-03T13:17:02.876Z",
-     "slot": 476984523,
-     "sha256": "2ec30296cf74ab0ea3e792b0f84211af294ba2de1133c9088bf802f13da6e746",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984523},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":79660528141,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":514}\n",
+     "ms": 247,
+     "at": "2026-12-03T22:17:05.855Z",
+     "slot": 477135489,
+     "sha256": "d5a5b75f72bd9139bfe687c28eeafcf503d4768ff796394a9748137038831e7c",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135489},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":79660528141,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":130}\n",
      "cached": false,
      "letter": "I"
     }
    ],
-   "slot": 476984523,
+   "slot": 477135489,
    "decidedBy": [],
    "rulingHash": "357ab9ed9b5c5a46632b045407b486bf444b7b56a4e33341d2e19346c0e406e0"
   },
@@ -346,7 +349,7 @@
    "slug": "flash-trade",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T13:17:03.618Z",
+   "checkedAt": "2026-12-03T22:17:06.607Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "An account of Squads v4",
@@ -368,16 +371,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 252,
-     "at": "2026-12-03T13:17:03.370Z",
-     "slot": 476984525,
-     "sha256": "f60237afb13fa53a75d301cb4423d674beb4f13269b51620e2d1caf4a5fe8093",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984525},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1524240,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":91}},\"id\":516}\n",
+     "ms": 255,
+     "at": "2026-12-03T22:17:06.360Z",
+     "slot": 477135491,
+     "sha256": "273b9bc5928782d1fd5d2d16de79f5ae76d22676dd15b92093f158125c4f97f1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135491},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1524240,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":91}},\"id\":132}\n",
      "cached": false,
      "letter": "J"
     }
    ],
-   "slot": 476984525,
+   "slot": 477135491,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -390,7 +393,7 @@
    "slug": "flash-trade",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T13:17:04.134Z",
+   "checkedAt": "2026-12-03T22:17:07.116Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "An account of Squads v4",
@@ -412,16 +415,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 252,
-     "at": "2026-12-03T13:17:03.870Z",
-     "slot": 476984528,
-     "sha256": "e86a7018385c373f0167e378a42aa615d1ee65d9f7fb9f06df777cb0530e7324",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984528},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1524240,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":91}},\"id\":518}\n",
+     "ms": 253,
+     "at": "2026-12-03T22:17:06.860Z",
+     "slot": 477135494,
+     "sha256": "4018d7411e319aa01e62b4cd966310830ad7cf03806b5323b49bb2c973f2349f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135494},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1524240,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":91}},\"id\":134}\n",
      "cached": false,
      "letter": "K"
     }
    ],
-   "slot": 476984528,
+   "slot": 477135494,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -487,27 +490,27 @@
    }
   }
  ],
- "priceUsd": 0.00007087,
- "supplyNow": 1199964688.065783,
+ "priceUsd": 0.00007089,
+ "supplyNow": 1199964688.036289,
  "seal": {
-  "sealId": "S-498973",
-  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "sealId": "S-498984",
+  "tx": "5dSZ5uh7JKGDboahaDZiqsmpXzWCBZFpTYYbAorhUTWdUUsi6g5chiofsNBg1JPDHW8diuDBZb4qHX4reLZdcsuz",
   "cluster": "devnet",
-  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+  "root": "a5b81ac9a63c394c0733b69552ecdb184d77a5be0e8f48bb96d2b20e9fbb13b7"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-03T13:17:04.243Z",
+   "at": "2026-12-03T14:07:02.245Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF/top_holders",
     "status": 200,
-    "ms": 105,
-    "at": "2026-12-03T13:17:04.243Z",
-    "sha256": "fdf2f58233a3bc88c88b82b68c9b8065d997087617b310c9eeb2b92c16b4bb6e",
-    "excerpt": "{\"data\":{\"id\":\"solana_FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T12:54:43.657Z\",\"holders\":[{\"rank\":1,\"address\":\"Gxvt2wKNiDZcnEK8GQ6Cyb8x1Kvm4nm2kT2itDmYdEFa\",\"label\":\"LP\",\"amount\":\"471071523.313553\",\"percentage\":\"39.2571\",\"value\":\"33258.72\"},{\"rank\":2,\"address\":\"DZXvpx65YyhxQpuXMWvJPAmR87bUBeU7a3msvQEXfxXa\",\"label\":null,\"amount\":\"150000000.0\",\"percentage\":\"12.5004\",\"value\":\"10590.34\"},{\"rank\":3,\"address\":\"2pcGvd4915gjWS6fhjKXtX4yDorpa6HJpWurz4dBJNFX\",\"label\":null,\"amount\":\"51490693.576726\",\"percentage\":\"4.291\",\"value\":\"3635.36\"…",
-    "cached": false
+    "ms": 211,
+    "at": "2026-12-03T14:07:02.245Z",
+    "sha256": "ec00598a1451763f0ea678482ffe2e7810d81cd97cc1db6c51da70aed1c010e4",
+    "excerpt": "{\"data\":{\"id\":\"solana_FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:54:24.115Z\",\"holders\":[{\"rank\":1,\"address\":\"Gxvt2wKNiDZcnEK8GQ6Cyb8x1Kvm4nm2kT2itDmYdEFa\",\"label\":\"LP\",\"amount\":\"471071523.313553\",\"percentage\":\"39.2571\",\"value\":\"33258.72\"},{\"rank\":2,\"address\":\"DZXvpx65YyhxQpuXMWvJPAmR87bUBeU7a3msvQEXfxXa\",\"label\":null,\"amount\":\"150000000.0\",\"percentage\":\"12.5004\",\"value\":\"10590.34\"},{\"rank\":3,\"address\":\"2pcGvd4915gjWS6fhjKXtX4yDorpa6HJpWurz4dBJNFX\",\"label\":null,\"amount\":\"51490693.576726\",\"percentage\":\"4.291\",\"value\":\"3635.36\"…",
+    "cached": true
    },
    "undeclared": [
     {
@@ -605,23 +608,26 @@
    "checked": 10
   },
   "cgVsChain": {
-   "at": "2026-12-03T13:17:01.819Z",
-   "chainSupply": 1199964688.065783,
+   "at": "2026-12-03T14:06:59.724Z",
+   "platforms": [
+    "solana"
+   ],
+   "multichain": false,
+   "chainSupply": 1199964688.036289,
    "cgTotal": 1199964688.065783,
    "cgCirculating": 1199964688.065783,
-   "totalGapPercent": 0,
+   "totalGapPercent": 2.457909591755007e-9,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/flash-trade?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 178,
-     "at": "2026-12-03T13:17:01.819Z",
-     "sha256": "d959af8e9ceaf5ef1035c0c96d32cd754c97cd30a2aa2b84c5f51f4dea5e8ce9",
+     "ms": 148,
+     "at": "2026-12-03T14:06:59.724Z",
+     "sha256": "54c7877594232eb3fa42acb8868533565904981eef166b41e0485238d9ddfe02",
      "excerpt": "{\"id\":\"flash-trade\",\"symbol\":\"faf\",\"name\":\"Flash.Trade\",\"web_slug\":\"flash-trade\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Perpetuals\",\"Solana Ecosystem\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices…",
-     "cached": false,
-     "letter": "D"
+     "cached": true
     },
     {
      "source": "solana-rpc",
@@ -634,11 +640,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 69,
-     "at": "2026-12-03T13:17:01.227Z",
-     "slot": 476984515,
-     "sha256": "bb2bad6b2e7caac9981df92aa39c8b2d4004212a7bc33e4c29ef3f3f7425a952",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984515},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo\",\"supply\":\"1199964688065783\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":509}\n",
+     "ms": 55,
+     "at": "2026-12-03T22:17:04.611Z",
+     "slot": 477135482,
+     "sha256": "8eab305ab5f04c39ac270ef15a7825042f2baaf232e0c779548cb2c1b6dd1eba",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135482},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo\",\"supply\":\"1199964688036289\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":125}\n",
      "cached": false,
      "letter": "E"
     }

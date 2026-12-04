@@ -1,8 +1,8 @@
 {
  "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
  "slug": "helium",
- "ruledAt": "2026-12-03T13:17:22.494Z",
- "runId": "run-20261203T130504Z",
+ "ruledAt": "2026-12-03T22:17:17.664Z",
+ "runId": "run-20261203T221608Z",
  "counts": {
   "holds": 4,
   "differs": 0,
@@ -25,7 +25,7 @@
    "slug": "helium",
    "rule": "S-105",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:17:17.937Z",
+   "checkedAt": "2026-12-03T22:17:13.152Z",
    "verdict": "cant_check",
    "headline": "Schedule computes: 100% unlocked, 0 still locked",
    "said": "Schedule: 36-month vest.",
@@ -42,12 +42,12 @@
    "slug": "helium",
    "rule": "G-701",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:17:18.446Z",
+   "checkedAt": "2026-12-03T22:17:13.650Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "3 of 5 voters on chain",
    "said": "A 3-of-5 multisig controls it.",
-   "shows": "The Squads v4 account requires 3 approvals; 5 of its 6 members have the vote permission (slot 476,984,596).",
+   "shows": "The Squads v4 account requires 3 approvals; 5 of its 6 members have the vote permission (slot 477,135,525).",
    "exhibits": [
     {
      "source": "solana-rpc",
@@ -60,16 +60,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 261,
-     "at": "2026-12-03T13:17:18.445Z",
-     "slot": 476984596,
-     "sha256": "8a1d17a93d46a55287ea533cd80ab3235e078e1c04a4636edae00280c2751ffc",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984596},\"value\":{\"data\":[\"4HR5ukShT+znhz6LTE/972OZg8cmU35SkKgJuHXGGr8hv03j7Jsj2gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAwAAAAAAAAACgAAAAAAAAAAEMKTTsdK4uv8SAEvfyIS4SwzQEkwqWgh93miS2OjSD+/8GAAAAC3uovEKEJXys2e/CiEU0p+q99APtpzq/o7xTXUqd4MwHDEKdiL2cCeGYLLHxZODfSGrTC0/U6Ee2cddnH5ZqBg0Bx3awK5TOZv+LkVtaLy9/WRXHI2YSJ03BrgPvIA3lkKAH0HELFEaoAkY/k5GeAKy/g2mD32LdnMJvkt5a4oaA3QgH4kDsEURt2P67PrMa8Q1zY7A6YeaoP18yciOz/1n31LAH923CgnrupO+vVd5XaOFn017ZOICM5NzMWmdan1TRVoQH923CgnrupO+vVd5XaOFn017ZOICM5NzMWmdan1TRVoQHAAAAAAAAAAAAAAAAAAAAA…",
+     "ms": 244,
+     "at": "2026-12-03T22:17:13.650Z",
+     "slot": 477135525,
+     "sha256": "be663c98473146dddf088b558492c1eb562991d98ad1b9fdd09d6575a81ef509",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135525},\"value\":{\"data\":[\"4HR5ukShT+znhz6LTE/972OZg8cmU35SkKgJuHXGGr8hv03j7Jsj2gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAwAAAAAAAAACgAAAAAAAAAAEMKTTsdK4uv8SAEvfyIS4SwzQEkwqWgh93miS2OjSD+/8GAAAAC3uovEKEJXys2e/CiEU0p+q99APtpzq/o7xTXUqd4MwHDEKdiL2cCeGYLLHxZODfSGrTC0/U6Ee2cddnH5ZqBg0Bx3awK5TOZv+LkVtaLy9/WRXHI2YSJ03BrgPvIA3lkKAH0HELFEaoAkY/k5GeAKy/g2mD32LdnMJvkt5a4oaA3QgH4kDsEURt2P67PrMa8Q1zY7A6YeaoP18yciOz/1n31LAH923CgnrupO+vVd5XaOFn017ZOICM5NzMWmdan1TRVoQH923CgnrupO+vVd5XaOFn017ZOICM5NzMWmdan1TRVoQHAAAAAAAAAAAAAAAAAAAAA…",
      "cached": false,
      "letter": "A"
     }
    ],
-   "slot": 476984596,
+   "slot": 477135525,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -82,13 +82,13 @@
    "slug": "helium",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:17:18.603Z",
+   "checkedAt": "2026-12-03T22:17:13.651Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "SPL Token mint, 205,805,396.83 HNT on chain",
+   "headline": "SPL Token mint, 205,776,476.14 HNT on chain",
    "said": "The token's mint on Solana is hntyVP…1oxWux.",
-   "shows": "A SPL Token mint with 8 decimals; Coingecko maps it to helium, slot 476,984,594.",
+   "shows": "A SPL Token mint with 8 decimals; Coingecko maps it to helium, slot 477,135,518.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -102,11 +102,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 53,
-     "at": "2026-12-03T13:17:17.936Z",
-     "slot": 476984594,
-     "sha256": "f684d8cbd01cf84b27958256d3f47e08a475b0758a26fad93706ac06ceac2408",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984594},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"3QqEkX1juz4bW8mCQBMJLWjEpHqYawvbEUvpc6iwYom3\",\"supply\":\"20580539683033590\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":21621848112,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":548}\n",
+     "ms": 48,
+     "at": "2026-12-03T22:17:13.151Z",
+     "slot": 477135518,
+     "sha256": "ab1d3717a598966beb68fc6a33e2c2b7450e1b6d73f3fae39b707ad74ce1791f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135518},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"3QqEkX1juz4bW8mCQBMJLWjEpHqYawvbEUvpc6iwYom3\",\"supply\":\"20577647614351799\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":21621848112,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":152}\n",
      "cached": false,
      "letter": "D"
     },
@@ -115,33 +115,34 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux/info",
      "status": 200,
-     "ms": 156,
-     "at": "2026-12-03T13:17:18.602Z",
-     "sha256": "f36084a794c64ee94ac71edf908b7d7df8ced4936a0c9b31ac7c2f0e28d9edb1",
+     "ms": 165,
+     "at": "2026-12-03T14:07:13.497Z",
+     "sha256": "aea8bd8a46f7f96f40507f0603e779c061d3ede519a8c5b837021e960353f4f8",
      "excerpt": "{\"data\":{\"id\":\"solana_hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\",\"type\":\"token\",\"attributes\":{\"address\":\"hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\",\"name\":\"Helium Network Token\",\"symbol\":\"HNT\",\"decimals\":8,\"image_url\":\"https://coin-images.coingecko.com/coins/images/4284/large/helium_logo_use.png?1748092589\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/4284/thumb/helium_logo_use.png?1748092589\",\"small\":\"https://coin-images.coingecko.com/coins/images/4284/small/helium_logo_use.png?1748092589\",\"large\":\"https://coin-images.coingecko.com/coins/images/4284/large/helium_logo_u…",
-     "cached": false,
+     "cached": true,
      "letter": "C"
     }
    ],
-   "slot": 476984594,
+   "slot": 477135518,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "62bc691294866f2edaea51a4b16448aab25acd60827d9ae4b3f8965c0291074f",
-   "rulingHash": "360f3c4d39120714f9fac294413742d26f85aee22fd9e176e7c867a25d91b2d3"
+   "cgAsOf": "2026-12-03T14:07:13.497Z",
+   "evidenceRoot": "9d319a2570234d79197839ee43fb37adf5f893e8ab01d48de5a016b19b760c85",
+   "rulingHash": "4e58f595bd242f058759308f1a073ed3741f8521964c659355f3d0433b27326a"
   },
   {
    "claimId": "withheld-claim",
    "filingId": "3a604426-0736-42ea-82b9-04054cb998b3",
    "slug": "helium",
    "rule": "S-101",
-   "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:17:18.769Z",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T22:17:13.652Z",
    "verdict": "cant_check",
-   "headline": "As-of figure; +11.78M since, per its terms",
+   "headline": "As-of figure; +11.75M since, per its terms",
    "said": "Supply as of 6 Oct 2026 is 194,024,144 HNT.",
-   "shows": "As-of figure; +11.78M since, per its terms",
-   "note": "Neither Coingecko nor RPC gives total supply at a past date, so the 6 Oct 2026 figure is not re-checked. Chain supply is 205,805,396.83 HNT at slot 476,984,594, up 11,781,252.83 since (199.7K a day over 59 days), in line with the filing's own issuance terms.",
+   "shows": "As-of figure; +11.75M since, per its terms",
+   "note": "Neither Coingecko nor RPC gives total supply at a past date, so the 6 Oct 2026 figure is not re-checked. Chain supply is 205,776,476.14 HNT at slot 477,135,518, up 11,752,332.14 since (199.2K a day over 59 days), in line with the filing's own issuance terms.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -155,11 +156,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 53,
-     "at": "2026-12-03T13:17:17.936Z",
-     "slot": 476984594,
-     "sha256": "f684d8cbd01cf84b27958256d3f47e08a475b0758a26fad93706ac06ceac2408",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984594},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"3QqEkX1juz4bW8mCQBMJLWjEpHqYawvbEUvpc6iwYom3\",\"supply\":\"20580539683033590\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":21621848112,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":548}\n",
+     "ms": 48,
+     "at": "2026-12-03T22:17:13.151Z",
+     "slot": 477135518,
+     "sha256": "ab1d3717a598966beb68fc6a33e2c2b7450e1b6d73f3fae39b707ad74ce1791f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135518},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"3QqEkX1juz4bW8mCQBMJLWjEpHqYawvbEUvpc6iwYom3\",\"supply\":\"20577647614351799\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":21621848112,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":152}\n",
      "cached": false,
      "letter": "D"
     },
@@ -168,15 +169,16 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/helium?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 164,
-     "at": "2026-12-03T13:17:18.768Z",
-     "sha256": "11cda30c0a34129b18562985137bb16b694121566d092b3188f300e4fa5fa887",
+     "ms": 158,
+     "at": "2026-12-03T14:07:13.656Z",
+     "sha256": "0f722b67e3d09deaad16bc347509515f7de5101380f07f91f0b8df6b9aafc958",
      "excerpt": "{\"id\":\"helium\",\"symbol\":\"hnt\",\"name\":\"Helium\",\"web_slug\":\"helium\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":8,\"contract_address\":\"hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Communication\",\"Internet of Things (IOT)\",\"Smart Contract Platform\",\"Solana Ecosystem\",\"DePIN\",\"Multicoin Capital Portfolio\",\"Proof of Stake (PoS…",
-     "cached": false,
+     "cached": true,
      "letter": "E"
     }
    ],
    "decidedBy": [],
+   "cgAsOf": "2026-12-03T14:07:13.656Z",
    "evidenceRoot": "0000000000000000000000000000000000000000000000000000000000000000",
    "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
   },
@@ -186,7 +188,7 @@
    "slug": "helium",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T13:17:20.193Z",
+   "checkedAt": "2026-12-03T22:17:15.286Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Upgrade authority of 1 declared program",
@@ -208,11 +210,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-03T13:17:18.816Z",
-     "slot": 476984598,
-     "sha256": "79d63e44b51b21ea723af90eb6be4ee4896cda67be16f3d8aeba2dcc55a59bf2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984598},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":200004982482,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":551}\n",
+     "ms": 250,
+     "at": "2026-12-03T22:17:13.902Z",
+     "slot": 477135526,
+     "sha256": "a4d193e1c107190c1b8f89423e4e8ad5cdd81eee431f96443658dcc4cf786baa",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135526},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":200004982482,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":155}\n",
      "cached": false,
      "letter": "F"
     },
@@ -227,16 +229,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 348,
-     "at": "2026-12-03T13:17:20.166Z",
-     "slot": 476984603,
-     "sha256": "b3adaf4fdef1b1c035d64a7cd17106f2291d0ed6177e171befed113049a9a916",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984603},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAMAILAAAAAABAAAAAAAAAAJgvEQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAeJgPAAAAAAB4mA8AAAAAAAgAAAAAAAAAAQAAAAYAAACYmQ8AAAAAAJiZDwAAAAAAmJkPAAAAAABImgAAAAAAAEiaAAAAAAAACAAAAAAAAAABAAAABAAAAJA0EAAAAAAAkDQQAAAAAACQNBAAAAAAAMD6AAAAAAAAwPoAAAAAAAAIAAAAAAAAAAIAAAAGAAAA4DMQAAAAAADgMxAAAAAAAOAzEAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAvzYAAAAAAAC/KAAAAAAAAHsa0P4AAAAAe1rg/…",
+     "ms": 355,
+     "at": "2026-12-03T22:17:15.259Z",
+     "slot": 477135531,
+     "sha256": "8df889f2627622e83a55727db353601128c25abc929325a32c43cfba584f8869",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135531},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAMAILAAAAAABAAAAAAAAAAJgvEQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAeJgPAAAAAAB4mA8AAAAAAAgAAAAAAAAAAQAAAAYAAACYmQ8AAAAAAJiZDwAAAAAAmJkPAAAAAABImgAAAAAAAEiaAAAAAAAACAAAAAAAAAABAAAABAAAAJA0EAAAAAAAkDQQAAAAAACQNBAAAAAAAMD6AAAAAAAAwPoAAAAAAAAIAAAAAAAAAAIAAAAGAAAA4DMQAAAAAADgMxAAAAAAAOAzEAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAvzYAAAAAAAC/KAAAAAAAAHsa0P4AAAAAe1rg/…",
      "cached": false,
      "letter": "I"
     }
    ],
-   "slot": 476984598,
+   "slot": 477135526,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -249,7 +251,7 @@
    "slug": "helium",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T13:17:20.193Z",
+   "checkedAt": "2026-12-03T22:17:15.287Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -271,11 +273,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 257,
-     "at": "2026-12-03T13:17:19.573Z",
-     "slot": 476984600,
-     "sha256": "1a2d9a7e2c1c43bb22ba620cee45036c6a46948cc269c0deb481e427f90eaea9",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984600},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":554}\n",
+     "ms": 247,
+     "at": "2026-12-03T22:17:14.652Z",
+     "slot": 477135530,
+     "sha256": "401dd61d3225c046cda0893c0c1b37b9987039ebbe898aa3a0b20bb136f98514",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135530},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":158}\n",
      "cached": false,
      "letter": "H"
     },
@@ -290,16 +292,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 348,
-     "at": "2026-12-03T13:17:20.166Z",
-     "slot": 476984603,
-     "sha256": "b3adaf4fdef1b1c035d64a7cd17106f2291d0ed6177e171befed113049a9a916",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984603},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAMAILAAAAAABAAAAAAAAAAJgvEQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAeJgPAAAAAAB4mA8AAAAAAAgAAAAAAAAAAQAAAAYAAACYmQ8AAAAAAJiZDwAAAAAAmJkPAAAAAABImgAAAAAAAEiaAAAAAAAACAAAAAAAAAABAAAABAAAAJA0EAAAAAAAkDQQAAAAAACQNBAAAAAAAMD6AAAAAAAAwPoAAAAAAAAIAAAAAAAAAAIAAAAGAAAA4DMQAAAAAADgMxAAAAAAAOAzEAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAvzYAAAAAAAC/KAAAAAAAAHsa0P4AAAAAe1rg/…",
+     "ms": 355,
+     "at": "2026-12-03T22:17:15.259Z",
+     "slot": 477135531,
+     "sha256": "8df889f2627622e83a55727db353601128c25abc929325a32c43cfba584f8869",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135531},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAMAILAAAAAABAAAAAAAAAAJgvEQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAeJgPAAAAAAB4mA8AAAAAAAgAAAAAAAAAAQAAAAYAAACYmQ8AAAAAAJiZDwAAAAAAmJkPAAAAAABImgAAAAAAAEiaAAAAAAAACAAAAAAAAAABAAAABAAAAJA0EAAAAAAAkDQQAAAAAACQNBAAAAAAAMD6AAAAAAAAwPoAAAAAAAAIAAAAAAAAAAIAAAAGAAAA4DMQAAAAAADgMxAAAAAAAOAzEAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAvzYAAAAAAAC/KAAAAAAAAHsa0P4AAAAAe1rg/…",
      "cached": false,
      "letter": "I"
     }
    ],
-   "slot": 476984600,
+   "slot": 477135530,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -376,27 +378,27 @@
    }
   }
  ],
- "priceUsd": 0.202799,
- "supplyNow": 205805396.83033592,
+ "priceUsd": 0.192596,
+ "supplyNow": 205776476.143518,
  "seal": {
-  "sealId": "S-498973",
-  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "sealId": "S-498984",
+  "tx": "5dSZ5uh7JKGDboahaDZiqsmpXzWCBZFpTYYbAorhUTWdUUsi6g5chiofsNBg1JPDHW8diuDBZb4qHX4reLZdcsuz",
   "cluster": "devnet",
-  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+  "root": "a5b81ac9a63c394c0733b69552ecdb184d77a5be0e8f48bb96d2b20e9fbb13b7"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-03T13:17:20.368Z",
+   "at": "2026-12-03T14:07:15.208Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux/top_holders",
     "status": 200,
-    "ms": 174,
-    "at": "2026-12-03T13:17:20.368Z",
-    "sha256": "07dc286ce7ae54373ac19fde92f3ad230e64ebebd13b2e1e53f58f2a7412877f",
-    "excerpt": "{\"data\":{\"id\":\"solana_hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:17:01.218Z\",\"holders\":[{\"rank\":1,\"address\":\"fDoRQFLe9Gwj2LdMnqfNTA7k5WBCCbwywu8rzDJg6BR\",\"label\":null,\"amount\":\"8923744.47511454\",\"percentage\":\"4.336\",\"value\":\"1679313.8\"},{\"rank\":2,\"address\":\"9rnoVgXR4YLZ6nDARNGXH2b4pVAZDimeTFXPkTcRRzQk\",\"label\":null,\"amount\":\"8343314.47411877\",\"percentage\":\"4.054\",\"value\":\"1570085.65\"},{\"rank\":3,\"address\":\"DMXdUn7YgQuvJv8dWwQSA5cH7jxYBkRXL1aw2sbqp2vu\",\"label\":null,\"amount\":\"5953932.39122578\",\"percentage\":\"2.893\",\"value\":\"11204…",
-    "cached": false
+    "ms": 136,
+    "at": "2026-12-03T14:07:15.208Z",
+    "sha256": "83a2b815721493f65bc81083aa87922ba5668c0ad2d416be586b9b854bb52542",
+    "excerpt": "{\"data\":{\"id\":\"solana_hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T14:06:11.834Z\",\"holders\":[{\"rank\":1,\"address\":\"fDoRQFLe9Gwj2LdMnqfNTA7k5WBCCbwywu8rzDJg6BR\",\"label\":null,\"amount\":\"8923744.47511454\",\"percentage\":\"4.336\",\"value\":\"1714330.51\"},{\"rank\":2,\"address\":\"9rnoVgXR4YLZ6nDARNGXH2b4pVAZDimeTFXPkTcRRzQk\",\"label\":null,\"amount\":\"8343314.47411877\",\"percentage\":\"4.054\",\"value\":\"1602824.76\"},{\"rank\":3,\"address\":\"DMXdUn7YgQuvJv8dWwQSA5cH7jxYBkRXL1aw2sbqp2vu\",\"label\":null,\"amount\":\"5953932.39122578\",\"percentage\":\"2.893\",\"value\":\"1143…",
+    "cached": true
    },
    "undeclared": [
     {
@@ -405,7 +407,7 @@
      "label": null,
      "amount": 8923744.47511454,
      "percent": 4.336,
-     "usd": 1679313.8,
+     "usd": 1714330.51,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -415,7 +417,7 @@
      "label": null,
      "amount": 8343314.47411877,
      "percent": 4.054,
-     "usd": 1570085.65,
+     "usd": 1602824.76,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -425,7 +427,7 @@
      "label": null,
      "amount": 5953932.39122578,
      "percent": 2.893,
-     "usd": 1120440.06,
+     "usd": 1143803.25,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -435,7 +437,7 @@
      "label": null,
      "amount": 5745424.46902142,
      "percent": 2.7917,
-     "usd": 1081202.02,
+     "usd": 1103747.03,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -445,7 +447,7 @@
      "label": null,
      "amount": 5280916.01635998,
      "percent": 2.566,
-     "usd": 993788.55,
+     "usd": 1014510.84,
      "owner": "circAbx64bbsscPbQzZAUvuXpHqrCe6fLMzc2uKXz9g",
      "ask": false
     },
@@ -455,7 +457,7 @@
      "label": null,
      "amount": 5054685.85488861,
      "percent": 2.4561,
-     "usd": 951215.46,
+     "usd": 971050.01,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -465,7 +467,7 @@
      "label": null,
      "amount": 4961286.43992594,
      "percent": 2.4107,
-     "usd": 933639.1,
+     "usd": 953107.16,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -475,7 +477,7 @@
      "label": null,
      "amount": 4872536.08012393,
      "percent": 2.3675,
-     "usd": 916937.62,
+     "usd": 936057.43,
      "owner": null,
      "ask": false
     },
@@ -483,9 +485,9 @@
      "rank": 9,
      "address": "5LZkATrLwHYCQj2YuVbjjgsDZzBk6YfL4pFQRJmtboT2",
      "label": null,
-     "amount": 4821386.27553619,
-     "percent": 2.3427,
-     "usd": 907312,
+     "amount": 4805152.91644193,
+     "percent": 2.3348,
+     "usd": 923112.52,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -495,7 +497,7 @@
      "label": null,
      "amount": 4741417.07198688,
      "percent": 2.3038,
-     "usd": 892263.01,
+     "usd": 910868.3,
      "owner": "11111111111111111111111111111111",
      "ask": true
     }
@@ -504,23 +506,26 @@
    "checked": 10
   },
   "cgVsChain": {
-   "at": "2026-12-03T13:17:18.768Z",
-   "chainSupply": 205805396.83033592,
+   "at": "2026-12-03T14:07:13.656Z",
+   "platforms": [
+    "solana"
+   ],
+   "multichain": false,
+   "chainSupply": 205776476.143518,
    "cgTotal": 205805408.1458784,
    "cgCirculating": 205805408.1458784,
-   "totalGapPercent": 0.000005498175783319553,
+   "totalGapPercent": 0.014059917296000844,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/helium?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 164,
-     "at": "2026-12-03T13:17:18.768Z",
-     "sha256": "11cda30c0a34129b18562985137bb16b694121566d092b3188f300e4fa5fa887",
+     "ms": 158,
+     "at": "2026-12-03T14:07:13.656Z",
+     "sha256": "0f722b67e3d09deaad16bc347509515f7de5101380f07f91f0b8df6b9aafc958",
      "excerpt": "{\"id\":\"helium\",\"symbol\":\"hnt\",\"name\":\"Helium\",\"web_slug\":\"helium\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":8,\"contract_address\":\"hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Communication\",\"Internet of Things (IOT)\",\"Smart Contract Platform\",\"Solana Ecosystem\",\"DePIN\",\"Multicoin Capital Portfolio\",\"Proof of Stake (PoS…",
-     "cached": false,
-     "letter": "E"
+     "cached": true
     },
     {
      "source": "solana-rpc",
@@ -533,11 +538,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 53,
-     "at": "2026-12-03T13:17:17.936Z",
-     "slot": 476984594,
-     "sha256": "f684d8cbd01cf84b27958256d3f47e08a475b0758a26fad93706ac06ceac2408",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984594},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"3QqEkX1juz4bW8mCQBMJLWjEpHqYawvbEUvpc6iwYom3\",\"supply\":\"20580539683033590\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":21621848112,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":548}\n",
+     "ms": 48,
+     "at": "2026-12-03T22:17:13.151Z",
+     "slot": 477135518,
+     "sha256": "ab1d3717a598966beb68fc6a33e2c2b7450e1b6d73f3fae39b707ad74ce1791f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135518},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"3QqEkX1juz4bW8mCQBMJLWjEpHqYawvbEUvpc6iwYom3\",\"supply\":\"20577647614351799\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":21621848112,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":152}\n",
      "cached": false,
      "letter": "D"
     }

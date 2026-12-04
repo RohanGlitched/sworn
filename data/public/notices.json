@@ -198,14 +198,27 @@
   "review": "pending",
   "demo": false,
   "authoredBy": "Issuer",
-  "status": "open",
+  "status": "withdrawn",
   "issuerNotifiedAt": null,
   "issuerChannel": {
    "label": "Issuers reply here",
    "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
   },
-  "seal": null,
-  "underReview": true
+  "seal": {
+   "tx": "5hRRdX3FTyFcCZdG3dmS5MtRTgvB2ZwSiH9VpyGMeT7KYTY6pdpRWJ9FPzRqbQDtTX6TjDXcvYniFBy3rPKuwX4q",
+   "cluster": "devnet",
+   "memo": "sworn:v1:notice:N-0003:0000000000000000000000000000000000000000000000000000000000000000",
+   "at": "2026-12-03T13:40:53.349Z"
+  },
+  "withdrawnAt": "2026-12-03T16:44:56.889Z",
+  "withdrawnReason": "Withdrawn before any hand check. Sworn keeps the text of a notice that was never reviewed private; it is not published. The withdrawal itself is sealed on Solana devnet.",
+  "withdrawalSeal": {
+   "tx": "EPmvtCgogyW3TXqpqQfTqvAzP7V55fLYL5yxsPyMACkz3brDA21wjbjSsVFXeASVu3bff71dcf5EmeAqdQpCiKZ",
+   "cluster": "devnet",
+   "memo": "sworn:v1:withdraw:N-0003:8ca9201e156f6e49fca64d49cdd42ffd",
+   "at": "2026-12-03T22:54:34.161Z"
+  },
+  "stub": true
  },
  {
   "id": "N-0002",

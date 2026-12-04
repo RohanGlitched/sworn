@@ -1,8 +1,8 @@
 {
  "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
  "slug": "drift",
- "ruledAt": "2026-12-03T13:17:00.072Z",
- "runId": "run-20261203T130504Z",
+ "ruledAt": "2026-12-03T22:17:03.287Z",
+ "runId": "run-20261203T221608Z",
  "counts": {
   "holds": 6,
   "differs": 0,
@@ -25,12 +25,12 @@
    "slug": "drift",
    "rule": "T-002",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:16:56.714Z",
+   "checkedAt": "2026-12-03T22:17:00.779Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No mint authority",
    "said": "There is no mint authority.",
-   "shows": "No mint authority on the mint at slot 476,984,495. Coingecko token info agrees (mint_authority: \"no\").",
+   "shows": "No mint authority on the mint at slot 477,135,464. Coingecko token info agrees (mint_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -44,11 +44,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 49,
-     "at": "2026-12-03T13:16:56.571Z",
-     "slot": 476984495,
-     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "ms": 48,
+     "at": "2026-12-03T22:17:00.778Z",
+     "slot": 477135464,
+     "sha256": "78be60220c2b351e3bce5bfd6e7bd9aeac519d99d90bc1aaa89c1b9b741dabf3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135464},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997869765767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":114}\n",
      "cached": false,
      "letter": "M"
     },
@@ -57,20 +57,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/info",
      "status": 200,
-     "ms": 141,
-     "at": "2026-12-03T13:16:56.713Z",
-     "sha256": "44af45d2915907b0d3c477fd318772f760f00956830500d21cf257ea3eeb8a62",
+     "ms": 156,
+     "at": "2026-12-03T14:06:54.935Z",
+     "sha256": "a31708bd5f38d6b5295ec00befd161c5ddf5c5a3b7833e2618a90212b22b2f95",
      "excerpt": "{\"data\":{\"id\":\"solana_DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"type\":\"token\",\"attributes\":{\"address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"name\":\"Drift\",\"symbol\":\"DRIFT\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37509/thumb/DRIFT.png?1715842607\",\"small\":\"https://coin-images.coingecko.com/coins/images/37509/small/DRIFT.png?1715842607\",\"large\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\"},\"banner_image_url\":null,\"co…",
-     "cached": false,
+     "cached": true,
      "letter": "K"
     }
    ],
-   "slot": 476984495,
+   "slot": 477135464,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "a6400a82c10d7763e236c1a68fb8c51769c6896a330f2337331be651e51574ea",
-   "rulingHash": "31597c6665168f2e009c9b1926a812f5473ce089598edb8641ad497bd79b5a60"
+   "cgAsOf": "2026-12-03T14:06:54.935Z",
+   "evidenceRoot": "1711c1f8364b4d0571ef89d849248e8f4e57350f8f25b464eafae79bb25d03e3",
+   "rulingHash": "4db4c3be00a627a5251583934bcad102fcde5f3c0168f6a7c719d235c3b69193"
   },
   {
    "claimId": "drift-c02",
@@ -78,12 +79,12 @@
    "slug": "drift",
    "rule": "T-003",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:16:56.714Z",
+   "checkedAt": "2026-12-03T22:17:00.779Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No freeze authority",
    "said": "There is no freeze authority.",
-   "shows": "No freeze authority on the mint at slot 476,984,495. Coingecko token info agrees (freeze_authority: \"no\").",
+   "shows": "No freeze authority on the mint at slot 477,135,464. Coingecko token info agrees (freeze_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -97,11 +98,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 49,
-     "at": "2026-12-03T13:16:56.571Z",
-     "slot": 476984495,
-     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "ms": 48,
+     "at": "2026-12-03T22:17:00.778Z",
+     "slot": 477135464,
+     "sha256": "78be60220c2b351e3bce5bfd6e7bd9aeac519d99d90bc1aaa89c1b9b741dabf3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135464},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997869765767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":114}\n",
      "cached": false,
      "letter": "M"
     },
@@ -110,28 +111,29 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/info",
      "status": 200,
-     "ms": 141,
-     "at": "2026-12-03T13:16:56.713Z",
-     "sha256": "44af45d2915907b0d3c477fd318772f760f00956830500d21cf257ea3eeb8a62",
+     "ms": 156,
+     "at": "2026-12-03T14:06:54.935Z",
+     "sha256": "a31708bd5f38d6b5295ec00befd161c5ddf5c5a3b7833e2618a90212b22b2f95",
      "excerpt": "{\"data\":{\"id\":\"solana_DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"type\":\"token\",\"attributes\":{\"address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"name\":\"Drift\",\"symbol\":\"DRIFT\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37509/thumb/DRIFT.png?1715842607\",\"small\":\"https://coin-images.coingecko.com/coins/images/37509/small/DRIFT.png?1715842607\",\"large\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\"},\"banner_image_url\":null,\"co…",
-     "cached": false,
+     "cached": true,
      "letter": "K"
     }
    ],
-   "slot": 476984495,
+   "slot": 477135464,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "a6400a82c10d7763e236c1a68fb8c51769c6896a330f2337331be651e51574ea",
-   "rulingHash": "de72503714b743df71081dbffbd28515811b51dfd294f9f7263ab5e6ebbbbad4"
+   "cgAsOf": "2026-12-03T14:06:54.935Z",
+   "evidenceRoot": "1711c1f8364b4d0571ef89d849248e8f4e57350f8f25b464eafae79bb25d03e3",
+   "rulingHash": "a0545d57cf52d8ec815ae3f87c1f623b265972f7a5063c13514403080cdc7200"
   },
   {
    "claimId": "drift-c03",
    "filingId": "e06eab20-08e9-4f43-9071-86eb7b7f6665",
    "slug": "drift",
    "rule": "S-101",
-   "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:16:56.872Z",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T22:17:00.780Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -146,11 +148,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 49,
-     "at": "2026-12-03T13:16:56.571Z",
-     "slot": 476984495,
-     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "ms": 48,
+     "at": "2026-12-03T22:17:00.778Z",
+     "slot": 477135464,
+     "sha256": "78be60220c2b351e3bce5bfd6e7bd9aeac519d99d90bc1aaa89c1b9b741dabf3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135464},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997869765767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":114}\n",
      "cached": false,
      "letter": "M"
     },
@@ -159,24 +161,25 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 157,
-     "at": "2026-12-03T13:16:56.871Z",
-     "sha256": "3c989c809cc1ca370cbf3f353e5e7f89ffa7f871c26fb33746b51bc290a802ee",
+     "ms": 133,
+     "at": "2026-12-03T14:06:55.069Z",
+     "sha256": "95c8d2abb6c983fbf674f712077c7487a31ad2627feac95918d4b78d56d4acbb",
      "excerpt": "{\"id\":\"drift-protocol\",\"symbol\":\"drift\",\"name\":\"Drift Protocol\",\"web_slug\":\"drift-protocol\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Derivatives\",\"Prediction Markets\",\"Perpetuals\",\"Solana Ecosystem\",\"Binance Alpha Spot…",
-     "cached": false,
+     "cached": true,
      "letter": "F"
     }
    ],
-   "slot": 476984495,
+   "slot": 477135464,
    "tolerance": "0.001%",
-   "headline": "999,997,871.8 DRIFT on chain",
+   "headline": "999,997,869.77 DRIFT on chain",
    "said": "Supply as of 16 May 2024 is 1,000,000,000 DRIFT.",
-   "shows": "Chain supply is 999,997,871.8 DRIFT at slot 476,984,495.",
+   "shows": "Chain supply is 999,997,869.77 DRIFT at slot 477,135,464.",
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "1504651b4a481e58e8bd6bcc5953b81217e1316e5ec479aaffb5a2e509b8d423",
-   "rulingHash": "c9332d431548bd257e0fa60516158b88c81a81c15601c78610adbb680bf7975e"
+   "cgAsOf": "2026-12-03T14:06:55.069Z",
+   "evidenceRoot": "f35dfd09fdc06b1228124be3bacc2c4fa6c1b97302b42a2615763fd6d047cfb9",
+   "rulingHash": "5abc226b2c2c848f3c40ffa2c67ddf1c7713768a2deb2e391928c5b549b866d4"
   },
   {
    "claimId": "drift-c04",
@@ -184,7 +187,7 @@
    "slug": "drift",
    "rule": "S-104",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:16:56.873Z",
+   "checkedAt": "2026-12-03T22:17:00.782Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "headline": "167M implied on 17 May 2024",
@@ -220,12 +223,13 @@
     {
      "source": "filing",
      "label": "Launch date stated in the filing",
-     "at": "2026-12-03T13:16:56.494Z",
+     "at": "2026-12-03T22:17:00.705Z",
      "excerpt": "2024-05-16",
      "letter": "I"
     }
    ],
    "decidedBy": [],
+   "cgAsOf": "2026-12-03T12:05:39.436Z",
    "evidenceRoot": "d2ea9253774e1486f9401b90207cdbd696c03c0268d7d5b7a4700fbee4c6ff2b",
    "rulingHash": "bc1e0822a1403baf0cd66931bb9021d894b3c6e14f1c14fc0d90becbbcca7060"
   },
@@ -235,13 +239,13 @@
    "slug": "drift",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:16:56.873Z",
+   "checkedAt": "2026-12-03T22:17:00.783Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "SPL Token mint, 999,997,871.8 DRIFT on chain",
+   "headline": "SPL Token mint, 999,997,869.77 DRIFT on chain",
    "said": "The token's mint on Solana is DriFtu…ksjwg7.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to drift-protocol, slot 476,984,495.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to drift-protocol, slot 477,135,464.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -255,11 +259,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 49,
-     "at": "2026-12-03T13:16:56.571Z",
-     "slot": 476984495,
-     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "ms": 48,
+     "at": "2026-12-03T22:17:00.778Z",
+     "slot": 477135464,
+     "sha256": "78be60220c2b351e3bce5bfd6e7bd9aeac519d99d90bc1aaa89c1b9b741dabf3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135464},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997869765767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":114}\n",
      "cached": false,
      "letter": "M"
     },
@@ -268,20 +272,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/info",
      "status": 200,
-     "ms": 141,
-     "at": "2026-12-03T13:16:56.713Z",
-     "sha256": "44af45d2915907b0d3c477fd318772f760f00956830500d21cf257ea3eeb8a62",
+     "ms": 156,
+     "at": "2026-12-03T14:06:54.935Z",
+     "sha256": "a31708bd5f38d6b5295ec00befd161c5ddf5c5a3b7833e2618a90212b22b2f95",
      "excerpt": "{\"data\":{\"id\":\"solana_DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"type\":\"token\",\"attributes\":{\"address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"name\":\"Drift\",\"symbol\":\"DRIFT\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/37509/thumb/DRIFT.png?1715842607\",\"small\":\"https://coin-images.coingecko.com/coins/images/37509/small/DRIFT.png?1715842607\",\"large\":\"https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607\"},\"banner_image_url\":null,\"co…",
-     "cached": false,
+     "cached": true,
      "letter": "K"
     }
    ],
-   "slot": 476984495,
+   "slot": 477135464,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "a6400a82c10d7763e236c1a68fb8c51769c6896a330f2337331be651e51574ea",
-   "rulingHash": "4c48ab2e969c0f2ad618ee5a6405fa241bb136cacbdfb24f45e427ae6998c2cb"
+   "cgAsOf": "2026-12-03T14:06:54.935Z",
+   "evidenceRoot": "1711c1f8364b4d0571ef89d849248e8f4e57350f8f25b464eafae79bb25d03e3",
+   "rulingHash": "28eb56a961b696b1059fd8a1824c6e9664e4e0865c387f7dfbea2c151fc23777"
   },
   {
    "claimId": "drift-c07",
@@ -289,14 +294,14 @@
    "slug": "drift",
    "rule": "S-102",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:16:56.874Z",
+   "checkedAt": "2026-12-03T22:17:00.784Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "726.13M implied on 12 Oct 2026",
    "said": "Circulating supply as of 12 Oct 2026 is 726,134,160 DRIFT.",
    "shows": "Coingecko's market cap ÷ price on 12 Oct 2026 implies 726,134,160.07 DRIFT circulating (0.0% vs stated).",
    "tolerance": "2%",
-   "note": "Implied circulating = market cap ÷ price from /coins/{id}/history.",
+   "note": "Implied circulating = market cap ÷ price from /coins/{id}/history. Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.",
    "exhibits": [
     {
      "source": "coingecko",
@@ -321,11 +326,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 49,
-     "at": "2026-12-03T13:16:56.571Z",
-     "slot": 476984495,
-     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "ms": 48,
+     "at": "2026-12-03T22:17:00.778Z",
+     "slot": 477135464,
+     "sha256": "78be60220c2b351e3bce5bfd6e7bd9aeac519d99d90bc1aaa89c1b9b741dabf3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135464},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997869765767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":114}\n",
      "cached": false,
      "letter": "M"
     }
@@ -338,8 +343,9 @@
    "decidedBy": [
     "coingecko"
    ],
+   "cgAsOf": "2026-12-02T09:37:43.199Z",
    "evidenceRoot": "a1bee56ab455975829ac6ac532ca7eb5ff22b0546349a1465ae47c5c3a1836d4",
-   "rulingHash": "5f0c3c2ddbb1af1d5c74c9074530763c2ad5d152201a8a5b3cacd74f3904834a"
+   "rulingHash": "b2a8c4b900884d48ce4ccce746c74b751c562423a207901a0183737a8f0f5476"
   },
   {
    "claimId": "drift-c08",
@@ -347,7 +353,7 @@
    "slug": "drift",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T13:16:57.536Z",
+   "checkedAt": "2026-12-03T22:17:01.698Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -369,11 +375,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 45,
-     "at": "2026-12-03T13:16:56.919Z",
-     "slot": 476984496,
-     "sha256": "d78e1c5467230c1735c34a70cb5000db5d6b0aa2125068072a5cd0d530505887",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984496},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":496}\n",
+     "ms": 271,
+     "at": "2026-12-03T22:17:01.055Z",
+     "slot": 477135465,
+     "sha256": "205f94122a73a636750cbc73dc8438732584afaba4837903fd9cb979c6fcffcb",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135465},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":115}\n",
      "cached": false,
      "letter": "N"
     },
@@ -388,16 +394,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 351,
-     "at": "2026-12-03T13:16:57.523Z",
-     "slot": 476984499,
-     "sha256": "9eab3abbabc2dc28c67949f18e933a8c580031005f87d016989bc13a2cebf91b",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984499},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"Ad21qwCb3C98M6UNqjGsZgR48549Spp7W1UWETV29cZ9\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAsBkDAAAAAABAAAAAAAAAAGA7BgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaH4FAAAAAABofgUAAAAAAAAQAAAAAAAAAQAAAAYAAACIfwUAAAAAAIh/BQAAAAAAiH8FAAAAAAB4TgAAAAAAAHhOAAAAAAAAABAAAAAAAAABAAAABAAAAMDOBQAAAAAAwM4FAAAAAADAzgUAAAAAAEhsAAAAAAAASGwAAAAAAAAAEAAAAAAAAAIAAAAGAAAAAM4FAAAAAAAAzgUAAAAAAADOBQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvyYAAAAAAAB7Gjj/AAAAAHtKSP8AAAAAezpA…",
+     "ms": 412,
+     "at": "2026-12-03T22:17:01.689Z",
+     "slot": 477135467,
+     "sha256": "0c304fea379e76f3887b3b2754d293d1599a82caf56781bbba612de7c286e079",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135467},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"Ad21qwCb3C98M6UNqjGsZgR48549Spp7W1UWETV29cZ9\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAsBkDAAAAAABAAAAAAAAAAGA7BgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaH4FAAAAAABofgUAAAAAAAAQAAAAAAAAAQAAAAYAAACIfwUAAAAAAIh/BQAAAAAAiH8FAAAAAAB4TgAAAAAAAHhOAAAAAAAAABAAAAAAAAABAAAABAAAAMDOBQAAAAAAwM4FAAAAAADAzgUAAAAAAEhsAAAAAAAASGwAAAAAAAAAEAAAAAAAAAIAAAAGAAAAAM4FAAAAAAAAzgUAAAAAAADOBQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvyYAAAAAAAB7Gjj/AAAAAHtKSP8AAAAAezpA…",
      "cached": false,
      "letter": "O"
     }
    ],
-   "slot": 476984496,
+   "slot": 477135465,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -487,27 +493,27 @@
    }
   }
  ],
- "priceUsd": 0.01014847,
- "supplyNow": 999997871.795339,
+ "priceUsd": 0.009818,
+ "supplyNow": 999997869.765767,
  "seal": {
-  "sealId": "S-498973",
-  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "sealId": "S-498984",
+  "tx": "5dSZ5uh7JKGDboahaDZiqsmpXzWCBZFpTYYbAorhUTWdUUsi6g5chiofsNBg1JPDHW8diuDBZb4qHX4reLZdcsuz",
   "cluster": "devnet",
-  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+  "root": "a5b81ac9a63c394c0733b69552ecdb184d77a5be0e8f48bb96d2b20e9fbb13b7"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-03T13:16:57.686Z",
+   "at": "2026-12-03T14:06:55.825Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/top_holders",
     "status": 200,
-    "ms": 149,
-    "at": "2026-12-03T13:16:57.686Z",
-    "sha256": "d8041e0a19b69294f7adb23e0697115bfa502ef21fc92be242c9d8c903e881c0",
-    "excerpt": "{\"data\":{\"id\":\"solana_DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T12:39:17.538Z\",\"holders\":[{\"rank\":1,\"address\":\"9Wiiyvy8zzbZmJwxevi5CHZKs2VSZW7fvJJjrixviLA6\",\"label\":null,\"amount\":\"216945030.709837\",\"percentage\":\"21.6945\",\"value\":\"2105628.92\"},{\"rank\":2,\"address\":\"5LZkATrLwHYCQj2YuVbjjgsDZzBk6YfL4pFQRJmtboT2\",\"label\":null,\"amount\":\"122973532.856568\",\"percentage\":\"12.2974\",\"value\":\"1193558.69\"},{\"rank\":3,\"address\":\"Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg\",\"label\":null,\"amount\":\"32898864.71133\",\"percentage\":\"3.2899\",\"value\":…",
-    "cached": false
+    "ms": 103,
+    "at": "2026-12-03T14:06:55.825Z",
+    "sha256": "a62797a4d43d099d8822943351359d40f8557394797e35619a0dbb05d6d3b35f",
+    "excerpt": "{\"data\":{\"id\":\"solana_DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T14:05:41.099Z\",\"holders\":[{\"rank\":1,\"address\":\"9Wiiyvy8zzbZmJwxevi5CHZKs2VSZW7fvJJjrixviLA6\",\"label\":null,\"amount\":\"216945030.709837\",\"percentage\":\"21.6945\",\"value\":\"2135533.38\"},{\"rank\":2,\"address\":\"5LZkATrLwHYCQj2YuVbjjgsDZzBk6YfL4pFQRJmtboT2\",\"label\":null,\"amount\":\"123208207.623369\",\"percentage\":\"12.3208\",\"value\":\"1212819.85\"},{\"rank\":3,\"address\":\"Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg\",\"label\":null,\"amount\":\"32898864.71133\",\"percentage\":\"3.2899\",\"value\":…",
+    "cached": true
    },
    "undeclared": [
     {
@@ -516,7 +522,7 @@
      "label": null,
      "amount": 216945030.709837,
      "percent": 21.6945,
-     "usd": 2105628.92,
+     "usd": 2135533.38,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -524,9 +530,9 @@
      "rank": 2,
      "address": "5LZkATrLwHYCQj2YuVbjjgsDZzBk6YfL4pFQRJmtboT2",
      "label": null,
-     "amount": 122973532.856568,
-     "percent": 12.2974,
-     "usd": 1193558.69,
+     "amount": 123208207.623369,
+     "percent": 12.3208,
+     "usd": 1212819.85,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -536,7 +542,7 @@
      "label": null,
      "amount": 32898864.71133,
      "percent": 3.2899,
-     "usd": 319310.38,
+     "usd": 323845.28,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -546,7 +552,7 @@
      "label": null,
      "amount": 26426145.21043,
      "percent": 2.6426,
-     "usd": 256487.35,
+     "usd": 260130.02,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -556,7 +562,7 @@
      "label": null,
      "amount": 25695002.823273,
      "percent": 2.5695,
-     "usd": 249391.01,
+     "usd": 252932.9,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -566,7 +572,7 @@
      "label": null,
      "amount": 25107353.972367,
      "percent": 2.5107,
-     "usd": 243687.4,
+     "usd": 247148.29,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -576,7 +582,7 @@
      "label": null,
      "amount": 22432813.881996,
      "percent": 2.2433,
-     "usd": 217728.8,
+     "usd": 220821.02,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -586,7 +592,7 @@
      "label": null,
      "amount": 22257547.9,
      "percent": 2.2258,
-     "usd": 216027.7,
+     "usd": 219095.76,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -596,7 +602,7 @@
      "label": null,
      "amount": 19689881.301619,
      "percent": 1.969,
-     "usd": 191106.4,
+     "usd": 193820.52,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -606,7 +612,7 @@
      "label": null,
      "amount": 18625011.338,
      "percent": 1.8625,
-     "usd": 180770.96,
+     "usd": 183338.3,
      "owner": "11111111111111111111111111111111",
      "ask": true
     }
@@ -615,23 +621,26 @@
    "checked": 10
   },
   "cgVsChain": {
-   "at": "2026-12-03T13:16:56.871Z",
-   "chainSupply": 999997871.795339,
+   "at": "2026-12-03T14:06:55.069Z",
+   "platforms": [
+    "solana"
+   ],
+   "multichain": false,
+   "chainSupply": 999997869.765767,
    "cgTotal": 1000000000,
    "cgCirculating": 734094012.56689,
-   "totalGapPercent": 0.00021282091902764144,
+   "totalGapPercent": 0.00021302387709292906,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/drift-protocol?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 157,
-     "at": "2026-12-03T13:16:56.871Z",
-     "sha256": "3c989c809cc1ca370cbf3f353e5e7f89ffa7f871c26fb33746b51bc290a802ee",
+     "ms": 133,
+     "at": "2026-12-03T14:06:55.069Z",
+     "sha256": "95c8d2abb6c983fbf674f712077c7487a31ad2627feac95918d4b78d56d4acbb",
      "excerpt": "{\"id\":\"drift-protocol\",\"symbol\":\"drift\",\"name\":\"Drift Protocol\",\"web_slug\":\"drift-protocol\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Derivatives\",\"Prediction Markets\",\"Perpetuals\",\"Solana Ecosystem\",\"Binance Alpha Spot…",
-     "cached": false,
-     "letter": "F"
+     "cached": true
     },
     {
      "source": "solana-rpc",
@@ -644,11 +653,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 49,
-     "at": "2026-12-03T13:16:56.571Z",
-     "slot": 476984495,
-     "sha256": "9fdb6fd195a69e6fe3ae688649afab58ccce53c7cef5a71a2ffdedd1d1817d60",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984495},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997871795339\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":495}\n",
+     "ms": 48,
+     "at": "2026-12-03T22:17:00.778Z",
+     "slot": 477135464,
+     "sha256": "78be60220c2b351e3bce5bfd6e7bd9aeac519d99d90bc1aaa89c1b9b741dabf3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135464},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999997869765767\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2951715427,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":114}\n",
      "cached": false,
      "letter": "M"
     }

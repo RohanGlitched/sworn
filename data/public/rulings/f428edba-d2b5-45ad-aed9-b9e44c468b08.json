@@ -1,16 +1,16 @@
 {
  "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
  "slug": "jito",
- "ruledAt": "2026-12-03T13:20:27.227Z",
- "runId": "run-20261203T130504Z",
+ "ruledAt": "2026-12-03T16:39:37.515Z",
+ "runId": "run-20261203T160704Z",
  "counts": {
   "holds": 4,
   "differs": 0,
   "breached": 0,
   "changed": 0,
   "doesnt_add_up": 0,
-  "cant_check": 6,
-  "under_review": 2
+  "cant_check": 7,
+  "under_review": 1
  },
  "classes": {
   "substantiveHolds": 3,
@@ -25,7 +25,7 @@
    "slug": "jito",
    "rule": "G-701",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:20:24.634Z",
+   "checkedAt": "2026-12-03T16:39:34.731Z",
    "verdict": "cant_check",
    "headline": "No multisig address given",
    "said": "A 4-of-7 multisig controls it.",
@@ -41,7 +41,7 @@
    "slug": "jito",
    "rule": "S-101",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:20:24.832Z",
+   "checkedAt": "2026-12-03T16:39:34.945Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -56,43 +56,43 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 51,
-     "at": "2026-12-03T13:17:57.874Z",
-     "slot": 476984780,
-     "sha256": "739f500a0f0e022a4bd5fa9f0175f34f43666a6285e8b308e0a2fa0411c577b4",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984780},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"985840287288897743\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":17559788072,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":672}\n",
+     "ms": 229,
+     "at": "2026-12-03T16:35:43.946Z",
+     "slot": 477040037,
+     "sha256": "5364aeccd12a925d630a90d3a4ca67859cad6635b3a51c153cc1cf654932f8aa",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477040037},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"985840287280191745\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":17559788072,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1592}\n",
      "cached": false,
-     "letter": "AA"
+     "letter": "Y"
     },
     {
      "source": "coingecko",
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/jito-governance-token?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 196,
-     "at": "2026-12-03T13:20:24.830Z",
-     "sha256": "68ec58058dee3a23596a640a388762be13b38ab22543c5b1b13c472196f3a40b",
+     "ms": 212,
+     "at": "2026-12-03T16:39:34.943Z",
+     "sha256": "2901d684cc0a4341150fdfd10e60c0257c943d298204d998d08afbbdaf189076",
      "excerpt": "{\"id\":\"jito-governance-token\",\"symbol\":\"jto\",\"name\":\"Jito\",\"web_slug\":\"jito\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Liquid Staking Governance Tokens\",\"Multicoin Capital Portfolio\",\"Alameda Research Po…",
      "cached": false,
      "letter": "B"
     }
    ],
-   "slot": 476984780,
+   "slot": 477040037,
    "tolerance": "0.001%",
-   "headline": "985,840,287.29 on chain, 14.16M burned",
+   "headline": "985,840,287.28 on chain, 14.16M burned",
    "said": "Supply is 1,000,000,000 JTO.",
-   "shows": "Chain supply is 985,840,287.29 JTO at slot 476,984,780: 14,159,712.71 below the stated amount. Minting is disabled, so supply has only fallen (burns). Coingecko's total_supply (1,000,000,000) differs from the chain by 14,159,712.71.",
+   "shows": "Chain supply is 985,840,287.28 JTO at slot 477,040,037: 14,159,712.72 below the stated amount. Minting is disabled, so supply has only fallen (burns). Coingecko's total_supply (1,000,000,000) differs from the chain by 14,159,712.72.",
    "note": "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
    "delta": {
-    "tokens": -14159712.711102247,
-    "usd": -3102902.804660102,
-    "percent": -1.4159712711102248
+    "tokens": -14159712.71980822,
+    "usd": -3054788.102745986,
+    "percent": -1.4159712719808222
    },
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "0fe7fe50c7e96866e2bb326df94b41357e8fa7b9edcdf160c27dd71fcba25f7b",
-   "rulingHash": "754bc98bcb22be026ac640d3fffac8f26927551a4069dc2a420995335eeeedc5"
+   "evidenceRoot": "ff94e417b8d5e9b538b3fb2064d7da59f01a421cca8c849fc7921d2ab8ea0cfd",
+   "rulingHash": "821ab774b0e17afd132ff82593eb60de07c9833e7d45fa11d1975758388a85cc"
   },
   {
    "claimId": "jito-c03",
@@ -100,7 +100,7 @@
    "slug": "jito",
    "rule": "S-104",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:20:24.933Z",
+   "checkedAt": "2026-12-03T16:39:35.019Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "110.99M implied on 7 Dec 2023",
@@ -125,8 +125,8 @@
      "label": "Market chart, launch day to three days after (first point with a market cap)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/jito-governance-token/market_chart/range?vs_currency=usd&from=1701907200&to=1702166400",
      "status": 200,
-     "ms": 99,
-     "at": "2026-12-03T13:20:24.932Z",
+     "ms": 72,
+     "at": "2026-12-03T16:39:35.018Z",
      "sha256": "86fe4d04f38d5729f12a5765529d283be4c1dab2dcad6e8ad3a1280fdb237cdc",
      "excerpt": "{\"prices\":[[1701964800000,6.013542931184375],[1701968400000,2.1087952503164553],[1701972000000,2.034605776657279],[1701975600000,1.866600151142549],[1701979200000,1.7477786963190758],[1701982800000,2.0098330983632704],[1701986400000,2.1992003171947743],[1701990000000,2.4082311303327875],[1701993600000,2.397637753131653],[1701997200000,2.575681306649727],[1702000800000,2.998747573963851],[1702004400000,3.0447207507430876],[1702008000000,2.839362273155381],[1702011600000,3.0519941834076825],[1702015200000,3.066509340111236],[1702018800000,2.991543993718024],[1702022400000,2.8840666213703745],[17…",
      "cached": false,
@@ -135,7 +135,7 @@
     {
      "source": "filing",
      "label": "Launch date stated in the filing",
-     "at": "2026-12-03T13:17:56.767Z",
+     "at": "2026-12-03T16:35:43.354Z",
      "excerpt": "2023-12-07",
      "letter": "E"
     }
@@ -152,7 +152,7 @@
    "slug": "jito",
    "rule": "S-104",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:20:24.933Z",
+   "checkedAt": "2026-12-03T16:39:35.019Z",
    "verdict": "cant_check",
    "headline": "Float has no on-chain or Coingecko measure",
    "said": "Initial float was 532,857,143 JTO.",
@@ -164,16 +164,18 @@
    "rulingHash": "ee2fee96545ef2d08047662c0e55d937b321b52f47d6750fcdff5157bfdcf151"
   },
   {
-   "claimId": "withheld-claim",
+   "claimId": "held-e4256a4f",
    "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
    "slug": "jito",
+   "rule": "",
+   "ruleVersion": 0,
    "verdict": "under_review",
    "headline": "Under review (N-0002)",
    "said": "",
    "shows": "Notice N-0002 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
    "explanationRequested": false,
    "exhibits": [],
-   "checkedAt": "2026-12-03T13:20:24.944Z",
+   "checkedAt": "2026-12-03T16:39:35.021Z",
    "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000",
    "withheld": {
     "notice": "N-0002"
@@ -185,7 +187,7 @@
    "slug": "jito",
    "rule": "V-401",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:20:24.947Z",
+   "checkedAt": "2026-12-03T16:39:35.024Z",
    "verdict": "cant_check",
    "headline": "Needs an exact date and the vesting length for this grant",
    "said": "136,000,000 of 245,000,000 had vested as of Q1 2026.",
@@ -200,18 +202,100 @@
    "claimId": "withheld-claim",
    "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
    "slug": "jito",
-   "verdict": "under_review",
-   "headline": "Under review (N-0003)",
-   "said": "",
-   "shows": "Notice N-0003 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
+   "rule": "W-201",
+   "ruleVersion": 5,
+   "checkedAt": "2026-12-03T16:37:16.215Z",
+   "verdict": "cant_check",
+   "headline": "Never held JTO directly",
+   "said": "Foundation Wallet HLks…c8Fo holds JTO for this role.",
+   "shows": "Never held JTO directly",
+   "note": "The wallet holds 0 JTO at slot 477,040,036 and its token accounts show no JTO movements. The filing labels it \"Foundation Wallet\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
    "explanationRequested": false,
-   "exhibits": [],
-   "checkedAt": "2026-12-03T13:18:26.038Z",
-   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 43,
+     "at": "2026-12-03T16:35:43.442Z",
+     "slot": 477040035,
+     "sha256": "4bf59981986ef4a4a63810eb010521b908c209570aa8eccced8e1d9930830015",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477040035},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":52030499,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1590}\n",
+     "cached": false,
+     "letter": "I"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
+      {
+       "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 274,
+     "at": "2026-12-03T16:35:43.716Z",
+     "slot": 477040036,
+     "sha256": "d515c60b0d683f2374250f0b32fa3ee62352462e5311de1198537eafdf967b72",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477040036,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"8XEMySUGKRLV9wjqv2pPbr9y8Mts7Fnjt8Jrk3gFkfVK\",\"account\":{\"lamports\":2040280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"owner\":\"HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":1…",
+     "cached": false,
+     "letter": "J"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo/balances?networks=solana",
+     "status": 200,
+     "ms": 673,
+     "at": "2026-12-03T14:07:52.972Z",
+     "sha256": "ec0fb601b5957b60c7304d5eae51118fae1daa68b5286739587b3e2d71df3d2d",
+     "excerpt": "{\"data\":{\"id\":\"HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo\",\"total_value_usd\":\"32.0224393163046\",\"total_holdings\":22,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"32.0224393163046\",\"holdings\":22,\"last_updated_at\":\"2026-12-03T14:07:19Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"ARcXobyi81UsLfqY4LhzFyRhguMK5XUuRQ2Mg4Xabh6C\",\"token_type\":\"spl\",\"name\":\"Mike Tyson's Tiger\",\"symbol\":\"KENYA\",\"decimals\":6,\"coingecko_coin_id\":null,\"balance_raw\":\"14000000000000\",\"balance\":\"14000000.0\",\"price_usd\":\"0.…",
+     "cached": true,
+     "letter": "K"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Every signature on the wallet's token account",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "8XEMySUGKRLV9wjqv2pPbr9y8Mts7Fnjt8Jrk3gFkfVK",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-03T16:36:30.162Z",
+     "letter": "L"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-03T16:37:16.170Z",
+     "excerpt": "0 balance changes; newest 0 of 0 read",
+     "letter": "M"
+    }
+   ],
+   "decidedBy": [],
    "evidenceRoot": "0000000000000000000000000000000000000000000000000000000000000000",
-   "withheld": {
-    "notice": "N-0003"
-   }
+   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
   },
   {
    "claimId": "jito-c08",
@@ -219,7 +303,7 @@
    "slug": "jito",
    "rule": "W-201",
    "ruleVersion": 5,
-   "checkedAt": "2026-12-03T13:20:24.634Z",
+   "checkedAt": "2026-12-03T16:39:34.731Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -238,13 +322,13 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 57,
-     "at": "2026-12-03T13:18:24.275Z",
-     "slot": 476984904,
-     "sha256": "624dcd9004542f71b54fa70d5ab26fcad0d3f63bec98e4fa56a1899fbdbbc465",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984904},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":12238859430712,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":677}\n",
+     "ms": 45,
+     "at": "2026-12-03T16:37:16.215Z",
+     "slot": 477040469,
+     "sha256": "786491303669c3af3afbe00276ea91c315a722d6a6e18e5e32fc3a1963250155",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477040469},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":12238859430712,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1601}\n",
      "cached": false,
-     "letter": "P"
+     "letter": "N"
     },
     {
      "source": "solana-rpc",
@@ -260,25 +344,25 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 247,
-     "at": "2026-12-03T13:18:26.286Z",
-     "slot": 476984913,
-     "sha256": "108393f4400f2a655b1e46d5102ba42476da966045d4c7f29444ab5d4f18722c",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476984913,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"9Hgtzwpk6fJ6NgVV3wJbGkWeWEVo6RFoHeQ57VjhUcG\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":16…",
+     "ms": 266,
+     "at": "2026-12-03T16:37:16.481Z",
+     "slot": 477040470,
+     "sha256": "5b12bf7b96689023c8814c7cd0a5b989422189394d932d19616d566ad8b8f45b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477040470,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"9Hgtzwpk6fJ6NgVV3wJbGkWeWEVo6RFoHeQ57VjhUcG\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"owner\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":16…",
      "cached": false,
-     "letter": "Q"
+     "letter": "O"
     },
     {
      "source": "coingecko",
      "label": "Wallet token balances",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF/balances?networks=solana",
      "status": 200,
-     "ms": 1351,
-     "at": "2026-12-03T13:18:27.638Z",
-     "sha256": "9cfa9fbc972b841c327cfb506ff677df988fa695c421d67cf88a8119b8a32ecc",
-     "excerpt": "{\"data\":{\"id\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"total_value_usd\":\"53541290.1090714\",\"total_holdings\":55,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"53541290.1090714\",\"holdings\":55,\"last_updated_at\":\"2026-12-03T13:18:02Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"token_type\":\"spl\",\"name\":\"JITO\",\"symbol\":\"JTO\",\"decimals\":9,\"coingecko_coin_id\":\"jito-governance-token\",\"balance_raw\":\"210137692101787954\",\"balance\":\"210137692.101787954\",…",
-     "cached": false,
-     "letter": "R"
+     "ms": 968,
+     "at": "2026-12-03T13:47:45.785Z",
+     "sha256": "502e7b9cbe0e43031a6bb9a4a8404c98cfdccfbf596951b1d8ca01382c983d6e",
+     "excerpt": "{\"data\":{\"id\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"total_value_usd\":\"52802084.0282721\",\"total_holdings\":55,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"52802084.0282721\",\"holdings\":55,\"last_updated_at\":\"2026-12-03T13:47:02Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"token_type\":\"spl\",\"name\":\"JITO\",\"symbol\":\"JTO\",\"decimals\":9,\"coingecko_coin_id\":\"jito-governance-token\",\"balance_raw\":\"210137692101787954\",\"balance\":\"210137692.101787954\",…",
+     "cached": true,
+     "letter": "P"
     },
     {
      "source": "coingecko",
@@ -290,7 +374,7 @@
      "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
      "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
      "cached": true,
-     "letter": "S"
+     "letter": "Q"
     },
     {
      "source": "coingecko",
@@ -302,7 +386,7 @@
      "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
      "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
      "cached": true,
-     "letter": "T"
+     "letter": "R"
     },
     {
      "source": "solana-rpc",
@@ -315,12 +399,8 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 7650,
-     "at": "2026-12-03T13:18:46.797Z",
-     "sha256": "3b1d935d0563a29cc561b12391ff6f8395bc891910df94520c9630c2138c7d12",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1701954572,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4qN3HcEUPFGAzW9NxaQkSHdWjNsMYqrYuvTnhkz56jXdn2WwFdPV8iBiK6Mbq81u7zGp8J43QvUAsTrecs5rzedq\",\"slot\":234531655,\"transactionIndex\":322}],\"id\":687}\n",
-     "cached": false,
-     "letter": "U"
+     "at": "2026-12-03T16:38:02.684Z",
+     "letter": "S"
     },
     {
      "source": "solana-rpc",
@@ -333,20 +413,20 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-03T13:19:32.827Z",
-     "letter": "V"
+     "at": "2026-12-03T16:38:48.720Z",
+     "letter": "T"
     },
     {
      "source": "solana-rpc",
-     "label": "getTransaction, 1 calls: token-balance change of the wallet in each",
+     "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-03T13:20:24.631Z",
-     "excerpt": "0 balance changes; newest 1 of 1 read",
-     "letter": "W"
+     "at": "2026-12-03T16:39:34.730Z",
+     "excerpt": "0 balance changes; newest 0 of 0 read",
+     "letter": "U"
     }
    ],
-   "slot": 476984913,
+   "slot": 477040470,
    "moved": {
     "since": "2026-06-18",
     "transfers": 0,
@@ -360,12 +440,12 @@
     "chain",
     "coingecko"
    ],
-   "headline": "210,137,692.1 JTO (21.32% of supply)",
+   "headline": "210,138,654.53 JTO (21.32% of supply)",
    "said": "DAO Treasury Wallet 5eos…mGTF holds JTO for this role.",
-   "shows": "The wallet holds 210,137,692.1 JTO at slot 476,984,913, about $46.05M. Its balance on the filing date could not be rebuilt (the history read starts after it: newest 0 balance changes of 1 transactions). Coingecko's wallet balance agrees. Coingecko lists no outgoing JTO transfers since the filing date.",
+   "shows": "The wallet holds 210,138,654.53 JTO at slot 477,040,470, about $45.33M. Its balance on the filing date could not be rebuilt (the history read starts after it: newest 0 balance changes of 0 transactions). Coingecko's wallet balance shows 210,137,692.1 (indexing lag possible). Coingecko lists no outgoing JTO transfers since the filing date.",
    "tolerance": "> 0.01% of supply or $1,000; ± 25% / 50% of the filing-date balance; < 20% to undeclared wallets",
-   "evidenceRoot": "9a2aeb05a8cf0733adc3bffca37820ef3d92dac65d74c99c1970ddddb55424fa",
-   "rulingHash": "9e30b4b84fcf32f7ed75f76a8c7ba333b6f1dcc7c689a4c9aa78dcf5ae77d7b8"
+   "evidenceRoot": "2d32abd2b01aa57ab188f1c8e3b2723b05d835b8a74c03587b6b1f967f9d9806",
+   "rulingHash": "a4d0bf83f44bbd9a54ae8df488c09eb887c96878f14bbc95fb2949d2ce9c4017"
   },
   {
    "claimId": "jito-c09",
@@ -373,7 +453,7 @@
    "slug": "jito",
    "rule": "M-501",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:20:24.950Z",
+   "checkedAt": "2026-12-03T16:39:35.024Z",
    "verdict": "cant_check",
    "headline": "No loan wallet declared",
    "said": "Ampersan was lent 0.2% of supply, for 12 months.",
@@ -384,9 +464,9 @@
     {
      "source": "arithmetic",
      "label": "Loan size in tokens",
-     "at": "2026-12-03T13:17:56.767Z",
+     "at": "2026-12-03T16:35:43.354Z",
      "excerpt": "0.2% of 1B = 2,000,000 JTO.",
-     "letter": "X"
+     "letter": "V"
     }
    ],
    "decidedBy": [],
@@ -398,7 +478,7 @@
    "slug": "jito",
    "rule": "M-501",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:20:24.951Z",
+   "checkedAt": "2026-12-03T16:39:35.025Z",
    "verdict": "cant_check",
    "headline": "No loan wallet declared",
    "said": "GSR was lent 0.24% of supply, for 12 months.",
@@ -409,9 +489,9 @@
     {
      "source": "arithmetic",
      "label": "Loan size in tokens",
-     "at": "2026-12-03T13:17:56.767Z",
+     "at": "2026-12-03T16:35:43.354Z",
      "excerpt": "0.24% of 1B = 2,400,000 JTO.",
-     "letter": "Y"
+     "letter": "W"
     }
    ],
    "decidedBy": [],
@@ -423,7 +503,7 @@
    "slug": "jito",
    "rule": "M-501",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:20:24.952Z",
+   "checkedAt": "2026-12-03T16:39:35.025Z",
    "verdict": "cant_check",
    "headline": "No loan wallet declared",
    "said": "IMC was lent 0.15% of supply, for 12 months.",
@@ -434,9 +514,9 @@
     {
      "source": "arithmetic",
      "label": "Loan size in tokens",
-     "at": "2026-12-03T13:17:56.767Z",
+     "at": "2026-12-03T16:35:43.354Z",
      "excerpt": "0.15% of 1B = 1,500,000 JTO.",
-     "letter": "Z"
+     "letter": "X"
     }
    ],
    "decidedBy": [],
@@ -448,13 +528,13 @@
    "slug": "jito",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:20:25.147Z",
+   "checkedAt": "2026-12-03T16:39:35.250Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "SPL Token mint, 985,840,287.29 JTO on chain",
+   "headline": "SPL Token mint, 985,840,287.28 JTO on chain",
    "said": "The token's mint on Solana is jtojto…2f9mCL.",
-   "shows": "A SPL Token mint with 9 decimals; Coingecko maps it to jito-governance-token, slot 476,984,780.",
+   "shows": "A SPL Token mint with 9 decimals; Coingecko maps it to jito-governance-token, slot 477,040,037.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -468,56 +548,56 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 51,
-     "at": "2026-12-03T13:17:57.874Z",
-     "slot": 476984780,
-     "sha256": "739f500a0f0e022a4bd5fa9f0175f34f43666a6285e8b308e0a2fa0411c577b4",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984780},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"985840287288897743\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":17559788072,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":672}\n",
+     "ms": 229,
+     "at": "2026-12-03T16:35:43.946Z",
+     "slot": 477040037,
+     "sha256": "5364aeccd12a925d630a90d3a4ca67859cad6635b3a51c153cc1cf654932f8aa",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477040037},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"985840287280191745\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":17559788072,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1592}\n",
      "cached": false,
-     "letter": "AA"
+     "letter": "Y"
     },
     {
      "source": "coingecko",
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL/info",
      "status": 200,
-     "ms": 194,
-     "at": "2026-12-03T13:20:25.146Z",
-     "sha256": "01f54a16b949e12babf8a771c1bfda767a159ebce37216b7a602505afea2d819",
+     "ms": 225,
+     "at": "2026-12-03T16:39:35.250Z",
+     "sha256": "1f5807da7206314b3ebbd76b0ec59c3d022b2b2027e6b78f85f2252f095e1a73",
      "excerpt": "{\"data\":{\"id\":\"solana_jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"type\":\"token\",\"attributes\":{\"address\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"name\":\"JITO\",\"symbol\":\"JTO\",\"decimals\":9,\"image_url\":\"https://coin-images.coingecko.com/coins/images/33228/large/jto.png?1701137022\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/33228/thumb/jto.png?1701137022\",\"small\":\"https://coin-images.coingecko.com/coins/images/33228/small/jto.png?1701137022\",\"large\":\"https://coin-images.coingecko.com/coins/images/33228/large/jto.png?1701137022\"},\"banner_image_url\":null,\"coingecko_coin_…",
      "cached": false,
-     "letter": "AB"
+     "letter": "Z"
     }
    ],
-   "slot": 476984780,
+   "slot": 477040037,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "7445772362c033c36f5a6fe364cbb79abc049f66b805c051692ccebf34eb34aa",
-   "rulingHash": "ebb72defd2b30f8a76413f8136baf33f2111fc0546a15e3a9f0d1af601d6e4bc"
+   "evidenceRoot": "f5fc5bd2e733a855c081918e4ca9e25f3d3249b5f2ad143530147842f1e91772",
+   "rulingHash": "2eb4e1643a6f0f3f5d9cbafbf2852937aac856794d9e03add9352af9b334d9ed"
   }
  ],
  "struck": [],
- "priceUsd": 0.219136,
- "supplyNow": 985840287.2888978,
+ "priceUsd": 0.215738,
+ "supplyNow": 985840287.2801918,
  "seal": {
-  "sealId": "S-498973",
-  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "sealId": "S-498984",
+  "tx": "5dSZ5uh7JKGDboahaDZiqsmpXzWCBZFpTYYbAorhUTWdUUsi6g5chiofsNBg1JPDHW8diuDBZb4qHX4reLZdcsuz",
   "cluster": "devnet",
-  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+  "root": "a5b81ac9a63c394c0733b69552ecdb184d77a5be0e8f48bb96d2b20e9fbb13b7"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-03T13:20:25.336Z",
+   "at": "2026-12-03T16:39:35.372Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL/top_holders",
     "status": 200,
-    "ms": 188,
-    "at": "2026-12-03T13:20:25.336Z",
-    "sha256": "0c1e06df07e9de17f4479e678a957cc660136ab11817dea0d5e53b3340e64f0f",
-    "excerpt": "{\"data\":{\"id\":\"solana_jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:18:49.172Z\",\"holders\":[{\"rank\":1,\"address\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"label\":null,\"amount\":\"210137657.339747\",\"percentage\":\"21.3156\",\"value\":\"44539176.88\"},{\"rank\":2,\"address\":\"5SybwTvGno6SBApbGinXyLqhnPzs47aaBG4PShyPT8ey\",\"label\":null,\"amount\":\"55289457.37276495\",\"percentage\":\"5.6084\",\"value\":\"11718732.15\"},{\"rank\":3,\"address\":\"7r5xFtcJZpc8vtzBCc1S9ooR2xadHt1jcT8HiH23a1x1\",\"label\":null,\"amount\":\"43039906.89162722\",\"percentage\":\"4.3658\",\"val…",
+    "ms": 120,
+    "at": "2026-12-03T16:39:35.372Z",
+    "sha256": "86d9c1cdb5f8e78350d363565acc1cad967ee9de446a25e8c8272a5d67577a5f",
+    "excerpt": "{\"data\":{\"id\":\"solana_jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T16:34:24.510Z\",\"holders\":[{\"rank\":1,\"address\":\"5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF\",\"label\":null,\"amount\":\"210138465.76991642\",\"percentage\":\"21.3157\",\"value\":\"46224329.98\"},{\"rank\":2,\"address\":\"5SybwTvGno6SBApbGinXyLqhnPzs47aaBG4PShyPT8ey\",\"label\":null,\"amount\":\"55289457.37276495\",\"percentage\":\"5.6084\",\"value\":\"12162067.1\"},{\"rank\":3,\"address\":\"7r5xFtcJZpc8vtzBCc1S9ooR2xadHt1jcT8HiH23a1x1\",\"label\":null,\"amount\":\"43039906.89162722\",\"percentage\":\"4.3658\",\"va…",
     "cached": false
    },
    "undeclared": [
@@ -527,7 +607,7 @@
      "label": null,
      "amount": 55289457.37276495,
      "percent": 5.6084,
-     "usd": 11718732.15,
+     "usd": 12162067.1,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -537,7 +617,7 @@
      "label": null,
      "amount": 43039906.89162722,
      "percent": 4.3658,
-     "usd": 9122410.76,
+     "usd": 9467523.48,
      "owner": null,
      "ask": false
     },
@@ -547,7 +627,7 @@
      "label": null,
      "amount": 30759265.313000925,
      "percent": 3.1201,
-     "usd": 6519499.53,
+     "usd": 6766140.72,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -557,7 +637,7 @@
      "label": null,
      "amount": 29992867.36742274,
      "percent": 3.0424,
-     "usd": 6357059.66,
+     "usd": 6597555.54,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -567,7 +647,7 @@
      "label": null,
      "amount": 27605696.65269552,
      "percent": 2.8002,
-     "usd": 5851093.14,
+     "usd": 6072447.64,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -577,7 +657,7 @@
      "label": null,
      "amount": 27517538.16652711,
      "percent": 2.7913,
-     "usd": 5832407.74,
+     "usd": 6053055.35,
      "owner": null,
      "ask": false
     },
@@ -587,7 +667,7 @@
      "label": null,
      "amount": 21162097.774988186,
      "percent": 2.1466,
-     "usd": 4485357.02,
+     "usd": 4655043.94,
      "owner": "jtogvBNH3WBSWDYD5FJfQP2ZxNTuf82zL8GkEhPeaJx",
      "ask": false
     },
@@ -597,7 +677,7 @@
      "label": null,
      "amount": 20000186.91274556,
      "percent": 2.0287,
-     "usd": 4239087.24,
+     "usd": 4399457.45,
      "owner": null,
      "ask": false
     },
@@ -607,7 +687,7 @@
      "label": null,
      "amount": 20000185.912736215,
      "percent": 2.0287,
-     "usd": 4239087.03,
+     "usd": 4399457.23,
      "owner": null,
      "ask": false
     }
@@ -616,16 +696,16 @@
    "checked": 10
   },
   "supplyBreakdown": {
-   "at": "2026-12-03T13:20:27.226Z",
+   "at": "2026-12-03T16:39:37.514Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Supply breakdown (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/coins/jito-governance-token/supply_breakdown",
     "status": 200,
-    "ms": 86,
-    "at": "2026-12-03T13:20:27.226Z",
-    "sha256": "7f4ee92aa6ba65ac9ef01f10bcc0c33ca142568665afb9533ac5af00202ca5f3",
-    "excerpt": "{\"id\":\"jito-governance-token\",\"symbol\":\"jto\",\"name\":\"Jito\",\"supply_data\":{\"total_supply\":1000000000.0,\"circulating_supply\":550830153.1,\"outstanding_supply\":756305718.4916258,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-03T13:19:10.000Z\"},\"non_circulating_wallets\":[]}",
+    "ms": 93,
+    "at": "2026-12-03T16:39:37.514Z",
+    "sha256": "87d74fce7a228534786827fc42fb3605706e14397d9c506cc269e0032feb88f6",
+    "excerpt": "{\"id\":\"jito-governance-token\",\"symbol\":\"jto\",\"name\":\"Jito\",\"supply_data\":{\"total_supply\":1000000000.0,\"circulating_supply\":550829298.7,\"outstanding_supply\":756305718.4916258,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-03T16:38:20.000Z\"},\"non_circulating_wallets\":[]}",
     "cached": false
    },
    "cgWallets": 0,
@@ -638,25 +718,25 @@
     {
      "address": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
      "role": "DAO Treasury Wallet",
-     "balance": 210137692.10178795
+     "balance": 210138654.5325861
     }
    ],
    "cgNonCirculating": null,
-   "declaredSum": 210137692.10178795,
-   "cgCirculating": 550830153.1,
+   "declaredSum": 210138654.5325861,
+   "cgCirculating": 550829298.7,
    "cgTotal": 1000000000,
-   "impliedNonCirculating": 449169846.9
+   "impliedNonCirculating": 449170701.29999995
   },
   "nonCirculating": {
-   "at": "2026-12-03T13:20:24.830Z",
+   "at": "2026-12-03T16:39:34.943Z",
    "rule": "C-102",
    "verdict": "cant_check",
    "headline": "Coingecko counts 449.17M as not circulating; the filing declares wallets holding 210.14M",
-   "shows": "Coingecko lists 1,000,000,000 JTO total and 550,830,153.1 circulating, so 449,169,846.9 not circulating. The 2 wallets this filing declares as locked, team, treasury or reserve hold 210,137,692.1 JTO on chain now. The gap is 239,032,154.8 JTO (24.25% of supply, about $52.38M). Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one.",
+   "shows": "Coingecko lists 1,000,000,000 JTO total and 550,829,298.7 circulating, so 449,170,701.3 not circulating. The 2 wallets this filing declares as locked, team, treasury or reserve hold 210,138,654.53 JTO on chain now. The gap is 239,032,046.77 JTO (24.25% of supply, about $51.57M). Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one.",
    "cgTotal": 1000000000,
-   "cgCirculating": 550830153.1,
-   "impliedNonCirculating": 449169846.9,
-   "declaredSum": 210137692.10178795,
+   "cgCirculating": 550829298.7,
+   "impliedNonCirculating": 449170701.29999995,
+   "declaredSum": 210138654.5325861,
    "wallets": [
     {
      "address": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
@@ -666,21 +746,21 @@
     {
      "address": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
      "role": "DAO Treasury Wallet",
-     "balance": 210137692.10178795
+     "balance": 210138654.5325861
     }
    ],
-   "gap": 239032154.79821202,
-   "gapPercentOfSupply": 24.246539513571765,
-   "gapUsd": 52380550.27386099,
+   "gap": 239032046.76741385,
+   "gapPercentOfSupply": 24.246528555540465,
+   "gapUsd": 51568295.70550834,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko): total and circulating supply",
      "url": "https://pro-api.coingecko.com/api/v3/coins/jito-governance-token?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 196,
-     "at": "2026-12-03T13:20:24.830Z",
-     "sha256": "68ec58058dee3a23596a640a388762be13b38ab22543c5b1b13c472196f3a40b",
+     "ms": 212,
+     "at": "2026-12-03T16:39:34.943Z",
+     "sha256": "2901d684cc0a4341150fdfd10e60c0257c943d298204d998d08afbbdaf189076",
      "excerpt": "{\"id\":\"jito-governance-token\",\"symbol\":\"jto\",\"name\":\"Jito\",\"web_slug\":\"jito\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Liquid Staking Governance Tokens\",\"Multicoin Capital Portfolio\",\"Alameda Research Po…",
      "cached": false,
      "letter": "B"
@@ -696,31 +776,31 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 51,
-     "at": "2026-12-03T13:17:57.874Z",
-     "slot": 476984780,
-     "sha256": "739f500a0f0e022a4bd5fa9f0175f34f43666a6285e8b308e0a2fa0411c577b4",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984780},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"985840287288897743\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":17559788072,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":672}\n",
+     "ms": 229,
+     "at": "2026-12-03T16:35:43.946Z",
+     "slot": 477040037,
+     "sha256": "5364aeccd12a925d630a90d3a4ca67859cad6635b3a51c153cc1cf654932f8aa",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477040037},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"985840287280191745\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":17559788072,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1592}\n",
      "cached": false,
-     "letter": "AA"
+     "letter": "Y"
     }
    ]
   },
   "cgVsChain": {
-   "at": "2026-12-03T13:20:24.830Z",
-   "chainSupply": 985840287.2888978,
+   "at": "2026-12-03T16:39:34.943Z",
+   "chainSupply": 985840287.2801918,
    "cgTotal": 1000000000,
-   "cgCirculating": 550830153.1,
-   "totalGapPercent": 1.43630899382719,
+   "cgCirculating": 550829298.7,
+   "totalGapPercent": 1.436308994722976,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/jito-governance-token?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 196,
-     "at": "2026-12-03T13:20:24.830Z",
-     "sha256": "68ec58058dee3a23596a640a388762be13b38ab22543c5b1b13c472196f3a40b",
+     "ms": 212,
+     "at": "2026-12-03T16:39:34.943Z",
+     "sha256": "2901d684cc0a4341150fdfd10e60c0257c943d298204d998d08afbbdaf189076",
      "excerpt": "{\"id\":\"jito-governance-token\",\"symbol\":\"jto\",\"name\":\"Jito\",\"web_slug\":\"jito\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Liquid Staking Governance Tokens\",\"Multicoin Capital Portfolio\",\"Alameda Research Po…",
      "cached": false,
      "letter": "B"
@@ -736,13 +816,13 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 51,
-     "at": "2026-12-03T13:17:57.874Z",
-     "slot": 476984780,
-     "sha256": "739f500a0f0e022a4bd5fa9f0175f34f43666a6285e8b308e0a2fa0411c577b4",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984780},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"985840287288897743\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":17559788072,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":672}\n",
+     "ms": 229,
+     "at": "2026-12-03T16:35:43.946Z",
+     "slot": 477040037,
+     "sha256": "5364aeccd12a925d630a90d3a4ca67859cad6635b3a51c153cc1cf654932f8aa",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477040037},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"985840287280191745\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":17559788072,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1592}\n",
      "cached": false,
-     "letter": "AA"
+     "letter": "Y"
     }
    ]
   }

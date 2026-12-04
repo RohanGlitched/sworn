@@ -1,19 +1,19 @@
 {
  "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
  "slug": "bonk",
- "ruledAt": "2026-12-03T13:16:35.928Z",
- "runId": "run-20261203T130504Z",
+ "ruledAt": "2026-12-03T22:16:53.203Z",
+ "runId": "run-20261203T221608Z",
  "counts": {
-  "holds": 5,
+  "holds": 4,
   "differs": 0,
   "breached": 0,
-  "changed": 0,
+  "changed": 1,
   "doesnt_add_up": 0,
   "cant_check": 0,
   "under_review": 0
  },
  "classes": {
-  "substantiveHolds": 4,
+  "substantiveHolds": 3,
   "identity": 1,
   "existence": 0,
   "coingecko": 1
@@ -25,13 +25,13 @@
    "slug": "bonk",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:16:33.226Z",
+   "checkedAt": "2026-12-03T22:16:51.452Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "SPL Token mint, 87,994,263,802,039.61 BONK on chain",
+   "headline": "SPL Token mint, 87,994,263,609,156.31 BONK on chain",
    "said": "The token's mint on Solana is DezXAZ…pPB263.",
-   "shows": "A SPL Token mint with 5 decimals; Coingecko maps it to bonk, slot 476,984,384.",
+   "shows": "A SPL Token mint with 5 decimals; Coingecko maps it to bonk, slot 477,135,419.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -45,11 +45,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-03T13:16:33.070Z",
-     "slot": 476984384,
-     "sha256": "3ccfa0ec56ecfd9c1568f0e1aceeb00db1c38ea0dfce40b9259be3039f2560e2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984384},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426380203960475\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":446}\n",
+     "ms": 46,
+     "at": "2026-12-03T22:16:51.452Z",
+     "slot": 477135419,
+     "sha256": "fcd0108ea39b2b82a8ccecc4d9cabad570761fffb77d7650baca76efe94393c2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135419},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426360915630697\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":89}\n",
      "cached": false,
      "letter": "I"
     },
@@ -58,20 +58,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info",
      "status": 200,
-     "ms": 154,
-     "at": "2026-12-03T13:16:33.225Z",
-     "sha256": "0d28c07df6f212e14744c62ab78d86e611e8270f3caf78e22e6305b6150c7497",
+     "ms": 148,
+     "at": "2026-12-03T14:06:32.864Z",
+     "sha256": "6b77e112dc16cf93859b49e9d0a97f48cf2b3d03eb50f68d703b4b0331468c23",
      "excerpt": "{\"data\":{\"id\":\"solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"type\":\"token\",\"attributes\":{\"address\":\"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"name\":\"Bonk\",\"symbol\":\"Bonk\",\"decimals\":5,\"image_url\":\"https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/28600/thumb/bonk.jpg?1696527587\",\"small\":\"https://coin-images.coingecko.com/coins/images/28600/small/bonk.jpg?1696527587\",\"large\":\"https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587\"},\"banner_image_url\":\"https://asset…",
-     "cached": false,
+     "cached": true,
      "letter": "D"
     }
    ],
-   "slot": 476984384,
+   "slot": 477135419,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "584bfecf021a665df4db33471eac2f4a80672e1d26fce57b230c86dcf9a12b10",
-   "rulingHash": "71f6e4a086b389a4f95319dd197fe8af3163428af9e54d2ff7d8619fa493551a"
+   "cgAsOf": "2026-12-03T14:06:32.864Z",
+   "evidenceRoot": "755ea15c499b80ec0c32ccec6ebebfc8975c846abf005cc63e15722b213083e8",
+   "rulingHash": "2a278ae37d68ad7203b75a88b0167dbaca9a7c235f526af5ec914ee7a720b2db"
   },
   {
    "claimId": "bonk-c03",
@@ -79,12 +80,12 @@
    "slug": "bonk",
    "rule": "T-002",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T13:16:33.226Z",
+   "checkedAt": "2026-12-03T22:16:51.453Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No mint authority",
    "said": "There is no mint authority.",
-   "shows": "No mint authority on the mint at slot 476,984,384. Coingecko token info agrees (mint_authority: \"no\").",
+   "shows": "No mint authority on the mint at slot 477,135,419. Coingecko token info agrees (mint_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -98,11 +99,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-03T13:16:33.070Z",
-     "slot": 476984384,
-     "sha256": "3ccfa0ec56ecfd9c1568f0e1aceeb00db1c38ea0dfce40b9259be3039f2560e2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984384},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426380203960475\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":446}\n",
+     "ms": 46,
+     "at": "2026-12-03T22:16:51.452Z",
+     "slot": 477135419,
+     "sha256": "fcd0108ea39b2b82a8ccecc4d9cabad570761fffb77d7650baca76efe94393c2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135419},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426360915630697\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":89}\n",
      "cached": false,
      "letter": "I"
     },
@@ -111,29 +112,30 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info",
      "status": 200,
-     "ms": 154,
-     "at": "2026-12-03T13:16:33.225Z",
-     "sha256": "0d28c07df6f212e14744c62ab78d86e611e8270f3caf78e22e6305b6150c7497",
+     "ms": 148,
+     "at": "2026-12-03T14:06:32.864Z",
+     "sha256": "6b77e112dc16cf93859b49e9d0a97f48cf2b3d03eb50f68d703b4b0331468c23",
      "excerpt": "{\"data\":{\"id\":\"solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"type\":\"token\",\"attributes\":{\"address\":\"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"name\":\"Bonk\",\"symbol\":\"Bonk\",\"decimals\":5,\"image_url\":\"https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/28600/thumb/bonk.jpg?1696527587\",\"small\":\"https://coin-images.coingecko.com/coins/images/28600/small/bonk.jpg?1696527587\",\"large\":\"https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587\"},\"banner_image_url\":\"https://asset…",
-     "cached": false,
+     "cached": true,
      "letter": "D"
     }
    ],
-   "slot": 476984384,
+   "slot": 477135419,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "584bfecf021a665df4db33471eac2f4a80672e1d26fce57b230c86dcf9a12b10",
-   "rulingHash": "7469f8ce905147132219171cf9185d770e85f26a8e4bdd807dcc436c87bea27b"
+   "cgAsOf": "2026-12-03T14:06:32.864Z",
+   "evidenceRoot": "755ea15c499b80ec0c32ccec6ebebfc8975c846abf005cc63e15722b213083e8",
+   "rulingHash": "f1ddc8b5ddf1d518962c179dffc5725fb97a11a35afa031713a7d465074d9ede"
   },
   {
    "claimId": "bonk-c04",
    "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
    "slug": "bonk",
    "rule": "S-101",
-   "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:16:33.375Z",
-   "verdict": "holds",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T22:16:51.454Z",
+   "verdict": "changed",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -147,11 +149,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-03T13:16:33.070Z",
-     "slot": 476984384,
-     "sha256": "3ccfa0ec56ecfd9c1568f0e1aceeb00db1c38ea0dfce40b9259be3039f2560e2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984384},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426380203960475\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":446}\n",
+     "ms": 46,
+     "at": "2026-12-03T22:16:51.452Z",
+     "slot": 477135419,
+     "sha256": "fcd0108ea39b2b82a8ccecc4d9cabad570761fffb77d7650baca76efe94393c2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135419},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426360915630697\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":89}\n",
      "cached": false,
      "letter": "I"
     },
@@ -160,30 +162,31 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/bonk?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 148,
-     "at": "2026-12-03T13:16:33.374Z",
-     "sha256": "3c815c8e653da65565d600516d79d8ea7df0c245bef1149fa6e701ce383910e8",
+     "ms": 168,
+     "at": "2026-12-03T14:06:33.033Z",
+     "sha256": "c6551723db9738bea0d2699a6ca22c993d71b9948b2222c7a9969356c7007876",
      "excerpt": "{\"id\":\"bonk\",\"symbol\":\"bonk\",\"name\":\"Bonk\",\"web_slug\":\"bonk\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"neon-evm\":\"0xd4b6520f7fb78e1ee75639f3376c581a71bcdb0e\",\"ethereum\":\"0x1151cb3d861920e07a38e03eead12c32178567f6\",\"unichain\":\"0xbbe97f3522101e5b6976cbf77376047097ba837f\",\"polygon-pos\":\"0xe5b49820e5a1063f6f4ddf851327b5e8b2301048\",\"binance-smart-chain\":\"0xa697e272a73744b343528c3bc4702f2565b2f422\",\"arbitrum-one\":\"0x09199d9a5f4448d0848e4395d065e1ad9c4a1f74\",\"aptos\":\"0x2a90fae71afc7460ee42b20ee49a9c9b29272905ad71fef92fbd8b3905a24b56\"},\"detail_p…",
-     "cached": false,
+     "cached": true,
      "letter": "J"
     }
    ],
-   "slot": 476984384,
+   "slot": 477135419,
    "tolerance": "0.001%",
-   "headline": "87,994,263,802,039.61 on chain, 12.01T burned",
+   "headline": "87,994,263,609,156.31 on chain, 12.01T below the stated amount",
    "said": "Supply as of 25 Dec 2022 is 100,000,000,000,000 BONK.",
-   "shows": "Chain supply is 87,994,263,802,039.61 BONK at slot 476,984,384: 12,005,736,197,960.39 below the stated amount. Minting is disabled, so supply has only fallen (burns).",
-   "note": "A launch or cap figure is a ceiling; a lower supply doesn't contradict it.",
+   "shows": "Chain supply is 87,994,263,609,156.31 BONK at slot 477,135,419, 12,005,736,390,843.69 below the stated amount. The mint authority is null, so supply can only have fallen, and no burn in the wallets Sworn reads accounts for it. The statement does not describe the chain today.",
+   "note": "Sworn reads burns in the wallets the filing declares; a burn elsewhere would explain the gap. Nothing is asked of the issuer.",
    "delta": {
-    "tokens": -12005736197960.39,
-    "usd": -24971931.291757613,
-    "percent": -12.00573619796039
+    "tokens": -12005736390843.688,
+    "usd": -24731816.965138,
+    "percent": -12.005736390843689
    },
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "9dc6103147cd92104ea475e2b50c5f5d3a066be5d1648637591fa8921b1d8938",
-   "rulingHash": "8c85271032ebc0dcdf1ae432a9a39e3d3944900783905e76ef8713f56b7f4dc4"
+   "cgAsOf": "2026-12-03T14:06:33.033Z",
+   "evidenceRoot": "a3f58828fbb06f759e248ae39ae2b66a5c0f1f45bf5351db98645b60affb4fd1",
+   "rulingHash": "d4a437b95299e314ecb9502fd70d655d2e5a4b16e877e364838d0232261b71ac"
   },
   {
    "claimId": "bonk-c08",
@@ -191,14 +194,14 @@
    "slug": "bonk",
    "rule": "S-102",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:16:33.377Z",
+   "checkedAt": "2026-12-03T22:16:51.455Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "87.99T implied on 1 Sep 2026",
    "said": "Circulating supply as of 1 Sep 2026 is 87,995,000,000,000 BONK.",
    "shows": "Coingecko's market cap ÷ price on 1 Sep 2026 implies 87,994,537,958,263.66 BONK circulating (-0.0% vs stated).",
    "tolerance": "2%",
-   "note": "Implied circulating = market cap ÷ price from /coins/{id}/history.",
+   "note": "Implied circulating = market cap ÷ price from /coins/{id}/history. Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.",
    "exhibits": [
     {
      "source": "coingecko",
@@ -223,11 +226,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-03T13:16:33.070Z",
-     "slot": 476984384,
-     "sha256": "3ccfa0ec56ecfd9c1568f0e1aceeb00db1c38ea0dfce40b9259be3039f2560e2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984384},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426380203960475\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":446}\n",
+     "ms": 46,
+     "at": "2026-12-03T22:16:51.452Z",
+     "slot": 477135419,
+     "sha256": "fcd0108ea39b2b82a8ccecc4d9cabad570761fffb77d7650baca76efe94393c2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135419},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426360915630697\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":89}\n",
      "cached": false,
      "letter": "I"
     }
@@ -240,16 +243,17 @@
    "decidedBy": [
     "coingecko"
    ],
+   "cgAsOf": "2026-12-02T09:37:41.338Z",
    "evidenceRoot": "d85e5195e84ec16c3b89f703ba8585a99fa0f3f544b65c3910b38227e82255e1",
-   "rulingHash": "425bddca51960d64abc2e2bcc57d657ebdb720b2149a83a895eed6378980c8e0"
+   "rulingHash": "4040d69bd4acab9711baffd71d71e09f705e09d723859a85e7f5d5f3c77b95ba"
   },
   {
    "claimId": "bonk-c09",
    "filingId": "1b8d3340-4ae3-4b30-ab38-b99a4dac116a",
    "slug": "bonk",
    "rule": "S-101",
-   "ruleVersion": 2,
-   "checkedAt": "2026-12-03T13:16:33.377Z",
+   "ruleVersion": 3,
+   "checkedAt": "2026-12-03T22:16:51.455Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -264,11 +268,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-03T13:16:33.070Z",
-     "slot": 476984384,
-     "sha256": "3ccfa0ec56ecfd9c1568f0e1aceeb00db1c38ea0dfce40b9259be3039f2560e2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984384},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426380203960475\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":446}\n",
+     "ms": 46,
+     "at": "2026-12-03T22:16:51.452Z",
+     "slot": 477135419,
+     "sha256": "fcd0108ea39b2b82a8ccecc4d9cabad570761fffb77d7650baca76efe94393c2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135419},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426360915630697\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":89}\n",
      "cached": false,
      "letter": "I"
     },
@@ -277,24 +281,25 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/bonk?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 148,
-     "at": "2026-12-03T13:16:33.374Z",
-     "sha256": "3c815c8e653da65565d600516d79d8ea7df0c245bef1149fa6e701ce383910e8",
+     "ms": 168,
+     "at": "2026-12-03T14:06:33.033Z",
+     "sha256": "c6551723db9738bea0d2699a6ca22c993d71b9948b2222c7a9969356c7007876",
      "excerpt": "{\"id\":\"bonk\",\"symbol\":\"bonk\",\"name\":\"Bonk\",\"web_slug\":\"bonk\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"neon-evm\":\"0xd4b6520f7fb78e1ee75639f3376c581a71bcdb0e\",\"ethereum\":\"0x1151cb3d861920e07a38e03eead12c32178567f6\",\"unichain\":\"0xbbe97f3522101e5b6976cbf77376047097ba837f\",\"polygon-pos\":\"0xe5b49820e5a1063f6f4ddf851327b5e8b2301048\",\"binance-smart-chain\":\"0xa697e272a73744b343528c3bc4702f2565b2f422\",\"arbitrum-one\":\"0x09199d9a5f4448d0848e4395d065e1ad9c4a1f74\",\"aptos\":\"0x2a90fae71afc7460ee42b20ee49a9c9b29272905ad71fef92fbd8b3905a24b56\"},\"detail_p…",
-     "cached": false,
+     "cached": true,
      "letter": "J"
     }
    ],
-   "slot": 476984384,
+   "slot": 477135419,
    "tolerance": "0.001%",
-   "headline": "87,994,263,802,039.61 BONK on chain",
+   "headline": "87,994,263,609,156.31 BONK on chain",
    "said": "Supply as of 1 Sep 2026 is 87,995,000,000,000 BONK.",
-   "shows": "Chain supply is 87,994,263,802,039.61 BONK at slot 476,984,384.",
+   "shows": "Chain supply is 87,994,263,609,156.31 BONK at slot 477,135,419.",
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "9dc6103147cd92104ea475e2b50c5f5d3a066be5d1648637591fa8921b1d8938",
-   "rulingHash": "b2e5b86ef373a92ff8f18ce289cad465db9b7acc47a72dd75541ccd38039d64c"
+   "cgAsOf": "2026-12-03T14:06:33.033Z",
+   "evidenceRoot": "a3f58828fbb06f759e248ae39ae2b66a5c0f1f45bf5351db98645b60affb4fd1",
+   "rulingHash": "a10ca30550e96a9ab375f5edbaee747d853317f4e9c5ca3f3ddaef174bdd75a6"
   }
  ],
  "struck": [
@@ -493,27 +498,27 @@
    }
   }
  ],
- "priceUsd": 0.00000208,
- "supplyNow": 87994263802039.61,
+ "priceUsd": 0.00000206,
+ "supplyNow": 87994263609156.31,
  "seal": {
-  "sealId": "S-498973",
-  "tx": "PMjiDmrZNt1mPPPvayAfjbLFqdcMYFf6wWUpyZLAAuFjqJFNivaa4riMcM9wqxipXVq5FxmFanawQj8sG4aHtan",
+  "sealId": "S-498984",
+  "tx": "5dSZ5uh7JKGDboahaDZiqsmpXzWCBZFpTYYbAorhUTWdUUsi6g5chiofsNBg1JPDHW8diuDBZb4qHX4reLZdcsuz",
   "cluster": "devnet",
-  "root": "3eb62abe89415d8bc1b14dac89f7097e6fdefa115c3e9c6cbcc1cfae759de8fc"
+  "root": "a5b81ac9a63c394c0733b69552ecdb184d77a5be0e8f48bb96d2b20e9fbb13b7"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-03T13:16:33.517Z",
+   "at": "2026-12-03T14:06:33.151Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders",
     "status": 200,
-    "ms": 139,
-    "at": "2026-12-03T13:16:33.517Z",
-    "sha256": "9a8176afbbf0cc941ef8e798fa9c19c8404a18415e87e17ba3a3d054e342537c",
-    "excerpt": "{\"data\":{\"id\":\"solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:10:26.647Z\",\"holders\":[{\"rank\":1,\"address\":\"51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j\",\"label\":null,\"amount\":\"9147095173273.732\",\"percentage\":\"10.3951\",\"value\":\"18641080.95\"},{\"rank\":2,\"address\":\"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\",\"label\":\"Wallet 3\",\"amount\":\"8346946754592.07\",\"percentage\":\"9.4858\",\"value\":\"17010439.62\"},{\"rank\":3,\"address\":\"5LnceirzvTMr1Knv2gnw71iM96q35PEGeRZ7iRiXYzA7\",\"label\":null,\"amount\":\"4259920238962.2944\",\"percentage\":\"4.84…",
-    "cached": false
+    "ms": 115,
+    "at": "2026-12-03T14:06:33.151Z",
+    "sha256": "5da4c6576477920e65eae517d810b87fed1557986bb114e02bcc77d0afd9b983",
+    "excerpt": "{\"data\":{\"id\":\"solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T13:58:27.658Z\",\"holders\":[{\"rank\":1,\"address\":\"51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j\",\"label\":null,\"amount\":\"9147095173273.732\",\"percentage\":\"10.3951\",\"value\":\"18783743.81\"},{\"rank\":2,\"address\":\"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\",\"label\":\"Wallet 3\",\"amount\":\"8346946754592.07\",\"percentage\":\"9.4858\",\"value\":\"17140622.94\"},{\"rank\":3,\"address\":\"5LnceirzvTMr1Knv2gnw71iM96q35PEGeRZ7iRiXYzA7\",\"label\":null,\"amount\":\"4259920238962.2944\",\"percentage\":\"4.84…",
+    "cached": true
    },
    "undeclared": [
     {
@@ -522,7 +527,7 @@
      "label": null,
      "amount": 9147095173273.732,
      "percent": 10.3951,
-     "usd": 18641080.95,
+     "usd": 18783743.81,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -532,7 +537,7 @@
      "label": "Wallet 3",
      "amount": 8346946754592.07,
      "percent": 9.4858,
-     "usd": 17010439.62,
+     "usd": 17140622.94,
      "owner": "11111111111111111111111111111111",
      "ask": false
     },
@@ -542,7 +547,7 @@
      "label": null,
      "amount": 4259920238962.2944,
      "percent": 4.8411,
-     "usd": 8681391.91,
+     "usd": 8747831.84,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -552,7 +557,7 @@
      "label": null,
      "amount": 2590136149659.375,
      "percent": 2.9435,
-     "usd": 5278499.54,
+     "usd": 5318896.65,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -562,7 +567,7 @@
      "label": null,
      "amount": 2563369382807.597,
      "percent": 2.9131,
-     "usd": 5223950.91,
+     "usd": 5263930.55,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -572,7 +577,7 @@
      "label": null,
      "amount": 2205333575320.817,
      "percent": 2.5062,
-     "usd": 4494301.3,
+     "usd": 4528696.83,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -582,7 +587,7 @@
      "label": null,
      "amount": 2155369217150.9502,
      "percent": 2.4494,
-     "usd": 4392477.75,
+     "usd": 4426094.01,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -592,7 +597,7 @@
      "label": null,
      "amount": 1781757000604.9812,
      "percent": 2.0249,
-     "usd": 3631084.61,
+     "usd": 3658873.82,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -602,7 +607,7 @@
      "label": null,
      "amount": 1548586413218.0322,
      "percent": 1.7599,
-     "usd": 3155900.77,
+     "usd": 3180053.33,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -610,9 +615,9 @@
      "rank": 10,
      "address": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
      "label": null,
-     "amount": 1085555693453.0654,
-     "percent": 1.2337,
-     "usd": 2212279.55,
+     "amount": 1085467469154.0654,
+     "percent": 1.2336,
+     "usd": 2229029.27,
      "owner": "11111111111111111111111111111111",
      "ask": true
     }
@@ -621,23 +626,33 @@
    "checked": 10
   },
   "cgVsChain": {
-   "at": "2026-12-03T13:16:33.374Z",
-   "chainSupply": 87994263802039.61,
+   "at": "2026-12-03T14:06:33.033Z",
+   "platforms": [
+    "solana",
+    "neon-evm",
+    "ethereum",
+    "unichain",
+    "polygon-pos",
+    "binance-smart-chain",
+    "arbitrum-one",
+    "aptos"
+   ],
+   "multichain": true,
+   "chainSupply": 87994263609156.31,
    "cgTotal": 87994263812039.61,
-   "cgCirculating": 87994263812039.61,
-   "totalGapPercent": 1.1364377139965583e-8,
+   "cgCirculating": 87994263807039.6,
+   "totalGapPercent": 2.3056423061410655e-7,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/bonk?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 148,
-     "at": "2026-12-03T13:16:33.374Z",
-     "sha256": "3c815c8e653da65565d600516d79d8ea7df0c245bef1149fa6e701ce383910e8",
+     "ms": 168,
+     "at": "2026-12-03T14:06:33.033Z",
+     "sha256": "c6551723db9738bea0d2699a6ca22c993d71b9948b2222c7a9969356c7007876",
      "excerpt": "{\"id\":\"bonk\",\"symbol\":\"bonk\",\"name\":\"Bonk\",\"web_slug\":\"bonk\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"neon-evm\":\"0xd4b6520f7fb78e1ee75639f3376c581a71bcdb0e\",\"ethereum\":\"0x1151cb3d861920e07a38e03eead12c32178567f6\",\"unichain\":\"0xbbe97f3522101e5b6976cbf77376047097ba837f\",\"polygon-pos\":\"0xe5b49820e5a1063f6f4ddf851327b5e8b2301048\",\"binance-smart-chain\":\"0xa697e272a73744b343528c3bc4702f2565b2f422\",\"arbitrum-one\":\"0x09199d9a5f4448d0848e4395d065e1ad9c4a1f74\",\"aptos\":\"0x2a90fae71afc7460ee42b20ee49a9c9b29272905ad71fef92fbd8b3905a24b56\"},\"detail_p…",
-     "cached": false,
-     "letter": "J"
+     "cached": true
     },
     {
      "source": "solana-rpc",
@@ -650,11 +665,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-03T13:16:33.070Z",
-     "slot": 476984384,
-     "sha256": "3ccfa0ec56ecfd9c1568f0e1aceeb00db1c38ea0dfce40b9259be3039f2560e2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476984384},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426380203960475\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":446}\n",
+     "ms": 46,
+     "at": "2026-12-03T22:16:51.452Z",
+     "slot": 477135419,
+     "sha256": "fcd0108ea39b2b82a8ccecc4d9cabad570761fffb77d7650baca76efe94393c2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135419},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":5,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"8799426360915630697\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1092343898134,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":89}\n",
      "cached": false,
      "letter": "I"
     }
