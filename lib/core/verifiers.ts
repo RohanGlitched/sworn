@@ -166,13 +166,15 @@ const T003 = authorityVerifier("T-003", "freeze");
 const CEILING = /launch|launched|initial|genesis|\bTGE\b|issued|hard cap|capped|cap of|max(imum)?\b|fixed|total supply of|minted at/i;
 // A figure the filing calls circulating or current supply is a statement about today, not a cap.
 const CIRCULATING = /circulating|current(?:ly)?|in circulation/i;
+// A hard cap or maximum is a ceiling on supply, not a statement of today's figure: supply under it holds.
+const HARD_CAP = /hard cap|capped|cap of|max(?:imum)?|fixed/i;
 const AT_LAUNCH = /launch|\bTGE\b|genesis|initial|issued/i;
 
 const AGGREGATOR = /coingecko|coin ?market ?cap|aggregator|market data/i;
 
 const S101: VerifierDef = {
   code: "S-101",
-  version: 3,
+  version: 4,
   family: "Supply",
   title: "Total or maximum supply",
   rule: "The chain's mint supply is the truth. A launch, cap or fixed-supply statement holds when supply never exceeded it or equals it; a burn recorded on chain after the filing date makes it Changed since filing. A present-tense statement holds within tolerance. A dated (\"as of\") figure can't be re-checked at that date, so a gap since then is shown against the filing's own issuance or burn terms and ruled Can't check, never Changed. A figure the filing attributes to Coingecko or another aggregator is compared with Coingecko itself.",
@@ -247,17 +249,18 @@ const S101: VerifierDef = {
       // overstates it, a launch figure nothing on chain can confirm) is not confirmed: Can't check.
       const burned = burns.reduce((x, b) => x + b.amount, 0);
       if (!multi && rel <= 0.0005) return draft("holds", { ...base, headline: `${fmt(chain)} ${T(ctx)} on chain`, said, shows: `Chain supply is ${fmt(chain)} ${T(ctx)} at slot ${fmtInt(m.info.slot)}, within 0.05% of the stated amount.${lagNote}`, delta });
-      if (!multi && burned < -gap * 0.95 && (noMint || CIRCULATING.test(c.quote)))
+      if (!multi && burned < -gap * 0.95 && CIRCULATING.test(c.quote))
         return draft("changed", {
           ...base,
           exhibits: [...ex, ...burns.flatMap((b) => b.exhibits)],
           headline: `${fmt(chain)} on chain, ${fmtCompact(-gap)} below the stated amount`,
           said,
-          shows: `Chain supply is ${fmt(chain)} ${T(ctx)} at slot ${fmtInt(m.info.slot)}, ${fmt(-gap)} below the stated amount. ${noMint ? "The mint authority is null, so supply can only have fallen" : "The filing calls the figure circulating or current supply"}, and ${burns.length ? `recorded burns account for only ${fmt(burned)} of the gap` : "no burn in the wallets Sworn reads accounts for it"}. The statement does not describe the chain today.${lagNote}`,
+          shows: `Chain supply is ${fmt(chain)} ${T(ctx)} at slot ${fmtInt(m.info.slot)}, ${fmt(-gap)} below the stated amount. ${noMint ? "The mint authority is null, so supply can only have fallen, and the filing calls the figure circulating or current supply" : "The filing calls the figure circulating or current supply"}, and ${burns.length ? `recorded burns account for only ${fmt(burned)} of the gap` : "no burn in the wallets Sworn reads accounts for it"}. The statement does not describe the chain today.${lagNote}`,
           note: "Sworn reads burns in the wallets the filing declares; a burn elsewhere would explain the gap. Nothing is asked of the issuer.",
           delta,
         });
-      if (!multi && burned < -gap * 0.95)
+      const isCap = HARD_CAP.test(c.quote) && !AT_LAUNCH.test(c.quote);
+      if (!multi && !isCap && burned < -gap * 0.95)
         return cant(`${fmt(chain)} on chain, ${fmtCompact(-gap)} below the stated amount`, said, [...ex, ...burns.flatMap((b) => b.exhibits)], `Chain supply is ${fmt(chain)} ${T(ctx)} at slot ${fmtInt(m.info.slot)}: ${fmt(-gap)} below the stated amount. ${burns.length ? `Recorded burns account for ${fmt(burned)} of it` : "No burn in the wallets Sworn reads accounts for it"}, so the stated figure is not confirmed by the chain and is not ruled a difference either: a cap or launch figure above today's supply can't be told from an overstated one.${lagNote}`);
       const cause = multi
         ? `This Solana mint is not the whole supply: the filing names other chains${ctx.context?.multichain ? ` (${ctx.context.multichain.note})` : ""}, so the gap is not all burns`

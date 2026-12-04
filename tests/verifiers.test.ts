@@ -227,27 +227,34 @@ describe("S-101 a stated ceiling above the chain (no recorded burn)", () => {
     (x.fx as any).allSignatures = async () => ({ sigs: [], complete: true, exhibit: null });
     return x;
   };
-  const launched = (n: number) => claim("s1", "total_supply", { amount: n }, `The token launched with a maximum supply of ${n.toLocaleString("en-US")} tokens.`, "7");
-  it("mint authority null, figure above the chain, no burn explains it: Changed, never 'burned', no explanation asked", async () => {
+  const launched = (n: number) => claim("s1", "total_supply", { amount: n }, `The token launched with ${n.toLocaleString("en-US")} tokens.`, "7");
+  const cap = (n: number) => claim("s4", "total_supply", { amount: n }, `There is a hard cap of ${n.toLocaleString("en-US")} tokens.`, "7");
+  const circ = (n: number) => claim("s3", "total_supply", { amount: n }, `The maximum circulating supply is ${n.toLocaleString("en-US")} tokens.`, "7");
+  const AUTH = "AUTH11111111111111111111111111111111111111";
+  it("a hard cap is a ceiling: supply under it holds, with or without a mint authority, and never says Changed", async () => {
+    const c = cap(6_000_000_000);
+    for (const auth of [null, AUTH]) {
+      const r = await routeClaim(c).run(c, S101(c, auth, 5_000_000_000));
+      expect(r.verdict).toBe("holds");
+    }
+  });
+  it("a launch figure above today's supply is history: Can't check, never Changed, never 'burned'", async () => {
     const c = launched(1_250_000_000);
     const r = await routeClaim(c).run(c, S101(c));
-    expect(r.verdict).toBe("changed");
-    expect(r.explanationRequested).toBe(false);
-    expect(r.headline).not.toMatch(/burned/);
-    expect(r.exhibits.length).toBeGreaterThan(0);
-  });
-  it("mint authority live: the figure may be a cap on future mints, Can't check", async () => {
-    const c = launched(1_250_000_000);
-    const r = await routeClaim(c).run(c, S101(c, "AUTH11111111111111111111111111111111111111"));
     expect(r.verdict).toBe("cant_check");
+    expect(r.headline).not.toMatch(/burned/);
   });
-  it("mint authority live but the filing calls the figure circulating supply: Changed", async () => {
-    const c = claim("s3", "total_supply", { amount: 1_250_000_000 }, "The maximum circulating supply is 1,250,000,000 tokens.", "7");
-    const r = await routeClaim(c).run(c, S101(c, "AUTH11111111111111111111111111111111111111"));
-    expect(r.verdict).toBe("changed");
+  it("a figure called circulating supply, above the chain with no burn to explain it: Changed, no explanation asked", async () => {
+    const c = circ(1_250_000_000);
+    for (const auth of [null, AUTH]) {
+      const r = await routeClaim(c).run(c, S101(c, auth));
+      expect(r.verdict).toBe("changed");
+      expect(r.explanationRequested).toBe(false);
+      expect(r.exhibits.length).toBeGreaterThan(0);
+    }
   });
   it("within 0.05% of the chain it holds", async () => {
-    const c = launched(1_000_400_000);
+    const c = circ(1_000_400_000);
     const r = await routeClaim(c).run(c, S101(c));
     expect(r.verdict).toBe("holds");
   });
