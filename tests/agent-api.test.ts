@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 // The agent interfaces read the committed public data (file store) and must never carry a withheld finding.
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
@@ -78,6 +80,7 @@ describe("MCP", () => {
     }
     const sv: any = await getSealView();
     expect(sv.count).toBeGreaterThan(0);
-    expect(await getRuling("metaplex-c07")).toBeTruthy();
+    const metaplex = JSON.parse(readFileSync(path.join(process.cwd(), "data/public/rulings", reg.rows.find((r: any) => r.meta.slug === "metaplex").meta.filingId + ".json"), "utf8"));
+    expect(await getRuling(metaplex.rulings.find((r: any) => r.verdict !== "under_review").claimId)).toBeTruthy(); // the snapshot carries public ids
   });
 });
