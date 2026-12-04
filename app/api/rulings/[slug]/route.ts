@@ -1,11 +1,9 @@
-import { getFiling, getRegister, getSeal } from "@/lib/server/data";
+import { getFiling, getSeal } from "@/lib/server/data";
 import { leafNode, proofFromNodes, sealNodes } from "@/lib/core/hash";
 
-export async function generateStaticParams() {
-  return (await getRegister()).rows.map((r) => ({ slug: r.meta.slug }));
-}
-
-export const revalidate = 60;
+// Read on every request, like /api/seal: the rulings and the seal their proofs cite are read together, so "Verify in your
+// browser" never checks a ruling against a seal older or newer than it (a cached copy lagged the seal by hours).
+export const dynamic = "force-dynamic";
 
 export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }> }) {
   const { slug } = await ctx.params;
@@ -21,6 +19,6 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
   });
   return Response.json(
     { filing: f.meta, ruledAt: f.rulings.ruledAt, counts: f.rulings.counts, heldForHandCheck, seal: seal ? { id: seal.id, root: seal.root, tx: seal.tx, cluster: seal.cluster, memo: seal.memo } : null, rulings, struck: f.rulings.struck },
-    { headers: { "cache-control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300" } },
+    { headers: { "cache-control": "no-store" } },
   );
 }

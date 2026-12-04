@@ -600,7 +600,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
               ) : null}
             </div>
             <div className="fl-seal-r">
-              <VerifySeal slug={slug} label={`Verify ${m.issuer} in your browser`} />
+              <VerifySeal slug={slug} label={`Verify ${m.issuer} in your browser`} sealId={seal?.id ?? null} />
               <p className="faint tiny">
                 Proofs for each ruling are in{" "}
                 <a className="ln" href={`/api/rulings/${slug}`}>

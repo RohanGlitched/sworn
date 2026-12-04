@@ -69,11 +69,17 @@ export interface VerifyReport {
 
 const DEVNET_RPC = "https://api.devnet.solana.com";
 
-export async function verifySeal(rulings: { claimId: string; ruling: Record<string, unknown> }[]): Promise<VerifyReport> {
+/**
+ * Check rulings against the seal they cite (sealId: the seal the rulings API proved them against, read in the same request).
+ * Without a sealId the latest seal is used. pageSealId is the seal the page was rendered with: when the register has been
+ * re-sealed since, the report says so, since the rulings checked are the current ones.
+ */
+export async function verifySeal(rulings: { claimId: string; ruling: Record<string, unknown> }[], sealId?: string | null, pageSealId?: string | null): Promise<VerifyReport> {
   const lines: VerifyReport["lines"] = [];
-  const res = await fetch("/api/seal");
+  const res = await fetch(sealId ? `/api/seal?id=${encodeURIComponent(sealId)}` : "/api/seal", { cache: "no-store" });
   if (!res.ok) return { ok: false, lines: [{ ok: false, text: "Could not load the seal from Sworn. Try again." }] };
   const seal = await res.json();
+  if (pageSealId && pageSealId !== seal.id) lines.push({ text: `This page was drawn at seal ${pageSealId}; the register has been sealed again since, as ${seal.id}. The check below reads the rulings as they are now. Reload the page to see them.` });
   // an open leaf names its claim and ruling hash; a held one is only { leaf, held: true } (its tree node)
   const nodes: string[] = await Promise.all(seal.leaves.map(async (l: any) => (l.held && l.leaf ? l.leaf : await sha256Hex("leaf:" + (l.rulingHash ?? "")))));
   const leafSet = new Set<string>(seal.leaves.filter((l: any) => !l.held).map((l: any) => l.rulingHash));
@@ -89,7 +95,7 @@ export async function verifySeal(rulings: { claimId: string; ruling: Record<stri
     const h = await sha256Hex(canonical({ ...rulingContent(ruling as any), v: 3 }));
     if (h === rulingHash && leafSet.has(h)) matched++;
   }
-  if (open.length && !seal.leavesWithheld) lines.push({ ok: matched === open.length, text: `${matched} of ${open.length} rulings on this page hash to a leaf of the seal.` });
+  if (open.length && !seal.leavesWithheld) lines.push({ ok: matched === open.length, text: `${matched} of ${open.length} ${open.length === 1 ? "ruling" : "rulings"} on this page hash to a leaf of seal ${seal.id}.` });
   const heldLeaves = seal.leaves.filter((l: any) => l.held).length;
   if (held.length || heldLeaves) lines.push({ text: `${heldLeaves} ${heldLeaves === 1 ? "leaf is" : "leaves are"} held for hand-check: sealed in the root as a hash only, with no claim id and no ruling hash. The wording is revealed after the hand check, and anyone can then check that it hashes to the sealed leaf.` });
 

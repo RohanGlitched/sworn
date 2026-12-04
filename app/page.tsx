@@ -448,7 +448,7 @@ export default async function Home() {
                 </div>
                 {f ? (
                   <div className="vf-run">
-                    <VerifySeal slug={f.slug} label={`Verify ${f.issuer} in browser`} />
+                    <VerifySeal slug={f.slug} label={`Verify ${f.issuer} in browser`} sealId={w.seal?.id ?? null} />
                   </div>
                 ) : null}
               </div>

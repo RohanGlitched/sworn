@@ -178,6 +178,13 @@ export async function getNotices(): Promise<Notice[]> {
 export async function getSeal(): Promise<Seal | null> {
   return store().readJSON<Seal>("public", "seals/latest.json");
 }
+/** One seal by id (public form: a held leaf is its node only), e.g. the seal a ruling's proof cites. */
+export async function getSealById(id: string): Promise<Seal | null> {
+  if (!/^S-\d{1,9}(?:-\d{1,3})?$/.test(id)) return null;
+  const latest = await getSeal();
+  if (latest?.id === id) return latest;
+  return store().readJSON<Seal>("public", `seals/${id}.json`);
+}
 export async function getHealth(): Promise<Record<string, any>> {
   return (await store().readJSON<Record<string, any>>("public", "health.json")) ?? {};
 }
