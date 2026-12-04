@@ -49,3 +49,14 @@ export const setPublicIds = (p: PublicIds | null) => {
   current = p;
 };
 export const getPublicIds = () => current;
+
+/**
+ * Display ids for the demonstration filing (outside the register). Its rulings, notices and seals keep their stored ids,
+ * because the demonstration's memos and ruling hashes commit to them; text that is only shown (the agent log) uses this
+ * public form so no page prints a "<slug>-c<number>" id.
+ */
+let demo: PublicIds | null = null;
+export const setDemoPublicIds = (p: PublicIds | null) => {
+  demo = p;
+};
+export const getDemoPublicIds = () => demo;

@@ -2,7 +2,7 @@ import "server-only";
 import { getStore } from "../core/store";
 import type { Block } from "../core/filing";
 import { NOTICE_FILES, publicView } from "../core/notices";
-import { getPublicIds } from "../core/pubids";
+import { getDemoPublicIds, getPublicIds } from "../core/pubids";
 import { countsOf, heldId, redactHeld, scrubEntry, scrubText, withheldRuling } from "../core/publication";
 import type { Claim, FilingMeta, LogEntry, Notice, Ruling, RulingSet, Seal, Verdict } from "../core/types";
 import { zeroCounts } from "../core/types";
@@ -208,12 +208,14 @@ export async function getLog(day?: string): Promise<LogEntry[]> {
   if (!d) return [];
   const text = (await store().readText("public", `log/${d}.jsonl`)) ?? "";
   const held = await withheldClaims();
+  // the demonstration filing's claim ids are shown in their public form too (the register's are rewritten by the store)
+  const demo = getDemoPublicIds();
   return text
     .split("\n")
     .filter(Boolean)
     .map((l) => {
       try {
-        const e = JSON.parse(l) as LogEntry;
+        const e = (demo ? demo.publicize(JSON.parse(l)) : JSON.parse(l)) as LogEntry;
         if (!held.length) return e;
         return scrubEntry({ ...e, reason: scrubText(e.reason, held) ?? e.reason }, held);
       } catch {

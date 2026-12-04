@@ -137,7 +137,7 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
   const online = st?.worker?.online;
   const shown: DemoRun | null = run ?? (mine ? ({ id: mine.id, trigger: "public" } as DemoRun) : null);
   const live = active && !!shown && !shown.cureRuledAt;
-  const steps: { k: string; ic: IconName; c: string; done: boolean; time?: string; body: ReactNode }[] = shown
+  const steps: { k: string; ic: IconName; c: string; done: boolean; later?: boolean; time?: string; body: ReactNode }[] = shown
     ? [
         {
           k: "Lock broken",
@@ -193,6 +193,8 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
           k: "Cured",
           ic: "check",
           c: "var(--v-holds)",
+          // the cure is sent about two minutes after the breach: until its transaction lands this step is pending, not "Now"
+          later: true,
           done: !!shown.cureTx,
           time: shown.cureTx ? t(shown.curedAt) : undefined,
           body: shown.cureTx ? (
@@ -272,7 +274,7 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
       {shown ? (
         <ol className={`bd-steps${!live && !mine ? " stale" : ""}`} aria-label={`${live ? "This run" : "The latest run"}, ${shown.id}`}>
           {steps.map((x, i) => {
-            const now = !x.done && i === next && live;
+            const now = !x.done && i === next && live && !x.later;
             return (
               <li key={x.k} className={`bd-step ${x.done ? "done" : now ? "now" : "wait"}`} style={{ "--c": x.c } as CSSProperties}>
                 <span className="ic" aria-hidden="true">
@@ -282,7 +284,7 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
                   <span className="k">{x.k}</span>
                   <span className="b">{x.body}</span>
                 </span>
-                <span className="tm">{x.done ? x.time || "Done" : now ? "Now" : "Waiting"}</span>
+                <span className="tm">{x.done ? x.time || "Done" : now ? "Now" : x.later && live ? "Pending" : "Waiting"}</span>
               </li>
             );
           })}

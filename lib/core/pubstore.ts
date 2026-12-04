@@ -1,7 +1,7 @@
 // The site's view of the store: every read of the public area comes back with internal claim ids replaced by their public
 // ids (lib/core/pubids.ts), so no page, API route, feed or MCP answer can carry "<slug>-c<number>". Writes and the state
 // area pass through. The salt lives in state/public-id-salt.json (private; created once).
-import { makePublicIds, newPublicIdSalt, setPublicIds, type PublicIds } from "./pubids";
+import { makePublicIds, newPublicIdSalt, setDemoPublicIds, setPublicIds, type PublicIds } from "./pubids";
 import type { Area, Store } from "./store";
 
 export async function loadPublicIds(raw: Store, create: boolean): Promise<PublicIds> {
@@ -13,6 +13,7 @@ export async function loadPublicIds(raw: Store, create: boolean): Promise<Public
   const index = (await raw.readJSON<{ slug: string; demo?: boolean }[]>("public", "filings/index.json").catch(() => null)) ?? [];
   const p = makePublicIds(salt, index.filter((m) => !m.demo).map((m) => m.slug));
   setPublicIds(p);
+  setDemoPublicIds(makePublicIds(salt, index.filter((m) => m.demo).map((m) => m.slug)));
   return p;
 }
 
