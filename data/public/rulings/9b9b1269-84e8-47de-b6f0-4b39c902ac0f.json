@@ -1,8 +1,8 @@
 {
  "filingId": "9b9b1269-84e8-47de-b6f0-4b39c902ac0f",
  "slug": "dogwifhat",
- "ruledAt": "2026-12-04T09:07:17.300Z",
- "runId": "run-20261204T090516Z",
+ "ruledAt": "2026-12-04T22:08:02.931Z",
+ "runId": "run-20261204T220505Z",
  "counts": {
   "holds": 5,
   "differs": 0,
@@ -25,13 +25,13 @@
    "slug": "dogwifhat",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T09:07:15.795Z",
+   "checkedAt": "2026-12-04T22:08:00.708Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "SPL Token mint, 998,836,259.22 WIF on chain",
+   "headline": "SPL Token mint, 998,836,250.77 WIF on chain",
    "said": "The token's mint on Solana is EKpQGS…65zcjm.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to dogwifcoin, slot 477,317,530.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to dogwifcoin, slot 477,535,816.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -46,10 +46,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:15.794Z",
-     "slot": 477317530,
-     "sha256": "67970b9f78e0b4e50abeddbd85d99a8d725ac6af28ffd82e4d8436e51c251213",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317530},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836259224881\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":236}\n",
+     "at": "2026-12-04T22:08:00.493Z",
+     "slot": 477535816,
+     "sha256": "03e47aa025f7f2f16fd630a3d9255f7a4ec0121d9d494aae3e10c41af90e19cf",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836250771444\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":187}\n",
      "cached": false,
      "letter": "K"
     },
@@ -58,21 +58,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/info",
      "status": 200,
-     "ms": 143,
-     "at": "2026-12-04T03:19:02.345Z",
-     "sha256": "79fdc3d75100aa2b88d18ca198ff927dfa2228a23daa718cbe84ec806925e061",
+     "ms": 215,
+     "at": "2026-12-04T22:08:00.708Z",
+     "sha256": "39c20e9f38fc165db3274c9f4b1d5c69c9082eaabc0907876fb4d2def8d78241",
      "excerpt": "{\"data\":{\"id\":\"solana_EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"type\":\"token\",\"attributes\":{\"address\":\"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"name\":\"dogwifhat\",\"symbol\":\"$WIF\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/33566/thumb/dogwifhat.jpg?1702499428\",\"small\":\"https://coin-images.coingecko.com/coins/images/33566/small/dogwifhat.jpg?1702499428\",\"large\":\"https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428\"},\"banner_…",
-     "cached": true,
+     "cached": false,
      "letter": "J"
     }
    ],
-   "slot": 477317530,
+   "slot": 477535816,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T03:19:02.345Z",
-   "evidenceRoot": "8c21090f6915ac36861e7bc8dc04cc89ce13424c95f3bd2db2d546e8d95c9319",
-   "rulingHash": "4992822c1907d9ca950daae94b30d90551c28f1f3f714dc7cb7c31cc06cf05cf"
+   "cgAsOf": "2026-12-04T22:08:00.708Z",
+   "evidenceRoot": "497d5c4ba915d67dfe212fbc5bc4acd80c98e51201c26ef1dd50f9b35a5aaadb",
+   "rulingHash": "86af88056ed5422102ea2ab9ffaaa0aad582a8efef7fcf815518d7c2a9e9e1df"
   },
   {
    "claimId": "dogwifhat-a372b3",
@@ -80,12 +80,12 @@
    "slug": "dogwifhat",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T09:07:15.796Z",
+   "checkedAt": "2026-12-04T22:08:01.191Z",
    "verdict": "cant_check",
    "headline": "As-of figure; -90.1K since, per its terms",
    "said": "Supply as of 2 Sep 2026 is 998,926,392 WIF.",
    "shows": "As-of figure; -90.1K since, per its terms",
-   "note": "Neither Coingecko nor RPC gives total supply at a past date, so the 2 Sep 2026 figure is not re-checked. Chain supply is 998,836,259.22 WIF at slot 477,317,530, down 90,132.78 since (969.17 a day over 93 days), in line with the filing's own burn terms.",
+   "note": "Neither Coingecko nor RPC gives total supply at a past date, so the 2 Sep 2026 figure is not re-checked. Chain supply is 998,836,250.77 WIF at slot 477,535,816, down 90,141.23 since (958.95 a day over 94 days), in line with the filing's own burn terms.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -100,10 +100,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:15.794Z",
-     "slot": 477317530,
-     "sha256": "67970b9f78e0b4e50abeddbd85d99a8d725ac6af28ffd82e4d8436e51c251213",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317530},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836259224881\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":236}\n",
+     "at": "2026-12-04T22:08:00.493Z",
+     "slot": 477535816,
+     "sha256": "03e47aa025f7f2f16fd630a3d9255f7a4ec0121d9d494aae3e10c41af90e19cf",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836250771444\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":187}\n",
      "cached": false,
      "letter": "K"
     },
@@ -112,18 +112,18 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/dogwifcoin?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 165,
-     "at": "2026-12-04T03:19:02.511Z",
-     "sha256": "0320ac52ff4d6edcbf32dba41802f3b580e75f6bdad6482ededd55f4a3f248c1",
+     "ms": 479,
+     "at": "2026-12-04T22:08:01.188Z",
+     "sha256": "1d22246a22997f17252daa00a91f6c4b56211635617d176597090154c1457a1e",
      "excerpt": "{\"id\":\"dogwifcoin\",\"symbol\":\"wif\",\"name\":\"dogwifhat\",\"web_slug\":\"dogwifhat\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"unichain\":\"0x97fadb3d000b953360fd011e173f12cddb5d70fa\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\"},\"unichain\":{\"decimal_place\":6,\"contract_address\":\"0x97fadb3d000b953360fd011e173f12cddb5d70fa\",\"geckoterminal_url\":\"https://www.geckoterminal.co…",
-     "cached": true,
+     "cached": false,
      "letter": "L"
     }
    ],
    "decidedBy": [],
-   "cgAsOf": "2026-12-04T03:19:02.511Z",
-   "evidenceRoot": "6a926321141036faadd3df693d52c15e8f58f0537cf12e4cdec23b463b74c55d",
-   "rulingHash": "2f530c038a2fa72e4c1ac7855ca7f27f9ab80ad2718ea1e2065ba5f52b5e9c7f"
+   "cgAsOf": "2026-12-04T22:08:01.188Z",
+   "evidenceRoot": "6fe4e8fd85d7dfc7b6881df3ca5ec6e1f798bf65e00fbda2a290056bf025168a",
+   "rulingHash": "5025e9cf8e64327cb8e5e15666db5303158d17f78d3e3551d341ef47e69fee93"
   },
   {
    "claimId": "dogwifhat-f3ef13",
@@ -131,7 +131,7 @@
    "slug": "dogwifhat",
    "rule": "S-102",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T09:07:15.797Z",
+   "checkedAt": "2026-12-04T22:08:01.193Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "998.93M implied on 2 Sep 2026",
@@ -164,10 +164,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:15.794Z",
-     "slot": 477317530,
-     "sha256": "67970b9f78e0b4e50abeddbd85d99a8d725ac6af28ffd82e4d8436e51c251213",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317530},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836259224881\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":236}\n",
+     "at": "2026-12-04T22:08:00.493Z",
+     "slot": 477535816,
+     "sha256": "03e47aa025f7f2f16fd630a3d9255f7a4ec0121d9d494aae3e10c41af90e19cf",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836250771444\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":187}\n",
      "cached": false,
      "letter": "K"
     }
@@ -190,12 +190,12 @@
    "slug": "dogwifhat",
    "rule": "T-002",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T09:07:15.797Z",
+   "checkedAt": "2026-12-04T22:08:01.193Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No mint authority",
    "said": "There is no mint authority.",
-   "shows": "No mint authority on the mint at slot 477,317,530. Coingecko token info agrees (mint_authority: \"no\").",
+   "shows": "No mint authority on the mint at slot 477,535,816. Coingecko token info agrees (mint_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -210,10 +210,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:15.794Z",
-     "slot": 477317530,
-     "sha256": "67970b9f78e0b4e50abeddbd85d99a8d725ac6af28ffd82e4d8436e51c251213",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317530},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836259224881\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":236}\n",
+     "at": "2026-12-04T22:08:00.493Z",
+     "slot": 477535816,
+     "sha256": "03e47aa025f7f2f16fd630a3d9255f7a4ec0121d9d494aae3e10c41af90e19cf",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836250771444\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":187}\n",
      "cached": false,
      "letter": "K"
     },
@@ -222,21 +222,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/info",
      "status": 200,
-     "ms": 143,
-     "at": "2026-12-04T03:19:02.345Z",
-     "sha256": "79fdc3d75100aa2b88d18ca198ff927dfa2228a23daa718cbe84ec806925e061",
+     "ms": 215,
+     "at": "2026-12-04T22:08:00.708Z",
+     "sha256": "39c20e9f38fc165db3274c9f4b1d5c69c9082eaabc0907876fb4d2def8d78241",
      "excerpt": "{\"data\":{\"id\":\"solana_EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"type\":\"token\",\"attributes\":{\"address\":\"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"name\":\"dogwifhat\",\"symbol\":\"$WIF\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/33566/thumb/dogwifhat.jpg?1702499428\",\"small\":\"https://coin-images.coingecko.com/coins/images/33566/small/dogwifhat.jpg?1702499428\",\"large\":\"https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428\"},\"banner_…",
-     "cached": true,
+     "cached": false,
      "letter": "J"
     }
    ],
-   "slot": 477317530,
+   "slot": 477535816,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T03:19:02.345Z",
-   "evidenceRoot": "8c21090f6915ac36861e7bc8dc04cc89ce13424c95f3bd2db2d546e8d95c9319",
-   "rulingHash": "1c3adc5ada57df6f905964350b695e5793bca6c11a831fe6ee2b219c93cb86cf"
+   "cgAsOf": "2026-12-04T22:08:00.708Z",
+   "evidenceRoot": "497d5c4ba915d67dfe212fbc5bc4acd80c98e51201c26ef1dd50f9b35a5aaadb",
+   "rulingHash": "f502823a8a1c5b5348790cce7f48e5856a6ea338121f2982762f2c18ca1d35ed"
   },
   {
    "claimId": "dogwifhat-b65913",
@@ -244,12 +244,12 @@
    "slug": "dogwifhat",
    "rule": "T-003",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T09:07:15.797Z",
+   "checkedAt": "2026-12-04T22:08:01.193Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No freeze authority",
    "said": "There is no freeze authority.",
-   "shows": "No freeze authority on the mint at slot 477,317,530. Coingecko token info agrees (freeze_authority: \"no\").",
+   "shows": "No freeze authority on the mint at slot 477,535,816. Coingecko token info agrees (freeze_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -264,10 +264,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:15.794Z",
-     "slot": 477317530,
-     "sha256": "67970b9f78e0b4e50abeddbd85d99a8d725ac6af28ffd82e4d8436e51c251213",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317530},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836259224881\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":236}\n",
+     "at": "2026-12-04T22:08:00.493Z",
+     "slot": 477535816,
+     "sha256": "03e47aa025f7f2f16fd630a3d9255f7a4ec0121d9d494aae3e10c41af90e19cf",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836250771444\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":187}\n",
      "cached": false,
      "letter": "K"
     },
@@ -276,21 +276,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/info",
      "status": 200,
-     "ms": 143,
-     "at": "2026-12-04T03:19:02.345Z",
-     "sha256": "79fdc3d75100aa2b88d18ca198ff927dfa2228a23daa718cbe84ec806925e061",
+     "ms": 215,
+     "at": "2026-12-04T22:08:00.708Z",
+     "sha256": "39c20e9f38fc165db3274c9f4b1d5c69c9082eaabc0907876fb4d2def8d78241",
      "excerpt": "{\"data\":{\"id\":\"solana_EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"type\":\"token\",\"attributes\":{\"address\":\"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"name\":\"dogwifhat\",\"symbol\":\"$WIF\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/33566/thumb/dogwifhat.jpg?1702499428\",\"small\":\"https://coin-images.coingecko.com/coins/images/33566/small/dogwifhat.jpg?1702499428\",\"large\":\"https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428\"},\"banner_…",
-     "cached": true,
+     "cached": false,
      "letter": "J"
     }
    ],
-   "slot": 477317530,
+   "slot": 477535816,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T03:19:02.345Z",
-   "evidenceRoot": "8c21090f6915ac36861e7bc8dc04cc89ce13424c95f3bd2db2d546e8d95c9319",
-   "rulingHash": "f9474d652cbb9210a6f5b2af4e47d9f0f0a641a1e93d54152685dba61156da85"
+   "cgAsOf": "2026-12-04T22:08:00.708Z",
+   "evidenceRoot": "497d5c4ba915d67dfe212fbc5bc4acd80c98e51201c26ef1dd50f9b35a5aaadb",
+   "rulingHash": "a6b078bf0121dccb64ec5245e0d36a8b6565570da083b1500280894ada16004f"
   },
   {
    "claimId": "dogwifhat-ae4092",
@@ -298,7 +298,7 @@
    "slug": "dogwifhat",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T09:07:15.798Z",
+   "checkedAt": "2026-12-04T22:08:01.194Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -314,10 +314,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:15.794Z",
-     "slot": 477317530,
-     "sha256": "67970b9f78e0b4e50abeddbd85d99a8d725ac6af28ffd82e4d8436e51c251213",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317530},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836259224881\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":236}\n",
+     "at": "2026-12-04T22:08:00.493Z",
+     "slot": 477535816,
+     "sha256": "03e47aa025f7f2f16fd630a3d9255f7a4ec0121d9d494aae3e10c41af90e19cf",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836250771444\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":187}\n",
      "cached": false,
      "letter": "K"
     },
@@ -326,30 +326,30 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/dogwifcoin?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 165,
-     "at": "2026-12-04T03:19:02.511Z",
-     "sha256": "0320ac52ff4d6edcbf32dba41802f3b580e75f6bdad6482ededd55f4a3f248c1",
+     "ms": 479,
+     "at": "2026-12-04T22:08:01.188Z",
+     "sha256": "1d22246a22997f17252daa00a91f6c4b56211635617d176597090154c1457a1e",
      "excerpt": "{\"id\":\"dogwifcoin\",\"symbol\":\"wif\",\"name\":\"dogwifhat\",\"web_slug\":\"dogwifhat\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"unichain\":\"0x97fadb3d000b953360fd011e173f12cddb5d70fa\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\"},\"unichain\":{\"decimal_place\":6,\"contract_address\":\"0x97fadb3d000b953360fd011e173f12cddb5d70fa\",\"geckoterminal_url\":\"https://www.geckoterminal.co…",
-     "cached": true,
+     "cached": false,
      "letter": "L"
     }
    ],
-   "slot": 477317530,
+   "slot": 477535816,
    "tolerance": "0.001%",
-   "headline": "998,836,259.22 WIF on chain",
+   "headline": "998,836,250.77 WIF on chain",
    "said": "Supply is 998,926,392 WIF.",
-   "shows": "Chain supply is 998,836,259.22 WIF at slot 477,317,530, within 0.05% of the stated amount.",
+   "shows": "Chain supply is 998,836,250.77 WIF at slot 477,535,816, within 0.05% of the stated amount.",
    "delta": {
-    "tokens": -90132.77511894703,
-    "usd": -12286.990036989977,
-    "percent": -0.00902296463891476
+    "tokens": -90141.22855603695,
+    "usd": -11977.605885611965,
+    "percent": -0.009023810891166939
    },
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T03:19:02.511Z",
-   "evidenceRoot": "6a926321141036faadd3df693d52c15e8f58f0537cf12e4cdec23b463b74c55d",
-   "rulingHash": "724d108865cbc697c6d1517edeaf3c1f99a2045bee09c24bedb62bbd9f5ff8d9"
+   "cgAsOf": "2026-12-04T22:08:01.188Z",
+   "evidenceRoot": "6fe4e8fd85d7dfc7b6881df3ca5ec6e1f798bf65e00fbda2a290056bf025168a",
+   "rulingHash": "665b65ce2d92a7d56921e407ddd91375772bb48cc651eb756f974e39ecefd9bf"
   },
   {
    "claimId": "dogwifhat-1ff7f8",
@@ -357,12 +357,12 @@
    "slug": "dogwifhat",
    "rule": "S-104",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T09:07:15.928Z",
+   "checkedAt": "2026-12-04T22:08:01.257Z",
    "verdict": "cant_check",
-   "headline": "No Coingecko market cap on 1 Nov 2023 or the three days after",
+   "headline": "Coingecko history unavailable in this run",
    "said": "Initial circulating supply was 998,926,392 WIF.",
-   "shows": "No Coingecko market cap on 1 Nov 2023 or the three days after",
-   "note": "Coingecko's record for launch day, and its market chart for the three days after, have no market cap, so circulating supply then can't be implied.",
+   "shows": "Coingecko history unavailable in this run",
+   "note": "Coingecko did not accept this request (400).",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -370,10 +370,10 @@
      "label": "Coin history on 2023-11",
      "url": "https://pro-api.coingecko.com/api/v3/coins/dogwifcoin/history?date=undefined-11-2023&localization=false",
      "status": 400,
-     "ms": 129,
-     "at": "2026-12-04T09:07:15.927Z",
-     "sha256": "8df7e9bd953d18792af2b5b07371eccafe4b818ca45a16e169ada8e85909ce9c",
-     "excerpt": "{\"status\":{\"timestamp\":\"2026-12-04T09:07:15.905Z\",\"error_code\":10014,\"error_message\":\"Invalid value provided for the date parameter. Use YYYY-MM-DD, DD-MM-YYYY or UNIX timestamp only.\"}}",
+     "ms": 60,
+     "at": "2026-12-04T22:08:01.254Z",
+     "sha256": "d9a4c51e8be01ea72c7b58717cc7b28700232b6752f131ae76041d3edc6ed07a",
+     "excerpt": "{\"status\":{\"timestamp\":\"2026-12-04T22:08:01.235Z\",\"error_code\":10014,\"error_message\":\"Invalid value provided for the date parameter. Use YYYY-MM-DD, DD-MM-YYYY or UNIX timestamp only.\"}}",
      "cached": false,
      "letter": "M"
     },
@@ -392,8 +392,8 @@
    ],
    "decidedBy": [],
    "cgAsOf": "2026-12-03T12:05:35.398Z",
-   "evidenceRoot": "c44c18ed5a21363cc205c12173c7175f7e41858af0e75236895313f1d408a697",
-   "rulingHash": "b0f98782a165646678239c5df5967f7a02b3b86b7bd1d3e4a39eaee0f2a547d6"
+   "evidenceRoot": "2b3c83aa9d2c37234ede5f9f3634d90adaff14a786a58b3a9e2ac30407caf8d2",
+   "rulingHash": "63019e842e2ec3add1d77d470a1cb4a032173044ce01b0541625d6214c4bb5ac"
   }
  ],
  "struck": [
@@ -647,27 +647,27 @@
    }
   }
  ],
- "priceUsd": 0.136321,
- "supplyNow": 998836259.224881,
+ "priceUsd": 0.132876,
+ "supplyNow": 998836250.771444,
  "seal": {
-  "sealId": "S-498996-2",
-  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
+  "sealId": "S-499007",
+  "tx": "5eqUwk8M5WfejFXYiCcKrnAYXt6WK5dtSoeZKK9sB4YMwPifirBTRGrzcGE7zsaPobskGXhH2zabDJ2E9CsbTAaP",
   "cluster": "devnet",
-  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
+  "root": "f26ec89e4627ae76741a74abe405fbfc02b0d7d161b87c0a5a131e55a73e1ba2"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-04T03:19:02.764Z",
+   "at": "2026-12-04T22:08:01.463Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/top_holders",
     "status": 200,
-    "ms": 111,
-    "at": "2026-12-04T03:19:02.764Z",
-    "sha256": "8f6a0c5b0fa5e4b88b8f7299d3d456b61cc48f7b58e59ee055a8480e3e49d6e1",
-    "excerpt": "{\"data\":{\"id\":\"solana_EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T03:18:54.659Z\",\"holders\":[{\"rank\":1,\"address\":\"51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j\",\"label\":null,\"amount\":\"175887378.238713\",\"percentage\":\"17.6092\",\"value\":\"23813107.57\"},{\"rank\":2,\"address\":\"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\",\"label\":\"Wallet 3\",\"amount\":\"109101533.702538\",\"percentage\":\"10.9229\",\"value\":\"14771080.13\"},{\"rank\":3,\"address\":\"CMivUnnbDHxLq9ChV1bSuiQE5ycZf6JVvFFDePMHhHYK\",\"label\":null,\"amount\":\"40000013.141598\",\"percentage\":\"4.0047\"…",
-    "cached": true
+    "ms": 206,
+    "at": "2026-12-04T22:08:01.463Z",
+    "sha256": "59ba31037000f6690f6a365072c94ff1be51afe91028f3841fde01bb4b310b0a",
+    "excerpt": "{\"data\":{\"id\":\"solana_EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T22:06:50.766Z\",\"holders\":[{\"rank\":1,\"address\":\"51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j\",\"label\":null,\"amount\":\"175887378.238713\",\"percentage\":\"17.6092\",\"value\":\"23305925.92\"},{\"rank\":2,\"address\":\"9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM\",\"label\":\"Wallet 3\",\"amount\":\"109101533.702538\",\"percentage\":\"10.9229\",\"value\":\"14456479.41\"},{\"rank\":3,\"address\":\"CMivUnnbDHxLq9ChV1bSuiQE5ycZf6JVvFFDePMHhHYK\",\"label\":null,\"amount\":\"40000013.141598\",\"percentage\":\"4.0047\"…",
+    "cached": false
    },
    "undeclared": [
     {
@@ -676,7 +676,7 @@
      "label": null,
      "amount": 175887378.238713,
      "percent": 17.6092,
-     "usd": 23813107.57,
+     "usd": 23305925.92,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -686,7 +686,7 @@
      "label": "Wallet 3",
      "amount": 109101533.702538,
      "percent": 10.9229,
-     "usd": 14771080.13,
+     "usd": 14456479.41,
      "owner": "11111111111111111111111111111111",
      "ask": false
     },
@@ -696,7 +696,7 @@
      "label": null,
      "amount": 40000013.141598,
      "percent": 4.0047,
-     "usd": 5415537.06,
+     "usd": 5300194.66,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -704,9 +704,9 @@
      "rank": 4,
      "address": "CBEADkb8TZAXHjVE3zwad4L995GZE7rJcacJ7asebkVG",
      "label": null,
-     "amount": 23962292.735131,
-     "percent": 2.399,
-     "usd": 3244216.05,
+     "amount": 23703671.701114,
+     "percent": 2.3731,
+     "usd": 3140850.82,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -714,9 +714,9 @@
      "rank": 5,
      "address": "AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5",
      "label": null,
-     "amount": 22453232.298271,
+     "amount": 22453232.279169,
      "percent": 2.2479,
-     "usd": 3039906.79,
+     "usd": 2975161.57,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -726,7 +726,7 @@
      "label": null,
      "amount": 21049135.538647,
      "percent": 2.1074,
-     "usd": 2849808.41,
+     "usd": 2789111.98,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -734,9 +734,9 @@
      "rank": 7,
      "address": "EFE3j1pcSP1paUzA86zW7989ZjsFP2J7ginyUqo4ewqR",
      "label": null,
-     "amount": 16499896.219624,
-     "percent": 1.6519,
-     "usd": 2233894.25,
+     "amount": 16482513.877564,
+     "percent": 1.6502,
+     "usd": 2184012.58,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -746,56 +746,56 @@
      "label": null,
      "amount": 15458579.049641,
      "percent": 1.5477,
-     "usd": 2092912.01,
+     "usd": 2048336.28,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
     {
      "rank": 9,
-     "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
-     "label": "LP",
-     "amount": 14179071.61279,
-     "percent": 1.4196,
-     "usd": 1919681.57,
+     "address": "3LzmBquLMap6ak2ofyeDbH99VhJ84k336RJzkLBwq3b1",
+     "label": null,
+     "amount": 13599818.48889,
+     "percent": 1.3616,
+     "usd": 1802041.54,
      "owner": "11111111111111111111111111111111",
-     "ask": false
+     "ask": true
     },
     {
      "rank": 10,
-     "address": "ADaENsRth44fqKE9vwXwQjjiNr6ZLd2jVTEkCp8hfRcL",
-     "label": null,
-     "amount": 13191705.818116,
-     "percent": 1.3207,
-     "usd": 1786003.71,
+     "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+     "label": "LP",
+     "amount": 13500963.297803,
+     "percent": 1.3517,
+     "usd": 1788942.75,
      "owner": "11111111111111111111111111111111",
-     "ask": true
+     "ask": false
     }
    ],
    "declaredInTop": 0,
    "checked": 10
   },
   "cgVsChain": {
-   "at": "2026-12-04T03:19:02.511Z",
+   "at": "2026-12-04T22:08:01.188Z",
    "platforms": [
     "solana",
     "unichain"
    ],
    "multichain": true,
-   "chainSupply": 998836259.224881,
+   "chainSupply": 998836250.771444,
    "cgTotal": 998926392,
    "cgCirculating": 998926392,
-   "totalGapPercent": 0.009023778851289604,
+   "totalGapPercent": 0.009024625256283702,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/dogwifcoin?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 165,
-     "at": "2026-12-04T03:19:02.511Z",
-     "sha256": "0320ac52ff4d6edcbf32dba41802f3b580e75f6bdad6482ededd55f4a3f248c1",
+     "ms": 479,
+     "at": "2026-12-04T22:08:01.188Z",
+     "sha256": "1d22246a22997f17252daa00a91f6c4b56211635617d176597090154c1457a1e",
      "excerpt": "{\"id\":\"dogwifcoin\",\"symbol\":\"wif\",\"name\":\"dogwifhat\",\"web_slug\":\"dogwifhat\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"unichain\":\"0x97fadb3d000b953360fd011e173f12cddb5d70fa\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm\"},\"unichain\":{\"decimal_place\":6,\"contract_address\":\"0x97fadb3d000b953360fd011e173f12cddb5d70fa\",\"geckoterminal_url\":\"https://www.geckoterminal.co…",
-     "cached": true
+     "cached": false
     },
     {
      "source": "solana-rpc",
@@ -809,10 +809,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:15.794Z",
-     "slot": 477317530,
-     "sha256": "67970b9f78e0b4e50abeddbd85d99a8d725ac6af28ffd82e4d8436e51c251213",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317530},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836259224881\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":236}\n",
+     "at": "2026-12-04T22:08:00.493Z",
+     "slot": 477535816,
+     "sha256": "03e47aa025f7f2f16fd630a3d9255f7a4ec0121d9d494aae3e10c41af90e19cf",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"998836250771444\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":529176697868,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":187}\n",
      "cached": false,
      "letter": "K"
     }

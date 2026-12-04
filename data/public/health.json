@@ -1,16 +1,167 @@
 {
- "at": "2026-12-04T10:59:00.206Z",
- "lastRun": "run-20261204T105848Z",
- "creditsMonth": 5241,
+ "at": "2026-12-04T23:12:03.282Z",
+ "lastRun": "run-20261204T231026Z",
+ "creditsMonth": 5554,
  "creditsMonthlyShare": 60000,
- "lastJob": "seal",
- "lastJobMs": 11597,
- "lastTrigger": "trigger: manual (CLI)",
+ "lastJob": "hourly",
+ "lastJobMs": 96693,
+ "lastTrigger": "trigger: schedule (hourly)",
  "alarm": {
   "kind": "clerk_blocked",
   "since": "2026-12-04T03:30:09.162Z",
   "message": "175 of 175 filing pages could not be read in the last sweep (the site's bot check blocks automated reads), so new Solana filings cannot be found by their page. 14 unread slugs match a Coingecko coin with a Solana mint: aave, aethir, bio-protocol, chiliz, drift-protocol, ethena, gala, geodnet."
  },
- "alarmCheckedAt": "2026-12-04T10:57:31.442Z",
- "creditsToday": 11
+ "alarmCheckedAt": "2026-12-04T23:13:41.730Z",
+ "creditsToday": 324,
+ "mainnetWatcher": {
+  "alive": false,
+  "mode": "mainnet, read-only",
+  "downSince": "2026-12-04T23:13:41.320Z",
+  "lastError": null,
+  "accounts": 0,
+  "claims": 0,
+  "pollS": 120,
+  "lastPollAt": null,
+  "lastChangeAt": null,
+  "changes": 0,
+  "dustIgnored": 0,
+  "errors": 0,
+  "loadFailed": 0
+ },
+ "freshness": {
+  "rule": "Every filing is re-ruled every hour, filings behind the current rules first and oldest ruling first. A filing whose ruling is current and under 2 hours old is skipped. Filings with long wallet histories are finished in a second lane over several runs; a ruling on superseded rules for more than 4 hours raises the filing-stale alarm. A declared wallet's balance change re-rules its claim within minutes.",
+  "freshMs": 7200000,
+  "staleAlarmMs": 14400000,
+  "updatedAt": "2026-12-04T23:13:45.024Z",
+  "filings": {
+   "ai-rig-complex": {
+    "lastRuledAt": "2026-12-04T22:07:52.024Z",
+    "behind": false
+   },
+   "avici": {
+    "lastRuledAt": "2026-12-04T22:07:08.973Z",
+    "behind": false
+   },
+   "bonk": {
+    "lastRuledAt": "2026-12-04T22:07:56.888Z",
+    "behind": false
+   },
+   "credible-finance": {
+    "lastRuledAt": "2026-12-04T21:07:04.505Z",
+    "behind": false
+   },
+   "dogwifhat": {
+    "lastRuledAt": "2026-12-04T22:08:02.931Z",
+    "behind": false
+   },
+   "doublezero": {
+    "lastRuledAt": "2026-12-04T22:08:08.743Z",
+    "behind": false
+   },
+   "drift": {
+    "lastRuledAt": "2026-12-04T22:08:22.297Z",
+    "behind": false
+   },
+   "flash-trade": {
+    "lastRuledAt": "2026-12-04T22:08:29.982Z",
+    "behind": false
+   },
+   "gmt": {
+    "lastRuledAt": "2026-12-04T22:08:35.304Z",
+    "behind": false
+   },
+   "heeboo": {
+    "lastRuledAt": "2026-12-04T22:09:29.205Z",
+    "behind": false
+   },
+   "helium": {
+    "lastRuledAt": "2026-12-04T22:08:42.209Z",
+    "behind": false
+   },
+   "jito": {
+    "lastRuledAt": "2026-12-04T23:10:19.733Z",
+    "behind": false
+   },
+   "jupiter": {
+    "lastRuledAt": "2026-12-04T22:39:25.610Z",
+    "behind": false
+   },
+   "jurassic-finance": {
+    "lastRuledAt": "2026-12-04T21:07:32.512Z",
+    "behind": false
+   },
+   "kamino": {
+    "lastRuledAt": "2026-12-04T22:08:54.347Z",
+    "behind": false
+   },
+   "loyal": {
+    "lastRuledAt": "2026-12-04T21:08:21.897Z",
+    "behind": false
+   },
+   "marinade": {
+    "lastRuledAt": "2026-12-04T21:16:23.753Z",
+    "behind": false
+   },
+   "metaplex": {
+    "lastRuledAt": "2026-12-04T21:09:22.189Z",
+    "behind": false
+   },
+   "meteora": {
+    "lastRuledAt": "2026-12-04T22:09:00.168Z",
+    "behind": false
+   },
+   "ore": {
+    "lastRuledAt": "2026-12-04T22:09:05.641Z",
+    "behind": false
+   },
+   "p2p-protocol": {
+    "lastRuledAt": "2026-12-04T22:09:12.106Z",
+    "behind": false
+   },
+   "pump": {
+    "lastRuledAt": "2026-12-04T23:05:25.368Z",
+    "behind": false
+   },
+   "raydium": {
+    "lastRuledAt": "2026-12-04T23:08:16.150Z",
+    "behind": false
+   },
+   "render": {
+    "lastRuledAt": "2026-12-04T22:07:16.448Z",
+    "behind": false
+   },
+   "cloud": {
+    "lastRuledAt": "2026-12-04T23:06:16.385Z",
+    "behind": false
+   },
+   "solomon": {
+    "lastRuledAt": "2026-12-04T22:09:17.777Z",
+    "behind": false
+   },
+   "streamflow": {
+    "lastRuledAt": "2026-12-04T23:06:59.025Z",
+    "behind": false
+   },
+   "tensor": {
+    "lastRuledAt": "2026-12-04T22:07:32.380Z",
+    "behind": false
+   },
+   "the-syndicate": {
+    "lastRuledAt": "2026-12-04T22:09:23.923Z",
+    "behind": false
+   },
+   "umbra": {
+    "lastRuledAt": "2026-12-04T21:09:40.899Z",
+    "behind": false
+   },
+   "wormhole": {
+    "lastRuledAt": "2026-12-04T22:07:39.969Z",
+    "behind": false
+   },
+   "zebec-network": {
+    "lastRuledAt": "2026-12-04T22:07:46.899Z",
+    "behind": false
+   }
+  }
+ }
 }

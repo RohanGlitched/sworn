@@ -1,8 +1,8 @@
 {
  "filingId": "9f2f5807-7089-432e-8d1c-dd9d99dff8b0",
  "slug": "loyal",
- "ruledAt": "2026-12-04T12:36:51.350Z",
- "runId": "run-20261204T121726Z",
+ "ruledAt": "2026-12-04T21:08:21.897Z",
+ "runId": "run-20261204T210503Z",
  "counts": {
   "holds": 3,
   "differs": 0,
@@ -25,12 +25,12 @@
    "slug": "loyal",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T12:36:49.330Z",
+   "checkedAt": "2026-12-04T21:08:19.332Z",
    "verdict": "cant_check",
    "headline": "20,571,713.22 on chain, 405.2K below the stated amount",
    "said": "Supply is 20,976,923 LOYAL.",
    "shows": "20,571,713.22 on chain, 405.2K below the stated amount",
-   "note": "Chain supply is 20,571,713.22 LOYAL at slot 477,376,044: 405,209.78 below the stated amount. No burn in the wallets Sworn reads accounts for it, so the stated figure is not confirmed by the chain and is not ruled a difference either: a cap or launch figure above today's supply can't be told from an overstated one.",
+   "note": "Chain supply is 20,571,713.22 LOYAL at slot 477,518,957: 405,209.78 below the stated amount. No burn in the wallets Sworn reads accounts for it, so the stated figure is not confirmed by the chain and is not ruled a difference either: a cap or launch figure above today's supply can't be told from an overstated one.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -44,11 +44,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 233,
-     "at": "2026-12-04T12:36:04.196Z",
-     "slot": 477376044,
-     "sha256": "8790c7c0e3cf4dd55258705be562d275eda24129f6d7f56f2fc1a830077b46d1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376044},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4718}\n",
+     "ms": 46,
+     "at": "2026-12-04T21:07:36.157Z",
+     "slot": 477518957,
+     "sha256": "d96e32fd1d5fc1501a2e59a9eb320243646924f717e9fc13c4bc2af168706e78",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518957},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":214}\n",
      "cached": false,
      "letter": "Z"
     },
@@ -57,18 +57,18 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/loyal?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 215,
-     "at": "2026-12-04T04:38:42.885Z",
-     "sha256": "2daa4243d14614f162aba2966466ecefff144706a16c781067778712f5eb6b96",
+     "ms": 237,
+     "at": "2026-12-04T21:08:19.329Z",
+     "sha256": "234a633d2b63f90bded6060024e41ea0f8947d1c483c5fb2dea33db42f286aa6",
      "excerpt": "{\"id\":\"loyal\",\"symbol\":\"loyal\",\"name\":\"Loyal\",\"web_slug\":\"loyal\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Privacy Coins\",\"Solana Ecosystem\",\"MetaDAO Launchpad\",\"Privacy\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[\"Kindly be awa…",
-     "cached": true,
+     "cached": false,
      "letter": "B"
     }
    ],
    "decidedBy": [],
-   "cgAsOf": "2026-12-04T04:38:42.885Z",
-   "evidenceRoot": "d62447a96232371129052b366ef0b49d4169aed62d59f637b073b3b72f66672b",
-   "rulingHash": "22a27987ac5b1bafe1e4cbed7f59399b56de8b26cf9c2929e2818c27570a605e"
+   "cgAsOf": "2026-12-04T21:08:19.329Z",
+   "evidenceRoot": "8b656b4906de52a93c484d2516888931ee6c322c3e103311485dad775a10bf18",
+   "rulingHash": "ff2e8970db3d9062143de6b9202997ea2ad8b1f4410bd2ef1442788236fc36ad"
   },
   {
    "claimId": "loyal-5728c9",
@@ -76,7 +76,7 @@
    "slug": "loyal",
    "rule": "S-104",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T12:36:49.330Z",
+   "checkedAt": "2026-12-04T21:08:19.334Z",
    "verdict": "cant_check",
    "headline": "Float has no on-chain or Coingecko measure",
    "said": "Initial float was 8,076,923 LOYAL.",
@@ -93,7 +93,7 @@
    "slug": "loyal",
    "rule": "S-104",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T12:36:49.330Z",
+   "checkedAt": "2026-12-04T21:08:19.334Z",
    "verdict": "cant_check",
    "headline": "Launch date not stated",
    "said": "Initial circulating supply was 12,900,000 LOYAL.",
@@ -109,7 +109,7 @@
    "slug": "loyal",
    "rule": "S-105",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T12:36:49.332Z",
+   "checkedAt": "2026-12-04T21:08:19.334Z",
    "verdict": "cant_check",
    "headline": "Schedule not complete enough to compute",
    "said": "Schedule: 18-month vest.",
@@ -126,7 +126,7 @@
    "slug": "loyal",
    "rule": "W-201",
    "ruleVersion": 6,
-   "checkedAt": "2026-12-04T12:36:26.754Z",
+   "checkedAt": "2026-12-04T21:08:00.036Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -145,11 +145,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 44,
-     "at": "2026-12-04T12:36:03.693Z",
-     "slot": 477376041,
-     "sha256": "462bd1126ecd0c670f9b645a40b35a3bbad826ea1951ffd392e9eeb8522d2f2d",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376041},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":508071063,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4716}\n",
+     "ms": 46,
+     "at": "2026-12-04T21:07:35.615Z",
+     "slot": 477518955,
+     "sha256": "d5036e2760b72d46250ce8133e1eed2ca18b1b640e0e838d91dc876222085834",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518955},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":508071063,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":212}\n",
      "cached": false,
      "letter": "C"
     },
@@ -167,11 +167,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 270,
-     "at": "2026-12-04T12:36:03.963Z",
-     "slot": 477376043,
-     "sha256": "8bad3fc9435123020bba137f28bff0d80c11dd86ec6e1a190523df6894af1a5a",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477376043,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"2EKLyZKCfhZxhSW35jYRaKSig3saAq97JKK9j28yrUg5\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"owner\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"7497197866617\",\"decimals\":6,\"uiAmount\":7497197.866617,\"uiAmountString\":\"7497197.866617\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentE…",
+     "ms": 266,
+     "at": "2026-12-04T21:07:35.882Z",
+     "slot": 477518955,
+     "sha256": "2beb6340ea7cf830e15c24a0142c84a22038533a7d463e049fc6dee52578004d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477518955,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"2EKLyZKCfhZxhSW35jYRaKSig3saAq97JKK9j28yrUg5\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"owner\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"7497197866617\",\"decimals\":6,\"uiAmount\":7497197.866617,\"uiAmountString\":\"7497197.866617\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentE…",
      "cached": false,
      "letter": "D"
     },
@@ -180,11 +180,11 @@
      "label": "Wallet token balances",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE/balances?networks=solana",
      "status": 200,
-     "ms": 1215,
-     "at": "2026-12-04T03:19:58.644Z",
-     "sha256": "3481280c9b19a8abd9a071d8ade85022bc09ffe0690f4001c85cb1193dca9cc9",
-     "excerpt": "{\"data\":{\"id\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"total_value_usd\":\"35.1010542806063\",\"total_holdings\":4,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"35.1010542806063\",\"holdings\":4,\"last_updated_at\":\"2026-12-04T03:19:49Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"508071063\",\"balance\":\"0.508071063\",\"price_usd\":\"68.9194676629\",\"value_usd\":…",
-     "cached": true,
+     "ms": 227,
+     "at": "2026-12-04T21:07:36.110Z",
+     "sha256": "a72da73e854c6c7ee5f60727449fba7b9be86682cf082bdeac8b1049bd6cd808",
+     "excerpt": "{\"data\":{\"id\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"total_value_usd\":\"30.9036012587233\",\"total_holdings\":4,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"30.9036012587233\",\"holdings\":4,\"last_updated_at\":\"2026-12-04T21:06:45Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"508071063\",\"balance\":\"0.508071063\",\"price_usd\":\"60.6567950337\",\"value_usd\":…",
+     "cached": false,
      "letter": "E"
     },
     {
@@ -192,7 +192,7 @@
      "label": "Every transfer page read (manifest of response hashes)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE/transfers?token=LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta&direction=out&from=2026-04-06&to=2026-05-05",
      "at": "2026-12-04T12:36:04.567Z",
-     "sha256": "939414ec724731a18f22510e17c5b81f7a8b9e71a7b35a40d26c41c7ebd7860a",
+     "sha256": "6eac883187bd768ad013e6189d766e4d1127aabeb333abf8354ed6f342bbf3bb",
      "excerpt": "9 pages over 9 windows, 2 transfers; each page's response hash is listed in this exhibit's manifest. The first two pages are shown in full above.",
      "manifest": [
       {
@@ -273,7 +273,7 @@
        "at": "2026-12-04T12:36:04.567Z",
        "status": 200,
        "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
-       "cached": false,
+       "cached": true,
        "rows": 0
       }
      ],
@@ -314,9 +314,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 852,
-     "at": "2026-12-04T12:36:05.980Z",
-     "sha256": "36c566a7f8fd0f19ae76c6d3f41eff2073aa29ad24bdfee9fbe8d6f7e7630b8d",
+     "ms": 777,
+     "at": "2026-12-04T21:07:37.877Z",
+     "sha256": "9a0458d272cf09578a066c790b201288f5629c14000d08bdc79c93497bd93455",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1793723340,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"41ZPu99judwyaAvxVqWZCwUwYgzXvStmYbHZzU4wgmfhdMqZTTQi8XsRfrpPNSPwz6ssj1YWRLhqayKZMijoy1JN\",\"slot\":464966121,\"transactionIndex\":408},{\"blockTime\":1792789969,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3QJtQdwv3nm9MzbSBEQbGkaYn28ukLG5TDKjhNtGDr8ynbRVBUfn4QRb6iJmCW8wiSpQqjxDuseSJqnwsYZyTQGJ\",\"slot\":460591505,\"transactionIndex\":731},{\"blockTime\":1785550244,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3fKrxfYwZtH2eQhn2UcJgTRVJrRW5jCT…",
      "cached": false,
      "letter": "I"
@@ -332,9 +332,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 570,
-     "at": "2026-12-04T12:36:06.558Z",
-     "sha256": "9dea620b4bd431f41881e3abae8a3ad7ee7cee2f8403235065a70443a642efcd",
+     "ms": 670,
+     "at": "2026-12-04T21:07:38.558Z",
+     "sha256": "09fb91115cb01fb0e9f00490de159614cc8fdce449b80702de582a4163ab0cbd",
      "excerpt": "995 transactions read",
      "cached": false,
      "letter": "J"
@@ -344,7 +344,7 @@
      "label": "getTransaction, 1200 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T12:36:25.928Z",
+     "at": "2026-12-04T21:08:00.008Z",
      "excerpt": "321 balance changes; newest 1200 of 4052 read; 878 could not be read",
      "letter": "K"
     },
@@ -441,12 +441,12 @@
      "letter": "L"
     }
    ],
-   "slot": 477376043,
+   "slot": 477518955,
    "moved": {
     "since": "2026-04-06",
     "transfers": 2,
     "tokens": 8166795.627248,
-    "usd": 539915.0257129925,
+    "usd": 536542.1391189392,
     "toDeclared": 0,
     "burned": 0,
     "capped": false
@@ -457,11 +457,11 @@
    ],
    "headline": "7,497,197.87 LOYAL (36.44% of supply)",
    "said": "Main treasury / operational funds AQyy…hvYE holds LOYAL for this role.",
-   "shows": "The wallet holds 7,497,197.87 LOYAL at slot 477,376,043, about $495.6K. On the filing date, 6 Apr 2026, it held 6,751,866.98 LOYAL (rebuilt from Coingecko's transfers: balance now plus sent minus received, not from the chain history) (+11.0% since). Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 2 outgoing transfers of 8,166,795.63 LOYAL (about $539.9K at today's price).",
+   "shows": "The wallet holds 7,497,197.87 LOYAL at slot 477,518,955, about $492.6K. On the filing date, 6 Apr 2026, it held 6,751,866.98 LOYAL (rebuilt from Coingecko's transfers: balance now plus sent minus received, not from the chain history) (+11.0% since). Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 2 outgoing transfers of 8,166,795.63 LOYAL (about $536.5K at today's price).",
    "tolerance": "> 0.01% of supply or $1,000; ± 25% / 50% of the filing-date balance; < 20% to undeclared wallets",
-   "cgAsOf": "2026-12-04T03:19:58.644Z",
-   "evidenceRoot": "dc8951c3bc7d25c545012205cc61e212422b8c52da5ef4d22116160d5d8cf7f4",
-   "rulingHash": "9cfe75bb43f912d3758d7d75029e68f4aa2f6041f9cf162adaf8b2be09dd50f2"
+   "cgAsOf": "2026-12-04T21:07:36.110Z",
+   "evidenceRoot": "06eaa8e9183033191e3d6abeec44176c32989e36806b72eac51f266137bd7cdf",
+   "rulingHash": "dbe52b595ffbb96773dbd291fe9b30c0fa87cd7e32dd570d8ef8d614e653d603"
   },
   {
    "claimId": "loyal-14435f",
@@ -469,7 +469,7 @@
    "slug": "loyal",
    "rule": "W-201",
    "ruleVersion": 6,
-   "checkedAt": "2026-12-04T12:36:49.327Z",
+   "checkedAt": "2026-12-04T21:08:19.092Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -488,11 +488,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-04T12:36:04.615Z",
-     "slot": 477376046,
-     "sha256": "403999c7e864af13e31666ae2df3881f7cdf1cdb2562f96b15c8b178cc49e4b8",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376046},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":3847111945,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4719}\n",
+     "ms": 45,
+     "at": "2026-12-04T21:07:36.588Z",
+     "slot": 477518959,
+     "sha256": "c1095bd8e1e2862e3e64430c88e2dc6fa9e1079dd138c10cd2c4fcd720b9e162",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518959},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":3847112945,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":215}\n",
      "cached": false,
      "letter": "M"
     },
@@ -510,11 +510,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 185,
-     "at": "2026-12-04T12:36:27.352Z",
-     "slot": 477376150,
-     "sha256": "504c6856d89bc906cd3540c384d33b7da404e723124cbc838ab048afbee6d6ba",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477376150,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"Bdt4yKCr4KwBpKpZxwK4N38k6KzqRCPxiNUvMQ8DBkht\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"owner\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"5218306814\",\"decimals\":6,\"uiAmount\":5218.306814,\"uiAmountString\":\"5218.306814\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":184…",
+     "ms": 197,
+     "at": "2026-12-04T21:08:00.686Z",
+     "slot": 477519065,
+     "sha256": "3da28402066987fe4b2e773857becef849ce3bbf4caab1db5f539cc6fdb78ac7",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477519065,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"Bdt4yKCr4KwBpKpZxwK4N38k6KzqRCPxiNUvMQ8DBkht\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"owner\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"5218306814\",\"decimals\":6,\"uiAmount\":5218.306814,\"uiAmountString\":\"5218.306814\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":184…",
      "cached": false,
      "letter": "N"
     },
@@ -523,19 +523,19 @@
      "label": "Wallet token balances",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa/balances?networks=solana",
      "status": 200,
-     "ms": 567,
-     "at": "2026-12-04T04:28:01.910Z",
-     "sha256": "20f3c53a179ab3c8c0346961403b58663700b25bdff1b6a861e08bd85a8c2a07",
-     "excerpt": "{\"data\":{\"id\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"total_value_usd\":\"606.0884988091\",\"total_holdings\":4,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"606.0884988091\",\"holdings\":4,\"last_updated_at\":\"2026-12-04T04:26:53Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"token_type\":\"spl\",\"name\":\"Loyal\",\"symbol\":\"LOYAL\",\"decimals\":6,\"coingecko_coin_id\":\"loyal\",\"balance_raw\":\"5218306814\",\"balance\":\"5218.306814\",\"price_usd\":\"0.06572453643\",\"value_…",
-     "cached": true,
+     "ms": 976,
+     "at": "2026-12-04T21:08:01.664Z",
+     "sha256": "0fc6a8575a27f613f59afb079ea6c30b150a387cf9a45f44724c85bdf1c2c63e",
+     "excerpt": "{\"data\":{\"id\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa\",\"total_value_usd\":\"577.254988250672\",\"total_holdings\":4,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"577.254988250672\",\"holdings\":4,\"last_updated_at\":\"2026-12-04T21:07:01Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"token_type\":\"spl\",\"name\":\"Loyal\",\"symbol\":\"LOYAL\",\"decimals\":6,\"coingecko_coin_id\":\"loyal\",\"balance_raw\":\"5218306814\",\"balance\":\"5218.306814\",\"price_usd\":\"0.06590266849\",\"va…",
+     "cached": false,
      "letter": "O"
     },
     {
      "source": "coingecko",
      "label": "Every transfer page read (manifest of response hashes)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/92yGiPxBVG3E6voo1XyaKXaBR4Uvd7cntMsj3pL1fAYa/transfers?token=LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta&direction=out&from=2026-04-06&to=2026-05-05",
-     "at": "2026-12-04T04:28:03.607Z",
-     "sha256": "c3367abb36e9e87e8c88d270e8b3efbddeb72b59d8fa312d6cfc1a6e39492ad2",
+     "at": "2026-12-04T21:08:02.014Z",
+     "sha256": "440dc0edc1638406ef0a09b69f6f8b7abb02033506864affb2cf6e0e6e843c89",
      "excerpt": "9 pages over 9 windows, 11 transfers; each page's response hash is listed in this exhibit's manifest. The first two pages are shown in full above.",
      "manifest": [
       {
@@ -613,10 +613,10 @@
       {
        "window": "2026-12-02..2026-12-04",
        "page": 1,
-       "at": "2026-12-04T04:28:03.607Z",
+       "at": "2026-12-04T21:08:02.014Z",
        "status": 200,
        "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
-       "cached": true,
+       "cached": false,
        "rows": 0
       }
      ],
@@ -657,9 +657,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 313,
-     "at": "2026-12-04T12:36:27.669Z",
-     "sha256": "c2d8dc454a5e165ecf1247ffd6239cf6eeb31c94600cdfa737f173ade121a22a",
+     "ms": 727,
+     "at": "2026-12-04T21:08:02.746Z",
+     "sha256": "8354a2dccde3da41bedffe8f344050cd5377fcf2299adabff0fafa51ef5d2867",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1793738018,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2jriks7uoXP1Jcf5g1WAHcApyw13V3fnMRiNfJB2s6U1JQ4z2rx1HzV4aufEWCrK4RUvVwaRfEH2uiDEP8A9UUYY\",\"slot\":465034570,\"transactionIndex\":299},{\"blockTime\":1793726023,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3vhDbC8ASrcDH8ZHVUXLBvGznf5Ws1Y77KqBRNLMSWksyLzeDyheVmm3RZ52KnHaWzKRZAotEGygHyA3YmXUQXwG\",\"slot\":464978602,\"transactionIndex\":47},{\"blockTime\":1762250197,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2PeF9Njb7SEUDoeiL3pu5tZ4WmUdnEvRK…",
      "cached": false,
      "letter": "S"
@@ -675,9 +675,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 351,
-     "at": "2026-12-04T12:36:28.021Z",
-     "sha256": "358ecfdf38636c692e1a79481d64bb4494f5b6602eedee402f5d020f5150ab24",
+     "ms": 1400,
+     "at": "2026-12-04T21:08:04.146Z",
+     "sha256": "1cd9530cfb72fe0a35feb22f618d17c3f33a83191ba0fea75353b0b4cdc72d46",
      "excerpt": "964 transactions read",
      "cached": false,
      "letter": "T"
@@ -687,7 +687,7 @@
      "label": "getTransaction, 10 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T12:36:49.297Z",
+     "at": "2026-12-04T21:08:19.087Z",
      "excerpt": "1 balance changes; 9 could not be read",
      "letter": "U"
     },
@@ -784,12 +784,12 @@
      "letter": "V"
     }
    ],
-   "slot": 477376150,
+   "slot": 477519065,
    "moved": {
     "since": "2026-04-06",
     "transfers": 11,
     "tokens": 2308.24,
-    "usd": 152.60005464,
+    "usd": 151.64675152,
     "toDeclared": 0,
     "burned": 0,
     "capped": false
@@ -800,11 +800,11 @@
    ],
    "headline": "5,218.31 LOYAL (0.03% of supply)",
    "said": "Operating expenses / working capital 92yG…fAYa holds LOYAL for this role.",
-   "shows": "The wallet holds 5,218.31 LOYAL at slot 477,376,150, about $344.99. On the filing date, 6 Apr 2026, it held 2,016.77 LOYAL (rebuilt from Coingecko's transfers: balance now plus sent minus received, not from the chain history) (+158.7% since). Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 11 outgoing transfers of 2,308.24 LOYAL (about $152.60 at today's price).",
+   "shows": "The wallet holds 5,218.31 LOYAL at slot 477,519,065, about $342.83. On the filing date, 6 Apr 2026, it held 2,016.77 LOYAL (rebuilt from Coingecko's transfers: balance now plus sent minus received, not from the chain history) (+158.7% since). Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 11 outgoing transfers of 2,308.24 LOYAL (about $151.65 at today's price).",
    "tolerance": "> 0.01% of supply or $1,000; ± 25% / 50% of the filing-date balance; < 20% to undeclared wallets",
-   "cgAsOf": "2026-12-04T04:28:01.910Z",
-   "evidenceRoot": "b12273a07c9619ef27399be666002b9f93def38851eec1bf8040a15be59b747f",
-   "rulingHash": "bd7fb90dc58fd51cc6a0472bc2090be53f969aeca7cb2c9075969369fbb0c5b5"
+   "cgAsOf": "2026-12-04T21:08:01.664Z",
+   "evidenceRoot": "9e8e478f49f9271c9c5f58ca203724ede48274f381807f8d7d93b3f339639df9",
+   "rulingHash": "29bd9d93a7ce88dd3f6357cf0d19bfa318fdb389d9bb6f2a0d994e610da1fda7"
   },
   {
    "claimId": "loyal-ff0736",
@@ -812,13 +812,13 @@
    "slug": "loyal",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T12:36:49.566Z",
+   "checkedAt": "2026-12-04T21:08:19.379Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Futarchy AMM liquidity position: GxpJkP…ibaPtK.",
-   "shows": "An account exists at GxpJkP…ibaPtK, owned by FUTARE…YfUxKq, at slot 477,376,047. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at GxpJkP…ibaPtK, owned by FUTARE…YfUxKq, at slot 477,518,959. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -837,15 +837,15 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 248,
-     "at": "2026-12-04T12:36:04.864Z",
-     "slot": 477376047,
-     "sha256": "5dec8ef5772d27faeea268bcaef72cdf2f2fb80d5f83d330ff7b0c85c3a604d6",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376047},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":9277680,\"owner\":\"FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq\",\"rentEpoch\":18446744073709551615,\"space\":1264}},\"id\":4720}\n",
+     "at": "2026-12-04T21:07:36.837Z",
+     "slot": 477518959,
+     "sha256": "fdc21a997404d965165a516a77077d9ce1b7251d9bb066bae254e637f29420eb",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518959},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":9277680,\"owner\":\"FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq\",\"rentEpoch\":18446744073709551615,\"space\":1264}},\"id\":216}\n",
      "cached": false,
      "letter": "W"
     }
    ],
-   "slot": 477376047,
+   "slot": 477518959,
    "decidedBy": [],
    "rulingHash": "4238101a933ab4e1fb03d57fdf0aa3ecb4f5d05be3eabc740008deb4b200b331"
   },
@@ -855,13 +855,13 @@
    "slug": "loyal",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T12:36:50.615Z",
+   "checkedAt": "2026-12-04T21:08:20.981Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Meteora single-sided liquidity position: BGg7Ws…YqCF7n.",
-   "shows": "An account exists at BGg7Ws…YqCF7n, owned by cpamdp…En1sGG, at slot 477,376,048. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at BGg7Ws…YqCF7n, owned by cpamdp…En1sGG, at slot 477,518,961. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -879,11 +879,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 250,
-     "at": "2026-12-04T12:36:05.114Z",
-     "slot": 477376048,
-     "sha256": "5bf1915c0167fc3b0a3c716f53158abff5b47a9a2ffc5794d44169e614694503",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376048},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8630400,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":4721}\n",
+     "ms": 252,
+     "at": "2026-12-04T21:07:37.089Z",
+     "slot": 477518961,
+     "sha256": "18a663fc68332fb1d3b0549607b0a974830694664b78696a1334451bc9249822",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518961},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8630400,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":217}\n",
      "cached": false,
      "letter": "X"
     },
@@ -898,15 +898,15 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 693,
-     "at": "2026-12-04T12:36:50.577Z",
-     "sha256": "664bbe2f945f3390e61e1667e296286f510c55cb4c67a774400fa070df035eef",
+     "ms": 1014,
+     "at": "2026-12-04T21:08:20.933Z",
+     "sha256": "08e19014a585153e1d2de6143c111fcca405db8f6ef7b6a72aadc9255dabb684",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1793868468,\"confirmationStatus\":\"finalized\",\"err\":{\"InstructionError\":[2,{\"Custom\":1}]},\"memo\":null,\"signature\":\"61eJRx7nZu2GzpL4x2rfbsKFT6m6Csrdsov1QcTJfvL2DbkERb5swCP7d9cBPWxBx78kkwmdzx8k3QQGH5yno8PD\",\"slot\":465643343,\"transactionIndex\":323},{\"blockTime\":1793868468,\"confirmationStatus\":\"finalized\",\"err\":{\"InstructionError\":[2,{\"Custom\":1}]},\"memo\":null,\"signature\":\"5xmSbsjaMtQAnAcJUF8TEvFW6FkBcLBPoQyUifHUoVo1GG9QBoEMirxGPG43qkKSGi8Zr2sMZCeBGNAY5qwGHgZN\",\"slot\":465643343,\"transactionIndex\":322},{\"blockTime\":1793868468,\"confirmationStatus\":\"finalized\",\"e…",
      "cached": false,
      "letter": "Y"
     }
    ],
-   "slot": 477376048,
+   "slot": 477518961,
    "decidedBy": [],
    "rulingHash": "128bb1c9d710783367b41075627d98521e77b4692c381ab43c0caa113872efba"
   },
@@ -916,13 +916,13 @@
    "slug": "loyal",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T12:36:50.616Z",
+   "checkedAt": "2026-12-04T21:08:21.153Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
    "headline": "SPL Token mint, 20,571,713.22 LOYAL on chain",
    "said": "The token's mint on Solana is LYLikz…rQmeta.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to loyal, slot 477,376,044.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to loyal, slot 477,518,957.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -936,11 +936,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 233,
-     "at": "2026-12-04T12:36:04.196Z",
-     "slot": 477376044,
-     "sha256": "8790c7c0e3cf4dd55258705be562d275eda24129f6d7f56f2fc1a830077b46d1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376044},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4718}\n",
+     "ms": 46,
+     "at": "2026-12-04T21:07:36.157Z",
+     "slot": 477518957,
+     "sha256": "d96e32fd1d5fc1501a2e59a9eb320243646924f717e9fc13c4bc2af168706e78",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518957},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":214}\n",
      "cached": false,
      "letter": "Z"
     },
@@ -949,21 +949,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta/info",
      "status": 200,
-     "ms": 180,
-     "at": "2026-12-04T04:38:43.721Z",
-     "sha256": "57104070bdf0780efef07c081c49b9f1d5183ee781bc911196161a9f7d7297c0",
+     "ms": 170,
+     "at": "2026-12-04T21:08:21.152Z",
+     "sha256": "d862fdddb68bfdaab5a273f0b7accca9610545dcf600016e15a3e311eff67fcb",
      "excerpt": "{\"data\":{\"id\":\"solana_LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"name\":\"Loyal\",\"symbol\":\"LOYAL\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/70178/large/LinkedIn_Avatar_Preview_%281%29.png?1768637534\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/70178/thumb/LinkedIn_Avatar_Preview_%281%29.png?1768637534\",\"small\":\"https://coin-images.coingecko.com/coins/images/70178/small/LinkedIn_Avatar_Preview_%281%29.png?1768637534\",\"large\":\"https://coin-images.coingecko.com…",
-     "cached": true,
+     "cached": false,
      "letter": "AA"
     }
    ],
-   "slot": 477376044,
+   "slot": 477518957,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T04:38:43.721Z",
-   "evidenceRoot": "d45069adaa3b72bcdf5ac555821e7f28681c09d7516ed30b74147e8c95a63c5a",
-   "rulingHash": "29de0e45fe929764f3654b5fd0da459160634fd2f1bda496faab678a947d7367"
+   "cgAsOf": "2026-12-04T21:08:21.152Z",
+   "evidenceRoot": "4ca6d50b3823b6e30cd8c08f58e30877fe9cd265f1bf3d54ac051b79180b0ac1",
+   "rulingHash": "9e3bf5358c8a6ce58241cffe398e519f32ff8d714706d24fa442fe7467f09595"
   }
  ],
  "struck": [
@@ -1353,27 +1353,27 @@
    }
   }
  ],
- "priceUsd": 0.066111,
+ "priceUsd": 0.065698,
  "supplyNow": 20571713.223714,
  "seal": {
-  "sealId": "S-498996-2",
-  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
+  "sealId": "S-499007",
+  "tx": "5eqUwk8M5WfejFXYiCcKrnAYXt6WK5dtSoeZKK9sB4YMwPifirBTRGrzcGE7zsaPobskGXhH2zabDJ2E9CsbTAaP",
   "cluster": "devnet",
-  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
+  "root": "f26ec89e4627ae76741a74abe405fbfc02b0d7d161b87c0a5a131e55a73e1ba2"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-04T04:38:43.866Z",
+   "at": "2026-12-04T21:08:21.257Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta/top_holders",
     "status": 200,
-    "ms": 141,
-    "at": "2026-12-04T04:38:43.866Z",
-    "sha256": "6464576a2c083477fb4e32c6a33a4dffd575e2b4293322a0f92f94954becdc29",
-    "excerpt": "{\"data\":{\"id\":\"solana_LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T04:22:44.698Z\",\"holders\":[{\"rank\":1,\"address\":\"9D6ceZNbP5LaYoCco9DFixhnhDV8ngK8ojF9mLsroqx3\",\"label\":null,\"amount\":\"8076923.0\",\"percentage\":\"39.2623\",\"value\":\"530852.02\"},{\"rank\":2,\"address\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"label\":null,\"amount\":\"7497197.866617\",\"percentage\":\"36.4442\",\"value\":\"492749.85\"},{\"rank\":3,\"address\":\"BkLPRby6BRT4i1iLqUbvRpyPgptkydZc1VC4k5mxm4R1\",\"label\":null,\"amount\":\"2142857.0\",\"percentage\":\"10.4165\",\"value\":\"140838.28\"},{\"r…",
-    "cached": true
+    "ms": 103,
+    "at": "2026-12-04T21:08:21.257Z",
+    "sha256": "586751f79057a0f08fc793a32b21a0758c45f2503f29013746f24a68b5ec7444",
+    "excerpt": "{\"data\":{\"id\":\"solana_LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T21:04:12.457Z\",\"holders\":[{\"rank\":1,\"address\":\"9D6ceZNbP5LaYoCco9DFixhnhDV8ngK8ojF9mLsroqx3\",\"label\":null,\"amount\":\"8076923.0\",\"percentage\":\"39.2623\",\"value\":\"532290.78\"},{\"rank\":2,\"address\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"label\":null,\"amount\":\"7497197.866617\",\"percentage\":\"36.4442\",\"value\":\"494085.35\"},{\"rank\":3,\"address\":\"BkLPRby6BRT4i1iLqUbvRpyPgptkydZc1VC4k5mxm4R1\",\"label\":null,\"amount\":\"2142857.0\",\"percentage\":\"10.4165\",\"value\":\"141219.99\"},{\"r…",
+    "cached": false
    },
    "undeclared": [
     {
@@ -1382,7 +1382,7 @@
      "label": null,
      "amount": 8076923,
      "percent": 39.2623,
-     "usd": 530852.02,
+     "usd": 532290.78,
      "owner": "pbPPQH7jyKoSLu8QYs3rSY3YkDRXEBojKbTgnUg7NDS",
      "ask": false
     },
@@ -1392,7 +1392,7 @@
      "label": null,
      "amount": 2142857,
      "percent": 10.4165,
-     "usd": 140838.28,
+     "usd": 141219.99,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1402,7 +1402,7 @@
      "label": null,
      "amount": 387674.845355,
      "percent": 1.8845,
-     "usd": 25479.75,
+     "usd": 25548.81,
      "owner": "11111111111111111111111111111111",
      "ask": true
     }
@@ -1411,17 +1411,17 @@
    "checked": 10
   },
   "supplyBreakdown": {
-   "at": "2026-12-04T04:38:44.497Z",
+   "at": "2026-12-04T21:08:21.890Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Supply breakdown (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/coins/loyal/supply_breakdown",
     "status": 200,
-    "ms": 82,
-    "at": "2026-12-04T04:38:44.497Z",
-    "sha256": "fc60d865381777c372066aac49333d0210b09538603f254f93feb540ecf003df",
-    "excerpt": "{\"id\":\"loyal\",\"symbol\":\"loyal\",\"name\":\"Loyal\",\"supply_data\":{\"total_supply\":20571713.223714,\"circulating_supply\":4997592.357097,\"outstanding_supply\":0.0,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-04T04:37:20.000Z\"},\"non_circulating_wallets\":[]}",
-    "cached": true
+    "ms": 87,
+    "at": "2026-12-04T21:08:21.890Z",
+    "sha256": "c188f1f711c3bb37dcc35090a97ba76231cd0375cb19fe7c6505c32eb2853327",
+    "excerpt": "{\"id\":\"loyal\",\"symbol\":\"loyal\",\"name\":\"Loyal\",\"supply_data\":{\"total_supply\":20571713.223714,\"circulating_supply\":4997592.357097,\"outstanding_supply\":0.0,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-04T21:07:00.000Z\"},\"non_circulating_wallets\":[]}",
+    "cached": false
    },
    "cgWallets": 0,
    "declared": [
@@ -1443,11 +1443,11 @@
    "impliedNonCirculating": 15574120.866617002
   },
   "nonCirculating": {
-   "at": "2026-12-04T04:38:42.885Z",
+   "at": "2026-12-04T21:08:19.329Z",
    "rule": "C-102",
    "verdict": "cant_check",
    "headline": "Coingecko counts 15.57M as not circulating; the filing declares wallets holding 7.5M",
-   "shows": "Coingecko lists 20,571,713.22 LOYAL total and 4,997,592.36 circulating, so 15,574,120.87 not circulating. The 1 wallet this filing declares as locked, team, treasury or reserve hold 7,497,197.87 LOYAL on chain now. The gap is 8,076,923 LOYAL (39.26% of supply, about $534.0K). Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one.",
+   "shows": "Coingecko lists 20,571,713.22 LOYAL total and 4,997,592.36 circulating, so 15,574,120.87 not circulating. The 1 wallet this filing declares as locked, team, treasury or reserve hold 7,497,197.87 LOYAL on chain now. The gap is 8,076,923 LOYAL (39.26% of supply, about $530.6K). Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one.",
    "cgTotal": 20571713.223714,
    "cgCirculating": 4997592.357097,
    "impliedNonCirculating": 15574120.866617002,
@@ -1461,18 +1461,18 @@
    ],
    "gap": 8076923.000000002,
    "gapPercentOfSupply": 39.2622768564037,
-   "gapUsd": 533973.4564530002,
+   "gapUsd": 530637.6872540002,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko): total and circulating supply",
      "url": "https://pro-api.coingecko.com/api/v3/coins/loyal?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 215,
-     "at": "2026-12-04T04:38:42.885Z",
-     "sha256": "2daa4243d14614f162aba2966466ecefff144706a16c781067778712f5eb6b96",
+     "ms": 237,
+     "at": "2026-12-04T21:08:19.329Z",
+     "sha256": "234a633d2b63f90bded6060024e41ea0f8947d1c483c5fb2dea33db42f286aa6",
      "excerpt": "{\"id\":\"loyal\",\"symbol\":\"loyal\",\"name\":\"Loyal\",\"web_slug\":\"loyal\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Privacy Coins\",\"Solana Ecosystem\",\"MetaDAO Launchpad\",\"Privacy\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[\"Kindly be awa…",
-     "cached": true
+     "cached": false
     },
     {
      "source": "solana-rpc",
@@ -1485,18 +1485,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 233,
-     "at": "2026-12-04T12:36:04.196Z",
-     "slot": 477376044,
-     "sha256": "8790c7c0e3cf4dd55258705be562d275eda24129f6d7f56f2fc1a830077b46d1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376044},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4718}\n",
+     "ms": 46,
+     "at": "2026-12-04T21:07:36.157Z",
+     "slot": 477518957,
+     "sha256": "d96e32fd1d5fc1501a2e59a9eb320243646924f717e9fc13c4bc2af168706e78",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518957},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":214}\n",
      "cached": false,
      "letter": "Z"
     }
    ]
   },
   "cgVsChain": {
-   "at": "2026-12-04T04:38:42.885Z",
+   "at": "2026-12-04T21:08:19.329Z",
    "platforms": [
     "solana"
    ],
@@ -1511,11 +1511,11 @@
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/loyal?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 215,
-     "at": "2026-12-04T04:38:42.885Z",
-     "sha256": "2daa4243d14614f162aba2966466ecefff144706a16c781067778712f5eb6b96",
+     "ms": 237,
+     "at": "2026-12-04T21:08:19.329Z",
+     "sha256": "234a633d2b63f90bded6060024e41ea0f8947d1c483c5fb2dea33db42f286aa6",
      "excerpt": "{\"id\":\"loyal\",\"symbol\":\"loyal\",\"name\":\"Loyal\",\"web_slug\":\"loyal\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Privacy Coins\",\"Solana Ecosystem\",\"MetaDAO Launchpad\",\"Privacy\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[\"Kindly be awa…",
-     "cached": true
+     "cached": false
     },
     {
      "source": "solana-rpc",
@@ -1528,11 +1528,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 233,
-     "at": "2026-12-04T12:36:04.196Z",
-     "slot": 477376044,
-     "sha256": "8790c7c0e3cf4dd55258705be562d275eda24129f6d7f56f2fc1a830077b46d1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376044},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4718}\n",
+     "ms": 46,
+     "at": "2026-12-04T21:07:36.157Z",
+     "slot": 477518957,
+     "sha256": "d96e32fd1d5fc1501a2e59a9eb320243646924f717e9fc13c4bc2af168706e78",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518957},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE\",\"supply\":\"20571713223714\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":9406100,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":214}\n",
      "cached": false,
      "letter": "Z"
     }

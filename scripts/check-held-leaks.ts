@@ -3,12 +3,14 @@
 // data/public, and that the open leaves of the seals do not include a held claim. Needs the worker's state area.
 // With the register in the bucket, download state/ and public/ and point SWORN_DATA_DIR at them.
 // Usage: node node_modules/vite-node/vite-node.mjs scripts/check-held-leaks.ts
+//        SWORN_STATE_DIR=<private dir>/state node node_modules/vite-node/vite-node.mjs scripts/check-held-leaks.ts
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
 const dataDir = process.env.SWORN_DATA_DIR || path.join(root, "data");
-const state = path.join(dataDir, "state");
+// SWORN_STATE_DIR: the private state copy (held lists and state/rulings) kept outside the repo, to check the committed data/public
+const state = process.env.SWORN_STATE_DIR || path.join(dataDir, "state");
 const pub = path.join(dataDir, "public");
 const readList = (f: string): string[] => (existsSync(path.join(state, f)) ? JSON.parse(readFileSync(path.join(state, f), "utf8")) : []);
 // every claim ever held, and every claim held now: both lists must exist and be non-empty, or the check proves nothing

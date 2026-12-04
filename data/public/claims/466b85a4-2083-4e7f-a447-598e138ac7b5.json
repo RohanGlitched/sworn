@@ -1,301 +1,301 @@
 {
-  "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-  "slug": "raydium",
-  "extractedAt": "2026-12-02T11:34:57.638Z",
-  "reader": "gemini",
-  "model": "gemini-3.5-flash",
-  "promptVersion": "reader-v2",
-  "inputTokens": 5722,
-  "outputTokens": 1605,
-  "responseSha256": "5a55362ec77abd83d72ddeeab58805773abd19edaf5bea2be80294452522b330",
-  "kept": [
-    {
-      "id": "raydium-ab4f8b",
-      "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-      "slug": "raydium",
-      "section": "2",
-      "sub": null,
-      "quote": "Across all pool types, 12% of the trading fees are allocated to RAY token buybacks, automatically triggered when the value hits $10, with the funds used to programmatically repurchase RAY tokens.",
-      "type": "buyback",
-      "subject": null,
-      "values": {
-        "percent": 12
-      },
-      "commitment": "forward",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "raydium-f7ee2f",
-      "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-      "slug": "raydium",
-      "section": "7",
-      "sub": null,
-      "quote": "$RAY has a 555,000,000 hard cap",
-      "type": "total_supply",
-      "subject": null,
-      "values": {
-        "amount": 555000000,
-        "approximate": false
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "raydium-2a7d75",
-      "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-      "slug": "raydium",
-      "section": "8",
-      "sub": null,
-      "quote": "Non-circulating supply are ear-marked as the Raydium Protocol Treasury. https://solscan.io/account/8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
-      "type": "declared_wallet",
-      "subject": "treasury",
-      "values": {
-        "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
-        "role": "treasury"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G3 address is a valid Solana address written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "raydium-7999c2",
-      "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-      "slug": "raydium",
-      "section": "18",
-      "sub": null,
-      "quote": "Buybacks: https://solscan.io/account/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
-      "type": "declared_wallet",
-      "subject": "buyback",
-      "values": {
-        "address": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
-        "role": "buyback"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G3 address is a valid Solana address written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "raydium-e45afc",
-      "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-      "slug": "raydium",
-      "section": "18",
-      "sub": null,
-      "quote": "RAY Treasury: https://solscan.io/account/8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
-      "type": "declared_wallet",
-      "subject": "RAY Treasury",
-      "values": {
-        "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
-        "role": "RAY Treasury"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G3 address is a valid Solana address written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "raydium-88c507",
-      "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-      "slug": "raydium",
-      "section": "19",
-      "sub": null,
-      "quote": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
-      "type": "mint_address",
-      "subject": null,
-      "values": {
-        "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G3 address is a valid Solana address written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "raydium-350c91",
-      "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-      "slug": "raydium",
-      "section": "12",
-      "sub": null,
-      "quote": "ange is disclosed and justified on Raydium's official platforms. Example: https://app.realms.today/dao/Raydium/proposal/GoMJfxYpUFnZcNyCRKbM8TFxf8HKExEdyj5gU4e8HWa4 (https://app.realms.today/dao/Raydium/proposal/GoMJfxYpUFnZcNyCRKbM8TFxf8HKExEdyj5gU4e8HWa4)",
-      "type": "declared_address",
-      "subject": null,
-      "values": {
-        "address": "GoMJfxYpUFnZcNyCRKbM8TFxf8HKExEdyj5gU4e8HWa4",
-        "role": null
-      },
-      "commitment": "state",
-      "source": "rules",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G4 omission sweep",
-            "ok": true,
-            "note": "found by rules, missed by the reader"
-          }
-        ]
-      }
-    }
-  ],
-  "struck": [
-    {
-      "id": "raydium-724e05",
-      "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-      "slug": "raydium",
-      "section": "4",
-      "sub": null,
-      "quote": "Team and seed (25.9% of total) were fully locked for the first 12 months after TGE and unlocked linearly each day over months 13 - 36. Vesting concluded on February 21, 2024.",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "percent": 25.9,
-        "vestMonths": 24
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "struck",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": false,
-            "note": "vestMonths = 24 is not in the quote"
-          }
-        ]
-      }
-    },
-    {
-      "id": "raydium-7c6c11",
-      "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
-      "slug": "raydium",
-      "section": "7",
-      "sub": null,
-      "quote": "unlocked linearly each day over 13-36 months. Vesting concluded on February 21, 2024.",
-      "type": "term_conflict",
-      "subject": "seed vesting end date",
-      "values": {
-        "date": "2024-02-21",
-        "otherDate": "2023-02-21",
-        "role": "seed vesting end date",
-        "against": {
-          "section": "15",
-          "quote": "vested linearly each day over months 13-36 so that all tokens were vested 3 years after TGE on February 21, 2023."
-        }
-      },
-      "commitment": "state",
-      "source": "hand",
-      "guard": {
-        "status": "struck",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true,
-            "note": "second passage verbatim too"
-          },
-          {
-            "rule": "G2 every date is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G2 every date is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G7 not a duplicate",
-            "ok": false,
-            "note": "same type and values as a claim held for hand check"
-          }
-        ]
-      }
-    }
-  ],
-  "stats": {
-    "returned": 9,
-    "kept": 8,
-    "struck": 2,
-    "sweep": 1
+ "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+ "slug": "raydium",
+ "extractedAt": "2026-12-02T11:34:57.638Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 5722,
+ "outputTokens": 1605,
+ "responseSha256": "5a55362ec77abd83d72ddeeab58805773abd19edaf5bea2be80294452522b330",
+ "kept": [
+  {
+   "id": "raydium-ab4f8b",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "2",
+   "sub": null,
+   "quote": "Across all pool types, 12% of the trading fees are allocated to RAY token buybacks, automatically triggered when the value hits $10, with the funds used to programmatically repurchase RAY tokens.",
+   "type": "buyback",
+   "subject": null,
+   "values": {
+    "percent": 12
+   },
+   "commitment": "forward",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "raydium-f7ee2f",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "7",
+   "sub": null,
+   "quote": "$RAY has a 555,000,000 hard cap",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 555000000,
+    "approximate": false
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "raydium-2a7d75",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "8",
+   "sub": null,
+   "quote": "Non-circulating supply are ear-marked as the Raydium Protocol Treasury. https://solscan.io/account/8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+   "type": "declared_wallet",
+   "subject": "treasury",
+   "values": {
+    "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+    "role": "treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "raydium-7999c2",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "18",
+   "sub": null,
+   "quote": "Buybacks: https://solscan.io/account/DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+   "type": "declared_wallet",
+   "subject": "buyback",
+   "values": {
+    "address": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
+    "role": "buyback"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "raydium-e45afc",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "18",
+   "sub": null,
+   "quote": "RAY Treasury: https://solscan.io/account/8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+   "type": "declared_wallet",
+   "subject": "RAY Treasury",
+   "values": {
+    "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
+    "role": "RAY Treasury"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "raydium-88c507",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "19",
+   "sub": null,
+   "quote": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "raydium-350c91",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "12",
+   "sub": null,
+   "quote": "ange is disclosed and justified on Raydium's official platforms. Example: https://app.realms.today/dao/Raydium/proposal/GoMJfxYpUFnZcNyCRKbM8TFxf8HKExEdyj5gU4e8HWa4 (https://app.realms.today/dao/Raydium/proposal/GoMJfxYpUFnZcNyCRKbM8TFxf8HKExEdyj5gU4e8HWa4)",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "GoMJfxYpUFnZcNyCRKbM8TFxf8HKExEdyj5gU4e8HWa4",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
   }
+ ],
+ "struck": [
+  {
+   "id": "raydium-724e05",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "4",
+   "sub": null,
+   "quote": "Team and seed (25.9% of total) were fully locked for the first 12 months after TGE and unlocked linearly each day over months 13 - 36. Vesting concluded on February 21, 2024.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "percent": 25.9,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": false,
+      "note": "vestMonths = 24 is not in the quote"
+     }
+    ]
+   }
+  },
+  {
+   "id": "raydium-7c6c11",
+   "filingId": "466b85a4-2083-4e7f-a447-598e138ac7b5",
+   "slug": "raydium",
+   "section": "7",
+   "sub": null,
+   "quote": "unlocked linearly each day over 13-36 months. Vesting concluded on February 21, 2024.",
+   "type": "term_conflict",
+   "subject": "seed vesting end date",
+   "values": {
+    "date": "2024-02-21",
+    "otherDate": "2023-02-21",
+    "role": "seed vesting end date",
+    "against": {
+     "section": "15",
+     "quote": "vested linearly each day over months 13-36 so that all tokens were vested 3 years after TGE on February 21, 2023."
+    }
+   },
+   "commitment": "state",
+   "source": "hand",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true,
+      "note": "second passage verbatim too"
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every date is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G7 not a duplicate",
+      "ok": false,
+      "note": "same type and values as a claim held for hand check"
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 9,
+  "kept": 8,
+  "struck": 2,
+  "sweep": 1
+ }
 }

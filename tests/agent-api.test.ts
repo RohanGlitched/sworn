@@ -80,7 +80,7 @@ describe("MCP", () => {
     }
     const sv: any = await getSealView();
     expect(sv.count).toBeGreaterThan(0);
-    const metaplex = JSON.parse(readFileSync(path.join(process.cwd(), "data/public/rulings", reg.rows.find((r: any) => r.meta.slug === "metaplex").meta.filingId + ".json"), "utf8"));
+    const metaplex = JSON.parse(readFileSync(path.join(process.cwd(), "data/public/rulings", reg.rows.find((r: any) => r.meta.slug === "metaplex")!.meta.filingId + ".json"), "utf8"));
     expect(await getRuling(metaplex.rulings.find((r: any) => r.verdict !== "under_review").claimId)).toBeTruthy(); // the snapshot carries public ids
   });
 });

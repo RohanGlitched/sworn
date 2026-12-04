@@ -1,8 +1,8 @@
 {
  "filingId": "2e7798dd-f5d0-4ac3-8dfd-8771ad5ff681",
  "slug": "doublezero",
- "ruledAt": "2026-12-04T09:07:21.230Z",
- "runId": "run-20261204T090516Z",
+ "ruledAt": "2026-12-04T22:08:08.743Z",
+ "runId": "run-20261204T220505Z",
  "counts": {
   "holds": 2,
   "differs": 0,
@@ -25,7 +25,7 @@
    "slug": "doublezero",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T09:07:18.724Z",
+   "checkedAt": "2026-12-04T22:08:06.035Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -41,10 +41,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:18.723Z",
-     "slot": 477317545,
-     "sha256": "54390a7da7a855ad5839d0cc0feb7720d35beeee6c1012abd60585c866eadbd2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317545},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2\",\"supply\":\"999571531122074612\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":784356478,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":243}\n",
+     "at": "2026-12-04T22:08:05.898Z",
+     "slot": 477535840,
+     "sha256": "a4d42af13c2283375131c7c27cb5c7ac88a726d9bfa2eb2eb4efaed3f83dd817",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535840},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2\",\"supply\":\"999571531122074612\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":784356478,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":194}\n",
      "cached": false,
      "letter": "C"
     },
@@ -53,30 +53,30 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/doublezero?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 239,
-     "at": "2026-12-04T03:19:05.748Z",
-     "sha256": "343034d3fba4acb997f075db77b4860b651d4cdd13753ce36b4b158cbd421a16",
+     "ms": 136,
+     "at": "2026-12-04T22:08:06.034Z",
+     "sha256": "a654bf1833f32c237677f6fb5565d870ff8a44ca1f6ad0d510aab7ad34409cfd",
      "excerpt": "{\"id\":\"doublezero\",\"symbol\":\"2z\",\"name\":\"DoubleZero\",\"web_slug\":\"doublezero\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":8,\"contract_address\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Infrastructure\",\"Solana Ecosystem\",\"Binance Alpha Spotlight\",\"CoinList Launchpad\"],\"preview_listing\":false,\"public_notice\":null,\"ad…",
-     "cached": true,
+     "cached": false,
      "letter": "B"
     }
    ],
-   "slot": 477317545,
+   "slot": 477535840,
    "tolerance": "0.001%",
    "headline": "9,995,715,311.22 2Z on chain",
    "said": "Supply is 10,000,000,000 2Z.",
-   "shows": "Chain supply is 9,995,715,311.22 2Z at slot 477,317,545, within 0.05% of the stated amount.",
+   "shows": "Chain supply is 9,995,715,311.22 2Z at slot 477,535,840, within 0.05% of the stated amount.",
    "delta": {
     "tokens": -4284688.779253006,
-    "usd": -64628.61736451623,
+    "usd": -58371.30071818293,
     "percent": -0.042846887792530056
    },
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T03:19:05.748Z",
-   "evidenceRoot": "a010bcafc255e8b8d23f7dd87794a9ab41bfb9194cbd7b3294db0699b22300db",
-   "rulingHash": "da12b0002b76d6787edc3ca5529e1910875ab093c6337235bff67f2f8c06ad71"
+   "cgAsOf": "2026-12-04T22:08:06.034Z",
+   "evidenceRoot": "71c4a6b8a48e440bcab94af205c25232acc4db0710ebcde8a88a189460329e68",
+   "rulingHash": "8968539d41d3d8263ab21ffe4d55ad9706f245bbbe3512d186ee8b4790b91bf8"
   },
   {
    "claimId": "doublezero-074aa9",
@@ -84,13 +84,13 @@
    "slug": "doublezero",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T09:07:18.725Z",
+   "checkedAt": "2026-12-04T22:08:06.182Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
    "headline": "SPL Token mint, 9,995,715,311.22 2Z on chain",
    "said": "The token's mint on Solana is J6pQQ3…feMfvd.",
-   "shows": "A SPL Token mint with 8 decimals; Coingecko maps it to doublezero, slot 477,317,545.",
+   "shows": "A SPL Token mint with 8 decimals; Coingecko maps it to doublezero, slot 477,535,840.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -105,10 +105,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:18.723Z",
-     "slot": 477317545,
-     "sha256": "54390a7da7a855ad5839d0cc0feb7720d35beeee6c1012abd60585c866eadbd2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317545},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2\",\"supply\":\"999571531122074612\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":784356478,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":243}\n",
+     "at": "2026-12-04T22:08:05.898Z",
+     "slot": 477535840,
+     "sha256": "a4d42af13c2283375131c7c27cb5c7ac88a726d9bfa2eb2eb4efaed3f83dd817",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535840},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2\",\"supply\":\"999571531122074612\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":784356478,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":194}\n",
      "cached": false,
      "letter": "C"
     },
@@ -117,21 +117,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd/info",
      "status": 200,
-     "ms": 109,
-     "at": "2026-12-04T03:19:05.860Z",
-     "sha256": "f0b0ebaa729389be7b8652f3ffa7d6e14d4f515340a0e670da2389fa625e9389",
+     "ms": 146,
+     "at": "2026-12-04T22:08:06.181Z",
+     "sha256": "c8fa36ea510726e05ea4346125d2a69306ed2da6efe6a4a40291f8135471c131",
      "excerpt": "{\"data\":{\"id\":\"solana_J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"type\":\"token\",\"attributes\":{\"address\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"name\":\"DoubleZero\",\"symbol\":\"2Z\",\"decimals\":8,\"image_url\":\"https://coin-images.coingecko.com/coins/images/68339/large/Coingecko_-_PFP.png?1755694420\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/68339/thumb/Coingecko_-_PFP.png?1755694420\",\"small\":\"https://coin-images.coingecko.com/coins/images/68339/small/Coingecko_-_PFP.png?1755694420\",\"large\":\"https://coin-images.coingecko.com/coins/images/68339/large/Coingecko_-_PFP.pn…",
-     "cached": true,
+     "cached": false,
      "letter": "D"
     }
    ],
-   "slot": 477317545,
+   "slot": 477535840,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T03:19:05.860Z",
-   "evidenceRoot": "216238c7f8891e0735727d509be65b166c7d7b4be97b21a5eca47bd06a7f1b41",
-   "rulingHash": "f6cdb104e2df8586ba5a885bfcc38f0d249d3c395ee71c3aace7f5c3b83b616b"
+   "cgAsOf": "2026-12-04T22:08:06.181Z",
+   "evidenceRoot": "19bc2225768c7812bb267a9026777f857858a87ab9f96ea88663ca9e59991e4b",
+   "rulingHash": "073cc507cd9e6287d67b5f39ddfe50e9ac822599e4906cd450ec35e0a16a522e"
   }
  ],
  "struck": [
@@ -348,27 +348,27 @@
    }
   }
  ],
- "priceUsd": 0.01508362,
+ "priceUsd": 0.01362323,
  "supplyNow": 9995715311.220747,
  "seal": {
-  "sealId": "S-498996-2",
-  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
+  "sealId": "S-499007",
+  "tx": "5eqUwk8M5WfejFXYiCcKrnAYXt6WK5dtSoeZKK9sB4YMwPifirBTRGrzcGE7zsaPobskGXhH2zabDJ2E9CsbTAaP",
   "cluster": "devnet",
-  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
+  "root": "f26ec89e4627ae76741a74abe405fbfc02b0d7d161b87c0a5a131e55a73e1ba2"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-04T03:19:05.988Z",
+   "at": "2026-12-04T22:08:06.303Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd/top_holders",
     "status": 200,
-    "ms": 127,
-    "at": "2026-12-04T03:19:05.988Z",
-    "sha256": "601133d754a57a91bcad4a5be0994f334766ae4f3b156ec0061c0dd91111ec8d",
-    "excerpt": "{\"data\":{\"id\":\"solana_J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T03:17:59.086Z\",\"holders\":[{\"rank\":1,\"address\":\"9Da76VK4nirpjJ5MXSh7tJu2hQzzQRWmbBy8D8iSNTnq\",\"label\":null,\"amount\":\"1750000000.0\",\"percentage\":\"17.5075\",\"value\":\"26275358.17\"},{\"rank\":2,\"address\":\"DcQ2Z22fgCw2TLY9GmfNjK5RDCQZkanDE4mLUYoWiawL\",\"label\":null,\"amount\":\"592479139.0\",\"percentage\":\"5.9273\",\"value\":\"8895772.34\"},{\"rank\":3,\"address\":\"ENNjg6tcfAmnkAKGmfyauyicCU5A7khWqCHU6mQiF3xd\",\"label\":null,\"amount\":\"311730103.5925391\",\"percentage\":\"3.1186\",\"value\":\"46804…",
-    "cached": true
+    "ms": 118,
+    "at": "2026-12-04T22:08:06.303Z",
+    "sha256": "0653b892aaacc2050f3eae26bd5de2c46be20236cb3c851c7192aac1f4de1166",
+    "excerpt": "{\"data\":{\"id\":\"solana_J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T22:07:41.819Z\",\"holders\":[{\"rank\":1,\"address\":\"9Da76VK4nirpjJ5MXSh7tJu2hQzzQRWmbBy8D8iSNTnq\",\"label\":null,\"amount\":\"1750000000.0\",\"percentage\":\"17.5075\",\"value\":\"23964573.09\"},{\"rank\":2,\"address\":\"DcQ2Z22fgCw2TLY9GmfNjK5RDCQZkanDE4mLUYoWiawL\",\"label\":null,\"amount\":\"592479139.0\",\"percentage\":\"5.9273\",\"value\":\"8113434.07\"},{\"rank\":3,\"address\":\"ENNjg6tcfAmnkAKGmfyauyicCU5A7khWqCHU6mQiF3xd\",\"label\":null,\"amount\":\"303730103.5925391\",\"percentage\":\"3.0386\",\"value\":\"41592…",
+    "cached": false
    },
    "undeclared": [
     {
@@ -377,7 +377,7 @@
      "label": null,
      "amount": 1750000000,
      "percent": 17.5075,
-     "usd": 26275358.17,
+     "usd": 23964573.09,
      "owner": null,
      "ask": false
     },
@@ -387,7 +387,7 @@
      "label": null,
      "amount": 592479139,
      "percent": 5.9273,
-     "usd": 8895772.34,
+     "usd": 8113434.07,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -395,9 +395,9 @@
      "rank": 3,
      "address": "ENNjg6tcfAmnkAKGmfyauyicCU5A7khWqCHU6mQiF3xd",
      "label": null,
-     "amount": 311730103.5925391,
-     "percent": 3.1186,
-     "usd": 4680468.64,
+     "amount": 303730103.5925391,
+     "percent": 3.0386,
+     "usd": 4159292.72,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -407,7 +407,7 @@
      "label": null,
      "amount": 299389369,
      "percent": 2.9952,
-     "usd": 4495178.8,
+     "usd": 4099850.52,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -417,7 +417,7 @@
      "label": null,
      "amount": 263951404.01,
      "percent": 2.6406,
-     "usd": 3963095.82,
+     "usd": 3614561.55,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -427,7 +427,7 @@
      "label": null,
      "amount": 244800000,
      "percent": 2.449,
-     "usd": 3675547.25,
+     "usd": 3352301.42,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -437,7 +437,7 @@
      "label": null,
      "amount": 230000000,
      "percent": 2.301,
-     "usd": 3453332.79,
+     "usd": 3149629.61,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -447,7 +447,7 @@
      "label": null,
      "amount": 230000000,
      "percent": 2.301,
-     "usd": 3453332.79,
+     "usd": 3149629.61,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -457,7 +457,7 @@
      "label": null,
      "amount": 220000000,
      "percent": 2.2009,
-     "usd": 3303187.88,
+     "usd": 3012689.19,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -467,7 +467,7 @@
      "label": null,
      "amount": 210000000,
      "percent": 2.1009,
-     "usd": 3153042.98,
+     "usd": 2875748.77,
      "owner": "11111111111111111111111111111111",
      "ask": true
     }
@@ -476,7 +476,7 @@
    "checked": 10
   },
   "cgVsChain": {
-   "at": "2026-12-04T03:19:05.748Z",
+   "at": "2026-12-04T22:08:06.034Z",
    "platforms": [
     "solana"
    ],
@@ -491,11 +491,11 @@
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/doublezero?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 239,
-     "at": "2026-12-04T03:19:05.748Z",
-     "sha256": "343034d3fba4acb997f075db77b4860b651d4cdd13753ce36b4b158cbd421a16",
+     "ms": 136,
+     "at": "2026-12-04T22:08:06.034Z",
+     "sha256": "a654bf1833f32c237677f6fb5565d870ff8a44ca1f6ad0d510aab7ad34409cfd",
      "excerpt": "{\"id\":\"doublezero\",\"symbol\":\"2z\",\"name\":\"DoubleZero\",\"web_slug\":\"doublezero\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":8,\"contract_address\":\"J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Infrastructure\",\"Solana Ecosystem\",\"Binance Alpha Spotlight\",\"CoinList Launchpad\"],\"preview_listing\":false,\"public_notice\":null,\"ad…",
-     "cached": true
+     "cached": false
     },
     {
      "source": "solana-rpc",
@@ -509,10 +509,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 45,
-     "at": "2026-12-04T09:07:18.723Z",
-     "slot": 477317545,
-     "sha256": "54390a7da7a855ad5839d0cc0feb7720d35beeee6c1012abd60585c866eadbd2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317545},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2\",\"supply\":\"999571531122074612\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":784356478,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":243}\n",
+     "at": "2026-12-04T22:08:05.898Z",
+     "slot": 477535840,
+     "sha256": "a4d42af13c2283375131c7c27cb5c7ac88a726d9bfa2eb2eb4efaed3f83dd817",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477535840},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":8,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2\",\"supply\":\"999571531122074612\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":784356478,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":194}\n",
      "cached": false,
      "letter": "C"
     }

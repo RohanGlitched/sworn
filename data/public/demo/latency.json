@@ -1,40 +1,40 @@
 {
- "at": "2026-12-03T22:06:20.113Z",
- "runs": 30,
+ "at": "2026-12-04T22:23:53.097Z",
+ "runs": 36,
  "host": "longtail-workers",
  "definition": "Milliseconds on the worker's clock from the moment the staged breach transaction was confirmed on Solana devnet (commitment confirmed, as the sender saw it) to: detect = the watcher saw the token account change (0 when the subscription fired before the sender's own confirmation came back); notice = the ruling turned Breached and the notice was filed; seal = the notice's memo transaction confirmed on devnet. detectFromSend is measured from the moment the transaction was sent.",
  "detect": {
-  "n": 30,
-  "median": 375,
-  "p90": 1010,
+  "n": 36,
+  "median": 359,
+  "p90": 764,
   "max": 1114,
   "min": 0
  },
  "detectFromSend": {
-  "n": 30,
-  "median": 1156,
-  "p90": 1934,
+  "n": 36,
+  "median": 1111,
+  "p90": 1696,
   "max": 2095,
-  "min": 958
+  "min": 796
  },
  "notice": {
-  "n": 30,
-  "median": 3418,
-  "p90": 6585,
+  "n": 36,
+  "median": 3637,
+  "p90": 7951,
   "max": 45564,
   "min": 3027
  },
  "seal": {
-  "n": 30,
-  "median": 4667,
-  "p90": 10087,
+  "n": 36,
+  "median": 4893,
+  "p90": 10438,
   "max": 46641,
   "min": 4226
  },
  "cureDetect": {
-  "n": 30,
-  "median": 242,
-  "p90": 836,
+  "n": 36,
+  "median": 233,
+  "p90": 627,
   "max": 1013,
   "min": 0
  }

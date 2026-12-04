@@ -1,10 +1,10 @@
 {
- "at": "2026-12-04T12:46:01.807Z",
+ "at": "2026-12-04T23:11:59.880Z",
  "note": "Where Coingecko's figures and the Solana chain (or the declared wallets read on chain) disagree, with the calls that show it. A data-quality feed for Coingecko: none of these is a finding about the issuer. `clean` is true only for a like-for-like comparison (every declared wallet read; a token Coingecko lists on Solana alone); a coin Coingecko lists on several chains is kept with a caveat and clean false. Coingecko's circulating supply is itself reported by the issuer, which the caveat field says where it applies.",
  "seal": {
-  "id": "S-498996-2",
-  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854",
-  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
+  "id": "S-499007",
+  "root": "f26ec89e4627ae76741a74abe405fbfc02b0d7d161b87c0a5a131e55a73e1ba2",
+  "tx": "5eqUwk8M5WfejFXYiCcKrnAYXt6WK5dtSoeZKK9sB4YMwPifirBTRGrzcGE7zsaPobskGXhH2zabDJ2E9CsbTAaP",
   "cluster": "devnet"
  },
  "summary": {
@@ -24,11 +24,11 @@
    "at": "2026-12-04T12:19:20.629Z",
    "cgAsOf": "2026-12-04T12:19:20.629Z",
    "headline": "Coingecko implies 0 not circulating; declared wallets hold 9.76M",
-   "detail": "Coingecko lists 22,663,332.12 CRED total and 22,663,332.12 circulating, so 0 not circulating. The 3 wallets this filing declares as locked, team, treasury or reserve hold 9,763,387 CRED on chain now. The gap is 9,763,387 CRED (43.08% of supply, about $6.32M). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
+   "detail": "Coingecko lists 22,663,332.12 CRED total and 22,663,332.12 circulating, so 0 not circulating. The 3 wallets this filing declares as locked, team, treasury or reserve hold 9,763,387 CRED on chain now. The gap is 9,763,387 CRED (43.08% of supply, about $6.58M). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
    "coingecko": 0,
    "chain": 9763387,
    "gapPercentOfSupply": -43.08010379899082,
-   "gapUsd": 6323199.010228,
+   "gapUsd": 6582016.636211,
    "clean": true,
    "caveat": "Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.",
    "exhibits": [
@@ -42,8 +42,8 @@
      "label": "Mint account (supply, mint and freeze authority)",
      "url": "https://api.mainnet-beta.solana.com",
      "method": "getAccountInfo",
-     "at": "2026-12-04T12:19:14.922Z",
-     "sha256": "93fdd13115a6d9766491b80736db0ebae0139808f7097e225d5d4ac916d84133"
+     "at": "2026-12-04T21:06:46.836Z",
+     "sha256": "92596443e92911f671a66e8a0c6987136e29b03057dcfa0b17b9d20d5dd21401"
     }
    ]
   },
@@ -53,12 +53,12 @@
    "issuer": "GMT",
    "ticker": "GMT",
    "coingeckoId": "stepn",
-   "at": "2026-12-04T03:19:20.035Z",
-   "cgAsOf": "2026-12-04T03:19:20.035Z",
+   "at": "2026-12-04T22:08:33.285Z",
+   "cgAsOf": "2026-12-04T22:08:33.285Z",
    "headline": "Coingecko total supply 5.07B counts 4 chains; the Solana mint holds 1.58B",
-   "detail": "Not compared: Coingecko lists GMT on solana, ethereum, polygon-pos, binance-smart-chain, and its total_supply of 5,073,850,155.1 counts all of them. The Solana mint's supply is 1,575,307,962.96. The difference is expected and is not a data error.",
+   "detail": "Not compared: Coingecko lists GMT on solana, ethereum, polygon-pos, binance-smart-chain, and its total_supply of 5,073,850,155.1 counts all of them. The Solana mint's supply is 1,575,203,416.96. The difference is expected and is not a data error.",
    "coingecko": 5073850155.102167,
-   "chain": 1575307962.9585361,
+   "chain": 1575203416.9584484,
    "gapPercentOfSupply": null,
    "gapUsd": null,
    "clean": false,
@@ -67,15 +67,15 @@
     {
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/stepn?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
-     "at": "2026-12-04T03:19:20.035Z",
-     "sha256": "5929d4454e4b45836b7c321e46a15c1dfdcbde226d6d55e74b8f626ed3e9e1b4"
+     "at": "2026-12-04T22:08:33.285Z",
+     "sha256": "7b473a5df29ae16a4c3a98e49fbb98e3869846fc1d65fd97d5847e0ba58a9061"
     },
     {
      "label": "Mint account (supply, mint and freeze authority)",
      "url": "https://api.mainnet-beta.solana.com",
      "method": "getAccountInfo",
-     "at": "2026-12-04T09:07:33.111Z",
-     "sha256": "542a7e8fc66e8b14ebd3d7ae42a612253e48493f494d5d2971db7360e304a635"
+     "at": "2026-12-04T22:08:33.122Z",
+     "sha256": "df14dea596f9781975b1e0f39bdf55553e822f2235ae8fd0a4ca17682c7d743e"
     }
    ]
   },
@@ -85,28 +85,28 @@
    "issuer": "Jito",
    "ticker": "JTO",
    "coingeckoId": "jito-governance-token",
-   "at": "2026-12-04T05:45:30.549Z",
-   "cgAsOf": "2026-12-04T05:45:30.549Z",
+   "at": "2026-12-04T23:10:17.360Z",
+   "cgAsOf": "2026-12-04T23:10:17.360Z",
    "headline": "Coingecko total supply 1B vs 985.84M on chain",
-   "detail": "Coingecko's total_supply is 1,000,000,000 JTO; the mint's supply on Solana mainnet is 985,840,287 (+1.44%). Coingecko lists this coin on Solana only, so the two figures are for the same token. A burn or mint the aggregator has not picked up is a likely cause.",
+   "detail": "Coingecko's total_supply is 1,000,000,000 JTO; the mint's supply on Solana mainnet is 985,840,286.99 (+1.44%). Coingecko lists this coin on Solana only, so the two figures are for the same token. A burn or mint the aggregator has not picked up is a likely cause.",
    "coingecko": 1000000000,
-   "chain": 985840287.0004914,
-   "gapPercentOfSupply": 1.4363090235022584,
-   "gapUsd": 2917778.780104745,
+   "chain": 985840286.9944104,
+   "gapPercentOfSupply": 1.4363090241279508,
+   "gapUsd": 2285052.0057030334,
    "clean": true,
    "exhibits": [
     {
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/jito-governance-token?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
-     "at": "2026-12-04T05:45:30.549Z",
-     "sha256": "5ecc50bf2730a24e74f582660d9264aa2cf592beff8687de622e83603b672735"
+     "at": "2026-12-04T23:10:17.360Z",
+     "sha256": "51443d87c31d62afc090a449450de869228b08929fbb5d2b754e3d49878194e3"
     },
     {
      "label": "Mint account (supply, mint and freeze authority)",
      "url": "https://api.mainnet-beta.solana.com",
      "method": "getAccountInfo",
-     "at": "2026-12-04T12:19:22.711Z",
-     "sha256": "2ec61b8a625f28e5ec44fbfb8d9049988813340ad369b8156a69f29165f17d54"
+     "at": "2026-12-04T23:08:34.827Z",
+     "sha256": "0db5782981ece7d5a8dbff4000ce58331889edfc451d8f0ebe923c6a44b6f0af"
     }
    ]
   },
@@ -117,29 +117,29 @@
    "ticker": "MNDE",
    "coingeckoId": "marinade",
    "rule": "C-102",
-   "at": "2026-12-04T04:46:42.518Z",
-   "cgAsOf": "2026-12-04T04:46:42.518Z",
+   "at": "2026-12-04T21:16:21.528Z",
+   "cgAsOf": "2026-12-04T21:16:21.528Z",
    "headline": "Coingecko implies 153.6M not circulating; declared wallets hold 189.72M",
-   "detail": "Coingecko lists 699,996,736.45 MNDE total and 546,399,977 circulating, so 153,596,759.45 not circulating. The 1 wallet this filing declares as locked, team, treasury or reserve hold 189,716,232.89 MNDE on chain now. The gap is 36,119,473.45 MNDE (5.16% of supply, about $674.5K). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
-   "coingecko": 153596759.4467895,
+   "detail": "Coingecko lists 699,996,727.63 MNDE total and 546,399,977 circulating, so 153,596,750.63 not circulating. The 1 wallet this filing declares as locked, team, treasury or reserve hold 189,716,232.89 MNDE on chain now. The gap is 36,119,482.27 MNDE (5.16% of supply, about $621.6K). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
+   "coingecko": 153596750.62746584,
    "chain": 189716232.89287606,
-   "gapPercentOfSupply": -5.1599488998310585,
-   "gapUsd": 674505.8829742542,
+   "gapPercentOfSupply": -5.159950159744179,
+   "gapUsd": 621564.2777332476,
    "clean": true,
    "caveat": "Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.",
    "exhibits": [
     {
      "label": "Coin record (Coingecko): total and circulating supply",
      "url": "https://pro-api.coingecko.com/api/v3/coins/marinade?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
-     "at": "2026-12-04T04:46:42.518Z",
-     "sha256": "4e558cf7a962a745d1b20a0f9f5361721d4391fd391ae54f846fcaa372163ace"
+     "at": "2026-12-04T21:16:21.528Z",
+     "sha256": "55cdcd514b2e5554487487013765450f7ef65775f2d28e0229944341c7b18c77"
     },
     {
      "label": "Mint account (supply, mint and freeze authority)",
      "url": "https://api.mainnet-beta.solana.com",
      "method": "getAccountInfo",
-     "at": "2026-12-04T12:36:58.126Z",
-     "sha256": "8636e2e88506150f88455359ab117fa97555cc64a0ecad376e314e90a75dc5aa"
+     "at": "2026-12-04T21:14:17.448Z",
+     "sha256": "cd9a4193d820053c55a84637471b835841252c18b7962e5ae22165e4dcd01ea1"
     }
    ]
   },
@@ -149,12 +149,12 @@
    "issuer": "Render",
    "ticker": "RENDER",
    "coingeckoId": "render-token",
-   "at": "2026-12-04T03:18:41.073Z",
-   "cgAsOf": "2026-12-04T03:18:41.073Z",
-   "headline": "Coingecko total supply 562.71M counts 2 chains; the Solana mint holds 487.6M",
-   "detail": "Not compared: Coingecko lists RENDER on ethereum, solana, and its total_supply of 562,711,382.86 counts all of them. The Solana mint's supply is 487,600,829.42. The difference is expected and is not a data error.",
-   "coingecko": 562711382.8621107,
-   "chain": 487600829.4166799,
+   "at": "2026-12-04T22:07:13.924Z",
+   "cgAsOf": "2026-12-04T22:07:13.924Z",
+   "headline": "Coingecko total supply 562.65M counts 2 chains; the Solana mint holds 487.58M",
+   "detail": "Not compared: Coingecko lists RENDER on ethereum, solana, and its total_supply of 562,654,961.97 counts all of them. The Solana mint's supply is 487,581,342.34. The difference is expected and is not a data error.",
+   "coingecko": 562654961.9721107,
+   "chain": 487581342.33583504,
    "gapPercentOfSupply": null,
    "gapUsd": null,
    "clean": false,
@@ -163,15 +163,15 @@
     {
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/render-token?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
-     "at": "2026-12-04T03:18:41.073Z",
-     "sha256": "2c618b66c165c2bc2dbb5af4a4f753dce2b9e32eb6ac23b62abb9ca7586df5d4"
+     "at": "2026-12-04T22:07:13.924Z",
+     "sha256": "d51e3c9d959ae772c754dc4fb48d5a9578a7779c64ddee787254181cf579f0d5"
     },
     {
      "label": "Mint account (supply, mint and freeze authority)",
      "url": "https://api.mainnet-beta.solana.com",
      "method": "getAccountInfo",
-     "at": "2026-12-04T09:06:53.952Z",
-     "sha256": "db614a28f96d550697adec29379258218bcf45b357fd5389dfdb7a66a2932dc3"
+     "at": "2026-12-04T22:07:13.566Z",
+     "sha256": "708532853cd92709d601ca0a1ff18d5ec8ccb2f8c6247349a7882c213ca8894f"
     }
    ]
   },
@@ -181,28 +181,28 @@
    "issuer": "Tensor",
    "ticker": "TNSR",
    "coingeckoId": "tensor",
-   "at": "2026-12-04T03:18:45.039Z",
-   "cgAsOf": "2026-12-04T03:18:45.039Z",
+   "at": "2026-12-04T22:07:30.342Z",
+   "cgAsOf": "2026-12-04T22:07:30.342Z",
    "headline": "Coingecko total supply 1B vs 783.79M on chain",
-   "detail": "Coingecko's total_supply is 1,000,000,000 TNSR; the mint's supply on Solana mainnet is 783,790,725.04 (+27.59%). Coingecko lists this coin on Solana only, so the two figures are for the same token. A burn or mint the aggregator has not picked up is a likely cause.",
+   "detail": "Coingecko's total_supply is 1,000,000,000 TNSR; the mint's supply on Solana mainnet is 783,790,724.04 (+27.59%). Coingecko lists this coin on Solana only, so the two figures are for the same token. A burn or mint the aggregator has not picked up is a likely cause.",
    "coingecko": 1000000000,
-   "chain": 783790725.0403153,
-   "gapPercentOfSupply": 27.58507699214784,
-   "gapUsd": 3880984.592732086,
+   "chain": 783790724.0403153,
+   "gapPercentOfSupply": 27.585077154927358,
+   "gapUsd": 3491887.9113868885,
    "clean": true,
    "exhibits": [
     {
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/tensor?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
-     "at": "2026-12-04T03:18:45.039Z",
-     "sha256": "4d3bd42ae30720154ac77b373e5f3687ce74628587c4f7e034a203ef2e349210"
+     "at": "2026-12-04T22:07:30.342Z",
+     "sha256": "3ad47302d3c409b58d9814bb0f09a20e97727536f98a7863edb2c043bb661685"
     },
     {
      "label": "Mint account (supply, mint and freeze authority)",
      "url": "https://api.mainnet-beta.solana.com",
      "method": "getAccountInfo",
-     "at": "2026-12-04T09:06:58.416Z",
-     "sha256": "22b4bc7ac97606c0b6660deb0b5fbb50b48d54304cbd2fafe2bb8e0d80b02ab9"
+     "at": "2026-12-04T22:07:29.859Z",
+     "sha256": "138718f072cc768f8dcce6863cafb041e73f891304481c8563d46e3a7d70c408"
     }
    ]
   }

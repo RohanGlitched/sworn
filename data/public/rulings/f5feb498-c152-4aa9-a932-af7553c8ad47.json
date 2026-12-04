@@ -1,8 +1,8 @@
 {
  "filingId": "f5feb498-c152-4aa9-a932-af7553c8ad47",
  "slug": "pump",
- "ruledAt": "2026-12-04T11:05:47.957Z",
- "runId": "run-20261204T110504Z",
+ "ruledAt": "2026-12-04T23:05:25.368Z",
+ "runId": "run-20261204T230504Z",
  "counts": {
   "holds": 11,
   "differs": 0,
@@ -25,13 +25,13 @@
    "slug": "pump",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T11:05:38.815Z",
+   "checkedAt": "2026-12-04T23:05:16.227Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "Token-2022 mint, 818,892,898,769.3 PUMP on chain",
+   "headline": "Token-2022 mint, 818,802,894,509.25 PUMP on chain",
    "said": "The token's mint on Solana is pumpCm…7H9Dfn.",
-   "shows": "A Token-2022 mint with 6 decimals; Coingecko maps it to pump-fun, slot 477,350,724.",
+   "shows": "A Token-2022 mint with 6 decimals; Coingecko maps it to pump-fun, slot 477,551,787.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -45,11 +45,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T11:05:38.811Z",
-     "slot": 477350724,
-     "sha256": "b4306ff61ea2c4e9ab9390b1328d79c3131e52299f4ca77d11d0d64a190f9dad",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350724},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "ms": 163,
+     "at": "2026-12-04T23:05:15.930Z",
+     "slot": 477551787,
+     "sha256": "e1551dd7f2a804c7a9e45a305dbab71342b720ee0f908a1c4924e2d7533de75e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551787},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
      "cached": false,
      "letter": "AM"
     },
@@ -58,21 +58,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn/info",
      "status": 200,
-     "ms": 187,
-     "at": "2026-12-04T02:32:31.234Z",
-     "sha256": "37a81663f2bd2c1cc8a069871360aa66ee381748004797f9aae608b9b19126ba",
+     "ms": 153,
+     "at": "2026-12-04T23:05:16.085Z",
+     "sha256": "4943b6fcca9b8e5fddae7024d275f45956e3d0658c24471ca20e01305e12c4c2",
      "excerpt": "{\"data\":{\"id\":\"solana_pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"type\":\"token\",\"attributes\":{\"address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/67164/thumb/pump.jpg?1751949376\",\"small\":\"https://coin-images.coingecko.com/coins/images/67164/small/pump.jpg?1751949376\",\"large\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\"},\"banner_image_url\":null,\"coingecko_…",
-     "cached": true,
+     "cached": false,
      "letter": "M"
     }
    ],
-   "slot": 477350724,
+   "slot": 477551787,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T02:32:31.234Z",
-   "evidenceRoot": "860970ffaba70e0d61fa2a1f6b1c1ae4c07738453212b25b6d2fc6d3fcf3f4f8",
-   "rulingHash": "0c2e8c894a2fa0b92d473ee9a80baaf1aa8c4a79ba3a463fcf279489e21e8df6"
+   "cgAsOf": "2026-12-04T23:05:16.085Z",
+   "evidenceRoot": "e9af497eb7b48069b717ac81d6a1cb5d98fb2cdc846ebc51f989b800ab08e613",
+   "rulingHash": "3a58c41607647d981a362fa5bcfb1bc4508d3b8c59bed109278f1aacd07edc40"
   },
   {
    "claimId": "pump-ca3caf",
@@ -80,12 +80,12 @@
    "slug": "pump",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T11:05:38.818Z",
+   "checkedAt": "2026-12-04T23:05:16.385Z",
    "verdict": "cant_check",
-   "headline": "818,892,898,769.3 on chain, 181.11B below the stated amount",
+   "headline": "818,802,894,509.25 on chain, 181.2B below the stated amount",
    "said": "Supply is 1,000,000,000,000 PUMP.",
-   "shows": "818,892,898,769.3 on chain, 181.11B below the stated amount",
-   "note": "Chain supply is 818,892,898,769.3 PUMP at slot 477,350,724: 181,107,101,230.7 below the stated amount. No burn in the wallets Sworn reads accounts for it, so the stated figure is not confirmed by the chain and is not ruled a difference either: a cap or launch figure above today's supply can't be told from an overstated one.",
+   "shows": "818,802,894,509.25 on chain, 181.2B below the stated amount",
+   "note": "Chain supply is 818,802,894,509.25 PUMP at slot 477,551,787: 181,197,105,490.75 below the stated amount. No burn in the wallets Sworn reads accounts for it, so the stated figure is not confirmed by the chain and is not ruled a difference either: a cap or launch figure above today's supply can't be told from an overstated one.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -99,11 +99,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T11:05:38.811Z",
-     "slot": 477350724,
-     "sha256": "b4306ff61ea2c4e9ab9390b1328d79c3131e52299f4ca77d11d0d64a190f9dad",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350724},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "ms": 163,
+     "at": "2026-12-04T23:05:15.930Z",
+     "slot": 477551787,
+     "sha256": "e1551dd7f2a804c7a9e45a305dbab71342b720ee0f908a1c4924e2d7533de75e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551787},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
      "cached": false,
      "letter": "AM"
     },
@@ -112,18 +112,18 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/pump-fun?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 142,
-     "at": "2026-12-04T02:32:31.380Z",
-     "sha256": "7de3050216709a286e333c2d34d8163474d2b25c2cdc7f6ed30246612be83d6d",
+     "ms": 149,
+     "at": "2026-12-04T23:05:16.380Z",
+     "sha256": "fd97ec8b2324c3d34eb1fdce397ceb5f307eaec4db6cec8f78807fd68f9a3623",
      "excerpt": "{\"id\":\"pump-fun\",\"symbol\":\"pump\",\"name\":\"Pump.fun\",\"web_slug\":\"pump-fun\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"SocialFi\",\"Decentralized Finance (DeFi)\",\"Automated Market Maker (AMM)\",\"Solana Eco…",
-     "cached": true,
+     "cached": false,
      "letter": "AN"
     }
    ],
    "decidedBy": [],
-   "cgAsOf": "2026-12-04T02:32:31.380Z",
-   "evidenceRoot": "edd69154d593ef809892ebf26dbacdb6c02aea8daed6eb50db36a2c5c09943f3",
-   "rulingHash": "c4439355bc17c5a33d7ef5b4dde75875e4b3474a951aa4df6a9ba70da7ecf868"
+   "cgAsOf": "2026-12-04T23:05:16.380Z",
+   "evidenceRoot": "faeb78e6d7c64ecce2c182706304278e7f17b4b39176887751bc6068ecbaacde",
+   "rulingHash": "2e1d462582c20f2ce002fd1209fb1f855d63720d32965c49b7885298b43c988a"
   },
   {
    "claimId": "pump-4b4e9c",
@@ -131,7 +131,7 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:40.159Z",
+   "checkedAt": "2026-12-04T23:05:17.549Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -153,11 +153,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 240,
-     "at": "2026-12-04T11:05:39.058Z",
-     "slot": 477350726,
-     "sha256": "3bf2332d730aef3dd2e3d0e580a2be1cfbec52fd0825740ea12270b83166df28",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350726},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":9923759947,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":49}\n",
+     "ms": 49,
+     "at": "2026-12-04T23:05:16.437Z",
+     "slot": 477551789,
+     "sha256": "8cd5bb643782a9f1254eddcc6a412f15b96f9b98f2aa0e4b51e4f838d0036b9b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551789},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":9923759947,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":2}\n",
      "cached": false,
      "letter": "E"
     },
@@ -172,16 +172,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 632,
-     "at": "2026-12-04T11:05:39.944Z",
-     "slot": 477350727,
-     "sha256": "c2db76b784ac03369e3f6448d09585fae8c62cf7ef3587053b453345462031a2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350727},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAAO0VAAAAAABAAAAAAAAAAHjUHQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaIsbAAAAAABoixsAAAAAAAgAAAAAAAAAAQAAAAYAAACIjBsAAAAAAIiMGwAAAAAAiIwbAAAAAADAqAAAAAAAAMCoAAAAAAAACAAAAAAAAAABAAAABAAAAPg1HAAAAAAA+DUcAAAAAAD4NRwAAAAAADieAQAAAAAAOJ4BAAAAAAAIAAAAAAAAAAIAAAAGAAAASDUcAAAAAABINRwAAAAAAEg1HAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
+     "ms": 690,
+     "at": "2026-12-04T23:05:17.375Z",
+     "slot": 477551791,
+     "sha256": "adb89d26c1579c21727850b34935165345d35028090678ac96ff9686e19195f3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551791},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAYO4VAAAAAABAAAAAAAAAAPjVHQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAyIwbAAAAAADIjBsAAAAAAAgAAAAAAAAAAQAAAAYAAADojRsAAAAAAOiNGwAAAAAA6I0bAAAAAADAqAAAAAAAAMCoAAAAAAAACAAAAAAAAAABAAAABAAAAFg3HAAAAAAAWDccAAAAAABYNxwAAAAAAFieAQAAAAAAWJ4BAAAAAAAIAAAAAAAAAAIAAAAGAAAAqDYcAAAAAACoNhwAAAAAAKg2HAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
      "cached": false,
      "letter": "U"
     }
    ],
-   "slot": 477350726,
+   "slot": 477551789,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -195,7 +195,7 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:41.142Z",
+   "checkedAt": "2026-12-04T23:05:18.460Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -217,11 +217,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-04T11:05:40.207Z",
-     "slot": 477350731,
-     "sha256": "03dec9efeb29921b436adaf6cb67f41c7fdee2b72e8b759e99577c0dfaaa663a",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350731},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1261734271,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":52}\n",
+     "ms": 46,
+     "at": "2026-12-04T23:05:17.595Z",
+     "slot": 477551794,
+     "sha256": "88bbbe34a624d1df1ee02657b87e283471659d5bcf38b43057461645646dfd8d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551794},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1261734271,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":5}\n",
      "cached": false,
      "letter": "G"
     },
@@ -236,16 +236,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 442,
-     "at": "2026-12-04T11:05:40.897Z",
-     "slot": 477350733,
-     "sha256": "e7c1699ae8aa418d709a3d8e706e547df9bf6abbd727d207ad940b3b2818fcac",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350733},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAMNwOAAAAAABAAAAAAAAAAIhlEwAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAcLQRAAAAAABwtBEAAAAAAAgAAAAAAAAAAQAAAAYAAACQtREAAAAAAJC1EQAAAAAAkLURAAAAAABYhwAAAAAAAFiHAAAAAAAACAAAAAAAAAABAAAABAAAAJg9EgAAAAAAmD0SAAAAAACYPRIAAAAAAKgnAQAAAAAAqCcBAAAAAAAIAAAAAAAAAAIAAAAGAAAA6DwSAAAAAADoPBIAAAAAAOg8EgAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
+     "ms": 468,
+     "at": "2026-12-04T23:05:18.315Z",
+     "slot": 477551797,
+     "sha256": "c9bd65446bcf6daa59972114a743d9f3a920028394b7f097fa22dd2d85175312",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551797},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAYOUOAAAAAABAAAAAAAAAAFhvEwAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAoL0RAAAAAACgvREAAAAAAAgAAAAAAAAAAQAAAAYAAADAvhEAAAAAAMC+EQAAAAAAwL4RAAAAAABYhwAAAAAAAFiHAAAAAAAACAAAAAAAAAABAAAABAAAAMhGEgAAAAAAyEYSAAAAAADIRhIAAAAAAEgoAQAAAAAASCgBAAAAAAAIAAAAAAAAAAIAAAAGAAAAGEYSAAAAAAAYRhIAAAAAABhGEgAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
      "cached": false,
      "letter": "V"
     }
    ],
-   "slot": 477350731,
+   "slot": 477551794,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -259,13 +259,13 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:41.442Z",
+   "checkedAt": "2026-12-04T23:05:18.758Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Global config account: 4wTV1Y…jaxnjf.",
-   "shows": "An account exists at 4wTV1Y…jaxnjf, owned by 6EF8rr…BEwF6P, at slot 477,350,736. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 4wTV1Y…jaxnjf, owned by 6EF8rr…BEwF6P, at slot 477,551,798. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -283,16 +283,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 97,
-     "at": "2026-12-04T11:05:41.240Z",
-     "slot": 477350736,
-     "sha256": "7e50f3ee2f45b2512c93995c0723e9c83d4aae9794d7ebf4090d9c6f086edd8a",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350736},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4089924191,\"owner\":\"6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P\",\"rentEpoch\":18446744073709551615,\"space\":1104}},\"id\":55}\n",
+     "ms": 46,
+     "at": "2026-12-04T23:05:18.506Z",
+     "slot": 477551798,
+     "sha256": "e7b9ddf6d40bcc09c0c24e749139ac55ca220e16f36043bf287d779d20657e9b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551798},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4089924191,\"owner\":\"6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P\",\"rentEpoch\":18446744073709551615,\"space\":1104}},\"id\":8}\n",
      "cached": false,
      "letter": "I"
     }
    ],
-   "slot": 477350736,
+   "slot": 477551798,
    "decidedBy": [],
    "rulingHash": "3ddc44f800f22787cdaf6894e27f17f626fe83d87e9b054f6468e26def5181e6"
   },
@@ -302,12 +302,12 @@
    "slug": "pump",
    "rule": "T-002",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T11:05:41.443Z",
+   "checkedAt": "2026-12-04T23:05:18.758Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No mint authority",
    "said": "There is no mint authority.",
-   "shows": "No mint authority on the mint at slot 477,350,724. Coingecko token info agrees (mint_authority: \"no\").",
+   "shows": "No mint authority on the mint at slot 477,551,787. Coingecko token info agrees (mint_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -321,11 +321,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T11:05:38.811Z",
-     "slot": 477350724,
-     "sha256": "b4306ff61ea2c4e9ab9390b1328d79c3131e52299f4ca77d11d0d64a190f9dad",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350724},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "ms": 163,
+     "at": "2026-12-04T23:05:15.930Z",
+     "slot": 477551787,
+     "sha256": "e1551dd7f2a804c7a9e45a305dbab71342b720ee0f908a1c4924e2d7533de75e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551787},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
      "cached": false,
      "letter": "AM"
     },
@@ -334,21 +334,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn/info",
      "status": 200,
-     "ms": 187,
-     "at": "2026-12-04T02:32:31.234Z",
-     "sha256": "37a81663f2bd2c1cc8a069871360aa66ee381748004797f9aae608b9b19126ba",
+     "ms": 153,
+     "at": "2026-12-04T23:05:16.085Z",
+     "sha256": "4943b6fcca9b8e5fddae7024d275f45956e3d0658c24471ca20e01305e12c4c2",
      "excerpt": "{\"data\":{\"id\":\"solana_pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"type\":\"token\",\"attributes\":{\"address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/67164/thumb/pump.jpg?1751949376\",\"small\":\"https://coin-images.coingecko.com/coins/images/67164/small/pump.jpg?1751949376\",\"large\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\"},\"banner_image_url\":null,\"coingecko_…",
-     "cached": true,
+     "cached": false,
      "letter": "M"
     }
    ],
-   "slot": 477350724,
+   "slot": 477551787,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T02:32:31.234Z",
-   "evidenceRoot": "860970ffaba70e0d61fa2a1f6b1c1ae4c07738453212b25b6d2fc6d3fcf3f4f8",
-   "rulingHash": "7b65441b9c957cb2ba941723130cee2a05dbd4c6816abd7d6d19bc1348b58854"
+   "cgAsOf": "2026-12-04T23:05:16.085Z",
+   "evidenceRoot": "e9af497eb7b48069b717ac81d6a1cb5d98fb2cdc846ebc51f989b800ab08e613",
+   "rulingHash": "cbed21d33025f7d2bd9807cdf892e9dd7e87a664948eaf10cc4506edf9cce812"
   },
   {
    "claimId": "pump-b148aa",
@@ -356,12 +356,12 @@
    "slug": "pump",
    "rule": "T-003",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T11:05:41.443Z",
+   "checkedAt": "2026-12-04T23:05:18.759Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No freeze authority",
    "said": "There is no freeze authority.",
-   "shows": "No freeze authority on the mint at slot 477,350,724. Coingecko token info agrees (freeze_authority: \"no\").",
+   "shows": "No freeze authority on the mint at slot 477,551,787. Coingecko token info agrees (freeze_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -375,11 +375,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T11:05:38.811Z",
-     "slot": 477350724,
-     "sha256": "b4306ff61ea2c4e9ab9390b1328d79c3131e52299f4ca77d11d0d64a190f9dad",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350724},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "ms": 163,
+     "at": "2026-12-04T23:05:15.930Z",
+     "slot": 477551787,
+     "sha256": "e1551dd7f2a804c7a9e45a305dbab71342b720ee0f908a1c4924e2d7533de75e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551787},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
      "cached": false,
      "letter": "AM"
     },
@@ -388,21 +388,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn/info",
      "status": 200,
-     "ms": 187,
-     "at": "2026-12-04T02:32:31.234Z",
-     "sha256": "37a81663f2bd2c1cc8a069871360aa66ee381748004797f9aae608b9b19126ba",
+     "ms": 153,
+     "at": "2026-12-04T23:05:16.085Z",
+     "sha256": "4943b6fcca9b8e5fddae7024d275f45956e3d0658c24471ca20e01305e12c4c2",
      "excerpt": "{\"data\":{\"id\":\"solana_pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"type\":\"token\",\"attributes\":{\"address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/67164/thumb/pump.jpg?1751949376\",\"small\":\"https://coin-images.coingecko.com/coins/images/67164/small/pump.jpg?1751949376\",\"large\":\"https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376\"},\"banner_image_url\":null,\"coingecko_…",
-     "cached": true,
+     "cached": false,
      "letter": "M"
     }
    ],
-   "slot": 477350724,
+   "slot": 477551787,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T02:32:31.234Z",
-   "evidenceRoot": "860970ffaba70e0d61fa2a1f6b1c1ae4c07738453212b25b6d2fc6d3fcf3f4f8",
-   "rulingHash": "53b3660be14b0a8710a96f46cee40118f1e896395d4503be351299768b57dc5a"
+   "cgAsOf": "2026-12-04T23:05:16.085Z",
+   "evidenceRoot": "e9af497eb7b48069b717ac81d6a1cb5d98fb2cdc846ebc51f989b800ab08e613",
+   "rulingHash": "71ce07dc090481284c38516a96ff577eda5ceee127ae29cf1745992427c5b7ae"
   },
   {
    "claimId": "pump-210f21",
@@ -410,7 +410,7 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:41.941Z",
+   "checkedAt": "2026-12-04T23:05:19.257Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Recorded in the mint's transferHook",
@@ -432,11 +432,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 248,
-     "at": "2026-12-04T11:05:41.691Z",
-     "slot": 477350738,
-     "sha256": "07e7881e3036567fae9be4fdb95a9611c5115b952e427fa084cca9cb9aa5bb21",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350738},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2169280,\"owner\":\"333UA891CYPpAJAthphPT3hg1EkUBLhNFoP9HoWW3nug\",\"rentEpoch\":18446744073709551615,\"space\":40}},\"id\":57}\n",
+     "ms": 251,
+     "at": "2026-12-04T23:05:19.010Z",
+     "slot": 477551800,
+     "sha256": "5309269f1869a88036f8f245731c99b3bcb45b573a2def5fbff4876e7a470908",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551800},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2169280,\"owner\":\"333UA891CYPpAJAthphPT3hg1EkUBLhNFoP9HoWW3nug\",\"rentEpoch\":18446744073709551615,\"space\":40}},\"id\":10}\n",
      "cached": false,
      "letter": "N"
     },
@@ -451,16 +451,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T11:05:38.811Z",
-     "slot": 477350724,
-     "sha256": "b4306ff61ea2c4e9ab9390b1328d79c3131e52299f4ca77d11d0d64a190f9dad",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350724},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "ms": 163,
+     "at": "2026-12-04T23:05:15.930Z",
+     "slot": 477551787,
+     "sha256": "e1551dd7f2a804c7a9e45a305dbab71342b720ee0f908a1c4924e2d7533de75e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551787},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
      "cached": false,
      "letter": "AM"
     }
    ],
-   "slot": 477350738,
+   "slot": 477551800,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -473,7 +473,7 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:42.702Z",
+   "checkedAt": "2026-12-04T23:05:20.027Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -496,10 +496,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 249,
-     "at": "2026-12-04T11:05:42.190Z",
-     "slot": 477350740,
-     "sha256": "9503eaf6fd601502a7674d2dad7e0122c1cf1881609fe3ff43e9e49c0ad1c3cf",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350740},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":59}\n",
+     "at": "2026-12-04T23:05:19.506Z",
+     "slot": 477551803,
+     "sha256": "d45f784ec34308155ccd95d8e2d23df2d1e2d7ca7d5415e1040ceb1ea02bb507",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551803},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":12}\n",
      "cached": false,
      "letter": "P"
     },
@@ -514,16 +514,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 254,
-     "at": "2026-12-04T11:05:42.699Z",
-     "slot": 477350743,
-     "sha256": "b5f9d0fcdbdb9cfe9220071f0a812c7f75a2e0e45fa021323cc69ae0198933b7",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350743},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":null,\"data\":[\"1DIauwb/TyfoIzi+bX0b0Plv3T25xq+yUkhQZ1PBe7B/RUxGAgEBAAAAAAAAAAAAAwD3AAEAAAAoeAAAAAAAAEAAAAAAAAAAIKgCAAAAAAAAAAAAQAA4AAQAQAAJAAgAAQAAAAUAAAAgAQAAAAAAACABAAAAAAAAIAEAAAAAAAAYHwIAAAAAABgfAgAAAAAAABAAAAAAAAABAAAABgAAADggAgAAAAAAOCACAAAAAAA4IAIAAAAAAIhGAAAAAAAAiEYAAAAAAAAAEAAAAAAAAAEAAAAEAAAAcGcCAAAAAABwZwIAAAAAAHBnAgAAAAAAaEAAAAAAAABoQAAAAAAAAAAQAAAAAAAAAgAAAAYAAADAZgIAAAAAAMBmAgAAAAAAwGYCAAAAAACwAAAAAAAAALAAAAAAAAAACAAAAAAAAAC/NgAAAAAAAHsayP4AAAAAe1rg/gAAAAB7St…",
+     "ms": 268,
+     "at": "2026-12-04T23:05:20.024Z",
+     "slot": 477551805,
+     "sha256": "bcfff1baf846749c42331b03c58517f1d5c0695be6482c97364b00c0b3967439",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551805},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":null,\"data\":[\"1DIauwb/TyfoIzi+bX0b0Plv3T25xq+yUkhQZ1PBe7B/RUxGAgEBAAAAAAAAAAAAAwD3AAEAAAAoeAAAAAAAAEAAAAAAAAAAIKgCAAAAAAAAAAAAQAA4AAQAQAAJAAgAAQAAAAUAAAAgAQAAAAAAACABAAAAAAAAIAEAAAAAAAAYHwIAAAAAABgfAgAAAAAAABAAAAAAAAABAAAABgAAADggAgAAAAAAOCACAAAAAAA4IAIAAAAAAIhGAAAAAAAAiEYAAAAAAAAAEAAAAAAAAAEAAAAEAAAAcGcCAAAAAABwZwIAAAAAAHBnAgAAAAAAaEAAAAAAAABoQAAAAAAAAAAQAAAAAAAAAgAAAAYAAADAZgIAAAAAAMBmAgAAAAAAwGYCAAAAAACwAAAAAAAAALAAAAAAAAAACAAAAAAAAAC/NgAAAAAAAHsayP4AAAAAe1rg/gAAAAB7St…",
      "cached": false,
      "letter": "Q"
     }
    ],
-   "slot": 477350740,
+   "slot": 477551803,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -537,7 +537,7 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:42.941Z",
+   "checkedAt": "2026-12-04T23:05:20.259Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Null upgrade authority",
@@ -559,11 +559,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 239,
-     "at": "2026-12-04T11:05:42.941Z",
-     "slot": 477350744,
-     "sha256": "483b962429aa4e566db4485eea7335a7bc4f0b909d531e34f0a30566b37efdfc",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350744},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1585745520,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":227709}},\"id\":62}\n",
+     "ms": 232,
+     "at": "2026-12-04T23:05:20.259Z",
+     "slot": 477551806,
+     "sha256": "db7898d5b68fc2e15d5f1d40a4a310dabed29c469557cebfad1c40138d05d82d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551806},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1585745520,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":227709}},\"id\":15}\n",
      "cached": false,
      "letter": "R"
     },
@@ -578,16 +578,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 254,
-     "at": "2026-12-04T11:05:42.699Z",
-     "slot": 477350743,
-     "sha256": "b5f9d0fcdbdb9cfe9220071f0a812c7f75a2e0e45fa021323cc69ae0198933b7",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350743},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":null,\"data\":[\"1DIauwb/TyfoIzi+bX0b0Plv3T25xq+yUkhQZ1PBe7B/RUxGAgEBAAAAAAAAAAAAAwD3AAEAAAAoeAAAAAAAAEAAAAAAAAAAIKgCAAAAAAAAAAAAQAA4AAQAQAAJAAgAAQAAAAUAAAAgAQAAAAAAACABAAAAAAAAIAEAAAAAAAAYHwIAAAAAABgfAgAAAAAAABAAAAAAAAABAAAABgAAADggAgAAAAAAOCACAAAAAAA4IAIAAAAAAIhGAAAAAAAAiEYAAAAAAAAAEAAAAAAAAAEAAAAEAAAAcGcCAAAAAABwZwIAAAAAAHBnAgAAAAAAaEAAAAAAAABoQAAAAAAAAAAQAAAAAAAAAgAAAAYAAADAZgIAAAAAAMBmAgAAAAAAwGYCAAAAAACwAAAAAAAAALAAAAAAAAAACAAAAAAAAAC/NgAAAAAAAHsayP4AAAAAe1rg/gAAAAB7St…",
+     "ms": 268,
+     "at": "2026-12-04T23:05:20.024Z",
+     "slot": 477551805,
+     "sha256": "bcfff1baf846749c42331b03c58517f1d5c0695be6482c97364b00c0b3967439",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551805},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":null,\"data\":[\"1DIauwb/TyfoIzi+bX0b0Plv3T25xq+yUkhQZ1PBe7B/RUxGAgEBAAAAAAAAAAAAAwD3AAEAAAAoeAAAAAAAAEAAAAAAAAAAIKgCAAAAAAAAAAAAQAA4AAQAQAAJAAgAAQAAAAUAAAAgAQAAAAAAACABAAAAAAAAIAEAAAAAAAAYHwIAAAAAABgfAgAAAAAAABAAAAAAAAABAAAABgAAADggAgAAAAAAOCACAAAAAAA4IAIAAAAAAIhGAAAAAAAAiEYAAAAAAAAAEAAAAAAAAAEAAAAEAAAAcGcCAAAAAABwZwIAAAAAAHBnAgAAAAAAaEAAAAAAAABoQAAAAAAAAAAQAAAAAAAAAgAAAAYAAADAZgIAAAAAAMBmAgAAAAAAwGYCAAAAAACwAAAAAAAAALAAAAAAAAAACAAAAAAAAAC/NgAAAAAAAHsayP4AAAAAe1rg/gAAAAB7St…",
      "cached": false,
      "letter": "S"
     }
    ],
-   "slot": 477350744,
+   "slot": 477551806,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -600,7 +600,7 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:44.446Z",
+   "checkedAt": "2026-12-04T23:05:21.761Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Upgrade authority of 2 declared programs",
@@ -622,11 +622,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 252,
-     "at": "2026-12-04T11:05:43.193Z",
-     "slot": 477350746,
-     "sha256": "0f5f8d6cedd99f28fa1795adce5f0a16effad0d79f02f95d197dc2ce09aca71e",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350746},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":321977902154,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":63}\n",
+     "ms": 251,
+     "at": "2026-12-04T23:05:20.510Z",
+     "slot": 477551807,
+     "sha256": "7bae829d1b9e37059f98d12b5667779a9b07adc7b35ac87dade19b798ba30525",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551807},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":321977902154,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":16}\n",
      "cached": false,
      "letter": "T"
     },
@@ -641,11 +641,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 632,
-     "at": "2026-12-04T11:05:39.944Z",
-     "slot": 477350727,
-     "sha256": "c2db76b784ac03369e3f6448d09585fae8c62cf7ef3587053b453345462031a2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350727},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAAO0VAAAAAABAAAAAAAAAAHjUHQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaIsbAAAAAABoixsAAAAAAAgAAAAAAAAAAQAAAAYAAACIjBsAAAAAAIiMGwAAAAAAiIwbAAAAAADAqAAAAAAAAMCoAAAAAAAACAAAAAAAAAABAAAABAAAAPg1HAAAAAAA+DUcAAAAAAD4NRwAAAAAADieAQAAAAAAOJ4BAAAAAAAIAAAAAAAAAAIAAAAGAAAASDUcAAAAAABINRwAAAAAAEg1HAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
+     "ms": 690,
+     "at": "2026-12-04T23:05:17.375Z",
+     "slot": 477551791,
+     "sha256": "adb89d26c1579c21727850b34935165345d35028090678ac96ff9686e19195f3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551791},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAYO4VAAAAAABAAAAAAAAAAPjVHQAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAyIwbAAAAAADIjBsAAAAAAAgAAAAAAAAAAQAAAAYAAADojRsAAAAAAOiNGwAAAAAA6I0bAAAAAADAqAAAAAAAAMCoAAAAAAAACAAAAAAAAAABAAAABAAAAFg3HAAAAAAAWDccAAAAAABYNxwAAAAAAFieAQAAAAAAWJ4BAAAAAAAIAAAAAAAAAAIAAAAGAAAAqDYcAAAAAACoNhwAAAAAAKg2HAAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
      "cached": false,
      "letter": "U"
     },
@@ -660,16 +660,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 442,
-     "at": "2026-12-04T11:05:40.897Z",
-     "slot": 477350733,
-     "sha256": "e7c1699ae8aa418d709a3d8e706e547df9bf6abbd727d207ad940b3b2818fcac",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350733},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAMNwOAAAAAABAAAAAAAAAAIhlEwAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAcLQRAAAAAABwtBEAAAAAAAgAAAAAAAAAAQAAAAYAAACQtREAAAAAAJC1EQAAAAAAkLURAAAAAABYhwAAAAAAAFiHAAAAAAAACAAAAAAAAAABAAAABAAAAJg9EgAAAAAAmD0SAAAAAACYPRIAAAAAAKgnAQAAAAAAqCcBAAAAAAAIAAAAAAAAAAIAAAAGAAAA6DwSAAAAAADoPBIAAAAAAOg8EgAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
+     "ms": 468,
+     "at": "2026-12-04T23:05:18.315Z",
+     "slot": 477551797,
+     "sha256": "c9bd65446bcf6daa59972114a743d9f3a920028394b7f097fa22dd2d85175312",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551797},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMABwEBAAAAYOUOAAAAAABAAAAAAAAAAFhvEwAAAAAAAAAAAEAAOAAEAEAACQAIAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAoL0RAAAAAACgvREAAAAAAAgAAAAAAAAAAQAAAAYAAADAvhEAAAAAAMC+EQAAAAAAwL4RAAAAAABYhwAAAAAAAFiHAAAAAAAACAAAAAAAAAABAAAABAAAAMhGEgAAAAAAyEYSAAAAAADIRhIAAAAAAEgoAQAAAAAASCgBAAAAAAAIAAAAAAAAAAIAAAAGAAAAGEYSAAAAAAAYRhIAAAAAABhGEgAAAAAAsAAAAAAAAACwAAAAAAAAAAgAAAAAAAAAeSMIAAAAAABVAwsAAAAAAL+iAAAAAAAABwIA…",
      "cached": false,
      "letter": "V"
     }
    ],
-   "slot": 477350746,
+   "slot": 477551807,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -682,7 +682,7 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:44.950Z",
+   "checkedAt": "2026-12-04T23:05:22.266Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "class": "existence",
@@ -706,11 +706,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 248,
-     "at": "2026-12-04T11:05:43.944Z",
-     "slot": 477350748,
-     "sha256": "b0ff81ab5b4cd7448bbf172b9bace5589b0df4c264daeaa8b790d54fb576adb1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350748},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":257171760,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":66}\n",
+     "ms": 251,
+     "at": "2026-12-04T23:05:21.260Z",
+     "slot": 477551810,
+     "sha256": "82cd1fbd48dfd066cd7fad7c287b612f7b99ec3575d597ce9e2a420c5dad4390",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551810},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":257171760,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":19}\n",
      "cached": false,
      "letter": "W"
     },
@@ -725,11 +725,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T11:05:44.948Z",
-     "slot": 477350753,
-     "sha256": "1332f68e217687f356f3760dedaadb447134c929335121c775b53723126e08a5",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350753},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "ms": 255,
+     "at": "2026-12-04T23:05:22.265Z",
+     "slot": 477551815,
+     "sha256": "d1cdd7ef2f9406ed9eec94f8cf823215ef9f8ff9faf39b5c8bb781321c3497ce",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551815},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
      "cached": false,
      "letter": "AE"
     },
@@ -744,16 +744,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T11:05:44.948Z",
-     "slot": 477350753,
-     "sha256": "1332f68e217687f356f3760dedaadb447134c929335121c775b53723126e08a5",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350753},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "ms": 255,
+     "at": "2026-12-04T23:05:22.265Z",
+     "slot": 477551815,
+     "sha256": "d1cdd7ef2f9406ed9eec94f8cf823215ef9f8ff9faf39b5c8bb781321c3497ce",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551815},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
      "cached": false,
      "letter": "AE"
     }
    ],
-   "slot": 477350748,
+   "slot": 477551810,
    "decidedBy": [],
    "rulingHash": "174cc55462e6977faf562ab5902096b19dad2717a07e778cffa38ab54088ca0c"
   },
@@ -763,7 +763,7 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:45.199Z",
+   "checkedAt": "2026-12-04T23:05:22.510Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "class": "existence",
@@ -788,10 +788,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 250,
-     "at": "2026-12-04T11:05:44.194Z",
-     "slot": 477350749,
-     "sha256": "031ff4e464fda869e77ae8ec5ad621ab4d2643454c94fe54e3f5119bfb5fab9a",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350749},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":5045812013134,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":67}\n",
+     "at": "2026-12-04T23:05:21.511Z",
+     "slot": 477551811,
+     "sha256": "9d5047a890a35f8f26ee6a6dbd498bf546ab2a2da1353068b0ac23e1640fcab1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551811},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":5049901602591,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":20}\n",
      "cached": false,
      "letter": "Z"
     },
@@ -806,11 +806,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T11:05:44.948Z",
-     "slot": 477350753,
-     "sha256": "1332f68e217687f356f3760dedaadb447134c929335121c775b53723126e08a5",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350753},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "ms": 255,
+     "at": "2026-12-04T23:05:22.265Z",
+     "slot": 477551815,
+     "sha256": "d1cdd7ef2f9406ed9eec94f8cf823215ef9f8ff9faf39b5c8bb781321c3497ce",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551815},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
      "cached": false,
      "letter": "AE"
     },
@@ -825,16 +825,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T11:05:44.948Z",
-     "slot": 477350753,
-     "sha256": "1332f68e217687f356f3760dedaadb447134c929335121c775b53723126e08a5",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350753},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "ms": 255,
+     "at": "2026-12-04T23:05:22.265Z",
+     "slot": 477551815,
+     "sha256": "d1cdd7ef2f9406ed9eec94f8cf823215ef9f8ff9faf39b5c8bb781321c3497ce",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551815},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
      "cached": false,
      "letter": "AE"
     }
    ],
-   "slot": 477350749,
+   "slot": 477551811,
    "decidedBy": [],
    "rulingHash": "22710e9b0039c70361180352f84409cdb5c3742579f30d1391cc8d7e2fe9970f"
   },
@@ -844,7 +844,7 @@
    "slug": "pump",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T11:05:45.449Z",
+   "checkedAt": "2026-12-04T23:05:22.763Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "class": "existence",
@@ -868,11 +868,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 252,
-     "at": "2026-12-04T11:05:44.446Z",
-     "slot": 477350750,
-     "sha256": "66165e550e647c73f88e2a2401995388d9172c3e0af9a4be3e8531cd6429965b",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350750},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2350276979,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":68}\n",
+     "ms": 249,
+     "at": "2026-12-04T23:05:21.761Z",
+     "slot": 477551813,
+     "sha256": "16b2dd2b6a0d59ddb7b8db70cca01b49b1e19eb9a46f98468e002fd891fe6fc8",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551813},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2350276979,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":21}\n",
      "cached": false,
      "letter": "AC"
     },
@@ -887,11 +887,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T11:05:44.948Z",
-     "slot": 477350753,
-     "sha256": "1332f68e217687f356f3760dedaadb447134c929335121c775b53723126e08a5",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350753},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "ms": 255,
+     "at": "2026-12-04T23:05:22.265Z",
+     "slot": 477551815,
+     "sha256": "d1cdd7ef2f9406ed9eec94f8cf823215ef9f8ff9faf39b5c8bb781321c3497ce",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551815},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
      "cached": false,
      "letter": "AE"
     },
@@ -906,16 +906,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T11:05:44.948Z",
-     "slot": 477350753,
-     "sha256": "1332f68e217687f356f3760dedaadb447134c929335121c775b53723126e08a5",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350753},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
+     "ms": 255,
+     "at": "2026-12-04T23:05:22.265Z",
+     "slot": 477551815,
+     "sha256": "d1cdd7ef2f9406ed9eec94f8cf823215ef9f8ff9faf39b5c8bb781321c3497ce",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551815},\"value\":{\"data\":[\"p+joschscn8B07uMqzQc4FKEV/LDgX0yeEQZY9zVX+1YuiTJmd2sAqoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbQAQ2EfjzwMAAKwj/AYAAAAAeMX7UdECAACAxqR+jQMAXwAAAAAAAAAf6nQ58860xO9Lucx77kChpiYXG2hBX+3tQLeolW+E5wHB4eQAAAAAAAUAAAAAAAAAIw4aouGuFB2Av47Cwk0D30dAGkzxbqmEZAaYWaxLEaeGZMbtYvZf2F4BetBUI28u9ir0UbbwFd99FuEtSuRvi5wa4dtrsLhoxk+f41ywP8aDEbkpcMyMosUfIHDcBgSgvwGHrSds7/DZL9txKbAI5xTr12i65ZDD7TenD6QqzTHDjgluyPYe9YhbOGld1hJ8Guy253GjqLxBjGkARDXNvMtuvDsOAP8lUxGShjOeVF/4+pBX5WcFa9Vt3CSC5GnJ3Qa2zAnAV8LPW4qda5xQ5VytaIxn5wcWi…",
      "cached": false,
      "letter": "AE"
     }
    ],
-   "slot": 477350750,
+   "slot": 477551813,
    "decidedBy": [],
    "rulingHash": "49c352a4bfb4b942b498235013439dea6c84e726c8e6876e6756eb10755f6c48"
   },
@@ -925,7 +925,7 @@
    "slug": "pump",
    "rule": "A-302",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T11:05:45.451Z",
+   "checkedAt": "2026-12-04T23:05:22.764Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Recomputes exactly",
@@ -935,7 +935,7 @@
     {
      "source": "arithmetic",
      "label": "Recomputed from the filing's numbers",
-     "at": "2026-12-04T11:05:38.743Z",
+     "at": "2026-12-04T23:05:15.713Z",
      "excerpt": "1000000000000 - 837083069757 = 162916930243\nrecomputed: 162,916,930,243\ndifference: 0",
      "letter": "AF"
     }
@@ -952,12 +952,12 @@
    "slug": "pump",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T11:05:45.452Z",
+   "checkedAt": "2026-12-04T23:05:22.766Z",
    "verdict": "cant_check",
-   "headline": "As-of figure; -18.19B since, per its terms",
+   "headline": "As-of figure; -18.28B since, per its terms",
    "said": "Supply as of 28 Aug 2026 is 837,083,069,757 PUMP.",
-   "shows": "As-of figure; -18.19B since, per its terms",
-   "note": "Neither Coingecko nor RPC gives total supply at a past date, so the 28 Aug 2026 figure is not re-checked. Chain supply is 818,892,898,769.3 PUMP at slot 477,350,724, down 18,190,170,987.7 since (185.61M a day over 98 days), in line with the filing's own burn terms.",
+   "shows": "As-of figure; -18.28B since, per its terms",
+   "note": "Neither Coingecko nor RPC gives total supply at a past date, so the 28 Aug 2026 figure is not re-checked. Chain supply is 818,802,894,509.25 PUMP at slot 477,551,787, down 18,280,175,247.75 since (184.65M a day over 99 days), in line with the filing's own burn terms.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -971,11 +971,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T11:05:38.811Z",
-     "slot": 477350724,
-     "sha256": "b4306ff61ea2c4e9ab9390b1328d79c3131e52299f4ca77d11d0d64a190f9dad",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350724},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "ms": 163,
+     "at": "2026-12-04T23:05:15.930Z",
+     "slot": 477551787,
+     "sha256": "e1551dd7f2a804c7a9e45a305dbab71342b720ee0f908a1c4924e2d7533de75e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551787},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
      "cached": false,
      "letter": "AM"
     },
@@ -984,18 +984,18 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/pump-fun?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 142,
-     "at": "2026-12-04T02:32:31.380Z",
-     "sha256": "7de3050216709a286e333c2d34d8163474d2b25c2cdc7f6ed30246612be83d6d",
+     "ms": 149,
+     "at": "2026-12-04T23:05:16.380Z",
+     "sha256": "fd97ec8b2324c3d34eb1fdce397ceb5f307eaec4db6cec8f78807fd68f9a3623",
      "excerpt": "{\"id\":\"pump-fun\",\"symbol\":\"pump\",\"name\":\"Pump.fun\",\"web_slug\":\"pump-fun\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"SocialFi\",\"Decentralized Finance (DeFi)\",\"Automated Market Maker (AMM)\",\"Solana Eco…",
-     "cached": true,
+     "cached": false,
      "letter": "AN"
     }
    ],
    "decidedBy": [],
-   "cgAsOf": "2026-12-04T02:32:31.380Z",
-   "evidenceRoot": "edd69154d593ef809892ebf26dbacdb6c02aea8daed6eb50db36a2c5c09943f3",
-   "rulingHash": "d8808bb3bab9bfb4c323d0fe8add0a64a18bfbeafa9526b292ecd7d31a94e703"
+   "cgAsOf": "2026-12-04T23:05:16.380Z",
+   "evidenceRoot": "faeb78e6d7c64ecce2c182706304278e7f17b4b39176887751bc6068ecbaacde",
+   "rulingHash": "2602c8764ad93f29b1d04d913a1d9b14fa06a28c0dbbcdd1b6cfb3803a90b022"
   },
   {
    "claimId": "held-072a9571",
@@ -1009,7 +1009,7 @@
    "shows": "Notice N-0009 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
    "explanationRequested": false,
    "exhibits": [],
-   "checkedAt": "2026-12-04T11:05:45.455Z",
+   "checkedAt": "2026-12-04T23:05:22.768Z",
    "withheld": {
     "notice": "N-0009"
    }
@@ -1026,7 +1026,7 @@
    "shows": "Notice N-0010 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
    "explanationRequested": false,
    "exhibits": [],
-   "checkedAt": "2026-12-04T11:05:45.456Z",
+   "checkedAt": "2026-12-04T23:05:22.770Z",
    "withheld": {
     "notice": "N-0010"
    }
@@ -1037,12 +1037,12 @@
    "slug": "pump",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T11:05:45.457Z",
+   "checkedAt": "2026-12-04T23:05:22.770Z",
    "verdict": "cant_check",
-   "headline": "Coingecko now lists 818.95B",
+   "headline": "Coingecko now lists 818.83B",
    "said": "Supply as of 6 Oct 2026 is 829,626,397,359 PUMP.",
-   "shows": "Coingecko now lists 818.95B",
-   "note": "The filing quotes an aggregator figure of 829,626,397,359; Coingecko's total_supply is 818,954,324,757.77 now (-1.29%). What aggregators listed on the filing date can't be re-read, so this is not ruled a difference. Chain supply is 818,892,898,769.3.",
+   "shows": "Coingecko now lists 818.83B",
+   "note": "The filing quotes an aggregator figure of 829,626,397,359; Coingecko's total_supply is 818,834,027,850.88 now (-1.30%). What aggregators listed on the filing date can't be re-read, so this is not ruled a difference. Chain supply is 818,802,894,509.25.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -1056,11 +1056,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T11:05:38.811Z",
-     "slot": 477350724,
-     "sha256": "b4306ff61ea2c4e9ab9390b1328d79c3131e52299f4ca77d11d0d64a190f9dad",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350724},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "ms": 163,
+     "at": "2026-12-04T23:05:15.930Z",
+     "slot": 477551787,
+     "sha256": "e1551dd7f2a804c7a9e45a305dbab71342b720ee0f908a1c4924e2d7533de75e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551787},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
      "cached": false,
      "letter": "AM"
     },
@@ -1069,18 +1069,18 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/pump-fun?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 142,
-     "at": "2026-12-04T02:32:31.380Z",
-     "sha256": "7de3050216709a286e333c2d34d8163474d2b25c2cdc7f6ed30246612be83d6d",
+     "ms": 149,
+     "at": "2026-12-04T23:05:16.380Z",
+     "sha256": "fd97ec8b2324c3d34eb1fdce397ceb5f307eaec4db6cec8f78807fd68f9a3623",
      "excerpt": "{\"id\":\"pump-fun\",\"symbol\":\"pump\",\"name\":\"Pump.fun\",\"web_slug\":\"pump-fun\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"SocialFi\",\"Decentralized Finance (DeFi)\",\"Automated Market Maker (AMM)\",\"Solana Eco…",
-     "cached": true,
+     "cached": false,
      "letter": "AN"
     }
    ],
    "decidedBy": [],
-   "cgAsOf": "2026-12-04T02:32:31.380Z",
-   "evidenceRoot": "edd69154d593ef809892ebf26dbacdb6c02aea8daed6eb50db36a2c5c09943f3",
-   "rulingHash": "972e46108991f9067344bcd02899ad8b5bd8530327c25d7855453bb3e619632c"
+   "cgAsOf": "2026-12-04T23:05:16.380Z",
+   "evidenceRoot": "faeb78e6d7c64ecce2c182706304278e7f17b4b39176887751bc6068ecbaacde",
+   "rulingHash": "2397f88e2a4b804ecb2c1ed9b9f7eb354fb58d2c1573d5a65bf8232f21bb8ebb"
   },
   {
    "claimId": "pump-b63748",
@@ -1088,7 +1088,7 @@
    "slug": "pump",
    "rule": "A-301",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T11:05:45.458Z",
+   "checkedAt": "2026-12-04T23:05:22.771Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Rows add up to 1T",
@@ -1098,14 +1098,14 @@
     {
      "source": "arithmetic",
      "label": "Rows as written in the filing",
-     "at": "2026-12-04T11:05:38.743Z",
+     "at": "2026-12-04T23:05:15.713Z",
      "excerpt": "ICO: — (33%)\ncommunity and ecosystem: — (24%)\nteam: — (20%)\nexisting investors: — (13%)\nlivestream incentives: — (3%)\nliquidity and exchanges: — (2.6%)\necosystem fund: — (2.4%)\nfoundation: — (2%)",
      "letter": "AO"
     },
     {
      "source": "filing",
      "label": "Filing §1(c) (pump-ca3caf)",
-     "at": "2026-12-04T11:05:38.743Z",
+     "at": "2026-12-04T23:05:15.713Z",
      "excerpt": "The native token PUMP launched on 12 July 2025 at mint pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn under the Solana Token-2022 program, with a fixed maximum supply of 1,000,000,000,000 tokens.",
      "letter": "AP"
     }
@@ -1186,27 +1186,27 @@
    }
   }
  ],
- "priceUsd": 0.00261117,
- "supplyNow": 818892898769.2992,
+ "priceUsd": 0.00218844,
+ "supplyNow": 818802894509.2526,
  "seal": {
-  "sealId": "S-498996-2",
-  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
+  "sealId": "S-499007",
+  "tx": "5eqUwk8M5WfejFXYiCcKrnAYXt6WK5dtSoeZKK9sB4YMwPifirBTRGrzcGE7zsaPobskGXhH2zabDJ2E9CsbTAaP",
   "cluster": "devnet",
-  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
+  "root": "f26ec89e4627ae76741a74abe405fbfc02b0d7d161b87c0a5a131e55a73e1ba2"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-04T02:32:37.936Z",
+   "at": "2026-12-04T23:05:22.931Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn/top_holders",
     "status": 200,
-    "ms": 162,
-    "at": "2026-12-04T02:32:37.936Z",
-    "sha256": "da2966654f9f713b48059a7b8b2fd24c8b1510a67ba4a043887cc4a5ea42fe99",
-    "excerpt": "{\"data\":{\"id\":\"solana_pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T02:29:37.032Z\",\"holders\":[{\"rank\":1,\"address\":\"Cfq1ts1iFr1eUWWBm8eFxUzm5R3YA3UvMZznwiShbgZt\",\"label\":null,\"amount\":\"229261858182.10397\",\"percentage\":\"27.9947\",\"value\":\"599033574.43\"},{\"rank\":2,\"address\":\"8UhbNoBXmGoxJr2TeWW8wmSMoWmjS2rTT2tVJxzuTogC\",\"label\":null,\"amount\":\"80000000010.00024\",\"percentage\":\"9.7686\",\"value\":\"209030347.83\"},{\"rank\":3,\"address\":\"9pkFKCR1mdS31JxjKdtmWg2awZUg6vJUYVY722DAcXzv\",\"label\":null,\"amount\":\"35000000010.00026\",\"percentage\":\"4.2738\",…",
-    "cached": true
+    "ms": 156,
+    "at": "2026-12-04T23:05:22.931Z",
+    "sha256": "f4c75a017ab7d6424d40b8941674d94799df78dbab28e8dc69c861bc528e2f2c",
+    "excerpt": "{\"data\":{\"id\":\"solana_pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T23:04:19.242Z\",\"holders\":[{\"rank\":1,\"address\":\"Cfq1ts1iFr1eUWWBm8eFxUzm5R3YA3UvMZznwiShbgZt\",\"label\":null,\"amount\":\"229261858182.10397\",\"percentage\":\"27.9986\",\"value\":\"501410001.98\"},{\"rank\":2,\"address\":\"8UhbNoBXmGoxJr2TeWW8wmSMoWmjS2rTT2tVJxzuTogC\",\"label\":null,\"amount\":\"80000000010.00024\",\"percentage\":\"9.77\",\"value\":\"174964996.28\"},{\"rank\":3,\"address\":\"9pkFKCR1mdS31JxjKdtmWg2awZUg6vJUYVY722DAcXzv\",\"label\":null,\"amount\":\"35000000010.00026\",\"percentage\":\"4.2744\",\"v…",
+    "cached": false
    },
    "undeclared": [
     {
@@ -1214,8 +1214,8 @@
      "address": "Cfq1ts1iFr1eUWWBm8eFxUzm5R3YA3UvMZznwiShbgZt",
      "label": null,
      "amount": 229261858182.10397,
-     "percent": 27.9947,
-     "usd": 599033574.43,
+     "percent": 27.9986,
+     "usd": 501410001.98,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1224,8 +1224,8 @@
      "address": "8UhbNoBXmGoxJr2TeWW8wmSMoWmjS2rTT2tVJxzuTogC",
      "label": null,
      "amount": 80000000010.00024,
-     "percent": 9.7686,
-     "usd": 209030347.83,
+     "percent": 9.77,
+     "usd": 174964996.28,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1234,8 +1234,8 @@
      "address": "9pkFKCR1mdS31JxjKdtmWg2awZUg6vJUYVY722DAcXzv",
      "label": null,
      "amount": 35000000010.00026,
-     "percent": 4.2738,
-     "usd": 91450777.19,
+     "percent": 4.2744,
+     "usd": 76547185.88,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1244,8 +1244,8 @@
      "address": "BBvQteuawKB2UtExfevL8HYLjWWsgmWXsp922vFbvCfT",
      "label": null,
      "amount": 25000000010.02305,
-     "percent": 3.0527,
-     "usd": 65321983.72,
+     "percent": 3.0531,
+     "usd": 54676561.35,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1254,8 +1254,8 @@
      "address": "GTeSSwovPiVirpvWJpThUWiLDSLsuApmJw621Yom3MhB",
      "label": null,
      "amount": 25000000010.000233,
-     "percent": 3.0527,
-     "usd": 65321983.72,
+     "percent": 3.0531,
+     "usd": 54676561.35,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1264,8 +1264,8 @@
      "address": "AvqFxKNrYZNvxsj2oWhLW8det68HzCXBqswshoD2TdT6",
      "label": null,
      "amount": 24000000010.000267,
-     "percent": 2.9306,
-     "usd": 62709104.37,
+     "percent": 2.931,
+     "usd": 52489498.9,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1274,8 +1274,8 @@
      "address": "85WTujfJ9meJq5hfjAeb5gftj7n8Q7QTsZJbRqMD5ERS",
      "label": null,
      "amount": 19999964285.333336,
-     "percent": 2.4422,
-     "usd": 52257493.63,
+     "percent": 2.4425,
+     "usd": 43741170.95,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1284,8 +1284,8 @@
      "address": "8UHpWBnhYNeAQURWjAABp8vSrzfYa69o7sfi65vYLC42",
      "label": null,
      "amount": 19131083343.250256,
-     "percent": 2.3361,
-     "usd": 49987212.56,
+     "percent": 2.3364,
+     "usd": 41840874.07,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1294,8 +1294,8 @@
      "address": "GhFaBi8sy3M5mgG97YguQ6J3f7XH4JwV5CoW8MbzRgAU",
      "label": null,
      "amount": 15625000010.000263,
-     "percent": 1.9079,
-     "usd": 40826239.83,
+     "percent": 1.9082,
+     "usd": 34172850.85,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1304,8 +1304,8 @@
      "address": "96HiV4cGWTJNCjGVff3RTHgPXmpYz7MSrGTAmxNKVWM9",
      "label": null,
      "amount": 15333305952,
-     "percent": 1.8723,
-     "usd": 40064078.45,
+     "percent": 1.8726,
+     "usd": 33534897.73,
      "owner": "11111111111111111111111111111111",
      "ask": true
     }
@@ -1314,26 +1314,26 @@
    "checked": 10
   },
   "cgVsChain": {
-   "at": "2026-12-04T02:32:31.380Z",
+   "at": "2026-12-04T23:05:16.380Z",
    "platforms": [
     "solana"
    ],
    "multichain": false,
-   "chainSupply": 818892898769.2992,
-   "cgTotal": 818954324757.7711,
-   "cgCirculating": 351094799839.0592,
-   "totalGapPercent": 0.007501101617102791,
+   "chainSupply": 818802894509.2526,
+   "cgTotal": 818834027850.8754,
+   "cgCirculating": 350974502932.16345,
+   "totalGapPercent": 0.003802299898006885,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/pump-fun?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 142,
-     "at": "2026-12-04T02:32:31.380Z",
-     "sha256": "7de3050216709a286e333c2d34d8163474d2b25c2cdc7f6ed30246612be83d6d",
+     "ms": 149,
+     "at": "2026-12-04T23:05:16.380Z",
+     "sha256": "fd97ec8b2324c3d34eb1fdce397ceb5f307eaec4db6cec8f78807fd68f9a3623",
      "excerpt": "{\"id\":\"pump-fun\",\"symbol\":\"pump\",\"name\":\"Pump.fun\",\"web_slug\":\"pump-fun\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Exchange (DEX)\",\"Exchange-based Tokens\",\"SocialFi\",\"Decentralized Finance (DeFi)\",\"Automated Market Maker (AMM)\",\"Solana Eco…",
-     "cached": true
+     "cached": false
     },
     {
      "source": "solana-rpc",
@@ -1346,11 +1346,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T11:05:38.811Z",
-     "slot": 477350724,
-     "sha256": "b4306ff61ea2c4e9ab9390b1328d79c3131e52299f4ca77d11d0d64a190f9dad",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477350724},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
+     "ms": 163,
+     "at": "2026-12-04T23:05:15.930Z",
+     "slot": 477551787,
+     "sha256": "e1551dd7f2a804c7a9e45a305dbab71342b720ee0f908a1c4924e2d7533de75e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477551787},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"extensions\":[{\"extension\":\"transferHook\",\"state\":{\"authority\":\"DMdBa812dBW1CHVhmTyUyVcrBnSbZbfoFC7U14k4riH1\",\"programId\":null}},{\"extension\":\"metadataPointer\",\"state\":{\"authority\":null,\"metadataAddress\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\"}},{\"extension\":\"tokenMetadata\",\"state\":{\"additionalMetadata\":[],\"mint\":\"pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn\",\"name\":\"Pump\",\"symbol\":\"PUMP\",\"updateAuthority\":null,\"uri\":\"https://ipfs.io/ipfs/bafkreibcglldkfdekdkxgumlve…",
      "cached": false,
      "letter": "AM"
     }

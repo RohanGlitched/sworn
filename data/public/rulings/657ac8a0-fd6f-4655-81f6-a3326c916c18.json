@@ -1,8 +1,8 @@
 {
  "filingId": "657ac8a0-fd6f-4655-81f6-a3326c916c18",
  "slug": "credible-finance",
- "ruledAt": "2026-12-04T12:19:20.637Z",
- "runId": "run-20261204T121726Z",
+ "ruledAt": "2026-12-04T21:07:04.505Z",
+ "runId": "run-20261204T210503Z",
  "counts": {
   "holds": 3,
   "differs": 1,
@@ -25,7 +25,7 @@
    "slug": "credible-finance",
    "rule": "S-105",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T12:19:18.693Z",
+   "checkedAt": "2026-12-04T21:06:52.991Z",
    "verdict": "cant_check",
    "headline": "Schedule not complete enough to compute",
    "said": "Schedule: 24-month vest.",
@@ -42,7 +42,7 @@
    "slug": "credible-finance",
    "rule": "W-204",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T12:19:18.694Z",
+   "checkedAt": "2026-12-04T21:06:52.993Z",
    "verdict": "cant_check",
    "headline": "No declared wallet carries this label",
    "said": "advisors hold 358,082 CRED.",
@@ -58,7 +58,7 @@
    "slug": "credible-finance",
    "rule": "W-201",
    "ruleVersion": 6,
-   "checkedAt": "2026-12-04T12:19:16.423Z",
+   "checkedAt": "2026-12-04T21:06:48.790Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -77,11 +77,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 155,
-     "at": "2026-12-04T12:19:14.531Z",
-     "slot": 477371335,
-     "sha256": "e78d8ff4f445971fe2bd40cc2b7f0c951e1a35c014b41428fbb8995c50a6b2f9",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477371335},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":51000000,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1}\n",
+     "ms": 139,
+     "at": "2026-12-04T21:06:45.749Z",
+     "slot": 477518724,
+     "sha256": "4b24ed5364de7a805f88237d127882609db4b1f60b6d489ac2e192d51fcad64c",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518724},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":51000000,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":119}\n",
      "cached": false,
      "letter": "A"
     },
@@ -99,11 +99,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 158,
-     "at": "2026-12-04T12:19:14.690Z",
-     "slot": 477371335,
-     "sha256": "0a25eac3894da5f949aaff376da88333782d8c8d40670b05e123ae8e6ebada48",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477371335,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"3cH9ZtxGHPjHdkdGBKrBdbN5iuXBURyDcKo2U6adckiU\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"owner\":\"DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"5230709000000\",\"decimals\":6,\"uiAmount\":5230709.0,\"uiAmountString\":\"5230709\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446…",
+     "ms": 170,
+     "at": "2026-12-04T21:06:45.920Z",
+     "slot": 477518725,
+     "sha256": "9c6716087f2d3b14997907ffb1b35f40c7252d1cd0471fe3adef1d354387e5b2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477518725,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"3cH9ZtxGHPjHdkdGBKrBdbN5iuXBURyDcKo2U6adckiU\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"owner\":\"DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"5230709000000\",\"decimals\":6,\"uiAmount\":5230709.0,\"uiAmountString\":\"5230709\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446…",
      "cached": false,
      "letter": "B"
     },
@@ -112,11 +112,11 @@
      "label": "Wallet token balances",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL/balances?networks=solana",
      "status": 200,
-     "ms": 1180,
-     "at": "2026-12-04T02:33:04.355Z",
-     "sha256": "33a26f10a8002db1894eb45f7d3f9a19a2c86e035a5d969091266ef126b49487",
-     "excerpt": "{\"data\":{\"id\":\"DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL\",\"total_value_usd\":\"3376382.68941665\",\"total_holdings\":2,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"3376382.68941665\",\"holdings\":2,\"last_updated_at\":\"2026-12-04T02:32:38Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"token_type\":\"spl\",\"name\":\"Credible Finance\",\"symbol\":\"CRED\",\"decimals\":6,\"coingecko_coin_id\":\"credible-finance\",\"balance_raw\":\"5230709000000\",\"balance\":\"5230709.0\",\"price_u…",
-     "cached": true,
+     "ms": 873,
+     "at": "2026-12-04T21:06:46.793Z",
+     "sha256": "6bf91d6420f061d60f3d30099adcfa9d9a9f123e2f65bb9e6ce803e87598fa82",
+     "excerpt": "{\"data\":{\"id\":\"DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL\",\"total_value_usd\":\"3494494.24761075\",\"total_holdings\":2,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"3494494.24761075\",\"holdings\":2,\"last_updated_at\":\"2026-12-04T21:06:09Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"token_type\":\"spl\",\"name\":\"Credible Finance\",\"symbol\":\"CRED\",\"decimals\":6,\"coingecko_coin_id\":\"credible-finance\",\"balance_raw\":\"5230709000000\",\"balance\":\"5230709.0\",\"price_u…",
+     "cached": false,
      "letter": "C"
     },
     {
@@ -124,7 +124,7 @@
      "label": "Every transfer page read (manifest of response hashes)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL/transfers?token=CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta&direction=out&from=2026-07-27&to=2026-08-25",
      "at": "2026-12-04T12:19:15.193Z",
-     "sha256": "636fc5289889f356d87077ab3011f5fcd6eae7a0c4be3d862e737b1b6733d87a",
+     "sha256": "45d8007069e4cb43251a66c059e59b12f3857b6d53a90ca0f7b91910c1e518d4",
      "excerpt": "5 pages over 5 windows, 0 transfers; each page's response hash is listed in this exhibit's manifest. The first two pages are shown in full above.",
      "manifest": [
       {
@@ -169,7 +169,7 @@
        "at": "2026-12-04T12:19:15.193Z",
        "status": 200,
        "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
-       "cached": false,
+       "cached": true,
        "rows": 0
       }
      ],
@@ -210,10 +210,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 627,
-     "at": "2026-12-04T12:19:16.121Z",
-     "sha256": "fbfe8e2585b9f8fefbed2d636086e2b5e133054aeb56bdf1044d32a48388ab4f",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1784314828,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"49BiJQQXDK7tb8G57osFa1tzd41ov1PwvVgArTgBonmKpyX1HYd8mRsuAPYgFDgpBmvD65w9NAk96Yhw6o3VLHHi\",\"slot\":433537851,\"transactionIndex\":1219}],\"id\":6}\n",
+     "ms": 596,
+     "at": "2026-12-04T21:06:48.297Z",
+     "sha256": "dbe9c1ec7e23383c523a924f8c3cf4f0765a45a453b756a014b59c829893f3e0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1784314828,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"49BiJQQXDK7tb8G57osFa1tzd41ov1PwvVgArTgBonmKpyX1HYd8mRsuAPYgFDgpBmvD65w9NAk96Yhw6o3VLHHi\",\"slot\":433537851,\"transactionIndex\":1219}],\"id\":124}\n",
      "cached": false,
      "letter": "G"
     },
@@ -228,9 +228,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 249,
-     "at": "2026-12-04T12:19:16.371Z",
-     "sha256": "80a4b19a7262e424c99757a291f8960e840f6e891a7d1fdb38ca374d4845129a",
+     "ms": 442,
+     "at": "2026-12-04T21:06:48.740Z",
+     "sha256": "f1c078321f8532f8d9d39ec6f4deb02c457948f75eab9876d172507f3ed7e391",
      "excerpt": "3 transactions read",
      "cached": false,
      "letter": "H"
@@ -240,12 +240,12 @@
      "label": "getTransaction, 1 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T12:19:16.398Z",
+     "at": "2026-12-04T21:06:48.789Z",
      "excerpt": "1 balance changes",
      "letter": "I"
     }
    ],
-   "slot": 477371335,
+   "slot": 477518725,
    "moved": {
     "since": "2026-07-27",
     "transfers": 0,
@@ -261,11 +261,11 @@
    ],
    "headline": "5,230,709 CRED (23.08% of supply)",
    "said": "Prior Investors DVA4…TYjL holds CRED for this role.",
-   "shows": "The wallet holds 5,230,709 CRED at slot 477,371,335, about $3.39M. On the filing date, 27 Jul 2026, it held 5,230,709 CRED (+0.0% since). Coingecko's wallet balance agrees. Coingecko lists no outgoing CRED transfers since the filing date.",
+   "shows": "The wallet holds 5,230,709 CRED at slot 477,518,725, about $3.53M. On the filing date, 27 Jul 2026, it held 5,230,709 CRED (+0.0% since). Coingecko's wallet balance agrees. Coingecko lists no outgoing CRED transfers since the filing date.",
    "tolerance": "> 0.01% of supply or $1,000; ± 25% / 50% of the filing-date balance; < 20% to undeclared wallets",
-   "cgAsOf": "2026-12-04T02:33:04.355Z",
-   "evidenceRoot": "a7a32644b5fcc9922af738c5c08189c94a7c18db4f20a3d5f2326bbc31b66457",
-   "rulingHash": "2785ca4ad11cb1013266016353ce661fabf1d1d6c5734ad5d589cac2d92a2254"
+   "cgAsOf": "2026-12-04T21:06:46.793Z",
+   "evidenceRoot": "a99517de9f5b0a98a5f9c8553a374c9f013e66a3b556ce12ee86ce8a379afe8b",
+   "rulingHash": "8022eb82ebf2c23d1d113ca08285f7f55fc2e38f50d1fb2d6fa8b4761205ca4d"
   },
   {
    "claimId": "credible-finance-bab5fc",
@@ -273,7 +273,7 @@
    "slug": "credible-finance",
    "rule": "W-201",
    "ruleVersion": 6,
-   "checkedAt": "2026-12-04T12:19:17.516Z",
+   "checkedAt": "2026-12-04T21:06:50.343Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -292,11 +292,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-04T12:19:15.242Z",
-     "slot": 477371338,
-     "sha256": "5531870003e5dbeff297c12ddc792287c14b0980635807c2eed3a12dcf94d29a",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477371338},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4510080,\"owner\":\"pbPPQH7jyKoSLu8QYs3rSY3YkDRXEBojKbTgnUg7NDS\",\"rentEpoch\":18446744073709551615,\"space\":590}},\"id\":4}\n",
+     "ms": 44,
+     "at": "2026-12-04T21:06:47.449Z",
+     "slot": 477518732,
+     "sha256": "b7c9a7910e67718d3e91df5f7497050341e7c8af656020c212d180d43fb87434",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518732},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4510080,\"owner\":\"pbPPQH7jyKoSLu8QYs3rSY3YkDRXEBojKbTgnUg7NDS\",\"rentEpoch\":18446744073709551615,\"space\":590}},\"id\":122}\n",
      "cached": false,
      "letter": "J"
     },
@@ -314,11 +314,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 67,
-     "at": "2026-12-04T12:19:16.491Z",
-     "slot": 477371342,
-     "sha256": "5aebb407add48ce2b25a816d68fe285a5a52d921337fb46f2c914a28f86acfc1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477371342,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"5Ude6duFCSCga7ZRVdeCTtV2U9nYsppDkoB91rEAqWK8\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"owner\":\"5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"4532678000000\",\"decimals\":6,\"uiAmount\":4532678.0,\"uiAmountString\":\"4532678\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446…",
+     "ms": 63,
+     "at": "2026-12-04T21:06:48.853Z",
+     "slot": 477518739,
+     "sha256": "11fa7b9cb6d75d5f5bc9e546fa40761199d7e705843444a3811a5a8449c92e8a",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477518739,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"5Ude6duFCSCga7ZRVdeCTtV2U9nYsppDkoB91rEAqWK8\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"owner\":\"5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"4532678000000\",\"decimals\":6,\"uiAmount\":4532678.0,\"uiAmountString\":\"4532678\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446…",
      "cached": false,
      "letter": "K"
     },
@@ -327,11 +327,11 @@
      "label": "Wallet token balances",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr/balances?networks=solana",
      "status": 200,
-     "ms": 1514,
-     "at": "2026-12-04T02:33:07.207Z",
-     "sha256": "85add09c2206ddc6f7cd89c00f9927a9fe33be29a7fa1227c71ea5c679bf35df",
-     "excerpt": "{\"data\":{\"id\":\"5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr\",\"total_value_usd\":\"2931343.01294073\",\"total_holdings\":2,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"2931343.01294073\",\"holdings\":2,\"last_updated_at\":\"2026-12-04T02:32:38Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"token_type\":\"spl\",\"name\":\"Credible Finance\",\"symbol\":\"CRED\",\"decimals\":6,\"coingecko_coin_id\":\"credible-finance\",\"balance_raw\":\"4532678000000\",\"balance\":\"4532678.0\",\"price_u…",
-     "cached": true,
+     "ms": 774,
+     "at": "2026-12-04T21:06:49.628Z",
+     "sha256": "219e32af7360b2c42da94ad866d07fca3b0f410410f0ad1e53268d79414ae355",
+     "excerpt": "{\"data\":{\"id\":\"5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr\",\"total_value_usd\":\"3156220.74352319\",\"total_holdings\":2,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"3156220.74352319\",\"holdings\":2,\"last_updated_at\":\"2026-12-04T21:06:09Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"token_type\":\"spl\",\"name\":\"Credible Finance\",\"symbol\":\"CRED\",\"decimals\":6,\"coingecko_coin_id\":\"credible-finance\",\"balance_raw\":\"4532678000000\",\"balance\":\"4532678.0\",\"price_u…",
+     "cached": false,
      "letter": "L"
     },
     {
@@ -339,7 +339,7 @@
      "label": "Every transfer page read (manifest of response hashes)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/5WPaWCwyWEt74dFMNMqeah2AZRpLPP1KTrQwm2eAanqr/transfers?token=CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta&direction=out&from=2026-07-27&to=2026-08-25",
      "at": "2026-12-04T12:19:16.961Z",
-     "sha256": "a5779870c29a8f2891cff748d841d4badb010f48b6c41b09d9f78bd5a601fe16",
+     "sha256": "cc40437e198f598485684996b50975c028472d05bc4f1398d8ea7a6e9ca58ddb",
      "excerpt": "5 pages over 5 windows, 0 transfers; each page's response hash is listed in this exhibit's manifest. The first two pages are shown in full above.",
      "manifest": [
       {
@@ -384,7 +384,7 @@
        "at": "2026-12-04T12:19:16.961Z",
        "status": 200,
        "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
-       "cached": false,
+       "cached": true,
        "rows": 0
       }
      ],
@@ -425,10 +425,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 339,
-     "at": "2026-12-04T12:19:17.302Z",
-     "sha256": "393bb9e4cf65bfde04cb53301341bc51ab69e41526406bc5c7d86823d7039b3d",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1784314827,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"39HzHWzvh2XbrXChgDuMbmGS6xZea3zM1KLqzQpNfCHBNRSitUDcZthYPbJG259yem98WxfCdNYiXm1pebmVTsMf\",\"slot\":433537850,\"transactionIndex\":696}],\"id\":9}\n",
+     "ms": 347,
+     "at": "2026-12-04T21:06:49.978Z",
+     "sha256": "14046951ce86a6b2b497927f3bddf5955843901594d650b4ee15251133e3ffc0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1784314827,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"39HzHWzvh2XbrXChgDuMbmGS6xZea3zM1KLqzQpNfCHBNRSitUDcZthYPbJG259yem98WxfCdNYiXm1pebmVTsMf\",\"slot\":433537850,\"transactionIndex\":696}],\"id\":127}\n",
      "cached": false,
      "letter": "P"
     },
@@ -443,9 +443,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 198,
-     "at": "2026-12-04T12:19:17.501Z",
-     "sha256": "83195e59ca62f053789a6aae02909dfbac9a9e19ccb46d557d1595e30ef5899c",
+     "ms": 341,
+     "at": "2026-12-04T21:06:50.319Z",
+     "sha256": "17f9b88179903113c2d8e1cd71fed820b20a33a89255f2c75bbd8c96e105326b",
      "excerpt": "1 transactions read",
      "cached": false,
      "letter": "Q"
@@ -455,12 +455,12 @@
      "label": "getTransaction, 1 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T12:19:17.515Z",
+     "at": "2026-12-04T21:06:50.342Z",
      "excerpt": "1 balance changes",
      "letter": "R"
     }
    ],
-   "slot": 477371342,
+   "slot": 477518739,
    "moved": {
     "since": "2026-07-27",
     "transfers": 0,
@@ -476,11 +476,11 @@
    ],
    "headline": "4,532,678 CRED (20.00% of supply)",
    "said": "Team Performance Package 5WPa…anqr holds CRED for this role.",
-   "shows": "The wallet holds 4,532,678 CRED at slot 477,371,342, about $2.94M. On the filing date, 27 Jul 2026, it held 4,532,678 CRED (+0.0% since). Coingecko's wallet balance agrees. Coingecko lists no outgoing CRED transfers since the filing date.",
+   "shows": "The wallet holds 4,532,678 CRED at slot 477,518,739, about $3.06M. On the filing date, 27 Jul 2026, it held 4,532,678 CRED (+0.0% since). Coingecko's wallet balance agrees. Coingecko lists no outgoing CRED transfers since the filing date.",
    "tolerance": "> 0.01% of supply or $1,000; ± 25% / 50% of the filing-date balance; < 20% to undeclared wallets",
-   "cgAsOf": "2026-12-04T02:33:07.207Z",
-   "evidenceRoot": "e21d50433b3ad61ca9375f800f8a3e911fcf0ad84b949020093546a43ff0aa44",
-   "rulingHash": "1c4cc4b55165bc40648bdc1f1296855990d1d45cac48225b6d55df0d903a3d1c"
+   "cgAsOf": "2026-12-04T21:06:49.628Z",
+   "evidenceRoot": "308ee24fd994274fb1177dfd02f584474833725180796557dc0bcd07c59faa4f",
+   "rulingHash": "41bd55a210bdb5a98bb11a9676adc646122f12694e1d40562350a3efe56408bb"
   },
   {
    "claimId": "credible-finance-086f8e",
@@ -488,12 +488,12 @@
    "slug": "credible-finance",
    "rule": "W-201",
    "ruleVersion": 6,
-   "checkedAt": "2026-12-04T12:19:18.692Z",
+   "checkedAt": "2026-12-04T21:06:52.991Z",
    "verdict": "cant_check",
    "headline": "Never held CRED directly",
    "said": "Foundation Treasury ATES…2er4 holds CRED for this role.",
    "shows": "Never held CRED directly",
-   "note": "The wallet holds 0 CRED at slot 477,371,347 and its token accounts show no CRED movements. The filing labels it \"Foundation Treasury\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "note": "The wallet holds 0 CRED at slot 477,518,746 and its token accounts show no CRED movements. The filing labels it \"Foundation Treasury\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -512,10 +512,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 249,
-     "at": "2026-12-04T12:19:15.491Z",
-     "slot": 477371338,
-     "sha256": "9e24c915e59209a393421552936472a163ac30af3610680f60ed4896164e6ecd",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477371338},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":100001000,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":5}\n",
+     "at": "2026-12-04T21:06:47.699Z",
+     "slot": 477518733,
+     "sha256": "b5fe7fd8433ab27b09db18e840d124b56f5bc53e8657c8178e3aab6ebcf4bc75",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518733},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":100001000,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":123}\n",
      "cached": false,
      "letter": "S"
     },
@@ -533,11 +533,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 100,
-     "at": "2026-12-04T12:19:17.616Z",
-     "slot": 477371347,
-     "sha256": "bdb506855481f089e06c052cd8904dd4517b8e249ab04df04daf5f2ef9e7da67",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477371347,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":11}",
+     "ms": 65,
+     "at": "2026-12-04T21:06:50.408Z",
+     "slot": 477518746,
+     "sha256": "05ef530ff7ec242bed94d6d5b3280697a4a04dda0f2e0fe2b1db997be09580ce",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477518746,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":129}",
      "cached": false,
      "letter": "T"
     },
@@ -546,11 +546,11 @@
      "label": "Wallet token balances",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4/balances?networks=solana",
      "status": 200,
-     "ms": 4933,
-     "at": "2026-12-04T02:33:12.814Z",
-     "sha256": "49c35abc3e1caeea68d47374542d389e1773d6abfd42ab09b555197579ebe43f",
-     "excerpt": "{\"data\":{\"id\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"total_value_usd\":\"1702607.97175965\",\"total_holdings\":4,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"1702607.97175965\",\"holdings\":4,\"last_updated_at\":\"2026-12-04T02:32:38Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"token_type\":\"spl\",\"name\":\"USD Coin\",\"symbol\":\"USDC\",\"decimals\":6,\"coingecko_coin_id\":\"usd-coin\",\"balance_raw\":\"1450000020100\",\"balance\":\"1450000.0201\",\"price_usd\":\"1.001938…",
-     "cached": true,
+     "ms": 1257,
+     "at": "2026-12-04T21:06:51.666Z",
+     "sha256": "4fbb7074f8efcc389427bd28b063fc1973c38fbca505bff35643d3b935b19d14",
+     "excerpt": "{\"data\":{\"id\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"total_value_usd\":\"1703536.71844691\",\"total_holdings\":4,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"1703536.71844691\",\"holdings\":4,\"last_updated_at\":\"2026-12-04T21:06:09Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\",\"token_type\":\"spl\",\"name\":\"USD Coin\",\"symbol\":\"USDC\",\"decimals\":6,\"coingecko_coin_id\":\"usd-coin\",\"balance_raw\":\"1450000020100\",\"balance\":\"1450000.0201\",\"price_usd\":\"1.002574…",
+     "cached": false,
      "letter": "U"
     },
     {
@@ -564,9 +564,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 460,
-     "at": "2026-12-04T12:19:18.077Z",
-     "sha256": "84294f5cf1b4342b4082a63c87d435f9f42425880341d249524c1359bbfb826e",
+     "ms": 423,
+     "at": "2026-12-04T21:06:52.090Z",
+     "sha256": "429f3deb2430d989892b824379cc98ce98803a7cb407f29a42694f3645cfcf8b",
      "excerpt": "115 transactions read",
      "cached": false,
      "letter": "V"
@@ -576,15 +576,15 @@
      "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T12:19:18.692Z",
+     "at": "2026-12-04T21:06:52.991Z",
      "excerpt": "0 balance changes",
      "letter": "W"
     }
    ],
    "decidedBy": [],
-   "cgAsOf": "2026-12-04T02:33:12.814Z",
-   "evidenceRoot": "a4a42f0638e46b81eede107ab7be062a079408af132748022660fba7c96b5685",
-   "rulingHash": "4a9443ac33d80a73c775d03e97d0dec4042eee57b9b2c555da8556858fd19570"
+   "cgAsOf": "2026-12-04T21:06:51.666Z",
+   "evidenceRoot": "8875ad480d726dad24955a004719c770e1ba599a13802b07a4ffbb6d75d85b80",
+   "rulingHash": "7528daf54f4c0601943ddbda91b2e9ae12064509d6482fd161deb061ca2f0b0d"
   },
   {
    "claimId": "credible-finance-21e9b4",
@@ -592,7 +592,7 @@
    "slug": "credible-finance",
    "rule": "W-204",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T12:19:18.694Z",
+   "checkedAt": "2026-12-04T21:06:52.994Z",
    "verdict": "cant_check",
    "headline": "No declared wallet carries this label",
    "said": "Meteora Pool hold 900,000 CRED.",
@@ -608,7 +608,7 @@
    "slug": "credible-finance",
    "rule": "W-204",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T12:19:18.694Z",
+   "checkedAt": "2026-12-04T21:06:52.994Z",
    "verdict": "cant_check",
    "headline": "No declared wallet carries this label",
    "said": "Futarchy AMM Pool hold 2,000,000 CRED.",
@@ -624,13 +624,13 @@
    "slug": "credible-finance",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T12:19:18.695Z",
+   "checkedAt": "2026-12-04T21:06:53.171Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
    "headline": "SPL Token mint, 22,663,332.12 CRED on chain",
    "said": "The token's mint on Solana is CREDBH…gGmeta.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to credible-finance, slot 477,371,336.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to credible-finance, slot 477,518,729.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -644,11 +644,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 231,
-     "at": "2026-12-04T12:19:14.922Z",
-     "slot": 477371336,
-     "sha256": "93fdd13115a6d9766491b80736db0ebae0139808f7097e225d5d4ac916d84133",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477371336},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"supply\":\"22663332116272\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4956798,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":3}\n",
+     "ms": 43,
+     "at": "2026-12-04T21:06:46.836Z",
+     "slot": 477518729,
+     "sha256": "92596443e92911f671a66e8a0c6987136e29b03057dcfa0b17b9d20d5dd21401",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518729},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"supply\":\"22663332116272\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4956798,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":121}\n",
      "cached": false,
      "letter": "AA"
     },
@@ -657,21 +657,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta/info",
      "status": 200,
-     "ms": 127,
-     "at": "2026-12-04T02:33:13.791Z",
-     "sha256": "179f99d8265363d18bd4b46090ca7ce31d578693a4af7fdf82dd650578439b63",
+     "ms": 177,
+     "at": "2026-12-04T21:06:53.171Z",
+     "sha256": "f21a2ab2d7cf08651d4276637a97cf6cbf48eed9d5d068593a29db0383e6d5a9",
      "excerpt": "{\"data\":{\"id\":\"solana_CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"name\":\"Credible Finance\",\"symbol\":\"CRED\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/102174637/large/credible-finance.png?1784316427\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/102174637/thumb/credible-finance.png?1784316427\",\"small\":\"https://coin-images.coingecko.com/coins/images/102174637/small/credible-finance.png?1784316427\",\"large\":\"https://coin-images.coingecko.com/coins/images/1021746…",
-     "cached": true,
+     "cached": false,
      "letter": "Y"
     }
    ],
-   "slot": 477371336,
+   "slot": 477518729,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T02:33:13.791Z",
-   "evidenceRoot": "88121859634865c7213c8f537bef4400553bc46c4b5758e148b5e9de7dfb0179",
-   "rulingHash": "e7a768c711a0503956bd1c6b15dc08d27aba1c2a9f108e4a6e744a30c97953da"
+   "cgAsOf": "2026-12-04T21:06:53.171Z",
+   "evidenceRoot": "f4f403a4546d735332ad3c1ac1f4d3c6180cb07973b227a677765209f29bb4b4",
+   "rulingHash": "8eee3df99a743c8c96ed0cd2af9723e7c6ecf91778bc7c55fb94ba07004d26e1"
   },
   {
    "claimId": "credible-finance-cg102",
@@ -683,13 +683,13 @@
    "verdict": "differs",
    "headline": "Coingecko implies 0 not circulating; declared wallets hold 9.76M",
    "said": "The filing declares 3 wallets as locked, team, treasury or reserve (tokens a data provider counts as not circulating).",
-   "shows": "Coingecko lists 22,663,332.12 CRED total and 22,663,332.12 circulating, so 0 not circulating. The 3 wallets this filing declares as locked, team, treasury or reserve hold 9,763,387 CRED on chain now. The gap is 9,763,387 CRED (43.08% of supply, about $6.32M). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating. Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.",
+   "shows": "Coingecko lists 22,663,332.12 CRED total and 22,663,332.12 circulating, so 0 not circulating. The 3 wallets this filing declares as locked, team, treasury or reserve hold 9,763,387 CRED on chain now. The gap is 9,763,387 CRED (43.08% of supply, about $6.58M). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating. Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.",
    "note": "A check on Coingecko's data, not a claim of the filing: a Differs here is a data-quality finding for Coingecko, never a notice against the issuer.",
    "tolerance": "2% of supply",
    "delta": {
     "tokens": -9763387,
     "percent": -43.08010379899082,
-    "usd": 6323199.010228
+    "usd": 6582016.636211
    },
    "explanationRequested": false,
    "exhibits": [
@@ -702,7 +702,7 @@
      "at": "2026-12-04T12:19:20.629Z",
      "sha256": "59604c16824c0c4571b2bc770f975940380a52f0bcb21588de4557facf48d721",
      "excerpt": "{\"id\":\"credible-finance\",\"symbol\":\"cred\",\"name\":\"Credible Finance\",\"web_slug\":\"credible-finance\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Solana Ecosystem\",\"Payment Solutions\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"de…",
-     "cached": false,
+     "cached": true,
      "letter": "Z"
     },
     {
@@ -716,11 +716,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 231,
-     "at": "2026-12-04T12:19:14.922Z",
-     "slot": 477371336,
-     "sha256": "93fdd13115a6d9766491b80736db0ebae0139808f7097e225d5d4ac916d84133",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477371336},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"supply\":\"22663332116272\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4956798,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":3}\n",
+     "ms": 43,
+     "at": "2026-12-04T21:06:46.836Z",
+     "slot": 477518729,
+     "sha256": "92596443e92911f671a66e8a0c6987136e29b03057dcfa0b17b9d20d5dd21401",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518729},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"supply\":\"22663332116272\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4956798,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":121}\n",
      "cached": false,
      "letter": "AA"
     }
@@ -729,7 +729,7 @@
     "chain",
     "coingecko"
    ],
-   "checkedAt": "2026-12-04T12:19:20.632Z",
+   "checkedAt": "2026-12-04T21:07:04.497Z",
    "cgAsOf": "2026-12-04T12:19:20.629Z",
    "evidenceRoot": "82b08a8a990b54f3b57eed12dc0f96f818d32fa0083eb5d43555e9761f08cc1b",
    "rulingHash": "a90c074373975f2a64c7b43117b5c73d28129571d825ab1516a2d7fdb5df2dd5"
@@ -846,13 +846,13 @@
    }
   }
  ],
- "priceUsd": 0.647644,
+ "priceUsd": 0.674153,
  "supplyNow": 22663332.116272,
  "seal": {
-  "sealId": "S-498996-2",
-  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
+  "sealId": "S-499007",
+  "tx": "5eqUwk8M5WfejFXYiCcKrnAYXt6WK5dtSoeZKK9sB4YMwPifirBTRGrzcGE7zsaPobskGXhH2zabDJ2E9CsbTAaP",
   "cluster": "devnet",
-  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
+  "root": "f26ec89e4627ae76741a74abe405fbfc02b0d7d161b87c0a5a131e55a73e1ba2"
  },
  "findings": {
   "topHolders": {
@@ -954,17 +954,17 @@
    "checked": 10
   },
   "supplyBreakdown": {
-   "at": "2026-12-04T02:33:15.846Z",
+   "at": "2026-12-04T21:07:04.495Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Supply breakdown (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/coins/credible-finance/supply_breakdown",
     "status": 200,
-    "ms": 102,
-    "at": "2026-12-04T02:33:15.846Z",
-    "sha256": "2d97fbd21e79c4b93b3e907a0799d32aeb667cdba71d718883ad9a503b1d9cfe",
-    "excerpt": "{\"id\":\"credible-finance\",\"symbol\":\"cred\",\"name\":\"Credible Finance\",\"supply_data\":{\"total_supply\":22663332.116272,\"circulating_supply\":22663332.116272,\"outstanding_supply\":null,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-04T02:31:50.000Z\"},\"non_circulating_wallets\":[]}",
-    "cached": true
+    "ms": 79,
+    "at": "2026-12-04T21:07:04.495Z",
+    "sha256": "fa75c479fa57c2c8da8d35152d361954b08102662be6800f93088eba5e07ee28",
+    "excerpt": "{\"id\":\"credible-finance\",\"symbol\":\"cred\",\"name\":\"Credible Finance\",\"supply_data\":{\"total_supply\":22663332.116272,\"circulating_supply\":22663332.116272,\"outstanding_supply\":null,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-04T21:05:40.000Z\"},\"non_circulating_wallets\":[]}",
+    "cached": false
    },
    "cgWallets": 0,
    "declared": [
@@ -995,7 +995,7 @@
    "rule": "C-102",
    "verdict": "differs",
    "headline": "Coingecko implies 0 not circulating; declared wallets hold 9.76M",
-   "shows": "Coingecko lists 22,663,332.12 CRED total and 22,663,332.12 circulating, so 0 not circulating. The 3 wallets this filing declares as locked, team, treasury or reserve hold 9,763,387 CRED on chain now. The gap is 9,763,387 CRED (43.08% of supply, about $6.32M). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
+   "shows": "Coingecko lists 22,663,332.12 CRED total and 22,663,332.12 circulating, so 0 not circulating. The 3 wallets this filing declares as locked, team, treasury or reserve hold 9,763,387 CRED on chain now. The gap is 9,763,387 CRED (43.08% of supply, about $6.58M). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
    "cgTotal": 22663332.116272,
    "cgCirculating": 22663332.116272,
    "impliedNonCirculating": 0,
@@ -1019,7 +1019,7 @@
    ],
    "gap": -9763387,
    "gapPercentOfSupply": -43.08010379899082,
-   "gapUsd": 6323199.010228,
+   "gapUsd": 6582016.636211,
    "exhibits": [
     {
      "source": "coingecko",
@@ -1030,7 +1030,7 @@
      "at": "2026-12-04T12:19:20.629Z",
      "sha256": "59604c16824c0c4571b2bc770f975940380a52f0bcb21588de4557facf48d721",
      "excerpt": "{\"id\":\"credible-finance\",\"symbol\":\"cred\",\"name\":\"Credible Finance\",\"web_slug\":\"credible-finance\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Solana Ecosystem\",\"Payment Solutions\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"de…",
-     "cached": false,
+     "cached": true,
      "letter": "Z"
     },
     {
@@ -1044,11 +1044,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 231,
-     "at": "2026-12-04T12:19:14.922Z",
-     "slot": 477371336,
-     "sha256": "93fdd13115a6d9766491b80736db0ebae0139808f7097e225d5d4ac916d84133",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477371336},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"supply\":\"22663332116272\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4956798,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":3}\n",
+     "ms": 43,
+     "at": "2026-12-04T21:06:46.836Z",
+     "slot": 477518729,
+     "sha256": "92596443e92911f671a66e8a0c6987136e29b03057dcfa0b17b9d20d5dd21401",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518729},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"supply\":\"22663332116272\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4956798,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":121}\n",
      "cached": false,
      "letter": "AA"
     }
@@ -1074,7 +1074,7 @@
      "at": "2026-12-04T12:19:20.629Z",
      "sha256": "59604c16824c0c4571b2bc770f975940380a52f0bcb21588de4557facf48d721",
      "excerpt": "{\"id\":\"credible-finance\",\"symbol\":\"cred\",\"name\":\"Credible Finance\",\"web_slug\":\"credible-finance\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Solana Ecosystem\",\"Payment Solutions\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"de…",
-     "cached": false
+     "cached": true
     },
     {
      "source": "solana-rpc",
@@ -1087,11 +1087,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 231,
-     "at": "2026-12-04T12:19:14.922Z",
-     "slot": 477371336,
-     "sha256": "93fdd13115a6d9766491b80736db0ebae0139808f7097e225d5d4ac916d84133",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477371336},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"supply\":\"22663332116272\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4956798,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":3}\n",
+     "ms": 43,
+     "at": "2026-12-04T21:06:46.836Z",
+     "slot": 477518729,
+     "sha256": "92596443e92911f671a66e8a0c6987136e29b03057dcfa0b17b9d20d5dd21401",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477518729},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"ATESfxbwt3SRhSHc4nbk8BG6P8Nm8TAjsHfQCbgC2er4\",\"supply\":\"22663332116272\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":4956798,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":121}\n",
      "cached": false,
      "letter": "AA"
     }

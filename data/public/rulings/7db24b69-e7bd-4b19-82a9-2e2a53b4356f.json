@@ -1,8 +1,8 @@
 {
  "filingId": "7db24b69-e7bd-4b19-82a9-2e2a53b4356f",
  "slug": "marinade",
- "ruledAt": "2026-12-04T12:38:58.766Z",
- "runId": "run-20261204T121726Z",
+ "ruledAt": "2026-12-04T21:16:23.753Z",
+ "runId": "run-20261204T210946Z",
  "counts": {
   "holds": 3,
   "differs": 1,
@@ -25,7 +25,7 @@
    "slug": "marinade",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T12:38:56.950Z",
+   "checkedAt": "2026-12-04T21:16:21.532Z",
    "verdict": "changed",
    "explanationRequested": false,
    "exhibits": [
@@ -40,11 +40,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 238,
-     "at": "2026-12-04T12:36:58.126Z",
-     "slot": 477376295,
-     "sha256": "8636e2e88506150f88455359ab117fa97555cc64a0ecad376e314e90a75dc5aa",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376295},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627848071\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4825}\n",
+     "ms": 47,
+     "at": "2026-12-04T21:14:17.448Z",
+     "slot": 477520816,
+     "sha256": "cd9a4193d820053c55a84637471b835841252c18b7962e5ae22165e4dcd01ea1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477520816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627325649\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":135}\n",
      "cached": false,
      "letter": "AX"
     },
@@ -53,11 +53,11 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/marinade?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 225,
-     "at": "2026-12-04T04:46:42.518Z",
-     "sha256": "4e558cf7a962a745d1b20a0f9f5361721d4391fd391ae54f846fcaa372163ace",
+     "ms": 231,
+     "at": "2026-12-04T21:16:21.528Z",
+     "sha256": "55cdcd514b2e5554487487013765450f7ef65775f2d28e0229944341c7b18c77",
      "excerpt": "{\"id\":\"marinade\",\"symbol\":\"mnde\",\"name\":\"Marinade\",\"web_slug\":\"marinade\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Liquid Staking Governance Tokens\",\"Liquid Staking\"],\"preview_listing\":false,\"public_noti…",
-     "cached": true,
+     "cached": false,
      "letter": "B"
     },
     {
@@ -82,23 +82,23 @@
      "letter": "C"
     }
    ],
-   "slot": 477376295,
+   "slot": 477520816,
    "tolerance": "0.001%",
    "headline": "300M burned on 5 Sep 2025, after filing",
    "said": "Supply is 1,000,000,000 MNDE.",
-   "shows": "Chain supply is 699,996,727.63 MNDE at slot 477,376,295. 300,000,000 MNDE were burned on 5 Sep 2025 (tx 3w6j5P…nkWZkv), after the filing date of 19 Aug 2025.",
+   "shows": "Chain supply is 699,996,727.63 MNDE at slot 477,520,816. 300,000,000 MNDE were burned on 5 Sep 2025 (tx 3w6j5P…nkWZkv), after the filing date of 19 Aug 2025.",
    "note": "The statement matched the chain when it was filed; the burn since is recorded for the register. Nothing is asked of the issuer.",
    "delta": {
-    "tokens": -300003272.372152,
-    "usd": -5602351.109259278,
-    "percent": -30.000327237215195
+    "tokens": -300003272.37267435,
+    "usd": -5162624.312821509,
+    "percent": -30.00032723726743
    },
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T04:46:42.518Z",
-   "evidenceRoot": "c8077ea8661da08d47cd0ca8eecb5dcb688a999d727f67133ec17ffc023cc3b3",
-   "rulingHash": "91d885bfaa7b5b67fb4ada15116f5131e7c87a1ea2c75627c93f020083b8fff1"
+   "cgAsOf": "2026-12-04T21:16:21.528Z",
+   "evidenceRoot": "2a2e654ce30ddcb38f3503422bdb76f6d37827091c7770b2d3c209cc95b0ab0f",
+   "rulingHash": "bb57718c628aa11993e94acadb7417505af773f0d283e65165a9605eb93ff073"
   },
   {
    "claimId": "marinade-1f74b7",
@@ -106,12 +106,12 @@
    "slug": "marinade",
    "rule": "T-002",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T12:38:56.951Z",
+   "checkedAt": "2026-12-04T21:16:21.735Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No mint authority",
    "said": "There is no mint authority.",
-   "shows": "No mint authority on the mint at slot 477,376,295. Coingecko token info agrees (mint_authority: \"no\").",
+   "shows": "No mint authority on the mint at slot 477,520,816. Coingecko token info agrees (mint_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -125,11 +125,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 238,
-     "at": "2026-12-04T12:36:58.126Z",
-     "slot": 477376295,
-     "sha256": "8636e2e88506150f88455359ab117fa97555cc64a0ecad376e314e90a75dc5aa",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376295},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627848071\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4825}\n",
+     "ms": 47,
+     "at": "2026-12-04T21:14:17.448Z",
+     "slot": 477520816,
+     "sha256": "cd9a4193d820053c55a84637471b835841252c18b7962e5ae22165e4dcd01ea1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477520816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627325649\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":135}\n",
      "cached": false,
      "letter": "AX"
     },
@@ -138,21 +138,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey/info",
      "status": 200,
-     "ms": 182,
-     "at": "2026-12-04T04:46:42.703Z",
-     "sha256": "70d84459435e9cb346220c846bc8c6af2b02b6d9cbbe23bfe579f20da9bc5f7c",
+     "ms": 201,
+     "at": "2026-12-04T21:16:21.734Z",
+     "sha256": "0e0ba711c0476130b80857644e4d0a31c446f6ad3b80607b4a81483446fec480",
      "excerpt": "{\"data\":{\"id\":\"solana_MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"type\":\"token\",\"attributes\":{\"address\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"name\":\"Marinade\",\"symbol\":\"MNDE\",\"decimals\":9,\"image_url\":\"https://coin-images.coingecko.com/coins/images/18867/large/c1.png?1750668234\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/18867/thumb/c1.png?1750668234\",\"small\":\"https://coin-images.coingecko.com/coins/images/18867/small/c1.png?1750668234\",\"large\":\"https://coin-images.coingecko.com/coins/images/18867/large/c1.png?1750668234\"},\"banner_image_url\":null,\"coingecko_coin…",
-     "cached": true,
+     "cached": false,
      "letter": "AV"
     }
    ],
-   "slot": 477376295,
+   "slot": 477520816,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T04:46:42.703Z",
-   "evidenceRoot": "3e443a836a0f665f1045b58ccb05d31073340950a185a8af08ae2395c42112ec",
-   "rulingHash": "4cb2eb10222eb189ccaae0255183e90b1f6c29423eb4510074f5267b6a8c4035"
+   "cgAsOf": "2026-12-04T21:16:21.734Z",
+   "evidenceRoot": "c971ff6bce6f131d1d275ef661f7eaaabad1f49c4d8c58b7100a986335814c72",
+   "rulingHash": "136aad4945c5cfa5adbd8654301f213e06386d26206044a3881c1254b456bcfb"
   },
   {
    "claimId": "marinade-37b5e9",
@@ -160,7 +160,7 @@
    "slug": "marinade",
    "rule": "A-301",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T12:38:56.958Z",
+   "checkedAt": "2026-12-04T21:16:21.736Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Rows add up to 1B",
@@ -170,14 +170,14 @@
     {
      "source": "arithmetic",
      "label": "Rows as written in the filing",
-     "at": "2026-12-04T12:36:57.332Z",
+     "at": "2026-12-04T21:14:16.401Z",
      "excerpt": "initial contributors: — (7.5%)\ninitial retroactive airdrop: — (1.93%)\ninitial liquidity mining over the first year: — (6.85%)\nDAO: — (83.72%)",
      "letter": "F"
     },
     {
      "source": "filing",
      "label": "Filing §7 (marinade-0f8197)",
-     "at": "2026-12-04T12:36:57.332Z",
+     "at": "2026-12-04T21:14:16.401Z",
      "excerpt": "MNDE launched with a transparent 1 billion token supply, with minting of new tokens being disabled.",
      "letter": "G"
     }
@@ -194,7 +194,7 @@
    "slug": "marinade",
    "rule": "S-105",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T12:38:56.958Z",
+   "checkedAt": "2026-12-04T21:16:21.738Z",
    "verdict": "cant_check",
    "headline": "Schedule not complete enough to compute",
    "said": "Schedule: 18-month vest.",
@@ -211,7 +211,7 @@
    "slug": "marinade",
    "rule": "W-201",
    "ruleVersion": 6,
-   "checkedAt": "2026-12-04T12:37:34.543Z",
+   "checkedAt": "2026-12-04T21:15:09.253Z",
    "verdict": "changed",
    "explanationRequested": false,
    "exhibits": [
@@ -230,11 +230,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 466,
-     "at": "2026-12-04T12:36:57.827Z",
-     "slot": 477376292,
-     "sha256": "30b3e40750e832b42e9061729d1973127977f602a910ff185226c87f513724b3",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376292},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":200051075,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4823}\n",
+     "ms": 60,
+     "at": "2026-12-04T21:14:16.546Z",
+     "slot": 477520811,
+     "sha256": "63816d907dc25e7ba1844960736991d68c38342252518aa1556b10746375bb00",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477520811},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":200051075,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":133}\n",
      "cached": false,
      "letter": "H"
     },
@@ -252,11 +252,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 59,
-     "at": "2026-12-04T12:36:57.887Z",
-     "slot": 477376293,
-     "sha256": "f34fe37047b96f98d037b546c2282c3ea30ad8c6637bde297bac45e1ad1495e9",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477376293,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"MagNPCubGWTvg82riwUCjMto9pjMopithaDp1X5LDKE\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"owner\":\"B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":16…",
+     "ms": 254,
+     "at": "2026-12-04T21:14:16.801Z",
+     "slot": 477520812,
+     "sha256": "006a1574b3f92af54a6d5ce1bbb06838b34a893712db0fd55dca0dedbc7ff5d8",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477520812,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"MagNPCubGWTvg82riwUCjMto9pjMopithaDp1X5LDKE\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"owner\":\"B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":16…",
      "cached": false,
      "letter": "I"
     },
@@ -265,11 +265,11 @@
      "label": "Wallet token balances",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG/balances?networks=solana",
      "status": 200,
-     "ms": 811,
-     "at": "2026-12-04T03:31:59.304Z",
-     "sha256": "76b3bb8c79c68ad760bc55a79ffa0f93c4dfac730edd71b70948d2f1b36a1461",
-     "excerpt": "{\"data\":{\"id\":\"B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG\",\"total_value_usd\":\"3519955.4421951\",\"total_holdings\":14,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"3519955.4421951\",\"holdings\":14,\"last_updated_at\":\"2026-12-04T03:31:24Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"token_type\":\"spl\",\"name\":\"Marinade\",\"symbol\":\"MNDE\",\"decimals\":9,\"coingecko_coin_id\":\"marinade\",\"balance_raw\":\"189716232892876057\",\"balance\":\"189716232.892876057\",\"price_usd…",
-     "cached": true,
+     "ms": 596,
+     "at": "2026-12-04T21:14:17.399Z",
+     "sha256": "98fbd462eca7f1ef7ec9246992330b5b28cafd9879e48ff31542a3cbec11e7a4",
+     "excerpt": "{\"data\":{\"id\":\"B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG\",\"total_value_usd\":\"3263139.49146695\",\"total_holdings\":14,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"3263139.49146695\",\"holdings\":14,\"last_updated_at\":\"2026-12-04T21:13:44Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"token_type\":\"spl\",\"name\":\"Marinade\",\"symbol\":\"MNDE\",\"decimals\":9,\"coingecko_coin_id\":\"marinade\",\"balance_raw\":\"189716232892876057\",\"balance\":\"189716232.892876057\",\"price_u…",
+     "cached": false,
      "letter": "J"
     },
     {
@@ -277,7 +277,7 @@
      "label": "Every transfer page read (manifest of response hashes)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG/transfers?token=MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey&direction=out&from=2025-08-19&to=2025-09-17",
      "at": "2026-12-04T12:36:58.931Z",
-     "sha256": "b4757673c72d0589360c2cd109c2213be3c5a5bf1b557bc9a2ca91d95ae0ce9b",
+     "sha256": "14a24c3a52f180fddc14a98b8d6bb0aebc29e31bd63886e2742f7400159317a1",
      "excerpt": "16 pages over 16 windows, 3 transfers; each page's response hash is listed in this exhibit's manifest. The first two pages are shown in full above.",
      "manifest": [
       {
@@ -421,7 +421,7 @@
        "at": "2026-12-04T12:36:58.931Z",
        "status": 200,
        "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
-       "cached": false,
+       "cached": true,
        "rows": 0
       }
      ],
@@ -462,10 +462,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 443,
-     "at": "2026-12-04T12:36:59.681Z",
-     "sha256": "5cc9d323cd24f1acaabef582682cff31a2b4a8adc3a4dd6313a02f594e28b35a",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709318923,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"52PMaSmo21dZ3M9G7vCaBSYbFu9XFpRQxmiidhR6u4CC846bXvub1FoTAah3juqkrGajdywCcNZrUkXzQmQrvJ7A\",\"slot\":251457456,\"transactionIndex\":47}],\"id\":4828}\n",
+     "ms": 4187,
+     "at": "2026-12-04T21:14:22.145Z",
+     "sha256": "d5d7c1835b93db4be407ee95665fd96882251883ac592c1a9f8279dcef68c6f9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709318923,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"52PMaSmo21dZ3M9G7vCaBSYbFu9XFpRQxmiidhR6u4CC846bXvub1FoTAah3juqkrGajdywCcNZrUkXzQmQrvJ7A\",\"slot\":251457456,\"transactionIndex\":47}],\"id\":138}\n",
      "cached": false,
      "letter": "N"
     },
@@ -480,10 +480,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 198,
-     "at": "2026-12-04T12:36:59.880Z",
-     "sha256": "c241656a55745497694b68dfd36f5a3be5c9dedde1ccfbc9b20c143c2d68d0c5",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1701972678,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"42t5mi7pU1BJX62XdhE5fYWAmzQB7fE2KdHXmQGYYvBe4vEQj5fCTvYKsjzxUoat4p1Y1g5okRYba9WWz4VowuCp\",\"slot\":234572136,\"transactionIndex\":918}],\"id\":4829}\n",
+     "ms": 3871,
+     "at": "2026-12-04T21:14:26.018Z",
+     "sha256": "b65b0294944f4d164e849cb922debca45f607a42a8880c2145d293d12ce40350",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1701972678,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"42t5mi7pU1BJX62XdhE5fYWAmzQB7fE2KdHXmQGYYvBe4vEQj5fCTvYKsjzxUoat4p1Y1g5okRYba9WWz4VowuCp\",\"slot\":234572136,\"transactionIndex\":918}],\"id\":139}\n",
      "cached": false,
      "letter": "O"
     },
@@ -498,10 +498,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 326,
-     "at": "2026-12-04T12:37:00.208Z",
-     "sha256": "adca1ae441cfed1a5676e7b7908d75fdae424bc3d54b174fdde17f80fa9fafee",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1716111323,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"43YBptzuEh6iWCpChpUbS21X1gpVuYJpSDJTrq5zVLVCdivLFDPgg1uhFvyjUayHE6HLnrCtHL5AAhQTSgBou6uC\",\"slot\":266687317,\"transactionIndex\":41}],\"id\":4830}\n",
+     "ms": 3955,
+     "at": "2026-12-04T21:14:29.977Z",
+     "sha256": "acdc4c80717f1f3ff5cda6c47a594ef9a57560436cdc816a616ee168d18a2646",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1716111323,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"43YBptzuEh6iWCpChpUbS21X1gpVuYJpSDJTrq5zVLVCdivLFDPgg1uhFvyjUayHE6HLnrCtHL5AAhQTSgBou6uC\",\"slot\":266687317,\"transactionIndex\":41}],\"id\":140}\n",
      "cached": false,
      "letter": "P"
     },
@@ -516,10 +516,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 322,
-     "at": "2026-12-04T12:37:00.532Z",
-     "sha256": "cebcf83030fcd8065725aa4148848235090546b112711d4e0be9de8edd2dd843",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709318495,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3VTLkdYCUZQRDKb1KrabGQACCsMNaEvKtmMouwqCW4M8WKwjvjQ5yTvuLv5amVG7FpM368CzTCoAxGfuMeUbvKzJ\",\"slot\":251456422,\"transactionIndex\":15}],\"id\":4831}\n",
+     "ms": 3519,
+     "at": "2026-12-04T21:14:33.497Z",
+     "sha256": "69e0cf43da616f6302ab93a7eecd7baba77a9ef2aea510ca0525c33814cbbde4",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709318495,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3VTLkdYCUZQRDKb1KrabGQACCsMNaEvKtmMouwqCW4M8WKwjvjQ5yTvuLv5amVG7FpM368CzTCoAxGfuMeUbvKzJ\",\"slot\":251456422,\"transactionIndex\":15}],\"id\":141}\n",
      "cached": false,
      "letter": "Q"
     },
@@ -534,10 +534,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 273,
-     "at": "2026-12-04T12:37:00.806Z",
-     "sha256": "a2846711a6dc6f2302d13ff75a399e2341b72702ec14e1138648af2e04df0ec9",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1707807311,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2Pu77V1iK2dz8dfANEpnQpD2SigVXS8AgDqitQ4ASUM2Uax6LZfno645dtnPJmZVSYHdxo4YGszLJvHr4ioFFuAZ\",\"slot\":247861169,\"transactionIndex\":59}],\"id\":4832}\n",
+     "ms": 3475,
+     "at": "2026-12-04T21:14:36.974Z",
+     "sha256": "1fb2d5ab46d13d3cfbb49de4d6acba232f391dda73a0b1fec7dc1e29f63011c3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1707807311,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2Pu77V1iK2dz8dfANEpnQpD2SigVXS8AgDqitQ4ASUM2Uax6LZfno645dtnPJmZVSYHdxo4YGszLJvHr4ioFFuAZ\",\"slot\":247861169,\"transactionIndex\":59}],\"id\":142}\n",
      "cached": false,
      "letter": "R"
     },
@@ -552,10 +552,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 230,
-     "at": "2026-12-04T12:37:01.038Z",
-     "sha256": "f2ac74de5e4588917c7730f262914c321d170e493ef21de75095a5d2342eb04d",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1714379790,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4gKwZgSJ3xxMBnFkCzoerNoG3aHcGFYJhovzjyeXiSVwzzVk1WCF1dRgYG9g4Gh3ki4dYBFXvCGBzR4sB66M1P6v\",\"slot\":262864009,\"transactionIndex\":94}],\"id\":4833}\n",
+     "ms": 3920,
+     "at": "2026-12-04T21:14:40.896Z",
+     "sha256": "c639df536f81c82186072bff938ceea620264b80433310c5d9e55e6a290ebf95",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1714379790,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4gKwZgSJ3xxMBnFkCzoerNoG3aHcGFYJhovzjyeXiSVwzzVk1WCF1dRgYG9g4Gh3ki4dYBFXvCGBzR4sB66M1P6v\",\"slot\":262864009,\"transactionIndex\":94}],\"id\":143}\n",
      "cached": false,
      "letter": "S"
     },
@@ -570,9 +570,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 267,
-     "at": "2026-12-04T12:37:01.306Z",
-     "sha256": "936e2654ea3b8d9cdc21f02e1fc4521dd0b68188e8dadcd559399d8fcce73be1",
+     "ms": 3911,
+     "at": "2026-12-04T21:14:44.809Z",
+     "sha256": "5e62d8c51a62c59a7394f2e6e326edf799fc20678b27c2e57be628b9a78ae7e9",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1773579087,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"58sQLnWvQjxbteP9GGUXkF4x6N9naeTun4LYochUREtrxRscVSiT8X8Ud1qbE2HFoS6ov9cPUBWJ3Mqkmpoi8ACY\",\"slot\":406578264,\"transactionIndex\":1030},{\"blockTime\":1772741796,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4qF61fYJPYp24Lc8WVuKW7vMu39Etzb7ZuZB5Nhe7XRbQDWAps3yv7UeWbN1hSjRxL2wGqXrwsavRdLQ7o9G6kNA\",\"slot\":404448140,\"transactionIndex\":279},{\"blockTime\":1770743163,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3JQ7qAtbZ7ysnPBjEwhaqi4ddypLxKW…",
      "cached": false,
      "letter": "T"
@@ -588,9 +588,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 469,
-     "at": "2026-12-04T12:37:01.780Z",
-     "sha256": "02d19977bd60deb05b1134e5d8a9e8202b7bc2c8462d4b974aa5f4297d3eb5a0",
+     "ms": 4389,
+     "at": "2026-12-04T21:14:49.206Z",
+     "sha256": "9287cedab58552aa99bf0c667d847dcf157a76830bab3a91841c9bfbb333dc19",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1795650877,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"5N4BgxtkrHjt814TDixmkfd9SdGhjjQnFL31gPpWyiWQyN5WitvC2QfSGY15nAVxyoxbRH4TMuB4ziWTMF8wujSS\",\"slot\":473937781,\"transactionIndex\":23},{\"blockTime\":1770346820,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"49nK2DoftTz6MquaH3G3bBEyj7BAQonY2kCn44jtU6F61Pi3zrqXCF6MovdjhQpPk5NLo1X3wjew3Gr8v2NjKudy\",\"slot\":398355144,\"transactionIndex\":1699},{\"blockTime\":1770260423,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"21vjSmkpZ2973NnFRTxi1L895PQXM78b…",
      "cached": false,
      "letter": "U"
@@ -606,9 +606,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 290,
-     "at": "2026-12-04T12:37:02.073Z",
-     "sha256": "805b532414a9dd2dafbad9f8461061af0d662de15e05e1cb8981d7449e6087a9",
+     "ms": 3937,
+     "at": "2026-12-04T21:14:53.146Z",
+     "sha256": "68d29ad19a334e45460cd12cd15f2451e4ae96ecfbde19875568fb45e524d3e2",
      "excerpt": "98 transactions read; 1 other token account of this mint found",
      "cached": false,
      "letter": "V"
@@ -624,9 +624,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 213,
-     "at": "2026-12-04T12:37:02.803Z",
-     "sha256": "4eb441bea5776573fc8872c3e057e56eb018e008ebac4ee60e58eed28e7787f3",
+     "ms": 3668,
+     "at": "2026-12-04T21:14:57.634Z",
+     "sha256": "14dbe145bb37b5089b22a198911dfabb11f9b6714aeccbb582e1b489253ed237",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1683894170,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2rnXivbYMePe2hdCQD8ypenrcy9vx6NfoX3hFyLXxZkE6aUus6znt6NqRZ8W8cSNbsDRyHZWVz4ETwTDBvxECUEh\",\"slot\":193507482,\"transactionIndex\":364},{\"blockTime\":1683878925,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"5t7Bkg7DcjPuThWCTUgGMncB8MraGYztxVp8FAuZM8d8jPaH4JW7unMs2ptwxdUUu4MXU55nC99ACupPnmRtrBri\",\"slot\":193475446,\"transactionIndex\":387},{\"blockTime\":1683631800,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"595TNrEn3MBrghbiStPv7skFeUo6vFBx…",
      "cached": false,
      "letter": "W"
@@ -636,18 +636,18 @@
      "label": "getTransaction, 715 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T12:37:33.578Z",
+     "at": "2026-12-04T21:15:08.274Z",
      "excerpt": "462 balance changes (1 burn), 1 closed or replaced token account included",
      "letter": "X"
     }
    ],
-   "slot": 477376293,
+   "slot": 477520812,
    "note": "The balance moved by more than half since the filing date; nothing is asked of the issuer.",
    "moved": {
     "since": "2025-08-19",
     "transfers": 2,
     "tokens": 125000000,
-    "usd": 2334287.5,
+    "usd": 2151070,
     "toDeclared": 125000000,
     "burned": 300000000,
     "capped": false
@@ -722,16 +722,16 @@
    ],
    "headline": "189.72M MNDE now, 563.92M on the filing date",
    "said": "DAO treasury B56R…YtvG holds MNDE for this role.",
-   "shows": "The wallet holds 189,716,232.89 MNDE at slot 477,376,293 (27.10% of supply). On the filing date, 19 Aug 2025, it held 563,922,630.05 MNDE (-66.4% since). Since the filing it received 50,793,602.85 MNDE: 15,346,639 MNDE from J5BE…Czhs (declared: Council Budget) on 10 Feb 2026; 14,450,000 MNDE from J5BE…Czhs (declared: Council Budget) on 15 Mar 2026; 6,318,912 MNDE from J5BE…Czhs (declared: Council Budget) on 5 Mar 2026; 96,443.65 MNDE from BBaQ…sJ6x (not declared in this filing) on 18 Oct 2025, and 423 smaller inflows. It sent out 425,000,000 MNDE: 300,000,000 MNDE burned on 5 Sep 2025; 100,000,000 MNDE to J5BE…Czhs (declared: Council Budget) on 25 Aug 2025; 25,000,000 MNDE to J5BE…Czhs (declared: Council Budget) on 25 Aug 2025.",
+   "shows": "The wallet holds 189,716,232.89 MNDE at slot 477,520,812 (27.10% of supply). On the filing date, 19 Aug 2025, it held 563,922,630.05 MNDE (-66.4% since). Since the filing it received 50,793,602.85 MNDE: 15,346,639 MNDE from J5BE…Czhs (declared: Council Budget) on 10 Feb 2026; 14,450,000 MNDE from J5BE…Czhs (declared: Council Budget) on 15 Mar 2026; 6,318,912 MNDE from J5BE…Czhs (declared: Council Budget) on 5 Mar 2026; 96,443.65 MNDE from BBaQ…sJ6x (not declared in this filing) on 18 Oct 2025, and 423 smaller inflows. It sent out 425,000,000 MNDE: 300,000,000 MNDE burned on 5 Sep 2025; 100,000,000 MNDE to J5BE…Czhs (declared: Council Budget) on 25 Aug 2025; 25,000,000 MNDE to J5BE…Czhs (declared: Council Budget) on 25 Aug 2025.",
    "tolerance": "± 25% (team, investor, treasury, reserve) or ± 50% of the filing-date balance; 20% to undeclared wallets; the filing's own dates; moves across roles",
    "delta": {
     "tokens": -374206397.15269625,
-    "usd": -6988042.522348596,
+    "usd": -6439553.237786003,
     "percent": -66.35775498537015
    },
-   "cgAsOf": "2026-12-04T03:31:59.304Z",
-   "evidenceRoot": "9cbee063ac1485bc689846aa5b0b5eb03560982007954d7ddbad679b057862e0",
-   "rulingHash": "6a26d6cf4e2edfdf24e9e43d45e8b0c3f5f12c563e483566eeafafc76669c991"
+   "cgAsOf": "2026-12-04T21:14:17.399Z",
+   "evidenceRoot": "5f23e8792b4d704e70a384508f4529a46e89aa6f5b8d6ba326378068cf8620a4",
+   "rulingHash": "6723df57f4ccebfcd6a84f87624239ea99113cd003481b66ff2a512c2c56c1a6"
   },
   {
    "claimId": "marinade-26b8f6",
@@ -739,7 +739,7 @@
    "slug": "marinade",
    "rule": "W-201",
    "ruleVersion": 6,
-   "checkedAt": "2026-12-04T12:37:42.700Z",
+   "checkedAt": "2026-12-04T21:15:33.383Z",
    "verdict": "changed",
    "explanationRequested": false,
    "exhibits": [
@@ -758,11 +758,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 47,
-     "at": "2026-12-04T12:36:58.978Z",
-     "slot": 477376299,
-     "sha256": "4b28b52605334a901e7dfcc0ced597a5ca654efb5078999616c6bae591723187",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376299},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":12943399,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4826}\n",
+     "ms": 245,
+     "at": "2026-12-04T21:14:17.698Z",
+     "slot": 477520818,
+     "sha256": "8e0f25a205f383abf7ff9b0b3ae2a085e06b8aebc13b771c6a7061d8812968d2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477520818},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":12943399,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":136}\n",
      "cached": false,
      "letter": "Y"
     },
@@ -780,11 +780,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 270,
-     "at": "2026-12-04T12:37:34.813Z",
-     "slot": 477376470,
-     "sha256": "50dc6f4a9eb7e657018dac33cc7c678ff769f50c9239640987bf7223647fba00",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477376470,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"4e4bwFaCkPWDrdsbe3dnQLRkZRWEmtA4X9KQjC8bMf2n\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"owner\":\"J5BEceL5z1EQ7JBqEFu4BfPN4PYCeQaW3GXrzXFfCzhs\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":1…",
+     "ms": 261,
+     "at": "2026-12-04T21:15:09.515Z",
+     "slot": 477521062,
+     "sha256": "f2352cff803f5859e5a4f142b741541e6b873384a0a94aba4a74ec65a8978332",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477521062,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"4e4bwFaCkPWDrdsbe3dnQLRkZRWEmtA4X9KQjC8bMf2n\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"owner\":\"J5BEceL5z1EQ7JBqEFu4BfPN4PYCeQaW3GXrzXFfCzhs\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":1…",
      "cached": false,
      "letter": "Z"
     },
@@ -805,7 +805,7 @@
      "label": "Every transfer page read (manifest of response hashes)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/J5BEceL5z1EQ7JBqEFu4BfPN4PYCeQaW3GXrzXFfCzhs/transfers?token=MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey&direction=out&from=2025-08-19&to=2025-09-17",
      "at": "2026-12-04T12:37:38.115Z",
-     "sha256": "bc8abd685088b7c6a02541a85e0bdfca8a79b1fb3479171b7380ea6006d66ebf",
+     "sha256": "f68872623cf74a093fcf73392894eb6be94b448256a91592b8f261f78b40b4c5",
      "excerpt": "16 pages over 16 windows, 11 transfers; each page's response hash is listed in this exhibit's manifest. The first two pages are shown in full above.",
      "manifest": [
       {
@@ -949,7 +949,7 @@
        "at": "2026-12-04T12:37:38.115Z",
        "status": 200,
        "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
-       "cached": false,
+       "cached": true,
        "rows": 0
       }
      ],
@@ -990,10 +990,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 243,
-     "at": "2026-12-04T12:37:38.360Z",
-     "sha256": "f9969cd09b9c69eaeda2786c351bc1f8a51c932e8b8f7b0d7762f12e4385de26",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709406570,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4J15YYLm98bwm7sZak2MhwQHd8RbpnfxS4fD9cjhk6Eyop6eaqDsAf6bKtAJT1tQWj3jJkwhDbmtnUtjaHYHqCr4\",\"slot\":251669469,\"transactionIndex\":137}],\"id\":4843}\n",
+     "ms": 3901,
+     "at": "2026-12-04T21:15:14.163Z",
+     "sha256": "48052b2a789eafcac6ffec85c3dd2311279138ee7cbb7759b47c0db2d4423713",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709406570,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4J15YYLm98bwm7sZak2MhwQHd8RbpnfxS4fD9cjhk6Eyop6eaqDsAf6bKtAJT1tQWj3jJkwhDbmtnUtjaHYHqCr4\",\"slot\":251669469,\"transactionIndex\":137}],\"id\":153}\n",
      "cached": false,
      "letter": "AE"
     },
@@ -1008,10 +1008,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 199,
-     "at": "2026-12-04T12:37:38.561Z",
-     "sha256": "81f27cd54bb1d858c23546cafab944e5833a4ec7a936d286803ae7fb7b7016cf",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709406369,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3wKx27wtADhg41tbuJ9G2E5Jg6YnjX2GvXJFF4ec5ZzkLZCSegvYZBtsYxvvjVmWTCoUss7z9VAr3tfR1rCd3Ww9\",\"slot\":251668984,\"transactionIndex\":412}],\"id\":4844}\n",
+     "ms": 3760,
+     "at": "2026-12-04T21:15:17.925Z",
+     "sha256": "97583cac5af224e41e07fbb3bd342c1e6d5e4443f1cec9f496fbec50772fc032",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709406369,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3wKx27wtADhg41tbuJ9G2E5Jg6YnjX2GvXJFF4ec5ZzkLZCSegvYZBtsYxvvjVmWTCoUss7z9VAr3tfR1rCd3Ww9\",\"slot\":251668984,\"transactionIndex\":412}],\"id\":154}\n",
      "cached": false,
      "letter": "AF"
     },
@@ -1026,10 +1026,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 287,
-     "at": "2026-12-04T12:37:38.853Z",
-     "sha256": "e52bd420b626538b397bb56a2584d6fe804c62d103d0d1987d031736262c1453",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709318405,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3XPHc1DZfLgwP2NF1MjCxaLz5rBwVYpwRWPsNhZjkKWkEYbPFDW3T9ZWUohBXgc3D2zB2bKE8wiLbxBF6up8C8gi\",\"slot\":251456200,\"transactionIndex\":134}],\"id\":4845}\n",
+     "ms": 3878,
+     "at": "2026-12-04T21:15:21.810Z",
+     "sha256": "ef9d8eb8f0673a109f420885b6b4c8f588181ccd10cc4cb263a5723bfc8f22a0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1709318405,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3XPHc1DZfLgwP2NF1MjCxaLz5rBwVYpwRWPsNhZjkKWkEYbPFDW3T9ZWUohBXgc3D2zB2bKE8wiLbxBF6up8C8gi\",\"slot\":251456200,\"transactionIndex\":134}],\"id\":155}\n",
      "cached": false,
      "letter": "AG"
     },
@@ -1044,9 +1044,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 284,
-     "at": "2026-12-04T12:37:39.139Z",
-     "sha256": "41444239502654e9fb11f11bfd8175afbe88fc4c7b0bc3f1f5bd4b919780f919",
+     "ms": 3894,
+     "at": "2026-12-04T21:15:25.711Z",
+     "sha256": "0da31fe5a8a47c14439099c196977378cecd2821e64c20870739b792fb29adb9",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1790844190,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4ETGzAF5tBGQGECzgmZEAhJ1avFeJ1B8DwcwrwV7gA3SRUJ5aqtF4JvQqUDk1bVoXZhudVLdym1DBmQPXwkJGXEF\",\"slot\":452237088,\"transactionIndex\":325},{\"blockTime\":1790844069,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"8XaMQ2Cfb1FerzawM4RKQfPNLvfosdrVG8zZ2pxoQiD5zv24pN14uVxcxbS5iHzWmZ35Hsa4gm93sqYQrbUKBPi\",\"slot\":452236634,\"transactionIndex\":383},{\"blockTime\":1790843316,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2NiL7PYLHEUovN3RaProrjm17ZYqZN2DW…",
      "cached": false,
      "letter": "AH"
@@ -1062,9 +1062,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 291,
-     "at": "2026-12-04T12:37:39.431Z",
-     "sha256": "0c8ed0456a330e616c09fd6900bb0f11cf5829038e48a0be14dea4bca5286027",
+     "ms": 3877,
+     "at": "2026-12-04T21:15:29.589Z",
+     "sha256": "7b6022f1339e0608823afffdffef73be60846dd8e340503448c8505e561c0f6b",
      "excerpt": "79 transactions read",
      "cached": false,
      "letter": "AI"
@@ -1074,18 +1074,18 @@
      "label": "getTransaction, 142 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T12:37:41.399Z",
+     "at": "2026-12-04T21:15:32.084Z",
      "excerpt": "137 balance changes",
      "letter": "AJ"
     }
    ],
-   "slot": 477376470,
+   "slot": 477521062,
    "note": "A fifth or more of the filing-date balance left for wallets the filing does not declare; nothing is asked of the issuer.",
    "moved": {
     "since": "2025-08-19",
     "transfers": 11,
     "tokens": 117403881.27000001,
-    "usd": 2192435.300000361,
+    "usd": 2020351.7350676716,
     "toDeclared": 67349771,
     "burned": 0,
     "capped": false
@@ -1160,16 +1160,16 @@
    ],
    "headline": "117.2M MNDE now, 79.5M on the filing date",
    "said": "Council Budget J5BE…Czhs holds MNDE for this role.",
-   "shows": "The wallet holds 117,197,586.95 MNDE at slot 477,376,470 (16.74% of supply). On the filing date, 19 Aug 2025, it held 79,504,640.53 MNDE (+47.4% since). Since the filing it received 155,096,827.69 MNDE: 100,000,000 MNDE from B56R…YtvG (declared: DAO treasury) on 25 Aug 2025; 25,000,000 MNDE from B56R…YtvG (declared: DAO treasury) on 25 Aug 2025; 8,899,900 MNDE from Gsfh…bQ9d (not declared in this filing) on 23 Jan 2026; 8,899,900 MNDE from EpPq…cz6i (not declared in this filing) on 26 Jan 2026, and 9 smaller inflows. It sent out 117,403,881.27 MNDE: 31,234,220 MNDE to 89Sr…rBgB (declared: Operational wallet) on 4 Feb 2026; 25,000,000 MNDE to HCAZ…3yQX on 8 Feb 2026; 15,346,639 MNDE to B56R…YtvG (declared: DAO treasury) on 10 Feb 2026, and 8 more.",
+   "shows": "The wallet holds 117,197,586.95 MNDE at slot 477,521,062 (16.74% of supply). On the filing date, 19 Aug 2025, it held 79,504,640.53 MNDE (+47.4% since). Since the filing it received 155,096,827.69 MNDE: 100,000,000 MNDE from B56R…YtvG (declared: DAO treasury) on 25 Aug 2025; 25,000,000 MNDE from B56R…YtvG (declared: DAO treasury) on 25 Aug 2025; 8,899,900 MNDE from Gsfh…bQ9d (not declared in this filing) on 23 Jan 2026; 8,899,900 MNDE from EpPq…cz6i (not declared in this filing) on 26 Jan 2026, and 9 smaller inflows. It sent out 117,403,881.27 MNDE: 31,234,220 MNDE to 89Sr…rBgB (declared: Operational wallet) on 4 Feb 2026; 25,000,000 MNDE to HCAZ…3yQX on 8 Feb 2026; 15,346,639 MNDE to B56R…YtvG (declared: DAO treasury) on 10 Feb 2026, and 8 more.",
    "tolerance": "± 25% (team, investor, treasury, reserve) or ± 50% of the filing-date balance; 20% to undeclared wallets; the filing's own dates; moves across roles",
    "delta": {
     "tokens": 37692946.42296448,
-    "usd": 703889.3893863657,
+    "usd": 648641.3300963697,
     "percent": 47.40974384749283
    },
    "cgAsOf": "2026-12-04T11:56:28.721Z",
-   "evidenceRoot": "b76fd7127418416087e520ad21bf898e98816640a4ca02e27e4fd82f38730180",
-   "rulingHash": "de2d4920cd96fc952dfd44d6c8e3aa93c739d130c6182f8579a252ecf7e6725a"
+   "evidenceRoot": "04abd6b597256b063d88da55a52a74d44c846a0e4b5f0c781addab7e0ba8ecf0",
+   "rulingHash": "a86d624de67e1484ca449d6e948548af6fde253995f8411d9bc6d6a222b23f72"
   },
   {
    "claimId": "marinade-19a568",
@@ -1177,7 +1177,7 @@
    "slug": "marinade",
    "rule": "W-201",
    "ruleVersion": 6,
-   "checkedAt": "2026-12-04T12:38:56.946Z",
+   "checkedAt": "2026-12-04T21:16:21.297Z",
    "verdict": "changed",
    "explanationRequested": false,
    "exhibits": [
@@ -1196,11 +1196,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 257,
-     "at": "2026-12-04T12:36:59.235Z",
-     "slot": 477376300,
-     "sha256": "e274a3c249dd238a4d8a607cf5b5749e28668aef86c6a773ef72daa0669cea7e",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376300},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":14252082565,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4827}\n",
+     "ms": 248,
+     "at": "2026-12-04T21:14:17.947Z",
+     "slot": 477520819,
+     "sha256": "c1960ba0b447805e643cc292b9d0800da5904f1a3f14bec3e372fd2081ca80d6",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477520819},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":14252082565,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":137}\n",
      "cached": false,
      "letter": "AK"
     },
@@ -1218,11 +1218,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 264,
-     "at": "2026-12-04T12:37:42.964Z",
-     "slot": 477376509,
-     "sha256": "bd1158dec4dd13010004b84f5b2de63cc6bba285df9a7d93eea2ae7060517651",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477376509,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"6jbGQiaXyuYUuwoBHgWPKS8ySFTL1EA2CySMddbX6gLt\",\"account\":{\"lamports\":2040280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"owner\":\"89SrbjbuNyqSqAALKBsKBqMSh463eLvzS4iVWCeArBgB\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"1005238537806143\",\"decimals\":9,\"uiAmount\":1005238.537806143,\"uiAmountString\":\"1005238.537806143\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":fal…",
+     "ms": 267,
+     "at": "2026-12-04T21:15:33.650Z",
+     "slot": 477521173,
+     "sha256": "4e3fa37bbda18b5c92223c549a6b4136cfd0a0daad49a56412ad122e4c6411b6",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477521173,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"6jbGQiaXyuYUuwoBHgWPKS8ySFTL1EA2CySMddbX6gLt\",\"account\":{\"lamports\":2040280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"owner\":\"89SrbjbuNyqSqAALKBsKBqMSh463eLvzS4iVWCeArBgB\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"1005238537806143\",\"decimals\":9,\"uiAmount\":1005238.537806143,\"uiAmountString\":\"1005238.537806143\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":fal…",
      "cached": false,
      "letter": "AL"
     },
@@ -1235,7 +1235,7 @@
      "at": "2026-12-04T12:37:44.978Z",
      "sha256": "c19786a9b08eb959a72a0f114d04365f4477657017c82e37d11df35fdb149763",
      "excerpt": "{\"data\":{\"id\":\"89SrbjbuNyqSqAALKBsKBqMSh463eLvzS4iVWCeArBgB\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"89SrbjbuNyqSqAALKBsKBqMSh463eLvzS4iVWCeArBgB\",\"total_value_usd\":\"266415.308272808\",\"total_holdings\":109,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"266415.308272808\",\"holdings\":109,\"last_updated_at\":\"2026-12-04T12:37:30Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So\",\"token_type\":\"spl\",\"name\":\"Marinade staked SOL (mSOL)\",\"symbol\":\"mSOL\",\"decimals\":9,\"coingecko_coin_id\":\"msol\",\"balance_raw\":\"2594775721315\",\"balance\":\"2594.775721315\",\"p…",
-     "cached": false,
+     "cached": true,
      "letter": "AM"
     },
     {
@@ -1243,7 +1243,7 @@
      "label": "Every transfer page read (manifest of response hashes)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/89SrbjbuNyqSqAALKBsKBqMSh463eLvzS4iVWCeArBgB/transfers?token=MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey&direction=out&from=2025-08-19&to=2025-09-17",
      "at": "2026-12-04T12:37:45.422Z",
-     "sha256": "86c3bdc67101d496eed4f10509a7ae3ee4d60caa45dc6f8ac8b3b3289e9be377",
+     "sha256": "279ba7d2bd69bfeed9d1640f8944ea3a0d7650d07da65759e9bf58f7f5831f30",
      "excerpt": "16 pages over 16 windows, 21 transfers; each page's response hash is listed in this exhibit's manifest. The first two pages are shown in full above.",
      "manifest": [
       {
@@ -1387,7 +1387,7 @@
        "at": "2026-12-04T12:37:45.422Z",
        "status": 200,
        "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
-       "cached": false,
+       "cached": true,
        "rows": 0
       }
      ],
@@ -1428,9 +1428,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 407,
-     "at": "2026-12-04T12:37:45.836Z",
-     "sha256": "ef3be56a20bdef62cdcb9e8adece469d0fc85a655745e4455b5d8d63b6e34dc8",
+     "ms": 3919,
+     "at": "2026-12-04T21:15:37.595Z",
+     "sha256": "8b2d80a84dfe05772556813e4f1f9ffdf1d1afd322f7584153ca1189338a5bc6",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1788931507,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"59tDXUuUCnxgHDD4s6m3AatWVZ1PnoQfyaTqt5ARbMTtYZFYZZYSoL3PxCXSdH1EuphXa1eisCpnd7T2GuBtqmG8\",\"slot\":445530730,\"transactionIndex\":909},{\"blockTime\":1783452710,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"24CQRSGqVByYUAKrADnyZG9gQw7uPmouJBvmqBKGbeGNEztkk53EJN6wQW1gS9whVURkXZ3N9PS26zAascMcVBfv\",\"slot\":431438729,\"transactionIndex\":872},{\"blockTime\":1783452147,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4zhXhF9shcGKBCyfF1wedQer3PVhDLqD…",
      "cached": false,
      "letter": "AQ"
@@ -1446,10 +1446,10 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 245,
-     "at": "2026-12-04T12:37:46.085Z",
-     "sha256": "7d7d4a6242cf6b41c312ca8deeee25a68d30ff974d80fa3ac477acfc8bc0750b",
-     "excerpt": "947 transactions read",
+     "ms": 3482,
+     "at": "2026-12-04T21:15:41.081Z",
+     "sha256": "1eb21b014eea104b46303e0bf6dd37f8dda1b71af6b84ea715a0792ce2278dea",
+     "excerpt": "948 transactions read",
      "cached": false,
      "letter": "AR"
     },
@@ -1458,7 +1458,7 @@
      "label": "getTransaction, 1200 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T12:38:53.439Z",
+     "at": "2026-12-04T21:16:02.456Z",
      "excerpt": "352 balance changes; newest 1200 of 1438 read; 844 could not be read",
      "letter": "AS"
     },
@@ -1618,13 +1618,13 @@
      "letter": "AT"
     }
    ],
-   "slot": 477376509,
+   "slot": 477521173,
    "note": "The balance moved by more than half since the filing date; nothing is asked of the issuer.",
    "moved": {
     "since": "2025-08-19",
     "transfers": 21,
     "tokens": 90029056.81406586,
-    "usd": 1681229.6156629103,
+    "usd": 1549270.4259282614,
     "toDeclared": 0,
     "burned": 0,
     "capped": false
@@ -1665,16 +1665,16 @@
    ],
    "headline": "1.01M MNDE now, 17.58M on the filing date",
    "said": "Operational wallet 89Sr…rBgB holds MNDE for this role.",
-   "shows": "The wallet holds 1,005,238.54 MNDE at slot 477,376,509 (0.14% of supply). On the filing date, 19 Aug 2025, it held 17,575,810.81 MNDE (rebuilt from Coingecko's transfers: balance now plus sent minus received, not from the chain history) (-94.3% since). Since the filing it received 31,241,233.99 MNDE: 31,234,220 MNDE from J5BE…Czhs (declared: Council Budget) on 4 Feb 2026; 7,013.99 MNDE from BVXN…SWPg (an Orca Whirlpool) on 7 Jul 2026. It sent out 980,250 MNDE: 980,250 MNDE to AU4G…BAC4 on 1 Sep 2025.",
+   "shows": "The wallet holds 1,005,238.54 MNDE at slot 477,521,173 (0.14% of supply). On the filing date, 19 Aug 2025, it held 17,575,810.81 MNDE (rebuilt from Coingecko's transfers: balance now plus sent minus received, not from the chain history) (-94.3% since). Since the filing it received 31,241,233.99 MNDE: 31,234,220 MNDE from J5BE…Czhs (declared: Council Budget) on 4 Feb 2026; 7,013.99 MNDE from BVXN…SWPg (an Orca Whirlpool) on 7 Jul 2026. It sent out 980,250 MNDE: 980,250 MNDE to AU4G…BAC4 on 1 Sep 2025.",
    "tolerance": "± 25% (team, investor, treasury, reserve) or ± 50% of the filing-date balance; 20% to undeclared wallets; the filing's own dates; moves across roles",
    "delta": {
     "tokens": -16570572.276259732,
-    "usd": -309443.8378585571,
+    "usd": -285155.6872503522,
     "percent": -94.28055667849104
    },
    "cgAsOf": "2026-12-04T12:37:44.978Z",
-   "evidenceRoot": "db7477ccd2d2533aff81364ead76537c85239d00aac7c93723373bd0754a57bc",
-   "rulingHash": "df480596e2a1e8e5241b021ec80fb15620bea0e7dc360ff9e632c6a5d5a7c63c"
+   "evidenceRoot": "405538f3ba6e72f0185bbf0fd079da04b67c0f7df6d1ca6c33a1d2cbf0f40071",
+   "rulingHash": "35bcc98c500eeeea8ff8f1d3131f328e7e7139b5936a6fc56f7bc1fb7f1e29ce"
   },
   {
    "claimId": "marinade-ef29b0",
@@ -1682,7 +1682,7 @@
    "slug": "marinade",
    "rule": "M-501",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T12:38:56.959Z",
+   "checkedAt": "2026-12-04T21:16:21.739Z",
    "verdict": "cant_check",
    "headline": "No loan wallet declared",
    "said": "A market maker was lent 26,000,000 MNDE.",
@@ -1698,13 +1698,13 @@
    "slug": "marinade",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T12:38:56.959Z",
+   "checkedAt": "2026-12-04T21:16:21.739Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
    "headline": "SPL Token mint, 699,996,727.63 MNDE on chain",
    "said": "The token's mint on Solana is MNDEFz…uPA5ey.",
-   "shows": "A SPL Token mint with 9 decimals; Coingecko maps it to marinade, slot 477,376,295.",
+   "shows": "A SPL Token mint with 9 decimals; Coingecko maps it to marinade, slot 477,520,816.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -1718,11 +1718,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 238,
-     "at": "2026-12-04T12:36:58.126Z",
-     "slot": 477376295,
-     "sha256": "8636e2e88506150f88455359ab117fa97555cc64a0ecad376e314e90a75dc5aa",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376295},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627848071\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4825}\n",
+     "ms": 47,
+     "at": "2026-12-04T21:14:17.448Z",
+     "slot": 477520816,
+     "sha256": "cd9a4193d820053c55a84637471b835841252c18b7962e5ae22165e4dcd01ea1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477520816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627325649\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":135}\n",
      "cached": false,
      "letter": "AX"
     },
@@ -1731,21 +1731,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey/info",
      "status": 200,
-     "ms": 182,
-     "at": "2026-12-04T04:46:42.703Z",
-     "sha256": "70d84459435e9cb346220c846bc8c6af2b02b6d9cbbe23bfe579f20da9bc5f7c",
+     "ms": 201,
+     "at": "2026-12-04T21:16:21.734Z",
+     "sha256": "0e0ba711c0476130b80857644e4d0a31c446f6ad3b80607b4a81483446fec480",
      "excerpt": "{\"data\":{\"id\":\"solana_MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"type\":\"token\",\"attributes\":{\"address\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"name\":\"Marinade\",\"symbol\":\"MNDE\",\"decimals\":9,\"image_url\":\"https://coin-images.coingecko.com/coins/images/18867/large/c1.png?1750668234\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/18867/thumb/c1.png?1750668234\",\"small\":\"https://coin-images.coingecko.com/coins/images/18867/small/c1.png?1750668234\",\"large\":\"https://coin-images.coingecko.com/coins/images/18867/large/c1.png?1750668234\"},\"banner_image_url\":null,\"coingecko_coin…",
-     "cached": true,
+     "cached": false,
      "letter": "AV"
     }
    ],
-   "slot": 477376295,
+   "slot": 477520816,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-04T04:46:42.703Z",
-   "evidenceRoot": "3e443a836a0f665f1045b58ccb05d31073340950a185a8af08ae2395c42112ec",
-   "rulingHash": "4008222ae16d33717877ab9f6af46c603135bd78a4b6b60216226dc42987a2d8"
+   "cgAsOf": "2026-12-04T21:16:21.734Z",
+   "evidenceRoot": "c971ff6bce6f131d1d275ef661f7eaaabad1f49c4d8c58b7100a986335814c72",
+   "rulingHash": "2c09acecd5649cb1bd5fc7ec40b47e741e7881eeffdda73cf619f37cb91681c9"
   },
   {
    "claimId": "marinade-cg102",
@@ -1757,13 +1757,13 @@
    "verdict": "differs",
    "headline": "Coingecko implies 153.6M not circulating; declared wallets hold 189.72M",
    "said": "The filing declares 1 wallet as locked, team, treasury or reserve (tokens a data provider counts as not circulating).",
-   "shows": "Coingecko lists 699,996,736.45 MNDE total and 546,399,977 circulating, so 153,596,759.45 not circulating. The 1 wallet this filing declares as locked, team, treasury or reserve hold 189,716,232.89 MNDE on chain now. The gap is 36,119,473.45 MNDE (5.16% of supply, about $674.5K). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating. Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.",
+   "shows": "Coingecko lists 699,996,727.63 MNDE total and 546,399,977 circulating, so 153,596,750.63 not circulating. The 1 wallet this filing declares as locked, team, treasury or reserve hold 189,716,232.89 MNDE on chain now. The gap is 36,119,482.27 MNDE (5.16% of supply, about $621.6K). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating. Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.",
    "note": "A check on Coingecko's data, not a claim of the filing: a Differs here is a data-quality finding for Coingecko, never a notice against the issuer.",
    "tolerance": "2% of supply",
    "delta": {
-    "tokens": -36119473.446086556,
-    "percent": -5.1599488998310585,
-    "usd": 674505.8829742542
+    "tokens": -36119482.265410215,
+    "percent": -5.159950159744179,
+    "usd": 621564.2777332476
    },
    "explanationRequested": false,
    "exhibits": [
@@ -1772,11 +1772,11 @@
      "label": "Coin record (Coingecko): total and circulating supply",
      "url": "https://pro-api.coingecko.com/api/v3/coins/marinade?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 225,
-     "at": "2026-12-04T04:46:42.518Z",
-     "sha256": "4e558cf7a962a745d1b20a0f9f5361721d4391fd391ae54f846fcaa372163ace",
+     "ms": 231,
+     "at": "2026-12-04T21:16:21.528Z",
+     "sha256": "55cdcd514b2e5554487487013765450f7ef65775f2d28e0229944341c7b18c77",
      "excerpt": "{\"id\":\"marinade\",\"symbol\":\"mnde\",\"name\":\"Marinade\",\"web_slug\":\"marinade\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Liquid Staking Governance Tokens\",\"Liquid Staking\"],\"preview_listing\":false,\"public_noti…",
-     "cached": true,
+     "cached": false,
      "letter": "AW"
     },
     {
@@ -1790,11 +1790,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 238,
-     "at": "2026-12-04T12:36:58.126Z",
-     "slot": 477376295,
-     "sha256": "8636e2e88506150f88455359ab117fa97555cc64a0ecad376e314e90a75dc5aa",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376295},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627848071\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4825}\n",
+     "ms": 47,
+     "at": "2026-12-04T21:14:17.448Z",
+     "slot": 477520816,
+     "sha256": "cd9a4193d820053c55a84637471b835841252c18b7962e5ae22165e4dcd01ea1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477520816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627325649\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":135}\n",
      "cached": false,
      "letter": "AX"
     }
@@ -1803,10 +1803,10 @@
     "chain",
     "coingecko"
    ],
-   "checkedAt": "2026-12-04T12:38:58.756Z",
-   "cgAsOf": "2026-12-04T04:46:42.518Z",
-   "evidenceRoot": "773ed4241163152535f3d2c99d159caf17ca5a0fb1a2497c6e9ad6c147b64d81",
-   "rulingHash": "5c6447cbf291c90ec85b5e1012400cff1b9b46314dfbab1833a5feca6dd6ac9d"
+   "checkedAt": "2026-12-04T21:16:23.743Z",
+   "cgAsOf": "2026-12-04T21:16:21.528Z",
+   "evidenceRoot": "cbb04537102a4705c12845e951301dcc0acfa2847fe5c0b56eb692820212cd39",
+   "rulingHash": "952dad63cf164473a41a9d9d6556a7f7b1576d8064bf9ed5c75ba0876bf6eba8"
   }
  ],
  "struck": [
@@ -1844,27 +1844,27 @@
    }
   }
  ],
- "priceUsd": 0.0186743,
- "supplyNow": 699996727.627848,
+ "priceUsd": 0.01720856,
+ "supplyNow": 699996727.6273257,
  "seal": {
-  "sealId": "S-498996-2",
-  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
+  "sealId": "S-499007",
+  "tx": "5eqUwk8M5WfejFXYiCcKrnAYXt6WK5dtSoeZKK9sB4YMwPifirBTRGrzcGE7zsaPobskGXhH2zabDJ2E9CsbTAaP",
   "cluster": "devnet",
-  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
+  "root": "f26ec89e4627ae76741a74abe405fbfc02b0d7d161b87c0a5a131e55a73e1ba2"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-04T04:46:42.838Z",
+   "at": "2026-12-04T21:16:21.843Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey/top_holders",
     "status": 200,
-    "ms": 128,
-    "at": "2026-12-04T04:46:42.838Z",
-    "sha256": "0b129d90f147d3161177d641b25d5d4041cbfef90c9e5b8e5668373dc0ba0610",
-    "excerpt": "{\"data\":{\"id\":\"solana_MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T04:32:00.497Z\",\"holders\":[{\"rank\":1,\"address\":\"B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG\",\"label\":null,\"amount\":\"189716232.89287606\",\"percentage\":\"27.1024\",\"value\":\"3515351.89\"},{\"rank\":2,\"address\":\"J5BEceL5z1EQ7JBqEFu4BfPN4PYCeQaW3GXrzXFfCzhs\",\"label\":null,\"amount\":\"117197586.9546973\",\"percentage\":\"16.7426\",\"value\":\"2171615.75\"},{\"rank\":3,\"address\":\"8PrhRaSgggvyfx23H2QHGiuYqZjTwVPCkPtCrq3aqp9n\",\"label\":null,\"amount\":\"50035396.53132882\",\"percentage\":\"7.1479\",\"va…",
-    "cached": true
+    "ms": 102,
+    "at": "2026-12-04T21:16:21.843Z",
+    "sha256": "388fb13b2e195bb38275995e31b487dc7b5a85e096426c23e4b3dff7b271f0f8",
+    "excerpt": "{\"data\":{\"id\":\"solana_MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T21:14:47.000Z\",\"holders\":[{\"rank\":1,\"address\":\"B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG\",\"label\":null,\"amount\":\"189716232.89287606\",\"percentage\":\"27.1024\",\"value\":\"3272067.87\"},{\"rank\":2,\"address\":\"J5BEceL5z1EQ7JBqEFu4BfPN4PYCeQaW3GXrzXFfCzhs\",\"label\":null,\"amount\":\"117197586.9546973\",\"percentage\":\"16.7426\",\"value\":\"2021326.55\"},{\"rank\":3,\"address\":\"8PrhRaSgggvyfx23H2QHGiuYqZjTwVPCkPtCrq3aqp9n\",\"label\":null,\"amount\":\"50035396.53132882\",\"percentage\":\"7.1479\",\"va…",
+    "cached": false
    },
    "undeclared": [
     {
@@ -1873,7 +1873,7 @@
      "label": null,
      "amount": 50035396.53132882,
      "percent": 7.1479,
-     "usd": 927132.19,
+     "usd": 862968.92,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1883,7 +1883,7 @@
      "label": null,
      "amount": 30654345,
      "percent": 4.3792,
-     "usd": 568010.49,
+     "usd": 528700.66,
      "owner": "VoteMBhDCqGLRgYpp9o7DGyq81KNmwjXQRAHStjtJsS",
      "ask": false
     },
@@ -1893,7 +1893,7 @@
      "label": null,
      "amount": 28062227.92603633,
      "percent": 4.0089,
-     "usd": 519979.78,
+     "usd": 483993.98,
      "owner": "VoteMBhDCqGLRgYpp9o7DGyq81KNmwjXQRAHStjtJsS",
      "ask": false
     },
@@ -1903,7 +1903,7 @@
      "label": null,
      "amount": 23331565.82295821,
      "percent": 3.3331,
-     "usd": 432322.86,
+     "usd": 402403.45,
      "owner": "VoteMBhDCqGLRgYpp9o7DGyq81KNmwjXQRAHStjtJsS",
      "ask": false
     },
@@ -1913,7 +1913,7 @@
      "label": null,
      "amount": 18357370.646479096,
      "percent": 2.6225,
-     "usd": 340153.38,
+     "usd": 316612.67,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1923,28 +1923,28 @@
      "label": null,
      "amount": 16232309.4549275,
      "percent": 2.3189,
-     "usd": 300777,
+     "usd": 279961.38,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
     {
      "rank": 9,
-     "address": "ByXmPDEzK68zV2werup4fhhhUPwXDWD1PWBqkXEdbQyi",
-     "label": "LP",
-     "amount": 15971482.777534934,
-     "percent": 2.2817,
-     "usd": 295944.01,
-     "owner": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
-     "ask": false
-    },
-    {
-     "rank": 10,
      "address": "79f2x3F8GuREJtHHWg6uwJ145PDuiVvbhyx33mk6j7DS",
      "label": null,
      "amount": 15833976.162022293,
      "percent": 2.262,
-     "usd": 293396.07,
+     "usd": 273091.26,
      "owner": "VoteMBhDCqGLRgYpp9o7DGyq81KNmwjXQRAHStjtJsS",
+     "ask": false
+    },
+    {
+     "rank": 10,
+     "address": "ByXmPDEzK68zV2werup4fhhhUPwXDWD1PWBqkXEdbQyi",
+     "label": "LP",
+     "amount": 14730158.728811892,
+     "percent": 2.1043,
+     "usd": 254053.53,
+     "owner": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
      "ask": false
     }
    ],
@@ -1952,17 +1952,17 @@
    "checked": 10
   },
   "supplyBreakdown": {
-   "at": "2026-12-04T04:46:44.725Z",
+   "at": "2026-12-04T21:16:23.741Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Supply breakdown (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/coins/marinade/supply_breakdown",
     "status": 200,
-    "ms": 87,
-    "at": "2026-12-04T04:46:44.725Z",
-    "sha256": "5842182393c11066ce32671816b9e48ee3f6bed7c98b2d881f7fcf6fad90c703",
-    "excerpt": "{\"id\":\"marinade\",\"symbol\":\"mnde\",\"name\":\"Marinade\",\"supply_data\":{\"total_supply\":699996736.4467623,\"circulating_supply\":546399977.0,\"outstanding_supply\":null,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-04T04:45:30.000Z\"},\"non_circulating_wallets\":[]}",
-    "cached": true
+    "ms": 90,
+    "at": "2026-12-04T21:16:23.741Z",
+    "sha256": "0b793de377834ded870c947323df8b1d76df444dbbbc9d133a871c4769c9261c",
+    "excerpt": "{\"id\":\"marinade\",\"symbol\":\"mnde\",\"name\":\"Marinade\",\"supply_data\":{\"total_supply\":699996727.6274658,\"circulating_supply\":546399977.0,\"outstanding_supply\":null,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-04T21:15:00.000Z\"},\"non_circulating_wallets\":[]}",
+    "cached": false
    },
    "cgWallets": 0,
    "declared": [
@@ -1985,18 +1985,18 @@
    "cgNonCirculating": null,
    "declaredSum": 307919058.3853795,
    "cgCirculating": 546399977,
-   "cgTotal": 699996736.4467895,
-   "impliedNonCirculating": 153596759.4467895
+   "cgTotal": 699996727.6274658,
+   "impliedNonCirculating": 153596750.62746584
   },
   "nonCirculating": {
-   "at": "2026-12-04T04:46:42.518Z",
+   "at": "2026-12-04T21:16:21.528Z",
    "rule": "C-102",
    "verdict": "differs",
    "headline": "Coingecko implies 153.6M not circulating; declared wallets hold 189.72M",
-   "shows": "Coingecko lists 699,996,736.45 MNDE total and 546,399,977 circulating, so 153,596,759.45 not circulating. The 1 wallet this filing declares as locked, team, treasury or reserve hold 189,716,232.89 MNDE on chain now. The gap is 36,119,473.45 MNDE (5.16% of supply, about $674.5K). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
-   "cgTotal": 699996736.4467895,
+   "shows": "Coingecko lists 699,996,727.63 MNDE total and 546,399,977 circulating, so 153,596,750.63 not circulating. The 1 wallet this filing declares as locked, team, treasury or reserve hold 189,716,232.89 MNDE on chain now. The gap is 36,119,482.27 MNDE (5.16% of supply, about $621.6K). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
+   "cgTotal": 699996727.6274658,
    "cgCirculating": 546399977,
-   "impliedNonCirculating": 153596759.4467895,
+   "impliedNonCirculating": 153596750.62746584,
    "declaredSum": 189716232.89287606,
    "wallets": [
     {
@@ -2005,20 +2005,20 @@
      "balance": 189716232.89287606
     }
    ],
-   "gap": -36119473.446086556,
-   "gapPercentOfSupply": -5.1599488998310585,
-   "gapUsd": 674505.8829742542,
+   "gap": -36119482.265410215,
+   "gapPercentOfSupply": -5.159950159744179,
+   "gapUsd": 621564.2777332476,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko): total and circulating supply",
      "url": "https://pro-api.coingecko.com/api/v3/coins/marinade?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 225,
-     "at": "2026-12-04T04:46:42.518Z",
-     "sha256": "4e558cf7a962a745d1b20a0f9f5361721d4391fd391ae54f846fcaa372163ace",
+     "ms": 231,
+     "at": "2026-12-04T21:16:21.528Z",
+     "sha256": "55cdcd514b2e5554487487013765450f7ef65775f2d28e0229944341c7b18c77",
      "excerpt": "{\"id\":\"marinade\",\"symbol\":\"mnde\",\"name\":\"Marinade\",\"web_slug\":\"marinade\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Liquid Staking Governance Tokens\",\"Liquid Staking\"],\"preview_listing\":false,\"public_noti…",
-     "cached": true,
+     "cached": false,
      "letter": "AW"
     },
     {
@@ -2032,37 +2032,37 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 238,
-     "at": "2026-12-04T12:36:58.126Z",
-     "slot": 477376295,
-     "sha256": "8636e2e88506150f88455359ab117fa97555cc64a0ecad376e314e90a75dc5aa",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376295},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627848071\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4825}\n",
+     "ms": 47,
+     "at": "2026-12-04T21:14:17.448Z",
+     "slot": 477520816,
+     "sha256": "cd9a4193d820053c55a84637471b835841252c18b7962e5ae22165e4dcd01ea1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477520816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627325649\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":135}\n",
      "cached": false,
      "letter": "AX"
     }
    ]
   },
   "cgVsChain": {
-   "at": "2026-12-04T04:46:42.518Z",
+   "at": "2026-12-04T21:16:21.528Z",
    "platforms": [
     "solana"
    ],
    "multichain": false,
-   "chainSupply": 699996727.627848,
-   "cgTotal": 699996736.4467895,
+   "chainSupply": 699996727.6273257,
+   "cgTotal": 699996727.6274658,
    "cgCirculating": 546399977,
-   "totalGapPercent": 0.0000012598546715849008,
+   "totalGapPercent": 2.002725426830212e-11,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/marinade?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 225,
-     "at": "2026-12-04T04:46:42.518Z",
-     "sha256": "4e558cf7a962a745d1b20a0f9f5361721d4391fd391ae54f846fcaa372163ace",
+     "ms": 231,
+     "at": "2026-12-04T21:16:21.528Z",
+     "sha256": "55cdcd514b2e5554487487013765450f7ef65775f2d28e0229944341c7b18c77",
      "excerpt": "{\"id\":\"marinade\",\"symbol\":\"mnde\",\"name\":\"Marinade\",\"web_slug\":\"marinade\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Liquid Staking Governance Tokens\",\"Liquid Staking\"],\"preview_listing\":false,\"public_noti…",
-     "cached": true
+     "cached": false
     },
     {
      "source": "solana-rpc",
@@ -2075,11 +2075,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 238,
-     "at": "2026-12-04T12:36:58.126Z",
-     "slot": 477376295,
-     "sha256": "8636e2e88506150f88455359ab117fa97555cc64a0ecad376e314e90a75dc5aa",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477376295},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627848071\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4825}\n",
+     "ms": 47,
+     "at": "2026-12-04T21:14:17.448Z",
+     "slot": 477520816,
+     "sha256": "cd9a4193d820053c55a84637471b835841252c18b7962e5ae22165e4dcd01ea1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477520816},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"699996727627325649\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":20115615131,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":135}\n",
      "cached": false,
      "letter": "AX"
     }

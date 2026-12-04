@@ -1,52 +1,72 @@
 {
- "at": "2026-12-03T06:44:22.278Z",
+ "alarm": {
+  "kind": "clerk_blocked",
+  "since": "2026-12-04T03:30:09.162Z",
+  "message": "175 of 175 filing pages could not be read in the last sweep (the site's bot check blocks automated reads), so new Solana filings cannot be found by their page. 14 unread slugs match a Coingecko coin with a Solana mint: aave, aethir, bio-protocol, chiliz, drift-protocol, ethena, gala, geodnet."
+ },
+ "hourlyDueAt": "2026-12-04T23:05:00.000Z",
+ "lanes": {
+  "demo": null,
+  "watch": null,
+  "daily": null
+ },
+ "at": "2026-12-04T23:15:45.242Z",
  "host": "longtail-workers",
- "runId": "run-20261202T171118Z",
- "startedAt": "2026-12-02T17:11:20.070Z",
- "uptimeS": 48784,
+ "runId": "run-20261204T231336Z",
+ "startedAt": "2026-12-04T23:13:37.759Z",
+ "uptimeS": 130,
  "current": null,
- "jobs": 56,
+ "jobs": 2,
  "hourlyRunning": null,
  "lastHourly": {
-  "at": "2026-12-03T06:09:25.747Z",
-  "ms": 256952,
-  "filings": 32,
-  "credits": 214
+  "startedAt": "2026-12-04T23:05:02.747Z",
+  "at": "2026-12-04T23:12:03.428Z",
+  "ms": 420681,
+  "filings": 5,
+  "reruled": 5,
+  "skipped": 27,
+  "carried": 0,
+  "sealId": "S-499007",
+  "noticesAdded": 0,
+  "withheld": 10,
+  "credits": 57
  },
- "nextHourly": "2026-12-03T07:05:00.000Z",
+ "nextHourly": "2026-12-05T00:05:00.000Z",
  "lastDaily": {
-  "at": "2026-12-03T03:33:04.831Z",
+  "at": "2026-12-04T03:30:09.961Z",
   "added": []
  },
- "nextDaily": "2026-12-04T03:30:00.000Z",
+ "nextDaily": "2026-12-05T03:30:00.000Z",
  "watcher": {
   "address": "5CwDr9JfsTxPaadLQBAJDGy7oTRyGNqYjcducY3CvxWY",
   "mode": "subscription + 20 s poll",
   "pollMs": 20000,
   "pollErrors": 0,
-  "lastPollAt": "2026-12-03T06:44:16.738Z",
-  "lastEventAt": "2026-12-02T17:15:55.866Z",
-  "lastSource": "subscription"
+  "lastPollAt": "2026-12-04T23:15:40.535Z",
+  "lastEventAt": null,
+  "lastSource": null
  },
  "mainnetWatcher": {
-  "accounts": 53,
-  "claims": 25,
+  "accounts": 61,
+  "claims": 31,
   "pollS": 120,
-  "lastPollAt": "2026-12-03T06:43:42.073Z",
-  "lastChangeAt": "2026-12-03T06:33:40.921Z",
-  "changes": 87,
-  "errors": 0
+  "lastPollAt": null,
+  "lastChangeAt": null,
+  "changes": 0,
+  "dustIgnored": 0,
+  "errors": 0,
+  "loadFailed": 0
  },
  "lastDemoRun": {
-  "id": "D-mx6dxn7e",
-  "sentAt": "2026-12-02T17:13:49.115Z",
+  "id": "D-mx9jszwc",
+  "sentAt": "2026-12-04T22:21:28.390Z",
   "verdict": "breached",
   "ms": {
-   "detect": 761,
-   "detectFromSend": 1661,
-   "notice": 3027,
-   "seal": 4267,
-   "cureDetect": 627
+   "detect": 0,
+   "detectFromSend": 1089,
+   "notice": 7951,
+   "seal": 10438,
+   "cureDetect": 4
   }
  }
 }

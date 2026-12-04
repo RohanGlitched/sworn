@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T12:46:01.744Z",
+ "at": "2026-12-04T23:11:59.808Z",
  "note": "Every wallet each filing declares, with its balance read from Solana mainnet now (token accounts, Squads vaults and owners resolved), beside Coingecko's total and circulating supply and, where Coingecko publishes one, its supply breakdown. c102 compares Coingecko's implied non-circulating supply with the declared locked, team, treasury and reserve wallets.",
  "coverage": {
   "filings": 12,
@@ -12,7 +12,7 @@
    "ticker": "AVICI",
    "coingeckoId": "avici",
    "filedDate": "2026-09-23",
-   "at": "2026-12-04T02:33:01.512Z",
+   "at": "2026-12-04T22:07:08.962Z",
    "declared": [
     {
      "address": "5XmgUdxfKBfyH8RjYdxYSegdQHLqWqU2NG1SZznv9D7g",
@@ -26,9 +26,9 @@
     }
    ],
    "declaredSum": 0,
-   "cgTotal": 12899498.711,
-   "cgCirculating": 12899498.71099,
-   "impliedNonCirculating": 0.000009998679161071777,
+   "cgTotal": 12899498.710999,
+   "cgCirculating": 12899498.710989,
+   "impliedNonCirculating": 0.000010000541806221008,
    "cgBreakdownWallets": 0,
    "cgBreakdownNonCirculating": null,
    "c102": null
@@ -39,7 +39,7 @@
    "ticker": "CRED",
    "coingeckoId": "credible-finance",
    "filedDate": "2026-07-27",
-   "at": "2026-12-04T02:33:15.846Z",
+   "at": "2026-12-04T21:07:04.495Z",
    "declared": [
     {
      "address": "DVA4Q78r3N35gHFeKyMWEMP9jtv4f5joteDz3kMZTYjL",
@@ -68,7 +68,7 @@
     "declaredNonCirculating": 9763387,
     "gap": -9763387,
     "gapPercentOfSupply": -43.08010379899082,
-    "gapUsd": 6323199.010228
+    "gapUsd": 6582016.636211
    }
   },
   {
@@ -77,7 +77,7 @@
    "ticker": "JTO",
    "coingeckoId": "jito-governance-token",
    "filedDate": "2026-06-18",
-   "at": "2026-12-04T05:45:32.989Z",
+   "at": "2026-12-04T23:10:19.719Z",
    "declared": [
     {
      "address": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
@@ -87,21 +87,21 @@
     {
      "address": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
      "role": "DAO Treasury Wallet",
-     "balance": 210140405.97851625
+     "balance": 210141329.36657917
     }
    ],
-   "declaredSum": 210140405.97851625,
+   "declaredSum": 210141329.36657917,
    "cgTotal": 1000000000,
-   "cgCirculating": 551199585.5,
-   "impliedNonCirculating": 448800414.5,
+   "cgCirculating": 551198468.5,
+   "impliedNonCirculating": 448801531.5,
    "cgBreakdownWallets": 0,
    "cgBreakdownNonCirculating": null,
    "c102": {
     "verdict": "cant_check",
-    "declaredNonCirculating": 210140405.97851625,
-    "gap": 238660008.52148375,
-    "gapPercentOfSupply": 24.20879037593691,
-    "gapUsd": 49178758.675953984
+    "declaredNonCirculating": 210141329.36657917,
+    "gap": 238660202.13342083,
+    "gapPercentOfSupply": 24.208810015366517,
+    "gapUsd": 38514267.439685054
    }
   },
   {
@@ -110,7 +110,7 @@
    "ticker": "JUP",
    "coingeckoId": "jupiter-exchange-solana",
    "filedDate": "2025-08-19",
-   "at": "2026-12-04T11:23:44.970Z",
+   "at": "2026-12-04T22:39:25.603Z",
    "declared": [
     {
      "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
@@ -125,7 +125,7 @@
     {
      "address": "8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
      "role": "Jupiter Burn Multisig",
-     "balance": null
+     "balance": 386644.032865
     },
     {
      "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
@@ -140,21 +140,21 @@
     {
      "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
      "role": "Jupiter Litterbox",
-     "balance": 197634997.844699
+     "balance": 198034752.840891
     }
    ],
-   "declaredSum": 3880116883.330598,
-   "cgTotal": 6861485487.284073,
+   "declaredSum": 3880903282.359655,
+   "cgTotal": 6861485486.82941,
    "cgCirculating": 3319369204.37,
-   "impliedNonCirculating": 3542116282.914073,
+   "impliedNonCirculating": 3542116282.4594097,
    "cgBreakdownWallets": 0,
    "cgBreakdownNonCirculating": null,
    "c102": {
     "verdict": "cant_check",
     "declaredNonCirculating": 3382700001.6919603,
-    "gap": 159416281.22211266,
-    "gapPercentOfSupply": 2.3233494196986824,
-    "gapUsd": 37893250.046496175
+    "gap": 159416280.76744938,
+    "gapPercentOfSupply": 2.32334941317975,
+    "gapUsd": 37893249.93842272
    }
   },
   {
@@ -163,7 +163,7 @@
    "ticker": "RAWR",
    "coingeckoId": "jurassic-finance",
    "filedDate": "2026-11-24",
-   "at": "2026-12-04T05:45:58.291Z",
+   "at": "2026-12-04T21:07:32.500Z",
    "declared": [
     {
      "address": "Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5",
@@ -182,8 +182,8 @@
     }
    ],
    "declaredSum": 0,
-   "cgTotal": 37798398.517466,
-   "cgCirculating": 37798398.517466,
+   "cgTotal": 37798398.499054,
+   "cgCirculating": 37798398.499054,
    "impliedNonCirculating": 0,
    "cgBreakdownWallets": 0,
    "cgBreakdownNonCirculating": null,
@@ -201,7 +201,7 @@
    "ticker": "LOYAL",
    "coingeckoId": "loyal",
    "filedDate": "2026-04-06",
-   "at": "2026-12-04T04:38:44.497Z",
+   "at": "2026-12-04T21:08:21.890Z",
    "declared": [
     {
      "address": "AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE",
@@ -225,7 +225,7 @@
     "declaredNonCirculating": 7497197.866617,
     "gap": 8076923.000000002,
     "gapPercentOfSupply": 39.2622768564037,
-    "gapUsd": 533973.4564530002
+    "gapUsd": 530637.6872540002
    }
   },
   {
@@ -234,7 +234,7 @@
    "ticker": "MNDE",
    "coingeckoId": "marinade",
    "filedDate": "2025-08-19",
-   "at": "2026-12-04T04:46:44.725Z",
+   "at": "2026-12-04T21:16:23.741Z",
    "declared": [
     {
      "address": "B56RWQGf9RFw7t8gxPzrRvk5VRmB5DoF94aLoJ25YtvG",
@@ -253,17 +253,17 @@
     }
    ],
    "declaredSum": 307919058.3853795,
-   "cgTotal": 699996736.4467895,
+   "cgTotal": 699996727.6274658,
    "cgCirculating": 546399977,
-   "impliedNonCirculating": 153596759.4467895,
+   "impliedNonCirculating": 153596750.62746584,
    "cgBreakdownWallets": 0,
    "cgBreakdownNonCirculating": null,
    "c102": {
     "verdict": "differs",
     "declaredNonCirculating": 189716232.89287606,
-    "gap": -36119473.446086556,
-    "gapPercentOfSupply": -5.1599488998310585,
-    "gapUsd": 674505.8829742542
+    "gap": -36119482.265410215,
+    "gapPercentOfSupply": -5.159950159744179,
+    "gapUsd": 621564.2777332476
    }
   },
   {
@@ -330,8 +330,8 @@
     "verdict": "holds",
     "declaredNonCirculating": 509745336.149109,
     "gap": 19656740.850890994,
-    "gapPercentOfSupply": 1.9657108957474339,
-    "gapUsd": 908154.4007601255
+    "gapPercentOfSupply": 1.9657108959493086,
+    "gapUsd": 845449.7905806003
    }
   },
   {
@@ -340,7 +340,7 @@
    "ticker": "RAY",
    "coingeckoId": "raydium",
    "filedDate": "2025-08-19",
-   "at": "2026-12-04T05:20:22.970Z",
+   "at": "2026-12-04T22:18:16.657Z",
    "declared": [
     {
      "address": "8pFhUqCU7Fkxfg2DLytRDf7a9oK4XGtN92PrYwtVQc6G",
@@ -350,21 +350,21 @@
     {
      "address": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
      "role": "buyback",
-     "balance": 89089142.398188
+     "balance": 89109269.892286
     }
    ],
-   "declaredSum": 371751262.705899,
-   "cgTotal": 554997255.769483,
+   "declaredSum": 371771390.199997,
+   "cgTotal": 554997253.270731,
    "cgCirculating": 269963496.376178,
-   "impliedNonCirculating": 285033759.39330494,
+   "impliedNonCirculating": 285033756.89455295,
    "cgBreakdownWallets": 0,
    "cgBreakdownNonCirculating": null,
    "c102": {
     "verdict": "holds",
     "declaredNonCirculating": 282662120.307711,
-    "gap": 2371639.085593939,
-    "gapPercentOfSupply": 0.42732447076222013,
-    "gapUsd": 3059414.420416181
+    "gap": 2371636.586841941,
+    "gapPercentOfSupply": 0.4273240223920662,
+    "gapUsd": 2492590.0527708796
    }
   },
   {
@@ -373,7 +373,7 @@
    "ticker": "CLOUD",
    "coingeckoId": "sanctum-2",
    "filedDate": "2025-08-19",
-   "at": "2026-12-04T05:27:13.696Z",
+   "at": "2026-12-04T23:06:16.379Z",
    "declared": [
     {
      "address": "HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF",
@@ -397,17 +397,17 @@
     }
    ],
    "declaredSum": 203002471.3678444,
-   "cgTotal": 729960741.399307,
-   "cgCirculating": 488163310.1770848,
-   "impliedNonCirculating": 241797431.2222222,
+   "cgTotal": 729960739.6410794,
+   "cgCirculating": 488163310.10706043,
+   "impliedNonCirculating": 241797429.534019,
    "cgBreakdownWallets": 2,
    "cgBreakdownNonCirculating": 241797431.2222222,
    "c102": {
     "verdict": "cant_check",
     "declaredNonCirculating": 203002471.3678444,
-    "gap": 38794959.854377806,
-    "gapPercentOfSupply": 5.3146638795575365,
-    "gapUsd": 2443112.5968294423
+    "gap": 38794958.16617459,
+    "gapPercentOfSupply": 5.314663672668017,
+    "gapUsd": 2057994.9407992295
    }
   },
   {
@@ -416,7 +416,7 @@
    "ticker": "STREAM",
    "coingeckoId": "streamflow",
    "filedDate": "2026-01-26",
-   "at": "2026-12-04T02:32:29.698Z",
+   "at": "2026-12-04T23:06:59.018Z",
    "declared": [
     {
      "address": "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
@@ -436,16 +436,16 @@
    ],
    "declaredSum": 0,
    "cgTotal": 299998735.613938,
-   "cgCirculating": 166865384.9396,
-   "impliedNonCirculating": 133133350.67433798,
+   "cgCirculating": 167011868.876512,
+   "impliedNonCirculating": 132986866.73742598,
    "cgBreakdownWallets": 0,
    "cgBreakdownNonCirculating": null,
    "c102": {
     "verdict": "cant_check",
     "declaredNonCirculating": 0,
-    "gap": 133133350.67433798,
-    "gapPercentOfSupply": 44.37797059440427,
-    "gapUsd": 1185379.4143991033
+    "gap": 132986866.73742598,
+    "gapPercentOfSupply": 44.32914240964134,
+    "gapUsd": 1112179.8054744324
    }
   },
   {
@@ -454,7 +454,7 @@
    "ticker": "UMBRA",
    "coingeckoId": "umbra",
    "filedDate": "2026-09-29",
-   "at": "2026-12-04T09:08:09.484Z",
+   "at": "2026-12-04T21:09:40.896Z",
    "declared": [
     {
      "address": "7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte",
