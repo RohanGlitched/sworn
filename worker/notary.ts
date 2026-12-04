@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, Transaction, TransactionInstruction, sendAndConfirmTransaction, ComputeBudgetProgram } from "@solana/web3.js";
-import { merkleRoot } from "../lib/core/hash";
+import { leafNode, merkleRoot } from "../lib/core/hash";
 import type { FilingMeta, Notice, RulingSet, Seal } from "../lib/core/types";
 import { log, store, totals } from "./context";
 import { currentGate, ensureHeldSalt, publishSet, readFull, readFullSeal, writeSeal } from "./publish";
@@ -115,7 +115,8 @@ export async function sealChanged() {
     sets.push({ set: s, staged: !!st });
     for (const r of s.rulings) if (r.rulingHash) leaves.push({ claimId: r.claimId, rulingHash: r.rulingHash, filingId: m.filingId });
   }
-  leaves.sort((a, b) => (a.claimId < b.claimId ? -1 : 1));
+  // ordered by leaf hash, not claim id: a held leaf's position must not say which claim it is
+  leaves.sort((a, b) => (leafNode(a.rulingHash) < leafNode(b.rulingHash) ? -1 : 1));
   const root = merkleRoot(leaves.map((l) => l.rulingHash));
   // the last seal with every leaf open (the public one hides held leaves): state copy
   const last = await readFullSeal("latest");

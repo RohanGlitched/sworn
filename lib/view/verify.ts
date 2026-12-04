@@ -88,13 +88,17 @@ export async function verifySeal(rulings: { claimId: string; ruling: Record<stri
     const h = await sha256Hex(canonical(rulingContent(ruling as any)));
     if (h === rulingHash && leafSet.has(h)) matched++;
   }
-  if (open.length) lines.push({ ok: matched === open.length, text: `${matched} of ${open.length} rulings on this page hash to a leaf of the seal.` });
+  if (open.length && !seal.leavesWithheld) lines.push({ ok: matched === open.length, text: `${matched} of ${open.length} rulings on this page hash to a leaf of the seal.` });
   const heldLeaves = seal.leaves.filter((l: any) => l.held).length;
   if (held.length || heldLeaves) lines.push({ text: `${heldLeaves} ${heldLeaves === 1 ? "leaf is" : "leaves are"} held for hand-check: sealed in the root as a hash only, with no claim id and no ruling hash. The wording is revealed after the hand check, and anyone can then check that it hashes to the sealed leaf.` });
 
-  const root = await rootFromNodes(nodes);
-  const rootOk = root === seal.root;
-  lines.push({ ok: rootOk, text: rootOk ? `Root recomputed from ${nodes.length} leaves: ${root.slice(0, 16)}…, matches.` : `Root recomputed as ${root.slice(0, 16)}…, which does not match ${String(seal.root).slice(0, 16)}….` });
+  if (seal.leavesWithheld) {
+    lines.push({ text: "This is an earlier seal that holds a claim for hand-check, so its leaves are not listed (their order would say which claim it is). Its root is the one in the memo below; the latest seal lists every leaf." });
+  } else {
+    const root = await rootFromNodes(nodes);
+    const rootOk = root === seal.root;
+    lines.push({ ok: rootOk, text: rootOk ? `Root recomputed from ${nodes.length} leaves: ${root.slice(0, 16)}…, matches.` : `Root recomputed as ${root.slice(0, 16)}…, which does not match ${String(seal.root).slice(0, 16)}….` });
+  }
 
   try {
     const r = await fetch(DEVNET_RPC, {

@@ -396,6 +396,8 @@ export interface Seal {
   /** An open leaf names its claim and ruling hash; a leaf held for hand-check is only { leaf, held: true } (lib/core/hash.ts maskSeal). */
   leaves: { claimId?: string; rulingHash?: string; leaf?: string; held?: boolean }[];
   memo: string;
+  /** An older seal ordered by claim id that holds a claim for hand-check lists no leaves (the order would place the held claim). */
+  leavesWithheld?: boolean;
   cluster: "devnet" | "mainnet-beta";
   tx?: string;
   slot?: number;

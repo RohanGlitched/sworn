@@ -4,7 +4,7 @@
 //    explanation shows only "Under review" until its notice is checked by hand
 //  · public/rulings/history/…        earlier verdicts, gated the same way
 //  · public/log/<day>.jsonl          log lines that name a withheld claim or repeat its finding are scrubbed
-import { maskSeal } from "../lib/core/hash";
+import { publicSeal } from "../lib/core/hash";
 import { gateMap, gateSet, heldId, newHeldSalt, scrubEntry, setHeldSalt, type GateMap, type Withheld } from "../lib/core/publication";
 import { NOTICE_FILES } from "../lib/core/notices";
 import type { FilingMeta, LogEntry, Notice, RulingSet, Seal } from "../lib/core/types";
@@ -31,7 +31,7 @@ export async function readFullSeal(name: string): Promise<Seal | null> {
 /** Write a seal: the full one to state, the public one with each held claim's leaf as a hash only. */
 export async function writeSeal(name: string, full: Seal, gate: GateMap): Promise<boolean> {
   await store.writeJSON("state", `seals-full/${name}.json`, full);
-  const pub = maskSeal(full as any, (id) => gate.has(id));
+  const pub = publicSeal(full as any, (id) => gate.has(id));
   const before = await store.readText("public", `seals/${name}.json`);
   if (before !== null && JSON.stringify(JSON.parse(before)) === JSON.stringify(pub)) return false;
   await store.writeJSON("public", `seals/${name}.json`, pub);

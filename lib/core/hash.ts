@@ -80,6 +80,21 @@ export type SealLeafLike = { claimId?: string; rulingHash?: string; leaf?: strin
 export const sealNodes = (seal: { leaves: SealLeafLike[] } | null | undefined): string[] =>
   (seal?.leaves ?? []).map((l) => (l.leaf && l.held ? l.leaf : leafNode(l.rulingHash ?? "")));
 
+/** Are the leaves in ascending leaf-hash order? Then position says nothing about a claim id. */
+export const hashOrdered = (leaves: { claimId: string; rulingHash: string }[]): boolean => leaves.every((l, i) => i === 0 || leafNode(leaves[i - 1].rulingHash) <= leafNode(l.rulingHash));
+
+/**
+ * The public seal. A seal whose leaves are ordered by claim id and that holds a claim for hand-check
+ * would let anyone place the held leaf between its neighbours' ids, so its leaves are not listed: only the
+ * root, count, memo and transaction (which the devnet memo proves). A seal ordered by leaf hash lists its
+ * leaves, held ones as a hash only.
+ */
+export function publicSeal<S extends { leaves: { claimId: string; rulingHash: string }[] }>(seal: S, held: (claimId: string) => boolean) {
+  const anyHeld = seal.leaves.some((l) => held(l.claimId));
+  if (anyHeld && !hashOrdered(seal.leaves)) return { ...seal, leaves: [] as SealLeafLike[], leavesWithheld: true };
+  return maskSeal(seal, held);
+}
+
 /**
  * The public form of a seal: a claim held for hand-check appears only as { leaf, held: true } (no claim
  * id, no ruling hash). The root and every proof still verify from the nodes. "Commit now, reveal later":

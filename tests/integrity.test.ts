@@ -2,7 +2,7 @@
 // C-102 (a finding about Coingecko's data, never about an issuer).
 import { describe, expect, it } from "vitest";
 import { asksExplanation, gateSet, HELD, heldId, redactHeld, setHeldSalt, withheldRuling } from "../lib/core/publication";
-import { leafNode, maskSeal, merkleRoot, proofFromNodes, rootFromNodes, sealNodes, sha256Hex, verifyProof } from "../lib/core/hash";
+import { hashOrdered, leafNode, maskSeal, publicSeal, merkleRoot, proofFromNodes, rootFromNodes, sealNodes, sha256Hex, verifyProof } from "../lib/core/hash";
 import { apiView, neverReviewed, publicView, STUB_REASON } from "../lib/core/notices";
 import type { Notice, Ruling } from "../lib/core/types";
 
@@ -120,5 +120,32 @@ describe("a seal publishes a held leaf as a hash only; the root and proofs still
   it("reveal later: the published preimage hashes to the sealed leaf", () => {
     const held = (pub.leaves[2] as any).leaf;
     expect(leafNode(leaves[2].rulingHash)).toBe(held);
+  });
+});
+
+describe("a public seal's leaf order does not place a held claim", () => {
+  const mk = () => Array.from({ length: 40 }, (_, i) => ({ claimId: `acme-c${String(i + 1).padStart(2, "0")}`, rulingHash: sha256Hex("r" + i) }));
+  const heldId = "acme-c20";
+  const seal = (leaves: { claimId: string; rulingHash: string }[]) => ({ id: "S", root: merkleRoot(leaves.map((l) => l.rulingHash)), count: leaves.length, leaves, memo: "m", cluster: "devnet" as const, at: "t" });
+  it("a seal ordered by claim id that holds a claim lists no leaves", () => {
+    const byId = [...mk()].sort((a, b) => (a.claimId < b.claimId ? -1 : 1));
+    const pub: any = publicSeal(seal(byId), (id) => id === heldId);
+    expect(pub.leavesWithheld).toBe(true);
+    expect(pub.leaves).toEqual([]);
+    expect(JSON.stringify(pub)).not.toContain("acme-c19");
+  });
+  it("a seal ordered by leaf hash lists its leaves, and no open leaf's id lets you infer the held leaf's id from its position", () => {
+    const byHash = [...mk()].sort((a, b) => (leafNode(a.rulingHash) < leafNode(b.rulingHash) ? -1 : 1));
+    expect(hashOrdered(byHash)).toBe(true);
+    const pub: any = publicSeal(seal(byHash), (id) => id === heldId);
+    expect(pub.leavesWithheld).toBeUndefined();
+    const at = pub.leaves.findIndex((l: any) => l.held);
+    const before = pub.leaves[at - 1]?.claimId, after = pub.leaves[at + 1]?.claimId;
+    // the neighbours are not the held claim's neighbours by id (acme-c19 and acme-c21)
+    expect([before, after]).not.toEqual(["acme-c19", "acme-c21"]);
+    // the open leaves are not in claim-id order, so order carries no information about ids
+    const ids = pub.leaves.filter((l: any) => !l.held).map((l: any) => l.claimId);
+    expect(ids).not.toEqual([...ids].sort());
+    expect(rootFromNodes(sealNodes(pub))).toBe(merkleRoot(byHash.map((l) => l.rulingHash)));
   });
 });

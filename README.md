@@ -204,6 +204,7 @@ Not ours: produced by a local test clone, superseded. The register's own seals c
 
 ## Limits
 
+- Held rulings: a claim held for hand-check is a leaf of the seal shown as a hash only, in an order that does not place it. The devnet memos for notices were written earlier and carry the ruling hash, so a notice number can be matched to a leaf hash (never to a claim id); that cannot be undone on chain.
 - Coverage: the Solana-native filings on the Blockworks register. Filings for tokens native to other chains, or bridged copies, are out of scope. The daily sweep for new filings depends on Blockworks' page format, which changed; if it reads no page it says so on `/agent` and in the log.
 - The reader finds about 70% of hand-labelled claims (eval on four filings, published on `/docs#eval`); the guard keeps what it finds honest, not complete.
 - Balances on a filing's date are not re-read, so an allocation or as-of figure that no longer matches is ruled Can't check, not Differs.
