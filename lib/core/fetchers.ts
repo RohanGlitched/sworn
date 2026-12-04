@@ -2,7 +2,7 @@
 // plus the exhibit(s) that prove it. Memoised per examiner run by exact request.
 import { PublicKey } from "@solana/web3.js";
 import { cg, cgPaths, transferWindows, type CgResult, type TransferQuery } from "./cg";
-import { BPF_UPGRADEABLE, getAccountOwner, getMint, getParsed, getSignatures, pagedSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
+import { BPF_UPGRADEABLE, markTxMissing, txMissingRecently, getAccountOwner, getMint, getParsed, getSignatures, pagedSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
 import type { Exhibit } from "./types";
 import { canonical, sha256Hex } from "./hash";
 import { movementsOf, type TxMovement } from "./txparse";
@@ -362,18 +362,23 @@ export class Fetchers {
         const worker = async () => {
           while (next < use.length) {
             const s = use[next++];
-            await this.tx(s.signature);
+            if (!txMissingRecently(s.signature)) await this.tx(s.signature);
           }
         };
         await Promise.all(Array.from({ length: Math.min(TX_POOL, use.length) }, worker));
       }
       for (const s of use) {
+        if (txMissingRecently(s.signature)) {
+          missing.push(s.signature); // asked for in the last hours and not returned: not asked again now
+          continue;
+        }
         let t = await this.tx(s.signature);
         for (let attempt = 1; !t.tx?.meta && attempt <= 3; attempt++) {
           await new Promise((r) => setTimeout(r, 600 * attempt));
           t = await this.txFresh(s.signature);
         }
         if (!t.tx?.meta) {
+          markTxMissing(s.signature);
           missing.push(s.signature);
           continue;
         }

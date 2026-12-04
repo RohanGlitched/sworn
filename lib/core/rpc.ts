@@ -42,6 +42,20 @@ let sigDisk: { get: (k: string) => any; set: (k: string, v: any) => void } | nul
 export function setPersistentSigCache(c: typeof sigDisk) {
   sigDisk = c;
 }
+/**
+ * A transaction the RPC returned nothing for (pruned, or not yet indexed) is remembered for a few
+ * hours, on disk, so a wallet history with such gaps is not asked for them again at every run:
+ * each missing one cost three more calls and several seconds of waiting, and a few hundred of
+ * them kept a filing from ever finishing inside its time limit.
+ */
+const MISSING_TTL_MS = 6 * 3600_000;
+export function txMissingRecently(sig: string): boolean {
+  const d = txDisk?.get("null:" + sig);
+  return !!d && Date.now() - d.at < MISSING_TTL_MS;
+}
+export function markTxMissing(sig: string) {
+  txDisk?.set("null:" + sig, { at: Date.now() });
+}
 export function onRpcCall(fn: (r: RpcCallRecord) => void) {
   listeners.push(fn);
 }
