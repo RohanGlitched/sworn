@@ -2587,3 +2587,12 @@
   gap: 10px;
   align-items: center;
 }
+
+/* agent: calm status banner and the freshness table */
+.ag-banner { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 10px; background: color-mix(in srgb, var(--v-changed, #d9a441) 9%, transparent); font-size: 14px; line-height: 1.5; }
+.ag-banner svg { flex: none; margin-top: 3px; opacity: .8; }
+.ag-banner p { margin: 0; }
+.ag-fresh { margin-top: 28px; }
+.ag-fresh-t summary { display: flex; gap: 8px; align-items: center; padding: 12px 14px; cursor: pointer; list-style: none; font-weight: 500; }
+.ag-fresh-t summary em { font-style: normal; font-weight: 400; opacity: .65; margin-left: auto; font-size: 13px; }
+.ag-fresh-t[open] summary .ag-chev { transform: rotate(90deg); }

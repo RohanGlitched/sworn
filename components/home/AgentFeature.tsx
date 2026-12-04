@@ -258,7 +258,7 @@ export function AgentFeature({
               Re-checked every hour
             </h3>
             <p>
-              Hourly runs start at :05 UTC and re-rule every stored claim against the chain; new filings are swept daily and read once by the model.
+              Hourly runs start at :05 UTC and re-rule each filing whose last ruling is old or on an older rule version, oldest first; new filings are swept daily and read once by the model.
               {lastHourly?.filings && lastHourly.ms ? (
                 <>
                   {" "}

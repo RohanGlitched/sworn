@@ -33,7 +33,7 @@ const ACTORS: { a: LogEntry["actor"]; who: string; what: string }[] = [
   { a: "crier", who: "Crier", what: "files notices" },
   { a: "notary", who: "Notary", what: "seals on Solana devnet" },
   { a: "watcher", who: "Watcher", what: "follows declared wallets and the demonstration lock" },
-  { a: "critic", who: "Critic", what: "a second model call that double-checks claims and routes disagreements to a person" },
+  { a: "critic", who: "Critic", what: "a second model call that reviews Changed and Differs rulings after they are published and routes any disagreement to a person; it can't change a verdict" },
   { a: "scheduler", who: "Scheduler", what: "runs the timetable" },
 ];
 const WHO = Object.fromEntries(ACTORS.map((x) => [x.a, x.who]));
@@ -122,6 +122,17 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
     { credits: 0, inT: 0, outT: 0, lamports: 0, calls: 0 },
   );
   const q = (a?: string) => logHref(d, days[0], a, 1);
+  const blocked = health.alarm?.kind === "clerk_blocked";
+  const otherAlarm = health.alarm && !blocked ? (health.alarm as { kind: string; message?: string }) : null;
+  const fresh = (health.freshness ?? null) as { rule?: string; freshMs?: number; filings?: Record<string, { lastRuledAt?: string | null; behind?: boolean }> } | null;
+  const freshRows = reg.rows
+    .filter((r) => r.counts && !r.meta.demo)
+    .map((r) => {
+      const x = fresh?.filings?.[r.meta.slug];
+      return { slug: r.meta.slug, issuer: r.meta.issuer, at: (x?.lastRuledAt ?? r.ruledAt ?? null) as string | null, behind: !!x?.behind };
+    })
+    .sort((a, b) => (a.at ?? "").localeCompare(b.at ?? ""));
+  const freshRule = fresh?.rule ?? "A filing is re-ruled when its last ruling is more than 2 hours old or was made under an older rule version, oldest first. A move in a declared wallet re-rules the claim that names it at once.";
   const share = health.creditsMonthlyShare ?? 60000;
   const used = health.creditsMonth ?? 0;
 
@@ -156,18 +167,32 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
 
       <section className="pg-band">
         <div className="wrap">
+          {blocked ? (
+            <div className="ag-banner" role="status">
+              <I name="clock" />
+              <p>
+                <b>Daily sweep blocked:</b> the filings host shows a bot check, so Sworn is not reading new filings. Existing filings are still re-checked hourly.
+              </p>
+            </div>
+          ) : null}
+          {otherAlarm && /^(mainnet_watcher_down|hourly_missed|hourly_late|hourly_overrunning|filing_stale)$/.test(otherAlarm.kind) ? (
+            <div className="ag-banner" role="status">
+              <I name="clock" />
+              <p>{otherAlarm.message ?? "The worker has raised an alarm and is catching up."}</p>
+            </div>
+          ) : null}
           <div className="ag-top">
-            <Beat initial={(hb ? { ...hb, host: undefined } : hb) as never} names={names} />
+            <Beat initial={(hb ? { ...hb, host: undefined } : hb) as never} names={names} blocked={blocked} mainnet={health.mainnetWatcher ?? null} />
             <dl className="ag-tiles">
               <div>
                 <dt>Next hourly run</dt>
                 <dd>{hb?.nextHourly ? fmtTimeUtc(hb.nextHourly).replace(/:\d\d UTC$/, "") : "None"}</dd>
-                <dd className="sub"><span>UTC, re-rules every claim</span></dd>
+                <dd className="sub"><span>UTC, re-rules filings that are due</span></dd>
               </div>
               <div>
                 <dt>Next daily sweep</dt>
                 <dd>{hb?.nextDaily ? fmtTimeUtc(hb.nextDaily).replace(/:\d\d UTC$/, "") : "None"}</dd>
-                <dd className="sub"><span>UTC, looks for new filings</span></dd>
+                <dd className="sub"><span>{blocked ? "UTC, blocked by a bot check" : "UTC, looks for new filings"}</span></dd>
               </div>
               <div>
                 <dt>Coingecko credits this month</dt>
@@ -185,6 +210,40 @@ export default async function AgentPage({ params }: { params: Promise<{ q?: stri
                 <dd className="sub"><span>{fmtInt(dayCost.calls)} calls, cache hits not counted</span></dd>
               </div>
             </dl>
+          </div>
+          <div className="ag-fresh" id="freshness">
+            <div className="pg-h3">
+              <h2>How fresh each ruling is</h2>
+              <p>{freshRule}</p>
+            </div>
+            <details className="panel ag-fresh-t">
+              <summary>
+                <I name="chev" className="ag-chev" />
+                Last ruled, per filing <em>{freshRows.length} filings, oldest first</em>
+              </summary>
+              <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Last ruled, per filing">
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th>Filing</th>
+                      <th>Last ruled</th>
+                      <th>Rule version</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {freshRows.map((r) => (
+                      <tr key={r.slug}>
+                        <td>
+                          <Link href={`/filings/${r.slug}`}>{r.issuer}</Link>
+                        </td>
+                        <td>{r.at ? fmtDateTimeUtc(r.at) : "Not yet"}</td>
+                        <td>{r.behind ? "Older rules, due" : "Current"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </div>
           {bench ? (
             <div className="ag-replay-wrap" id="replay">
