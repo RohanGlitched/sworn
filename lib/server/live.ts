@@ -4,8 +4,9 @@ import "server-only";
 import path from "node:path";
 import { onCgCall } from "../core/cg";
 import { Fetchers } from "../core/fetchers";
-import { routeClaim, type VerifyCtx } from "../core/verifiers";
+import { failedRead, routeClaim, type VerifyCtx } from "../core/verifiers";
 import { hashRulingObject } from "../core/hash";
+import { getPublicIds } from "../core/pubids";
 import { cg, cgPaths } from "../core/cg";
 import { getStore, dataRoot } from "../core/store";
 import { filingAnswerText, tgeDateFrom } from "../core/filing";
@@ -82,7 +83,7 @@ async function priceOf(id: string): Promise<number | null> {
   return r.ok ? r.data?.[id]?.usd ?? null : null;
 }
 
-export const hashRuling = (r: Ruling) => hashRulingObject(r as any);
+export const hashRuling = (r: Ruling) => hashRulingObject(r as any, getPublicIds());
 
 export interface LiveResult {
   claimId: string;
@@ -129,6 +130,12 @@ export async function* runClaims(slug: string, claimIds: string[]): AsyncGenerat
     const v = routeClaim(c);
     try {
       const d = await withDeadline(RERUN_LIMIT_MS, "This check", () => v.run(c, ctx));
+      // A source that failed to answer (no Coingecko key here, cap spent) must not replace a stored ruling with a Can't check.
+      const prior = storedOf(id);
+      if (failedRead(d) && prior && prior.verdict !== "cant_check") {
+        yield { claimId: id, ruling: prior, live: false, reason: "A source did not answer here. Showing the stored ruling of " + prior.checkedAt + "." };
+        continue;
+      }
       const r: Ruling = { claimId: c.id, filingId: meta.filingId, slug, rule: v.code, ruleVersion: v.version, checkedAt: new Date().toISOString(), ...d };
       r.rulingHash = hashRuling(r);
       // The publication gate applies to a fresh result as it does to a stored one: a finding that

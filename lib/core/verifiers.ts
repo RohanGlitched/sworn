@@ -60,6 +60,9 @@ export interface VerifierDef {
 const T = (ctx: VerifyCtx) => ctx.meta.ticker;
 const usd = (tokens: number, ctx: VerifyCtx) => (ctx.priceUsd ? tokens * ctx.priceUsd : undefined);
 
+/** True when a Can't check came from a source that failed to answer (no key, cap spent, an error), not from what the source said. */
+export const failedRead = (d: { verdict: string; headline?: string; note?: string }) => d.verdict === "cant_check" && /unavailable in this run|key is not configured|is spent; the check waits|did not answer|waits for the next run/i.test(`${d.headline ?? ""} ${d.note ?? ""}`);
+
 function cant(reason: string, said: string, exhibits: Exhibit[] = [], note?: string): Draft {
   return { verdict: "cant_check", headline: reason, said, shows: reason, note, explanationRequested: false, exhibits };
 }
