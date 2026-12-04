@@ -1,597 +1,626 @@
 {
-  "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-  "slug": "streamflow",
-  "extractedAt": "2026-12-02T11:36:37.687Z",
-  "reader": "gemini",
-  "model": "gemini-3.5-flash",
-  "promptVersion": "reader-v2",
-  "inputTokens": 7205,
-  "outputTokens": 2499,
-  "responseSha256": "b82d702bdc3a9c4b9a2d340ecd5a6c0288bce3b3b8b11905d7d31b3af7e4aa4a",
-  "kept": [
-    {
-      "id": "streamflow-c01",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "4",
-      "sub": null,
-      "quote": "Advisor 1: Allocated 4,000,000 STREAM, subject to a 12-month lockup followed by 24 months of linear vesting.",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "total": 4000000,
-        "vestMonths": 24
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c02",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "4",
-      "sub": null,
-      "quote": "Advisor 2: Allocated 2,500,000 STREAM, with a 12-month lockup, an immediate unlock of 625,000 tokens after lockup, and the remainder vesting monthly over 36 months.",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "total": 2500000,
-        "vestMonths": 36
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c03",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "4",
-      "sub": null,
-      "quote": "Advisor 3: Allocated 2,500,000 STREAM, subject to an 18-month lockup, followed by an unlock of 750,000 tokens, with the balance vesting monthly over 30 months.",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "total": 2500000,
-        "vestMonths": 30
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c05",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "7",
-      "sub": null,
-      "quote": "25% Community 250,000,000 STREAM 25% Ecosystem 250,000,000 STREAM (3 years daily vesting) 10% Launch Liquidity 100,000,000 STREAM 15% Team 150,000,000 STREAM (12 months lockup then 24 months linear vesting) 15% Investors 150,000,000 STREAM (12 months lockup then 24 months linear vesting) 10% Airdrop 100,000,000 STREAM",
-      "type": "allocation_table",
-      "subject": null,
-      "values": {
-        "rows": [
-          {
-            "label": "Community",
-            "amount": 250000000,
-            "percent": 25
-          },
-          {
-            "label": "Ecosystem",
-            "amount": 250000000,
-            "percent": 25
-          },
-          {
-            "label": "Launch Liquidity",
-            "amount": 100000000,
-            "percent": 10
-          },
-          {
-            "label": "Team",
-            "amount": 150000000,
-            "percent": 15
-          },
-          {
-            "label": "Investors",
-            "amount": 150000000,
-            "percent": 15
-          },
-          {
-            "label": "Airdrop",
-            "amount": 100000000,
-            "percent": 10
-          }
-        ]
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c06",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "7",
-      "sub": null,
-      "quote": "Total and max supply is capped at 1,000,000,000 STREAM.",
-      "type": "total_supply",
-      "subject": null,
-      "values": {
-        "amount": 1000000000
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c08",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "9",
-      "sub": null,
-      "quote": "Foundation reserve - holds foundation allocation, not in circulation. It is held in multisig and controlled by the Streamflow Foundation. SPL wallet address and links for verification: FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
-      "type": "declared_wallet",
-      "subject": "Foundation reserve",
-      "values": {
-        "address": "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
-        "role": "Foundation reserve"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G3 address is a valid Solana address written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c10",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "9",
-      "sub": null,
-      "quote": "Ecosystem reserve unlocked tokens, used for ecosystem incentives, held in multisig and controlled by the Streamflow Foundation. SPL wallet address and links for verification: 6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
-      "type": "declared_wallet",
-      "subject": "Ecosystem reserve unlocked tokens",
-      "values": {
-        "address": "6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
-        "role": "Ecosystem reserve unlocked tokens"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G3 address is a valid Solana address written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c16",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "18",
-      "sub": null,
-      "quote": "the revenue data displayed on the dashboard is publicly verifiable on-chain and can be independently reviewed via the following link: https://solscan.io/account/5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw",
-      "type": "declared_address",
-      "subject": "revenue data account",
-      "values": {
-        "address": "5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw",
-        "role": "revenue data account"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G3 address is a valid Solana address written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c17",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "19",
-      "sub": null,
-      "quote": "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M | Solana | Direct token issuance | native-token",
-      "type": "mint_address",
-      "subject": null,
-      "values": {
-        "address": "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G3 address is a valid Solana address written in the quote",
-            "ok": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c18",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "10",
-      "sub": null,
-      "quote": "ls on the airdrops can be found on the Streamflow app itself: 1. https://app.streamflow.finance/airdrops/solana/mainnet/BsL9EiaD1FLhvE1z27s2vSLPCFU9yUY8bphscbunnRag (https://app.streamflow.finance/airdrops/solana/mainnet/BsL9EiaD1FLhvE1z27s2vSLPCFU9yUY8bphscbunnRag) 2. https://app.streamflow.finance",
-      "type": "declared_address",
-      "subject": null,
-      "values": {
-        "address": "BsL9EiaD1FLhvE1z27s2vSLPCFU9yUY8bphscbunnRag",
-        "role": null
-      },
-      "commitment": "state",
-      "source": "rules",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G4 omission sweep",
-            "ok": true,
-            "note": "found by rules, missed by the reader"
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c19",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "10",
-      "sub": null,
-      "quote": "/solana/mainnet/BsL9EiaD1FLhvE1z27s2vSLPCFU9yUY8bphscbunnRag) 2. https://app.streamflow.finance/airdrops/solana/mainnet/2nQBWuizQsa3XGX9k6f3wisAzbx1Hf8n4PFwafhyAtsh (https://app.streamflow.finance/airdrops/solana/mainnet/2nQBWuizQsa3XGX9k6f3wisAzbx1Hf8n4PFwafhyAtsh)",
-      "type": "declared_address",
-      "subject": null,
-      "values": {
-        "address": "2nQBWuizQsa3XGX9k6f3wisAzbx1Hf8n4PFwafhyAtsh",
-        "role": null
-      },
-      "commitment": "state",
-      "source": "rules",
-      "guard": {
-        "status": "kept",
-        "checks": [
-          {
-            "rule": "G4 omission sweep",
-            "ok": true,
-            "note": "found by rules, missed by the reader"
-          }
-        ]
-      }
-    }
-  ],
-  "struck": [
-    {
-      "id": "streamflow-c07",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "8",
-      "sub": "A",
-      "quote": "As of November 19, 2025, the total amount of tokens locked or unvested attributable to post-TGE employees is 0 tokens, which represents 0% of current circulating supply (0% of total supply).",
-      "type": "wallet_holding",
-      "subject": "post-TGE employees",
-      "values": {
-        "role": "post-TGE employees"
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "struck",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G7 the claim has something to check",
-            "ok": false,
-            "note": "a holding with no amount and no percent"
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c04",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "4",
-      "sub": null,
-      "quote": "Advisor 4: Allocated 10,000,000 STREAM, with a 12-month lockup, followed by 20% unlock at 24 months from launch, 40% at 36 months, and 40% at 48 months.",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "total": 10000000
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "struck",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G8 a schedule must state a launch amount, a cliff or a length",
-            "ok": false,
-            "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c11",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "10",
-      "sub": null,
-      "quote": "100M (10%) $STREAM tokens have been set for aside for a retroactive airdrop in December 2024, reserved for users and contributors.",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "total": 100000000
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "struck",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G8 a schedule must state a launch amount, a cliff or a length",
-            "ok": false,
-            "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c12",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "15",
-      "sub": null,
-      "quote": "116,283,334 tokens sold across two tranches, which is 11.6% of total token supply",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "total": 116283334
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "struck",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G8 a schedule must state a launch amount, a cliff or a length",
-            "ok": false,
-            "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c13",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "15",
-      "sub": null,
-      "quote": "7,500,000 tokens sold, which is 0.75% of total token supply",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "total": 7500000
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "struck",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G8 a schedule must state a launch amount, a cliff or a length",
-            "ok": false,
-            "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c14",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "15",
-      "sub": null,
-      "quote": "16,400,000 tokens sold, which is 1.6% of total token supply",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "total": 16400000
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "struck",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G8 a schedule must state a launch amount, a cliff or a length",
-            "ok": false,
-            "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
-          }
-        ]
-      }
-    },
-    {
-      "id": "streamflow-c15",
-      "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
-      "slug": "streamflow",
-      "section": "15",
-      "sub": null,
-      "quote": "2,940,000 tokens sold, which is 0.3% of total token supply",
-      "type": "unlock_schedule",
-      "subject": null,
-      "values": {
-        "total": 2940000
-      },
-      "commitment": "state",
-      "source": "model",
-      "guard": {
-        "status": "struck",
-        "checks": [
-          {
-            "rule": "G1 quote is verbatim in the cited section",
-            "ok": true
-          },
-          {
-            "rule": "G2 every number is written in the quote",
-            "ok": true
-          },
-          {
-            "rule": "G8 a schedule must state a launch amount, a cliff or a length",
-            "ok": false,
-            "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
-          }
-        ]
-      }
-    }
-  ],
-  "stats": {
-    "returned": 17,
-    "kept": 12,
-    "struck": 7,
-    "sweep": 2
+ "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+ "slug": "streamflow",
+ "extractedAt": "2026-12-02T11:36:37.687Z",
+ "reader": "gemini",
+ "model": "gemini-3.5-flash",
+ "promptVersion": "reader-v2",
+ "inputTokens": 7205,
+ "outputTokens": 2499,
+ "responseSha256": "b82d702bdc3a9c4b9a2d340ecd5a6c0288bce3b3b8b11905d7d31b3af7e4aa4a",
+ "kept": [
+  {
+   "id": "streamflow-c01",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "4",
+   "sub": null,
+   "quote": "Advisor 1: Allocated 4,000,000 STREAM, subject to a 12-month lockup followed by 24 months of linear vesting.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 4000000,
+    "vestMonths": 24
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c02",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "4",
+   "sub": null,
+   "quote": "Advisor 2: Allocated 2,500,000 STREAM, with a 12-month lockup, an immediate unlock of 625,000 tokens after lockup, and the remainder vesting monthly over 36 months.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 2500000,
+    "vestMonths": 36
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c03",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "4",
+   "sub": null,
+   "quote": "Advisor 3: Allocated 2,500,000 STREAM, subject to an 18-month lockup, followed by an unlock of 750,000 tokens, with the balance vesting monthly over 30 months.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 2500000,
+    "vestMonths": 30
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c05",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "7",
+   "sub": null,
+   "quote": "25% Community 250,000,000 STREAM 25% Ecosystem 250,000,000 STREAM (3 years daily vesting) 10% Launch Liquidity 100,000,000 STREAM 15% Team 150,000,000 STREAM (12 months lockup then 24 months linear vesting) 15% Investors 150,000,000 STREAM (12 months lockup then 24 months linear vesting) 10% Airdrop 100,000,000 STREAM",
+   "type": "allocation_table",
+   "subject": null,
+   "values": {
+    "rows": [
+     {
+      "label": "Community",
+      "amount": 250000000,
+      "percent": 25
+     },
+     {
+      "label": "Ecosystem",
+      "amount": 250000000,
+      "percent": 25
+     },
+     {
+      "label": "Launch Liquidity",
+      "amount": 100000000,
+      "percent": 10
+     },
+     {
+      "label": "Team",
+      "amount": 150000000,
+      "percent": 15
+     },
+     {
+      "label": "Investors",
+      "amount": 150000000,
+      "percent": 15
+     },
+     {
+      "label": "Airdrop",
+      "amount": 100000000,
+      "percent": 10
+     }
+    ]
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c06",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "7",
+   "sub": null,
+   "quote": "Total and max supply is capped at 1,000,000,000 STREAM.",
+   "type": "total_supply",
+   "subject": null,
+   "values": {
+    "amount": 1000000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c08",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "9",
+   "sub": null,
+   "quote": "Foundation reserve - holds foundation allocation, not in circulation. It is held in multisig and controlled by the Streamflow Foundation. SPL wallet address and links for verification: FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+   "type": "declared_wallet",
+   "subject": "Foundation reserve",
+   "values": {
+    "address": "FFMZMjyE6C5GQdok9PWPgXWeiz9arXGC4KvajLakeWEh",
+    "role": "Foundation reserve"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "withheld-claim",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "9",
+   "sub": null,
+   "quote": "[withheld]",
+   "type": "declared_wallet",
+   "subject": "Ecosystem reserve locked",
+   "values": {
+    "address": "AqGsNsKyUAP7AMjW8yL31HEqEYGATmRA9HTChiJqVnsh",
+    "role": "Ecosystem reserve locked"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c10",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "9",
+   "sub": null,
+   "quote": "Ecosystem reserve unlocked tokens, used for ecosystem incentives, held in multisig and controlled by the Streamflow Foundation. SPL wallet address and links for verification: 6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
+   "type": "declared_wallet",
+   "subject": "Ecosystem reserve unlocked tokens",
+   "values": {
+    "address": "6AwCpHbCK9Bn8rUk7mHcPN7vWHdzG2vXTG8AhQW5exe2",
+    "role": "Ecosystem reserve unlocked tokens"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c16",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "18",
+   "sub": null,
+   "quote": "the revenue data displayed on the dashboard is publicly verifiable on-chain and can be independently reviewed via the following link: https://solscan.io/account/5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw",
+   "type": "declared_address",
+   "subject": "revenue data account",
+   "values": {
+    "address": "5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw",
+    "role": "revenue data account"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c17",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "19",
+   "sub": null,
+   "quote": "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M | Solana | Direct token issuance | native-token",
+   "type": "mint_address",
+   "subject": null,
+   "values": {
+    "address": "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G3 address is a valid Solana address written in the quote",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c18",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "10",
+   "sub": null,
+   "quote": "ls on the airdrops can be found on the Streamflow app itself: 1. https://app.streamflow.finance/airdrops/solana/mainnet/BsL9EiaD1FLhvE1z27s2vSLPCFU9yUY8bphscbunnRag (https://app.streamflow.finance/airdrops/solana/mainnet/BsL9EiaD1FLhvE1z27s2vSLPCFU9yUY8bphscbunnRag) 2. https://app.streamflow.finance",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "BsL9EiaD1FLhvE1z27s2vSLPCFU9yUY8bphscbunnRag",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c19",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "10",
+   "sub": null,
+   "quote": "/solana/mainnet/BsL9EiaD1FLhvE1z27s2vSLPCFU9yUY8bphscbunnRag) 2. https://app.streamflow.finance/airdrops/solana/mainnet/2nQBWuizQsa3XGX9k6f3wisAzbx1Hf8n4PFwafhyAtsh (https://app.streamflow.finance/airdrops/solana/mainnet/2nQBWuizQsa3XGX9k6f3wisAzbx1Hf8n4PFwafhyAtsh)",
+   "type": "declared_address",
+   "subject": null,
+   "values": {
+    "address": "2nQBWuizQsa3XGX9k6f3wisAzbx1Hf8n4PFwafhyAtsh",
+    "role": null
+   },
+   "commitment": "state",
+   "source": "rules",
+   "guard": {
+    "status": "kept",
+    "checks": [
+     {
+      "rule": "G4 omission sweep",
+      "ok": true,
+      "note": "found by rules, missed by the reader"
+     }
+    ]
+   }
   }
+ ],
+ "struck": [
+  {
+   "id": "streamflow-c07",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "8",
+   "sub": "A",
+   "quote": "As of November 19, 2025, the total amount of tokens locked or unvested attributable to post-TGE employees is 0 tokens, which represents 0% of current circulating supply (0% of total supply).",
+   "type": "wallet_holding",
+   "subject": "post-TGE employees",
+   "values": {
+    "role": "post-TGE employees"
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G7 the claim has something to check",
+      "ok": false,
+      "note": "a holding with no amount and no percent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c04",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "4",
+   "sub": null,
+   "quote": "Advisor 4: Allocated 10,000,000 STREAM, with a 12-month lockup, followed by 20% unlock at 24 months from launch, 40% at 36 months, and 40% at 48 months.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 10000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c11",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "10",
+   "sub": null,
+   "quote": "100M (10%) $STREAM tokens have been set for aside for a retroactive airdrop in December 2024, reserved for users and contributors.",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 100000000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c12",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "15",
+   "sub": null,
+   "quote": "116,283,334 tokens sold across two tranches, which is 11.6% of total token supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 116283334
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c13",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "15",
+   "sub": null,
+   "quote": "7,500,000 tokens sold, which is 0.75% of total token supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 7500000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c14",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "15",
+   "sub": null,
+   "quote": "16,400,000 tokens sold, which is 1.6% of total token supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 16400000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streamflow-c15",
+   "filingId": "b3e7818b-96e6-4af6-8098-8866f79d6ef2",
+   "slug": "streamflow",
+   "section": "15",
+   "sub": null,
+   "quote": "2,940,000 tokens sold, which is 0.3% of total token supply",
+   "type": "unlock_schedule",
+   "subject": null,
+   "values": {
+    "total": 2940000
+   },
+   "commitment": "state",
+   "source": "model",
+   "guard": {
+    "status": "struck",
+    "checks": [
+     {
+      "rule": "G1 quote is verbatim in the cited section",
+      "ok": true
+     },
+     {
+      "rule": "G2 every number is written in the quote",
+      "ok": true
+     },
+     {
+      "rule": "G8 a schedule must state a launch amount, a cliff or a length",
+      "ok": false,
+      "note": "The reader found no launch amount, cliff or length in it, so nothing can be computed."
+     }
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "returned": 17,
+  "kept": 12,
+  "struck": 7,
+  "sweep": 2
+ }
 }

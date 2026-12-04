@@ -33,7 +33,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "3f683cfe421d13d664efa0ab78f6f167e4365b65eb547d823feb4e946e1c6fc3"
+   "rulingHash": "0430f0c96b24761b310e45c182c54077a606f90d858c6bcf16121f9bf68b81e6"
   },
   {
    "claimId": "flash-trade-c02",
@@ -88,7 +88,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:13.853Z",
    "evidenceRoot": "e897d7e6102bb4cf6b3126749d8b306d1e3336258ba7383370a03ba262dab2ee",
-   "rulingHash": "f36626bafe8578a0eec9c7317ec39942fa8d36fbb86cbc7ef68bec964f4150a8"
+   "rulingHash": "9f3f2af5720c69f575d7ef22508fda67ff44c70013790227f03bc8300d37455c"
   },
   {
    "claimId": "flash-trade-c03",
@@ -139,7 +139,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T03:19:13.994Z",
    "evidenceRoot": "6513ff5574e7f9c8332022e1c5f1e45ef80870625fd25a4f4e17258e41c6f672",
-   "rulingHash": "1e8fd2ff22174be55d7f907d4d9216fac249375c43ee63e7ed4c3efd5c9a51d7"
+   "rulingHash": "c32f9d13dfc118cba9cb23b105c6ea5f4719e0305c52734f4c9e11cd090da3d4"
   },
   {
    "claimId": "flash-trade-c04",
@@ -193,7 +193,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:13.853Z",
    "evidenceRoot": "e897d7e6102bb4cf6b3126749d8b306d1e3336258ba7383370a03ba262dab2ee",
-   "rulingHash": "f623a2e74edc71258efa63aaff908823540c657d4db5ccc23f94b3d416115f27"
+   "rulingHash": "6a13b9e65ed5869f32a3141eebbdf13af82d698062bc314a87a059ec366a82c2"
   },
   {
    "claimId": "flash-trade-c06",
@@ -210,7 +210,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "7d89fb85eb5920ab38fe0ebb03a34209ae0371b25bb63f3492251530f7f6a0ba"
+   "rulingHash": "78f85d15107009b7ab9fa54dcb1518cc277d0e5e4adecad4e4a0e1bcb850b4b7"
   },
   {
    "claimId": "flash-trade-c07",
@@ -254,7 +254,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "6db8252a1440b39c636b8593086530e96e0dc7b836a2912d9e480d7848f2fcef"
+   "rulingHash": "1c9a9565908ddcf0e08849ac4e8268636dcd4d239fd28d744fa123c50d1e9d14"
   },
   {
    "claimId": "flash-trade-c08",
@@ -298,7 +298,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "d18882549cad6bc8b14c9c1f56787ebe1cdb064e3841508dc4945496fc363f8f"
+   "rulingHash": "4639253755dbfb8d7c8806b181ccec00f7953d4aae7b764795a7ce5feeea35ab"
   },
   {
    "claimId": "flash-trade-c09",
@@ -341,7 +341,7 @@
    ],
    "slot": 477317589,
    "decidedBy": [],
-   "rulingHash": "357ab9ed9b5c5a46632b045407b486bf444b7b56a4e33341d2e19346c0e406e0"
+   "rulingHash": "c164c5a9dfb4a38c6219465c656c782cff1fedefc70d87ceab5ed2e978d63c43"
   },
   {
    "claimId": "flash-trade-c10",
@@ -385,7 +385,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "acabf210c871f6f5a13686c2660c4d070d47c9ea9c652a3c943d72a5009881b5"
+   "rulingHash": "3ffa4c7a67c09a0d0b0b3130cd931b7e91b3f6d12350966c995192a752642301"
   },
   {
    "claimId": "flash-trade-c11",
@@ -429,7 +429,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "cedcc228c43b4ff6b37db6377396349fb5aa82a96a90b203051fb26e93bdf8aa"
+   "rulingHash": "cdb229194309c73e483e666ad849c781db92356b3924df19551cd708b935e1e4"
   }
  ],
  "struck": [
@@ -493,10 +493,10 @@
  "priceUsd": 0.00007086,
  "supplyNow": 1199964688.036289,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {

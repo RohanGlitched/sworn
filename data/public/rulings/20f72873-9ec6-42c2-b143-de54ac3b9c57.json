@@ -71,7 +71,7 @@
    ],
    "cgAsOf": "2026-12-04T03:18:48.290Z",
    "evidenceRoot": "2928fb379fae844d7c75ed6eb98d57757e22bcbf5af73f8767a030aa13a668d5",
-   "rulingHash": "4073d843e3810c3014e552eb1d73a4f6ec405d44aeabfe658807ff0ebabebf45"
+   "rulingHash": "670a8f6251523a4ce6e79dc2bcfa6bc40953bda32a6af8930043f9aed0941c5b"
   },
   {
    "claimId": "wormhole-c02",
@@ -113,7 +113,7 @@
    ],
    "cgAsOf": "2026-12-02T09:38:52.892Z",
    "evidenceRoot": "6539dc6ed6abc7097f9dbc0d47ea797397428b6b17dcc52c0c62f4ba555b80ec",
-   "rulingHash": "4e3a72a8d2cea36eda15c6539c004289d4e95e38c9b8518e51b3d5442d3d969b"
+   "rulingHash": "493c20b575255a1aef39ed6775c79cdb1c791d5599f306220b342c2961477092"
   },
   {
    "claimId": "wormhole-c09",
@@ -172,7 +172,7 @@
    ],
    "cgAsOf": "2026-12-02T09:38:53.325Z",
    "evidenceRoot": "9868f236931800d65f2fc1910866dae7a168cfc6b9896f83dce26235ca11ca17",
-   "rulingHash": "c0192ff5549c77ea65fc2fa42b538eb46c6426fe434c9b12950e9940733cabbb"
+   "rulingHash": "0965ae4fb72506575851f7ce7bd65704857ec9108cf807edb14004e223898eb4"
   },
   {
    "claimId": "wormhole-c10",
@@ -188,7 +188,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "2dd63cfa6ef2b356659100c87c35acc588d3bb7cfd09f011a1ffca9e932a4eb2"
+   "rulingHash": "affea125efd10aa2cb0dcbe83bf8acdff16755a925e06ba2618668a3df1c5c5f"
   }
  ],
  "struck": [
@@ -370,10 +370,10 @@
  "priceUsd": 0.00885773,
  "supplyNow": 9999956777.176285,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T10:58:59.724Z",
+ "at": "2026-12-04T12:46:01.667Z",
  "rows": [
   {
    "meta": {
@@ -88,7 +88,7 @@
     "holds",
     "holds"
    ],
-   "ruledAt": "2026-12-04T08:11:49.691Z",
+   "ruledAt": "2026-12-04T11:06:51.331Z",
    "claims": 7,
    "struck": 4,
    "hasWallets": true,
@@ -188,7 +188,7 @@
     "holds",
     "differs"
    ],
-   "ruledAt": "2026-12-04T08:11:55.483Z",
+   "ruledAt": "2026-12-04T12:19:20.637Z",
    "claims": 8,
    "struck": 3,
    "hasWallets": true,
@@ -476,7 +476,7 @@
     "cant_check",
     "holds"
    ],
-   "ruledAt": "2026-12-04T08:11:59.364Z",
+   "ruledAt": "2026-12-04T11:06:59.922Z",
    "claims": 2,
    "struck": 1,
    "hasWallets": false,
@@ -552,19 +552,19 @@
     "authoredBy": "Issuer"
    },
    "counts": {
-    "holds": 3,
+    "holds": 2,
     "differs": 0,
     "breached": 0,
     "changed": 0,
     "doesnt_add_up": 0,
     "cant_check": 8,
-    "under_review": 1
+    "under_review": 2
    },
    "classes": {
-    "substantiveHolds": 2,
+    "substantiveHolds": 1,
     "identity": 1,
     "existence": 0,
-    "coingecko": 2
+    "coingecko": 1
    },
    "strip": [
     "cant_check",
@@ -573,14 +573,14 @@
     "cant_check",
     "under_review",
     "cant_check",
+    "under_review",
     "cant_check",
-    "holds",
     "cant_check",
     "cant_check",
     "cant_check",
     "holds"
    ],
-   "ruledAt": "2026-12-04T10:06:42.315Z",
+   "ruledAt": "2026-12-04T12:20:47.169Z",
    "claims": 12,
    "struck": 0,
    "hasWallets": true,
@@ -607,42 +607,42 @@
     "authoredBy": "Issuer"
    },
    "counts": {
-    "holds": 6,
+    "holds": 3,
     "differs": 0,
     "breached": 0,
-    "changed": 0,
+    "changed": 1,
     "doesnt_add_up": 0,
-    "cant_check": 6,
+    "cant_check": 8,
     "under_review": 0
    },
    "classes": {
-    "substantiveHolds": 5,
+    "substantiveHolds": 2,
     "identity": 1,
     "existence": 0,
-    "coingecko": 5
+    "coingecko": 2
    },
    "strip": [
     "cant_check",
     "cant_check",
     "cant_check",
     "holds",
+    "cant_check",
     "holds",
-    "holds",
-    "holds",
-    "holds",
+    "changed",
+    "cant_check",
     "cant_check",
     "cant_check",
     "cant_check",
     "holds"
    ],
-   "ruledAt": "2026-12-04T08:24:33.530Z",
+   "ruledAt": "2026-12-04T12:35:32.765Z",
    "claims": 12,
    "struck": 3,
    "hasWallets": true,
    "openNotices": 0,
    "undeclaredHolders": 3,
    "priceUsd": 0.2377,
-   "supplyNow": 6861485400.081756
+   "supplyNow": 6861485399.93556
   },
   {
    "meta": {
@@ -709,14 +709,14 @@
     "cant_check",
     "holds"
    ],
-   "ruledAt": "2026-12-04T08:12:19.188Z",
+   "ruledAt": "2026-12-04T12:36:01.970Z",
    "claims": 30,
    "struck": 2,
    "hasWallets": true,
    "openNotices": 0,
    "undeclaredHolders": 7,
    "priceUsd": 0.02922992,
-   "supplyNow": 37798398.517466
+   "supplyNow": 37798398.499054
   },
   {
    "meta": {
@@ -820,7 +820,7 @@
     "cant_check",
     "holds"
    ],
-   "ruledAt": "2026-12-04T10:11:16.758Z",
+   "ruledAt": "2026-12-04T12:36:51.350Z",
    "claims": 9,
    "struck": 9,
    "hasWallets": true,
@@ -847,40 +847,40 @@
     "authoredBy": "Issuer"
    },
    "counts": {
-    "holds": 6,
+    "holds": 3,
     "differs": 1,
     "breached": 0,
-    "changed": 1,
+    "changed": 4,
     "doesnt_add_up": 0,
     "cant_check": 2,
     "under_review": 0
    },
    "classes": {
-    "substantiveHolds": 5,
+    "substantiveHolds": 2,
     "identity": 1,
     "existence": 0,
-    "coingecko": 4
+    "coingecko": 1
    },
    "strip": [
     "changed",
     "holds",
     "holds",
     "cant_check",
-    "holds",
-    "holds",
-    "holds",
+    "changed",
+    "changed",
+    "changed",
     "cant_check",
     "holds",
     "differs"
    ],
-   "ruledAt": "2026-12-04T10:12:21.879Z",
+   "ruledAt": "2026-12-04T12:38:58.766Z",
    "claims": 9,
    "struck": 1,
    "hasWallets": true,
    "openNotices": 0,
    "undeclaredHolders": 3,
    "priceUsd": 0.0186743,
-   "supplyNow": 699996736.446594
+   "supplyNow": 699996727.627848
   },
   {
    "meta": {
@@ -900,33 +900,33 @@
     "authoredBy": "Issuer"
    },
    "counts": {
-    "holds": 16,
+    "holds": 12,
     "differs": 0,
     "breached": 0,
-    "changed": 0,
+    "changed": 5,
     "doesnt_add_up": 0,
-    "cant_check": 4,
+    "cant_check": 3,
     "under_review": 0
    },
    "classes": {
-    "substantiveHolds": 15,
+    "substantiveHolds": 11,
     "identity": 1,
     "existence": 0,
-    "coingecko": 8
+    "coingecko": 4
    },
    "strip": [
     "holds",
     "holds",
     "holds",
+    "changed",
+    "changed",
+    "changed",
+    "changed",
+    "holds",
+    "holds",
+    "holds",
     "cant_check",
-    "holds",
-    "holds",
-    "holds",
-    "holds",
-    "holds",
-    "holds",
-    "cant_check",
-    "holds",
+    "changed",
     "cant_check",
     "cant_check",
     "holds",
@@ -936,14 +936,14 @@
     "holds",
     "holds"
    ],
-   "ruledAt": "2026-12-04T08:31:40.986Z",
+   "ruledAt": "2026-12-04T12:40:01.688Z",
    "claims": 19,
    "struck": 7,
    "hasWallets": true,
    "openNotices": 0,
    "undeclaredHolders": 6,
    "priceUsd": 0.04620066,
-   "supplyNow": 999981274.160282
+   "supplyNow": 999981273.615355
   },
   {
    "meta": {
@@ -1144,14 +1144,14 @@
     "cant_check",
     "holds"
    ],
-   "ruledAt": "2026-12-04T10:06:00.760Z",
+   "ruledAt": "2026-12-04T11:05:47.957Z",
    "claims": 20,
    "struck": 2,
    "hasWallets": false,
    "openNotices": 2,
    "undeclaredHolders": 10,
    "priceUsd": 0.00261117,
-   "supplyNow": 818897373309.0228
+   "supplyNow": 818892898769.2992
   },
   {
    "meta": {
@@ -1171,19 +1171,19 @@
     "authoredBy": "Issuer"
    },
    "counts": {
-    "holds": 7,
+    "holds": 6,
     "differs": 0,
     "breached": 0,
     "changed": 0,
     "doesnt_add_up": 0,
-    "cant_check": 1,
+    "cant_check": 2,
     "under_review": 2
    },
    "classes": {
-    "substantiveHolds": 6,
+    "substantiveHolds": 5,
     "identity": 1,
     "existence": 0,
-    "coingecko": 4
+    "coingecko": 3
    },
    "strip": [
     "holds",
@@ -1191,20 +1191,20 @@
     "under_review",
     "holds",
     "under_review",
-    "holds",
+    "cant_check",
     "cant_check",
     "holds",
     "holds",
     "holds"
    ],
-   "ruledAt": "2026-12-04T10:09:38.821Z",
+   "ruledAt": "2026-12-04T12:42:44.620Z",
    "claims": 9,
    "struck": 2,
    "hasWallets": true,
    "openNotices": 2,
    "undeclaredHolders": 2,
    "priceUsd": 1.29,
-   "supplyNow": 554997255.694216
+   "supplyNow": 554997255.683401
   },
   {
    "meta": {
@@ -1273,29 +1273,29 @@
     "holds": 2,
     "differs": 0,
     "breached": 0,
-    "changed": 0,
+    "changed": 1,
     "doesnt_add_up": 0,
-    "cant_check": 4,
+    "cant_check": 3,
     "under_review": 3
    },
    "classes": {
-    "substantiveHolds": 2,
+    "substantiveHolds": 1,
     "identity": 1,
     "existence": 0,
-    "coingecko": 1
+    "coingecko": 0
    },
    "strip": [
     "holds",
     "under_review",
     "under_review",
-    "cant_check",
+    "changed",
     "under_review",
     "cant_check",
     "cant_check",
     "cant_check",
     "holds"
    ],
-   "ruledAt": "2026-12-04T10:07:27.299Z",
+   "ruledAt": "2026-12-04T12:44:15.592Z",
    "claims": 9,
    "struck": 6,
    "hasWallets": true,
@@ -1339,7 +1339,7 @@
    "strip": [
     "holds"
    ],
-   "ruledAt": "2026-12-04T08:11:37.690Z",
+   "ruledAt": "2026-12-04T11:06:40.233Z",
    "claims": 1,
    "struck": 1,
    "hasWallets": false,
@@ -1369,9 +1369,9 @@
     "holds": 2,
     "differs": 0,
     "breached": 0,
-    "changed": 2,
+    "changed": 3,
     "doesnt_add_up": 0,
-    "cant_check": 7,
+    "cant_check": 6,
     "under_review": 1
    },
    "classes": {
@@ -1388,13 +1388,13 @@
     "changed",
     "changed",
     "under_review",
-    "cant_check",
+    "changed",
     "cant_check",
     "holds",
     "cant_check",
     "cant_check"
    ],
-   "ruledAt": "2026-12-04T10:05:49.452Z",
+   "ruledAt": "2026-12-04T12:44:44.948Z",
    "claims": 12,
    "struck": 7,
    "hasWallets": true,
@@ -1488,7 +1488,7 @@
     "cant_check",
     "cant_check"
    ],
-   "ruledAt": "2026-12-04T08:11:41.661Z",
+   "ruledAt": "2026-12-04T11:06:45.422Z",
    "claims": 2,
    "struck": 3,
    "hasWallets": false,

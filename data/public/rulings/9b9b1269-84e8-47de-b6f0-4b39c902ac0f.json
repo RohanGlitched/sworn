@@ -72,7 +72,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:02.345Z",
    "evidenceRoot": "8c21090f6915ac36861e7bc8dc04cc89ce13424c95f3bd2db2d546e8d95c9319",
-   "rulingHash": "3685824c28b9754990b27f34b407aceb77e2bf99f68ebceda522133c656586aa"
+   "rulingHash": "4992822c1907d9ca950daae94b30d90551c28f1f3f714dc7cb7c31cc06cf05cf"
   },
   {
    "claimId": "dogwifhat-c02",
@@ -123,7 +123,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T03:19:02.511Z",
    "evidenceRoot": "6a926321141036faadd3df693d52c15e8f58f0537cf12e4cdec23b463b74c55d",
-   "rulingHash": "1a0abbaa480c3fcbc778fe1f878b750e5d995097917b34aac64fb01f55b73952"
+   "rulingHash": "2f530c038a2fa72e4c1ac7855ca7f27f9ab80ad2718ea1e2065ba5f52b5e9c7f"
   },
   {
    "claimId": "dogwifhat-c03",
@@ -182,7 +182,7 @@
    ],
    "cgAsOf": "2026-12-02T13:05:26.125Z",
    "evidenceRoot": "6d56f1ffdf498a5ecabe396f19ebeda6ab28ffecb6813fc60899f0aecc401a60",
-   "rulingHash": "69398aa1db8483eee0bc27fb2d9dad57497fe86ec99a556841a235dd2b27a4fd"
+   "rulingHash": "10ef25fd11965212e5f1f659abe53406d3f381bd0f1d5214f719a55828655ca6"
   },
   {
    "claimId": "dogwifhat-c04",
@@ -236,7 +236,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:02.345Z",
    "evidenceRoot": "8c21090f6915ac36861e7bc8dc04cc89ce13424c95f3bd2db2d546e8d95c9319",
-   "rulingHash": "626384282f4fb8e5c4a6fcd926a5bd2522354a0e671899b4d85162a97717e4a9"
+   "rulingHash": "1c3adc5ada57df6f905964350b695e5793bca6c11a831fe6ee2b219c93cb86cf"
   },
   {
    "claimId": "dogwifhat-c05",
@@ -290,7 +290,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:02.345Z",
    "evidenceRoot": "8c21090f6915ac36861e7bc8dc04cc89ce13424c95f3bd2db2d546e8d95c9319",
-   "rulingHash": "8a2dd56d017cf01f565a1c02cd7ee30715e4b915705282700e2c9c893222983b"
+   "rulingHash": "f9474d652cbb9210a6f5b2af4e47d9f0f0a641a1e93d54152685dba61156da85"
   },
   {
    "claimId": "dogwifhat-c06",
@@ -349,7 +349,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:02.511Z",
    "evidenceRoot": "6a926321141036faadd3df693d52c15e8f58f0537cf12e4cdec23b463b74c55d",
-   "rulingHash": "3045d81303921a89df08798535839a1ba73e50a8a54c4264b2ebf77d9f97d8d7"
+   "rulingHash": "724d108865cbc697c6d1517edeaf3c1f99a2045bee09c24bedb62bbd9f5ff8d9"
   },
   {
    "claimId": "dogwifhat-c09",
@@ -393,7 +393,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-03T12:05:35.398Z",
    "evidenceRoot": "c44c18ed5a21363cc205c12173c7175f7e41858af0e75236895313f1d408a697",
-   "rulingHash": "f00fc04cacdbc3ea486c187353cfd61f8f8ccd74c5a300aa2bd4d9aa0c7d75da"
+   "rulingHash": "b0f98782a165646678239c5df5967f7a02b3b86b7bd1d3e4a39eaee0f2a547d6"
   }
  ],
  "struck": [
@@ -650,10 +650,10 @@
  "priceUsd": 0.136321,
  "supplyNow": 998836259.224881,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {

@@ -72,7 +72,7 @@
    ],
    "cgAsOf": "2026-12-04T03:18:44.915Z",
    "evidenceRoot": "095e1336f51f30f63becaae65d942d963c697713cbe88d79d6d7d10c81312330",
-   "rulingHash": "60a679a88c56308eb16ed034700cf71e456375e80718f235a9db2fcf0bd9f719"
+   "rulingHash": "eeaeb017d4dd66e0216626e0b6212a37ab91a96e30c4cf46f78b2e95b4e4ee4d"
   },
   {
    "claimId": "tensor-c02",
@@ -88,7 +88,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "ed94f93796465f8aa44706582a270d2045992d855b7a5a9f8ae896b27ffda554"
+   "rulingHash": "18e0c84edf6c8faf1e02e39606d2535e3a8193dfffece32fe533b698195f0566"
   },
   {
    "claimId": "tensor-c07",
@@ -139,7 +139,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T03:18:45.039Z",
    "evidenceRoot": "692c322d4eb188399a3fd2544b9232d798f47a1a1e81051d5ed2c9d4f43e7f7d",
-   "rulingHash": "251ed10d62123835dce52baba14d8f9e5d51bfe08f3aa288756a2f170c33e681"
+   "rulingHash": "d8dd349bb4b3ce4920cd6dfc51610e69773fd341c7eeb5f2fd153f84af43ed0b"
   },
   {
    "claimId": "tensor-c10",
@@ -186,7 +186,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "5412d26ab035cbd1d99da1dddb417796f895a8478e46d50abae11edcdf8aadeb"
+   "rulingHash": "fed8088469e54ea9e1a0e5b6e4867d63f44af656c92cfb178adf5d42546540a2"
   },
   {
    "claimId": "tensor-c11",
@@ -203,7 +203,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "961ca2fb6f43434ebaabb60ec5fa3887b153003d0f68e373f88f3076e943a620"
+   "rulingHash": "18ba07980c5caf0b0a0d4f8dca7ffbf6b6d452cac62af580620fdb4185c68e92"
   },
   {
    "claimId": "tensor-c13",
@@ -220,7 +220,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "8b4999659159e0b4aebba26a138d9c812950ac68f2077077dba1e52a0c9eddbc"
+   "rulingHash": "8020bae89b54d8c2d0e673fd0f192208e41dceaa4c127095ae265683166604cb"
   }
  ],
  "struck": [
@@ -570,10 +570,10 @@
  "priceUsd": 0.01795013,
  "supplyNow": 783790725.0403153,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {

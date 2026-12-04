@@ -1,10 +1,10 @@
 {
- "at": "2026-12-04T10:58:59.922Z",
+ "at": "2026-12-04T12:46:01.807Z",
  "note": "Where Coingecko's figures and the Solana chain (or the declared wallets read on chain) disagree, with the calls that show it. A data-quality feed for Coingecko: none of these is a finding about the issuer. `clean` is true only for a like-for-like comparison (every declared wallet read; a token Coingecko lists on Solana alone); a coin Coingecko lists on several chains is kept with a caveat and clean false. Coingecko's circulating supply is itself reported by the issuer, which the caveat field says where it applies.",
  "seal": {
-  "id": "S-498994",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "id": "S-498996-2",
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet"
  },
  "summary": {
@@ -21,8 +21,8 @@
    "ticker": "CRED",
    "coingeckoId": "credible-finance",
    "rule": "C-102",
-   "at": "2026-12-04T00:06:22.750Z",
-   "cgAsOf": "2026-12-04T00:06:22.750Z",
+   "at": "2026-12-04T12:19:20.629Z",
+   "cgAsOf": "2026-12-04T12:19:20.629Z",
    "headline": "Coingecko implies 0 not circulating; declared wallets hold 9.76M",
    "detail": "Coingecko lists 22,663,332.12 CRED total and 22,663,332.12 circulating, so 0 not circulating. The 3 wallets this filing declares as locked, team, treasury or reserve hold 9,763,387 CRED on chain now. The gap is 9,763,387 CRED (43.08% of supply, about $6.32M). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
    "coingecko": 0,
@@ -35,15 +35,15 @@
     {
      "label": "Coin record (Coingecko): total and circulating supply",
      "url": "https://pro-api.coingecko.com/api/v3/coins/credible-finance?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
-     "at": "2026-12-04T00:06:22.750Z",
-     "sha256": "88da1b844b8e7e0a3a389c8d99b46567ac92ae96932b60ac8dcfa82bb3cc2118"
+     "at": "2026-12-04T12:19:20.629Z",
+     "sha256": "59604c16824c0c4571b2bc770f975940380a52f0bcb21588de4557facf48d721"
     },
     {
      "label": "Mint account (supply, mint and freeze authority)",
      "url": "https://api.mainnet-beta.solana.com",
      "method": "getAccountInfo",
-     "at": "2026-12-04T08:11:51.640Z",
-     "sha256": "a745ee3509706a1d4b7c87d579cf387b66d1ecc1a9728ca23a062ebe3ce17a2f"
+     "at": "2026-12-04T12:19:14.922Z",
+     "sha256": "93fdd13115a6d9766491b80736db0ebae0139808f7097e225d5d4ac916d84133"
     }
    ]
   },
@@ -105,8 +105,8 @@
      "label": "Mint account (supply, mint and freeze authority)",
      "url": "https://api.mainnet-beta.solana.com",
      "method": "getAccountInfo",
-     "at": "2026-12-04T10:06:03.404Z",
-     "sha256": "96116793fb8c42a16825ee84247f4aea4345d4d3f8cdb6eb2a7f1256b444034d"
+     "at": "2026-12-04T12:19:22.711Z",
+     "sha256": "2ec61b8a625f28e5ec44fbfb8d9049988813340ad369b8156a69f29165f17d54"
     }
    ]
   },
@@ -123,7 +123,7 @@
    "detail": "Coingecko lists 699,996,736.45 MNDE total and 546,399,977 circulating, so 153,596,759.45 not circulating. The 1 wallet this filing declares as locked, team, treasury or reserve hold 189,716,232.89 MNDE on chain now. The gap is 36,119,473.45 MNDE (5.16% of supply, about $674.5K). The declared wallets hold more than Coingecko counts as not circulating: Coingecko may count some of their tokens as circulating.",
    "coingecko": 153596759.4467895,
    "chain": 189716232.89287606,
-   "gapPercentOfSupply": -5.159948834824643,
+   "gapPercentOfSupply": -5.1599488998310585,
    "gapUsd": 674505.8829742542,
    "clean": true,
    "caveat": "Coingecko's circulating figure is itself reported by the issuer, so this checks the filing against Coingecko, not against the chain.",
@@ -138,8 +138,8 @@
      "label": "Mint account (supply, mint and freeze authority)",
      "url": "https://api.mainnet-beta.solana.com",
      "method": "getAccountInfo",
-     "at": "2026-12-04T10:11:19.339Z",
-     "sha256": "1ee9a529b8644901871294e773a8727021122e44b87485ca283a6a7a142ef59b"
+     "at": "2026-12-04T12:36:58.126Z",
+     "sha256": "8636e2e88506150f88455359ab117fa97555cc64a0ecad376e314e90a75dc5aa"
     }
    ]
   },

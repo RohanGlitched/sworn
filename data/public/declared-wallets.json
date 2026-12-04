@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T10:58:59.805Z",
+ "at": "2026-12-04T12:46:01.744Z",
  "note": "Every wallet each filing declares, with its balance read from Solana mainnet now (token accounts, Squads vaults and owners resolved), beside Coingecko's total and circulating supply and, where Coingecko publishes one, its supply breakdown. c102 compares Coingecko's implied non-circulating supply with the declared locked, team, treasury and reserve wallets.",
  "coverage": {
   "filings": 12,
@@ -87,10 +87,10 @@
     {
      "address": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
      "role": "DAO Treasury Wallet",
-     "balance": 210140284.6970287
+     "balance": 210140405.97851625
     }
    ],
-   "declaredSum": 210140284.6970287,
+   "declaredSum": 210140405.97851625,
    "cgTotal": 1000000000,
    "cgCirculating": 551199585.5,
    "impliedNonCirculating": 448800414.5,
@@ -98,10 +98,10 @@
    "cgBreakdownNonCirculating": null,
    "c102": {
     "verdict": "cant_check",
-    "declaredNonCirculating": 210140284.6970287,
-    "gap": 238660129.8029713,
-    "gapPercentOfSupply": 24.20880267828336,
-    "gapUsd": 49178783.66745987
+    "declaredNonCirculating": 210140405.97851625,
+    "gap": 238660008.52148375,
+    "gapPercentOfSupply": 24.20879037593691,
+    "gapUsd": 49178758.675953984
    }
   },
   {
@@ -110,7 +110,7 @@
    "ticker": "JUP",
    "coingeckoId": "jupiter-exchange-solana",
    "filedDate": "2025-08-19",
-   "at": "2026-12-04T02:29:08.352Z",
+   "at": "2026-12-04T11:23:44.970Z",
    "declared": [
     {
      "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
@@ -125,7 +125,7 @@
     {
      "address": "8gMBNeKwXaoNi9bhbVUWFt4Uc5aobL9PeYMXfYDMePE2",
      "role": "Jupiter Burn Multisig",
-     "balance": 379621.562563
+     "balance": null
     },
     {
      "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
@@ -140,21 +140,21 @@
     {
      "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
      "role": "Jupiter Litterbox",
-     "balance": 197553631.276458
+     "balance": 197634997.844699
     }
    ],
-   "declaredSum": 3880415138.3249197,
-   "cgTotal": 6861485487.293249,
+   "declaredSum": 3880116883.330598,
+   "cgTotal": 6861485487.284073,
    "cgCirculating": 3319369204.37,
-   "impliedNonCirculating": 3542116282.9232492,
+   "impliedNonCirculating": 3542116282.914073,
    "cgBreakdownWallets": 0,
    "cgBreakdownNonCirculating": null,
    "c102": {
     "verdict": "cant_check",
     "declaredNonCirculating": 3382700001.6919603,
-    "gap": 159416281.2312889,
-    "gapPercentOfSupply": 2.3233494197829154,
-    "gapUsd": 37893250.04867737
+    "gap": 159416281.22211266,
+    "gapPercentOfSupply": 2.3233494196986824,
+    "gapUsd": 37893250.046496175
    }
   },
   {
@@ -262,7 +262,7 @@
     "verdict": "differs",
     "declaredNonCirculating": 189716232.89287606,
     "gap": -36119473.446086556,
-    "gapPercentOfSupply": -5.159948834824643,
+    "gapPercentOfSupply": -5.1599488998310585,
     "gapUsd": 674505.8829742542
    }
   },
@@ -272,7 +272,7 @@
    "ticker": "MPLX",
    "coingeckoId": "metaplex",
    "filedDate": "2026-06-18",
-   "at": "2026-12-04T00:36:37.205Z",
+   "at": "2026-12-04T12:40:01.666Z",
    "declared": [
     {
      "address": "3uNC2hrieK6Gs3TNpwu4GfpotCpsM2EZDWpPo8NF7zEi",
@@ -322,16 +322,16 @@
    ],
    "declaredSum": 520742839.515083,
    "cgTotal": 1000000000,
-   "cgCirculating": 470597924,
-   "impliedNonCirculating": 529402076,
+   "cgCirculating": 470597923,
+   "impliedNonCirculating": 529402077,
    "cgBreakdownWallets": 0,
    "cgBreakdownNonCirculating": null,
    "c102": {
     "verdict": "holds",
     "declaredNonCirculating": 509745336.149109,
-    "gap": 19656739.850890994,
-    "gapPercentOfSupply": 1.9657107946743726,
-    "gapUsd": 908154.3545594654
+    "gap": 19656740.850890994,
+    "gapPercentOfSupply": 1.9657108957474339,
+    "gapUsd": 908154.4007601255
    }
   },
   {
@@ -350,10 +350,10 @@
     {
      "address": "DdHDoz94o2WJmD9myRobHCwtx1bESpHTd4SSPe6VEZaz",
      "role": "buyback",
-     "balance": 89087857.264936
+     "balance": 89089142.398188
     }
    ],
-   "declaredSum": 371749977.572647,
+   "declaredSum": 371751262.705899,
    "cgTotal": 554997255.769483,
    "cgCirculating": 269963496.376178,
    "impliedNonCirculating": 285033759.39330494,
@@ -363,7 +363,7 @@
     "verdict": "holds",
     "declaredNonCirculating": 282662120.307711,
     "gap": 2371639.085593939,
-    "gapPercentOfSupply": 0.427324470753893,
+    "gapPercentOfSupply": 0.42732447076222013,
     "gapUsd": 3059414.420416181
    }
   },

@@ -1,8 +1,8 @@
 {
  "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
  "slug": "sworn-demo",
- "ruledAt": "2026-12-04T10:57:33.990Z",
- "runId": "run-20261204T105727Z",
+ "ruledAt": "2026-12-04T11:51:44.249Z",
+ "runId": "run-20261204T115138Z",
  "counts": {
   "holds": 10,
   "differs": 0,
@@ -48,7 +48,7 @@
     }
    ],
    "tolerance": "± 1 token; ± 0.05 points",
-   "rulingHash": "34eb734d46e6257efab6b77fd0b44fbea29b2798c371846153380a760998fa03",
+   "rulingHash": "fa1e7abb73cc02b4d7806a0ea98055f77de3f80807772ec44079f1847ebbec4a",
    "decidedBy": [
     "filing"
    ]
@@ -88,7 +88,7 @@
    "headline": "1,000,000,000 EXHBT on chain",
    "said": "Supply is 1,000,000,000 EXHBT.",
    "shows": "Chain supply is 1,000,000,000 EXHBT at slot 528,665,268.",
-   "rulingHash": "b5bd61f18c686d47d3baaff874261747300fa7f3f63201f1c3e7d1019504c5a7",
+   "rulingHash": "0732768bd673ad44f6aa59a032c50a1f8c0d996f88efe1acb5013a937b541c6a",
    "decidedBy": [
     "chain"
    ]
@@ -99,12 +99,12 @@
    "slug": "sworn-demo",
    "rule": "W-202",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T10:57:33.986Z",
+   "checkedAt": "2026-12-04T11:51:44.244Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Cured: 5,000,000 EXHBT returned",
    "said": "B4Pg…GmGC is locked until 30 Jun 2027; no transfers out.",
-   "shows": "The locked wallet holds 250,000,000 EXHBT, at least the 250,000,000 the filing locks. Its latest outflow, 5,000,000 EXHBT to 6Xkf…bBxU (tx R77bY6…c34DAM), came back in tx 2jQAsJ…ScKgPs, so the breach was cured. The history keeps both.",
+   "shows": "The locked wallet holds 250,000,000 EXHBT, at least the 250,000,000 the filing locks. Its latest outflow, 5,000,000 EXHBT to 6Xkf…bBxU (tx 5SC5y3…kpdJJK), came back in tx 53Usyd…eVAud3, so the breach was cured. The history keeps both.",
    "exhibits": [
     {
      "source": "solana-rpc",
@@ -121,11 +121,11 @@
       }
      ],
      "url": "https://api.devnet.solana.com",
-     "ms": 35,
-     "at": "2026-12-04T10:57:32.121Z",
-     "slot": 529361065,
-     "sha256": "edb79913b7873f18db18fdc45bb6a9ffb5d5defa2b84decbc418071038064095",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529361065},\"value\":null},\"id\":3}\n",
+     "ms": 345,
+     "at": "2026-12-04T11:51:42.387Z",
+     "slot": 529374601,
+     "sha256": "29150aa8f479a38f84aeedcadbc018e22fc4a7ce33f66eed6a2c73fcd3323144",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529374601},\"value\":null},\"id\":2}\n",
      "cached": false,
      "letter": "D"
     },
@@ -143,11 +143,11 @@
       }
      ],
      "url": "https://api.devnet.solana.com",
-     "ms": 259,
-     "at": "2026-12-04T10:57:32.381Z",
-     "slot": 529361067,
-     "sha256": "212489015b49dea2f965aefbc993d0d9b89011480f6dbbaa26e6f0ea2e5f4a28",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529361067},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"250000000000000\",\"decimals\":6,\"uiAmount\":250000000.0,\"uiAmountString\":\"250000000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":1844674…",
+     "ms": 236,
+     "at": "2026-12-04T11:51:42.623Z",
+     "slot": 529374601,
+     "sha256": "32a09d3282c663b75580c5bb45089d07df0b00b4c6b182d699961b1b64f4e89f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529374601},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"250000000000000\",\"decimals\":6,\"uiAmount\":250000000.0,\"uiAmountString\":\"250000000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":1844674…",
      "cached": false,
      "letter": "E"
     },
@@ -162,10 +162,10 @@
       }
      ],
      "url": "https://api.devnet.solana.com",
-     "ms": 602,
-     "at": "2026-12-04T10:57:32.987Z",
-     "sha256": "fcab35e688ca1da7b76889b023ae74f140dec4496b6b1affb5ab0ad9d2c3610f",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1796335568,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2jQAsJMgzEBFKfwmAyRVDG8ZG1tozkt5nEBgqGZFyJv2jgmTUGLcHCqrhAzh3VhxKv92asKeKaJEVg1tq4ScKgPs\",\"slot\":529168385,\"transactionIndex\":4},{\"blockTime\":1796335431,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"R77bY6GfNxujfkok7vTNeeditQy271J8asFwcZPZJm8Zf4qzbFndYkkCyJcNQopX9W7R1EQJAMx8XcXgic34DAM\",\"slot\":529167819,\"transactionIndex\":6},{\"blockTime\":1796334920,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"zpuBnaZnRfJL3iEwYZYoLipGmzDrPYG2gYz1w…",
+     "ms": 518,
+     "at": "2026-12-04T11:51:43.146Z",
+     "sha256": "ade3dea48fa5f228127737120512f1f095ec24447b3e1b9540a2ec12351dae0c",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1796384966,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"53Usydcj5wL6MQBao79zQ5Kh3o42Kagfa6VavWQxD43tZxYu7vMAjGq1gPUuv7ACKZXraabwib9PEPmE7aeVAud3\",\"slot\":529374032,\"transactionIndex\":22},{\"blockTime\":1796384837,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"5SC5y3JUPXqf1vNd9kk9k9qtsY1cUzDwSddHFonY15AnhAgAZ7LRko47SoqTcJ5btxdrxsdhUQrRaH1GnUkpdJJK\",\"slot\":529373496,\"transactionIndex\":9},{\"blockTime\":1796384316,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4C7Je3V9GifsSRSHeKY6VaGc1vt1iBtwXXm…",
      "cached": false,
      "letter": "F"
     },
@@ -180,9 +180,9 @@
       }
      ],
      "url": "https://api.devnet.solana.com",
-     "ms": 454,
-     "at": "2026-12-04T10:57:33.443Z",
-     "sha256": "cb25e46ad4afd75669d79e10a4d2c05f508570bea27b67810bceda6b67611319",
+     "ms": 502,
+     "at": "2026-12-04T11:51:43.649Z",
+     "sha256": "69198f6fdb57f344b322b10df8940cfccc07b4c80bd08bf260c3eaff7b89bc53",
      "excerpt": "0 transactions read",
      "cached": false,
      "letter": "G"
@@ -192,51 +192,51 @@
      "label": "getTransaction, 24 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.devnet.solana.com",
-     "at": "2026-12-04T10:57:33.955Z",
-     "excerpt": "24 balance changes; newest 24 of 63 read",
+     "at": "2026-12-04T11:51:44.183Z",
+     "excerpt": "24 balance changes; newest 24 of 71 read",
      "letter": "H"
     }
    ],
-   "slot": 529361067,
+   "slot": 529374601,
    "timeline": [
     {
-     "at": "2026-12-03T21:17:36.000Z",
-     "tx": "2RYaswhk7n1xHTPcLLUUKCdgw2BnWQYF17rYvCbdHit5Ep68tKvQU88CdzXQjAMPZVUbgcdGavPvXsJbQSeQFTNb",
+     "at": "2026-12-04T11:22:22.000Z",
+     "tx": "4uCAegDuYjnJ66TSS64yKAcbJQHJvwvJ1PhiKDZJZYvKtdBkzN2RrxCDhqF2fu9syrghogfWD6oBpVPmsmjV33wx",
      "change": -5000000,
      "balanceAfter": 0,
      "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
     },
     {
-     "at": "2026-12-03T21:19:45.000Z",
-     "tx": "5RoYeaEhnsVt3UZT8b2kfXnXajqybPcUXiH1JncMiv5XVtNr8YkdEpRwES6KY5sJwMLoRTwLDWrcqUhaoRJrLLtc",
+     "at": "2026-12-04T11:24:33.000Z",
+     "tx": "HJ7s3n1d6PrpVA8qewCr3eSWEdEsvmvyfhrVfLoyfiYYHdA5VpGmJAtkHTf9jiu9SiZuHecdLAaYBGEabVNaZj6",
      "change": 5000000,
      "balanceAfter": 0,
      "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
     },
     {
-     "at": "2026-12-03T21:53:06.000Z",
-     "tx": "Y9Eqr1jFXa2NiemtXkgg3wmgQSwQXkGi343KoXdADbPbWUS4rsyqMjhQt8QB1oBfKqbnNy1u7jD17vLbS2qvN9R",
+     "at": "2026-12-04T11:36:26.000Z",
+     "tx": "3Tr4zybQaSaEYB3Xe3MFZiowSCTzt4mmuCNnBnECDh6Xp6w3soqT8oyG1D9Bi4YWmFaqYYHeKsTPn8tNkr8ycAaw",
      "change": -5000000,
      "balanceAfter": 0,
      "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
     },
     {
-     "at": "2026-12-03T21:55:20.000Z",
-     "tx": "zpuBnaZnRfJL3iEwYZYoLipGmzDrPYG2gYz1wHaW7FuKwsR8ZTQBHfA4PBgLuTqJFmxJzqT3DpGKrcVBLy6cKNu",
+     "at": "2026-12-04T11:38:36.000Z",
+     "tx": "4C7Je3V9GifsSRSHeKY6VaGc1vt1iBtwXXmh7RfyambVCA9tX28gGRvNJBMLvbfKUfLAmzBg6i17bAihpDzGChf8",
      "change": 5000000,
      "balanceAfter": 0,
      "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
     },
     {
-     "at": "2026-12-03T22:03:51.000Z",
-     "tx": "R77bY6GfNxujfkok7vTNeeditQy271J8asFwcZPZJm8Zf4qzbFndYkkCyJcNQopX9W7R1EQJAMx8XcXgic34DAM",
+     "at": "2026-12-04T11:47:17.000Z",
+     "tx": "5SC5y3JUPXqf1vNd9kk9k9qtsY1cUzDwSddHFonY15AnhAgAZ7LRko47SoqTcJ5btxdrxsdhUQrRaH1GnUkpdJJK",
      "change": -5000000,
      "balanceAfter": 0,
      "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
     },
     {
-     "at": "2026-12-03T22:06:08.000Z",
-     "tx": "2jQAsJMgzEBFKfwmAyRVDG8ZG1tozkt5nEBgqGZFyJv2jgmTUGLcHCqrhAzh3VhxKv92asKeKaJEVg1tq4ScKgPs",
+     "at": "2026-12-04T11:49:26.000Z",
+     "tx": "53Usydcj5wL6MQBao79zQ5Kh3o42Kagfa6VavWQxD43tZxYu7vMAjGq1gPUuv7ACKZXraabwib9PEPmE7aeVAud3",
      "change": 5000000,
      "balanceAfter": 0,
      "counterparty": "6XkfZzjMpYP8Mz9Jqz1KLoF6dUQANT9ey5qwF9ojbBxU"
@@ -247,7 +247,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "4354dfe268b81396bd9088843ee4e26577b678814e5ea043015525bfdbcdd82c"
+   "rulingHash": "775ef35f1155667322dd8f217cde5bbd957170c3891dbecf59f39a607d47f6ee"
   },
   {
    "claimId": "sworn-demo-c04",
@@ -311,7 +311,7 @@
    "said": "Treasury 5ffs…t2ef holds EXHBT for this role.",
    "shows": "The wallet holds 600,000,000 EXHBT at slot 528,665,275.",
    "tolerance": "> 0.01% of supply or $1,000",
-   "rulingHash": "27ae329afccbd91855181948eaa5cc45477ff72928db006a29ecf8de78beddcb",
+   "rulingHash": "80d84a1e6820fa7dc1393bc8db9e3605b6ced55f9b573419472de8009c8b387b",
    "decidedBy": [
     "chain"
    ]
@@ -378,7 +378,7 @@
    "said": "Team vesting wallet B4Pg…GmGC holds EXHBT for this role.",
    "shows": "The wallet holds 250,000,000 EXHBT at slot 528,665,269.",
    "tolerance": "> 0.01% of supply or $1,000",
-   "rulingHash": "f6c025175d027a4e35fa7f3afa24ce32a3d63d31bc7bd55a4a992e084a0990cf",
+   "rulingHash": "ab22b99a983674914c19dbaf944c59b03fdcf81c4d23a659d701203ce518ab49",
    "decidedBy": [
     "chain"
    ]
@@ -445,7 +445,7 @@
    "said": "Market-maker loan wallet EYeo…k7gP holds EXHBT for this role.",
    "shows": "The wallet holds 10,000,000 EXHBT at slot 528,665,275.",
    "tolerance": "> 0.01% of supply or $1,000",
-   "rulingHash": "c813591f80d3ff3423e092e282749666cb98b8156646549670f349b59425ad6c",
+   "rulingHash": "4372b9224dc2d97587845f3ecc457de3058d6f2b03ab158115be6ec749125281",
    "decidedBy": [
     "chain"
    ]
@@ -512,7 +512,7 @@
    "said": "Reserve CAht…7JgA holds EXHBT for this role.",
    "shows": "The wallet holds 140,000,000 EXHBT at slot 528,665,277.",
    "tolerance": "> 0.01% of supply or $1,000",
-   "rulingHash": "acefe06ecb332bcbe642ea3fd0c14e94ecf32d633aca4a68f1f58246920bad2e",
+   "rulingHash": "a349f5a18617a8744b999938c9fc28fd343f6a3e5a60fa775b4c668da33d6703",
    "decidedBy": [
     "chain"
    ]
@@ -553,7 +553,7 @@
     }
    ],
    "slot": 528665268,
-   "rulingHash": "fd75dda095cef96624c190101ab4369d89210918eccd53e9f2ba3e9a0bc448ee",
+   "rulingHash": "442230a1797f1b22c1fa5ada76ab7a672f0f46c04e2358e2304d8e2fc32e8846",
    "decidedBy": [
     "chain"
    ]
@@ -593,7 +593,7 @@
     }
    ],
    "slot": 528665268,
-   "rulingHash": "33ac93af873a80aa5d958f8f7acf5b0aac57d701271701756eccecaafa6a862f",
+   "rulingHash": "819607c1956057ce325a3496f1aa7dcd1664e3b4597a863fb7726433fcf10c01",
    "decidedBy": [
     "chain"
    ]
@@ -633,7 +633,7 @@
     }
    ],
    "slot": 528665268,
-   "rulingHash": "31b8b579d9452d2759b2874eb3545f50f963c90f904286ce056827e37519b648",
+   "rulingHash": "5d5c04b94fd5adb25e5c90e4c891623751f576c703c4d6d5119ecd14b03da4f5",
    "decidedBy": [
     "chain"
    ]
@@ -699,7 +699,7 @@
    ],
    "slot": 528665277,
    "class": "existence",
-   "rulingHash": "87fb4c5f42ce86e1fea67c980834c8e5a1bae66c471aec1a9597d7f45c1d8945",
+   "rulingHash": "d1ad36429da194c80ceba3fa3522f2c7fcc48cf5c0ce08fa1e259ad3b1ffc244",
    "decidedBy": []
   }
  ],

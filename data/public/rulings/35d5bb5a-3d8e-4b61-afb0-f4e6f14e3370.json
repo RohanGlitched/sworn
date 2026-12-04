@@ -1,8 +1,8 @@
 {
  "filingId": "35d5bb5a-3d8e-4b61-afb0-f4e6f14e3370",
  "slug": "avici",
- "ruledAt": "2026-12-04T08:11:49.691Z",
- "runId": "run-20261204T080515Z",
+ "ruledAt": "2026-12-04T11:06:51.331Z",
+ "runId": "run-20261204T110504Z",
  "counts": {
   "holds": 3,
   "differs": 0,
@@ -25,12 +25,12 @@
    "slug": "avici",
    "rule": "W-201",
    "ruleVersion": 5,
-   "checkedAt": "2026-12-04T08:11:46.682Z",
+   "checkedAt": "2026-12-04T11:06:47.978Z",
    "verdict": "cant_check",
    "headline": "Never held AVICI directly",
    "said": "spending-limit authorised wallet 5Xmg…9D7g holds AVICI for this role.",
    "shows": "Never held AVICI directly",
-   "note": "The wallet holds 0 AVICI at slot 477,301,977 and its token accounts show no AVICI movements. The filing labels it \"spending-limit authorised wallet\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "note": "The wallet holds 0 AVICI at slot 477,351,047 and its token accounts show no AVICI movements. The filing labels it \"spending-limit authorised wallet\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -48,11 +48,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 45,
-     "at": "2026-12-04T08:11:43.244Z",
-     "slot": 477301976,
-     "sha256": "ea482f82a9b70ce93b4b460f38e230480d4a64c5b56ba491513b56179a7c3584",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301976},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":91337830,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1909}\n",
+     "ms": 49,
+     "at": "2026-12-04T11:06:46.726Z",
+     "slot": 477351046,
+     "sha256": "c0e8c5bb8050ef3856e15f5a72abd2f1d70e0247e2ffa8a70b4a8a72fcb13506",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351046},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":91337830,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":192}\n",
      "cached": false,
      "letter": "A"
     },
@@ -70,11 +70,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 269,
-     "at": "2026-12-04T08:11:43.513Z",
-     "slot": 477301977,
-     "sha256": "13d4feeabb4e5fc8a590490f5845a5b41cc540c8ca5b14c67cb755a3f241e6ef",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477301977,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":1910}",
+     "ms": 267,
+     "at": "2026-12-04T11:06:46.993Z",
+     "slot": 477351047,
+     "sha256": "cff908b620ea9beb5f596add5cf256e03a9934a5da7566431091952dc591c836",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477351047,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":193}",
      "cached": false,
      "letter": "B"
     },
@@ -100,11 +100,11 @@
        "limit": 1000
       }
      ],
-     "url": "https://api.mainnet-beta.solana.com",
-     "ms": 783,
-     "at": "2026-12-04T08:11:44.529Z",
-     "sha256": "e00948bbcfed2167c95915042cdbddbcee0f203c0d625f9bdd2a5871a0665321",
-     "excerpt": "366 transactions read",
+     "url": "https://solana-rpc.publicnode.com",
+     "ms": 106,
+     "at": "2026-12-04T11:06:47.335Z",
+     "sha256": "3cfbd7783ca1de1418c30bbce2f03fb2fe84c421808eb67fd9dd714403e4aee2",
+     "excerpt": "0 transactions read",
      "cached": false,
      "letter": "D"
     },
@@ -112,8 +112,8 @@
      "source": "solana-rpc",
      "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
-     "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T08:11:46.136Z",
+     "url": "https://solana-rpc.publicnode.com",
+     "at": "2026-12-04T11:06:47.335Z",
      "excerpt": "0 balance changes",
      "letter": "E"
     }
@@ -121,7 +121,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T02:32:51.298Z",
    "evidenceRoot": "c30081983da148bb65ace8abace4a981f1732a8de8be8240a2d8566896264958",
-   "rulingHash": "b83189220e2f1d33fa38d24da7ad399361ae36fe85ec8666c827232c23710299"
+   "rulingHash": "e08360ee7ce4797fca8b615f63a2a83e2d8ad173b9e3587f832b6f9efc19b716"
   },
   {
    "claimId": "avici-c03",
@@ -129,12 +129,12 @@
    "slug": "avici",
    "rule": "W-201",
    "ruleVersion": 5,
-   "checkedAt": "2026-12-04T08:11:47.045Z",
+   "checkedAt": "2026-12-04T11:06:48.776Z",
    "verdict": "cant_check",
    "headline": "Never held AVICI directly",
    "said": "spending-limit authorised wallet G7qs…iBiQ holds AVICI for this role.",
    "shows": "Never held AVICI directly",
-   "note": "The wallet holds 0 AVICI at slot 477,301,993 and its token accounts show no AVICI movements. The filing labels it \"spending-limit authorised wallet\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "note": "The wallet holds 0 AVICI at slot 477,351,053 and its token accounts show no AVICI movements. The filing labels it \"spending-limit authorised wallet\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -152,11 +152,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T08:11:46.182Z",
-     "slot": 477301989,
-     "sha256": "710cc35ee0ee3ac8beb69395c6197b42b1cd34beb294c9490be3a05b42347844",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301989},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":19834493,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1913}\n",
+     "ms": 139,
+     "at": "2026-12-04T11:06:47.475Z",
+     "slot": 477351049,
+     "sha256": "74b21aef10f025718352586e1fee85d1c7815f63c7375534d2ff49b4165b97af",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351049},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":19834493,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":196}\n",
      "cached": false,
      "letter": "F"
     },
@@ -174,11 +174,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 274,
-     "at": "2026-12-04T08:11:46.956Z",
-     "slot": 477301993,
-     "sha256": "d5afc703f7d4296d798dd7de27990b8811a587bc1ff04c6512a6617a265da6e8",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477301993,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":1916}",
+     "ms": 261,
+     "at": "2026-12-04T11:06:48.240Z",
+     "slot": 477351053,
+     "sha256": "afc084efc7e4d2792be2d37b6c39db27f2e38fa4109d8629f21074b94d6195b3",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477351053,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":199}",
      "cached": false,
      "letter": "G"
     },
@@ -204,11 +204,11 @@
        "limit": 1000
       }
      ],
-     "url": "https://solana-rpc.publicnode.com",
-     "ms": 87,
-     "at": "2026-12-04T08:11:47.044Z",
-     "sha256": "c448d3a6afe40eb0758e70ab5673ba6907aba2ed1c80a9824a2b45053d8a626f",
-     "excerpt": "0 transactions read",
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 465,
+     "at": "2026-12-04T11:06:48.706Z",
+     "sha256": "56c01794ffd7eeac7a131682403df2b51cd5d02fd19d194c0a05a248830ef4c5",
+     "excerpt": "13 transactions read",
      "cached": false,
      "letter": "I"
     },
@@ -216,8 +216,8 @@
      "source": "solana-rpc",
      "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
-     "url": "https://solana-rpc.publicnode.com",
-     "at": "2026-12-04T08:11:47.044Z",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-04T11:06:48.776Z",
      "excerpt": "0 balance changes",
      "letter": "J"
     }
@@ -225,7 +225,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T02:32:57.917Z",
    "evidenceRoot": "0c1ceb3f4722cc4802d6daf5bfd3425167ba6406d2667d8fa3c7354adee78ba2",
-   "rulingHash": "4ac984d1af59c087bd14271162695ae7396a4bf6de0def469dd11af90c1d61e2"
+   "rulingHash": "b9880200eb712d292709c1f2be654cc3afde4d0e9641506872da9c4a1f202bc9"
   },
   {
    "claimId": "avici-c04",
@@ -233,13 +233,13 @@
    "slug": "avici",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:11:47.436Z",
+   "checkedAt": "2026-12-04T11:06:49.075Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Futarchy program upgrade authority: 6awyHM…Msb4sf.",
-   "shows": "An account exists at 6awyHM…Msb4sf, owned by the System program (a plain wallet), at slot 477,301,990. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 6awyHM…Msb4sf, owned by the System program (a plain wallet), at slot 477,351,050. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -258,17 +258,17 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 250,
-     "at": "2026-12-04T08:11:46.432Z",
-     "slot": 477301990,
-     "sha256": "f05ffd51c6c1f999c5afc7179f5fc3b91b40d3725a695937a24867fae306b15b",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301990},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":7773899475,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1914}\n",
+     "at": "2026-12-04T11:06:47.725Z",
+     "slot": 477351050,
+     "sha256": "2614461094ff7faad2c641713cf9d7258bfb80f676621e2a3c31489027f6199b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351050},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":7773899475,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":197}\n",
      "cached": false,
      "letter": "K"
     }
    ],
-   "slot": 477301990,
+   "slot": 477351050,
    "decidedBy": [],
-   "rulingHash": "a034c1361089d1e93f588d90df7f92eb4e1c2ede77d3ca8b6c30c0c9e6c85311"
+   "rulingHash": "958b9cfc9c8d3b3507298668005ff5159208691d56631eb39477c04d35295aec"
   },
   {
    "claimId": "avici-c05",
@@ -276,13 +276,13 @@
    "slug": "avici",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:11:47.684Z",
+   "checkedAt": "2026-12-04T11:06:49.324Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "administrator address: CWGawa…zesgY2.",
-   "shows": "An account exists at CWGawa…zesgY2, owned by the System program (a plain wallet), at slot 477,301,991. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at CWGawa…zesgY2, owned by the System program (a plain wallet), at slot 477,351,052. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -300,18 +300,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 250,
-     "at": "2026-12-04T08:11:46.682Z",
-     "slot": 477301991,
-     "sha256": "a091a347fa076a71d3fa0d85b74fe7fc5d265b73b05e14d3fb11992a45c2022e",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301991},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1493388797,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1915}\n",
+     "ms": 252,
+     "at": "2026-12-04T11:06:47.978Z",
+     "slot": 477351052,
+     "sha256": "bcda292a19c8d439eca333c32a20220d0be315cafc39317085cac4ec578020b8",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351052},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1493388797,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":198}\n",
      "cached": false,
      "letter": "L"
     }
    ],
-   "slot": 477301991,
+   "slot": 477351052,
    "decidedBy": [],
-   "rulingHash": "d85d8bc9d3cd9d43b233ee837705a68a0a651bf18bda1bea7ac06526af8a5ae7"
+   "rulingHash": "28342079976ed03577367e3878656eb898456531f6dd939454ff70c5e1bcfdc6"
   },
   {
    "claimId": "avici-c06",
@@ -319,12 +319,12 @@
    "slug": "avici",
    "rule": "T-003",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T08:11:47.685Z",
+   "checkedAt": "2026-12-04T11:06:49.324Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No freeze authority",
    "said": "There is no freeze authority.",
-   "shows": "No freeze authority on the mint at slot 477,301,978. Coingecko token info agrees (freeze_authority: null).",
+   "shows": "No freeze authority on the mint at slot 477,351,048. Coingecko token info agrees (freeze_authority: null).",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -338,11 +338,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 230,
-     "at": "2026-12-04T08:11:43.744Z",
-     "slot": 477301978,
-     "sha256": "fcaf0d7c0396c0e5a45f94d6ee6382d2b4a7d65f6cca5020effb471d284c0e00",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301978},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498710999\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1911}\n",
+     "ms": 234,
+     "at": "2026-12-04T11:06:47.228Z",
+     "slot": 477351048,
+     "sha256": "837c50d86070c471edcbcb5d0755353306964ba721c63603c4d522655ef25d9e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351048},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498710999\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":194}\n",
      "cached": false,
      "letter": "Q"
     },
@@ -359,13 +359,13 @@
      "letter": "R"
     }
    ],
-   "slot": 477301978,
+   "slot": 477351048,
    "decidedBy": [
     "chain"
    ],
    "cgAsOf": "2026-12-04T02:32:59.201Z",
    "evidenceRoot": "590ce6da7b3fab4baa0fa8a4f03f3c47c8c8c02e93e46afb1fbe846cd18d5811",
-   "rulingHash": "d1ace3bc88367a299880036d44d1893c61250d6c9d3fe2cfdea6cdd8561e616b"
+   "rulingHash": "ad2b26069efc2b7fab9bc87e66b6f51bad60485badff512f247917516ff3b7e3"
   },
   {
    "claimId": "avici-c07",
@@ -373,12 +373,12 @@
    "slug": "avici",
    "rule": "T-002",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T08:11:47.685Z",
+   "checkedAt": "2026-12-04T11:06:49.324Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Mint authority DGgY…622G",
    "said": "A mint authority exists (held).",
-   "shows": "Mint authority is DGgYoU…2j622G at slot 477,301,978. Sources disagree: Coingecko says mint_authority null. The chain is followed.",
+   "shows": "Mint authority is DGgYoU…2j622G at slot 477,351,048. Sources disagree: Coingecko says mint_authority null. The chain is followed.",
    "tolerance": "exact",
    "note": "Coingecko and the chain disagree.",
    "exhibits": [
@@ -393,11 +393,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 230,
-     "at": "2026-12-04T08:11:43.744Z",
-     "slot": 477301978,
-     "sha256": "fcaf0d7c0396c0e5a45f94d6ee6382d2b4a7d65f6cca5020effb471d284c0e00",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301978},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498710999\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1911}\n",
+     "ms": 234,
+     "at": "2026-12-04T11:06:47.228Z",
+     "slot": 477351048,
+     "sha256": "837c50d86070c471edcbcb5d0755353306964ba721c63603c4d522655ef25d9e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351048},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498710999\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":194}\n",
      "cached": false,
      "letter": "Q"
     },
@@ -414,13 +414,13 @@
      "letter": "R"
     }
    ],
-   "slot": 477301978,
+   "slot": 477351048,
    "decidedBy": [
     "chain"
    ],
    "cgAsOf": "2026-12-04T02:32:59.201Z",
    "evidenceRoot": "590ce6da7b3fab4baa0fa8a4f03f3c47c8c8c02e93e46afb1fbe846cd18d5811",
-   "rulingHash": "0cf0c114e66a36a0263c629d62c6349e455858cd56756e2b3c85000e7c45d984"
+   "rulingHash": "dfdc5f56839af7503db1ec7fde137d9b2efef3b20e1106c6746d09da20a8d703"
   },
   {
    "claimId": "avici-c11",
@@ -428,13 +428,13 @@
    "slug": "avici",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T08:11:47.686Z",
+   "checkedAt": "2026-12-04T11:06:49.324Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
    "headline": "SPL Token mint, 12,899,498.71 AVICI on chain",
    "said": "The token's mint on Solana is BANKJm…UAmeta.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to avici, slot 477,301,978.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to avici, slot 477,351,048.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -448,11 +448,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 230,
-     "at": "2026-12-04T08:11:43.744Z",
-     "slot": 477301978,
-     "sha256": "fcaf0d7c0396c0e5a45f94d6ee6382d2b4a7d65f6cca5020effb471d284c0e00",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301978},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498710999\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1911}\n",
+     "ms": 234,
+     "at": "2026-12-04T11:06:47.228Z",
+     "slot": 477351048,
+     "sha256": "837c50d86070c471edcbcb5d0755353306964ba721c63603c4d522655ef25d9e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351048},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498710999\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":194}\n",
      "cached": false,
      "letter": "Q"
     },
@@ -469,13 +469,13 @@
      "letter": "R"
     }
    ],
-   "slot": 477301978,
+   "slot": 477351048,
    "decidedBy": [
     "chain"
    ],
    "cgAsOf": "2026-12-04T02:32:59.201Z",
    "evidenceRoot": "590ce6da7b3fab4baa0fa8a4f03f3c47c8c8c02e93e46afb1fbe846cd18d5811",
-   "rulingHash": "b9d7e588a1417defa7eb388f9ea9adebdd0c58a094f25d032660c3ab7ad1c410"
+   "rulingHash": "24f57660c7a47e959fefd42e6290c944439108ad47dbbadeeb33f1492dc3680b"
   }
  ],
  "struck": [
@@ -648,10 +648,10 @@
  "priceUsd": 0.23757,
  "supplyNow": 12899498.710999,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {
@@ -827,11 +827,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 230,
-     "at": "2026-12-04T08:11:43.744Z",
-     "slot": 477301978,
-     "sha256": "fcaf0d7c0396c0e5a45f94d6ee6382d2b4a7d65f6cca5020effb471d284c0e00",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301978},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498710999\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1911}\n",
+     "ms": 234,
+     "at": "2026-12-04T11:06:47.228Z",
+     "slot": 477351048,
+     "sha256": "837c50d86070c471edcbcb5d0755353306964ba721c63603c4d522655ef25d9e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351048},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G\",\"supply\":\"12899498710999\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":516894660,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":194}\n",
      "cached": false,
      "letter": "Q"
     }

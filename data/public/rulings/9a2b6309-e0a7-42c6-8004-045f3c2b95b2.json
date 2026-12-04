@@ -1,8 +1,8 @@
 {
  "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
  "slug": "jurassic-finance",
- "ruledAt": "2026-12-04T08:12:19.188Z",
- "runId": "run-20261204T080515Z",
+ "ruledAt": "2026-12-04T12:36:01.970Z",
+ "runId": "run-20261204T121726Z",
  "counts": {
   "holds": 5,
   "differs": 0,
@@ -25,13 +25,13 @@
    "slug": "jurassic-finance",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T08:12:11.403Z",
+   "checkedAt": "2026-12-04T12:35:51.650Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "SPL Token mint, 37,798,398.52 RAWR on chain",
+   "headline": "SPL Token mint, 37,798,398.5 RAWR on chain",
    "said": "The token's mint on Solana is 4K1m7g…3umeta.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to jurassic-finance, slot 477,302,060.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to jurassic-finance, slot 477,375,907.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -46,10 +46,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 232,
-     "at": "2026-12-04T08:12:01.316Z",
-     "slot": 477302060,
-     "sha256": "6cc2a2141db7c5cbbe933d977a0c538dffb1b16485573aa02ac3cc1cba14aec0",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302060},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398517466\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1959}\n",
+     "at": "2026-12-04T12:35:35.016Z",
+     "slot": 477375907,
+     "sha256": "b931772dae6bad655359b3817982d73aadeac493f3b45288d76f9d4166443fd2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375907},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398499054\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4645}\n",
      "cached": false,
      "letter": "BG"
     },
@@ -66,13 +66,13 @@
      "letter": "O"
     }
    ],
-   "slot": 477302060,
+   "slot": 477375907,
    "decidedBy": [
     "chain"
    ],
    "cgAsOf": "2026-12-04T05:45:50.372Z",
    "evidenceRoot": "d3edd1017235384dce2bf48d461f01e303eb2a0d5833c093dab3faf6530d6ff8",
-   "rulingHash": "12b595606f0218ba5bb34dc40cad324a41771400b6a6a5d8938091f127d6f3cb"
+   "rulingHash": "ae19c64fd9b144c682c9e878e17b251e73744660590b2e22ff9b55907277ea10"
   },
   {
    "claimId": "jurassic-finance-c02",
@@ -80,12 +80,12 @@
    "slug": "jurassic-finance",
    "rule": "T-003",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T08:12:11.404Z",
+   "checkedAt": "2026-12-04T12:35:51.651Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No freeze authority",
    "said": "There is no freeze authority.",
-   "shows": "No freeze authority on the mint at slot 477,302,060. Coingecko token info agrees (freeze_authority: null).",
+   "shows": "No freeze authority on the mint at slot 477,375,907. Coingecko token info agrees (freeze_authority: null).",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -100,10 +100,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 232,
-     "at": "2026-12-04T08:12:01.316Z",
-     "slot": 477302060,
-     "sha256": "6cc2a2141db7c5cbbe933d977a0c538dffb1b16485573aa02ac3cc1cba14aec0",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302060},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398517466\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1959}\n",
+     "at": "2026-12-04T12:35:35.016Z",
+     "slot": 477375907,
+     "sha256": "b931772dae6bad655359b3817982d73aadeac493f3b45288d76f9d4166443fd2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375907},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398499054\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4645}\n",
      "cached": false,
      "letter": "BG"
     },
@@ -120,13 +120,13 @@
      "letter": "O"
     }
    ],
-   "slot": 477302060,
+   "slot": 477375907,
    "decidedBy": [
     "chain"
    ],
    "cgAsOf": "2026-12-04T05:45:50.372Z",
    "evidenceRoot": "d3edd1017235384dce2bf48d461f01e303eb2a0d5833c093dab3faf6530d6ff8",
-   "rulingHash": "8a0db4d83484ec13feb0bca6b422cc32311f100b275271155356946f77214ce8"
+   "rulingHash": "af17ab4d740f870c950ceb8a358f0aa40ae3ba4b5507acb222d99dce998c7a5e"
   },
   {
    "claimId": "jurassic-finance-c04",
@@ -134,7 +134,7 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:11.706Z",
+   "checkedAt": "2026-12-04T12:35:51.956Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "class": "existence",
@@ -158,11 +158,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 159,
-     "at": "2026-12-04T08:12:01.573Z",
-     "slot": 477302062,
-     "sha256": "1402726ed60c4f76db86acdc346877c5887dec0f9c9284e23f9aa8408d528db7",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302062},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":5025120,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":594}},\"id\":1961}\n",
+     "ms": 43,
+     "at": "2026-12-04T12:35:38.139Z",
+     "slot": 477375922,
+     "sha256": "f7467d7e921573d6ef3baae9db5f9b05a11ed671675dd971ee3f85a9f359591a",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375922},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":5025120,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":594}},\"id\":4647}\n",
      "cached": false,
      "letter": "E"
     },
@@ -177,11 +177,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T08:12:11.705Z",
-     "slot": 477302109,
-     "sha256": "0740906a543f27b95e04ebd200f3f9a5bb06aa361fa8fc582a45206d7733cbe1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302109},\"value\":{\"data\":[\"owkvHzRVxTEAvhqapgAZ4ggAAAAAAAAAAE10EmsAAAAAKQwHagAAAAB1NwfOBgAAAAAAAAAAAAAAdTcHzgYAAAAAAAAAAAAAAADKmjsAAAAAAAAAAAAAAAAAyBeoBAAAAAAAAAAAAAAAAAAAACq0PAYLAAAAu6GSY4kBAABRqB4lAAAAACMrumMEAAAAAACgJxKMHCsCAAAAAAAAADEwYBesKk/lxq7FUlXW0ueguvIgkVKDauQPxkynsaUDxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFLw6jsjXZx4u67orVpdmBj1Qs4o5pdNAFbauLU4feVhF/YyNIOV2Wzapdl7p1RUkVL4195/lStMteFAeueK5foAAAAAAAAAAAel1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/8JUMFfQi4ph3n0Q+uHSZhriqPoKBotKAijw/WLzCcDiL/lNfGzzQamtXnLBYEaDNk5jAzEx…",
+     "ms": 253,
+     "at": "2026-12-04T12:35:51.955Z",
+     "slot": 477375986,
+     "sha256": "25fc2f224ca40a7a9af538aca3a07219ca72d5141d6e994275fcae99e4b96638",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375986},\"value\":{\"data\":[\"owkvHzRVxTEAaDjRD+Ji4wgAAAAAAAAAAJimEmsAAAAAKQwHagAAAADjWqZpBgAAAAAAAAAAAAAA41qmaQYAAAAAAAAAAAAAAADKmjsAAAAAAAAAAAAAAAAAyBeoBAAAAAAAAAAAAAAAAAAAAFCW3+0KAAAAmnSH0IwBAAA0zx4lAAAAAL+7J2gEAAAAAACgJxKMHCsCAAAAAAAAADEwYBesKk/lxq7FUlXW0ueguvIgkVKDauQPxkynsaUDxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFLw6jsjXZx4u67orVpdmBj1Qs4o5pdNAFbauLU4feVhF/YyNIOV2Wzapdl7p1RUkVL4195/lStMteFAeueK5foAAAAAAAAAAAel1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/8JUMFfQi4ph3n0Q+uHSZhriqPoKBotKAijw/WLzCcDiL/lNfGzzQamtXnLBYEaDNk5jAzEx…",
      "cached": false,
      "letter": "AF"
     },
@@ -196,18 +196,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T08:12:11.705Z",
-     "slot": 477302109,
-     "sha256": "0740906a543f27b95e04ebd200f3f9a5bb06aa361fa8fc582a45206d7733cbe1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302109},\"value\":{\"data\":[\"owkvHzRVxTEAvhqapgAZ4ggAAAAAAAAAAE10EmsAAAAAKQwHagAAAAB1NwfOBgAAAAAAAAAAAAAAdTcHzgYAAAAAAAAAAAAAAADKmjsAAAAAAAAAAAAAAAAAyBeoBAAAAAAAAAAAAAAAAAAAACq0PAYLAAAAu6GSY4kBAABRqB4lAAAAACMrumMEAAAAAACgJxKMHCsCAAAAAAAAADEwYBesKk/lxq7FUlXW0ueguvIgkVKDauQPxkynsaUDxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFLw6jsjXZx4u67orVpdmBj1Qs4o5pdNAFbauLU4feVhF/YyNIOV2Wzapdl7p1RUkVL4195/lStMteFAeueK5foAAAAAAAAAAAel1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/8JUMFfQi4ph3n0Q+uHSZhriqPoKBotKAijw/WLzCcDiL/lNfGzzQamtXnLBYEaDNk5jAzEx…",
+     "ms": 253,
+     "at": "2026-12-04T12:35:51.955Z",
+     "slot": 477375986,
+     "sha256": "25fc2f224ca40a7a9af538aca3a07219ca72d5141d6e994275fcae99e4b96638",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375986},\"value\":{\"data\":[\"owkvHzRVxTEAaDjRD+Ji4wgAAAAAAAAAAJimEmsAAAAAKQwHagAAAADjWqZpBgAAAAAAAAAAAAAA41qmaQYAAAAAAAAAAAAAAADKmjsAAAAAAAAAAAAAAAAAyBeoBAAAAAAAAAAAAAAAAAAAAFCW3+0KAAAAmnSH0IwBAAA0zx4lAAAAAL+7J2gEAAAAAACgJxKMHCsCAAAAAAAAADEwYBesKk/lxq7FUlXW0ueguvIgkVKDauQPxkynsaUDxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFLw6jsjXZx4u67orVpdmBj1Qs4o5pdNAFbauLU4feVhF/YyNIOV2Wzapdl7p1RUkVL4195/lStMteFAeueK5foAAAAAAAAAAAel1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/8JUMFfQi4ph3n0Q+uHSZhriqPoKBotKAijw/WLzCcDiL/lNfGzzQamtXnLBYEaDNk5jAzEx…",
      "cached": false,
      "letter": "AF"
     }
    ],
-   "slot": 477302062,
+   "slot": 477375922,
    "decidedBy": [],
-   "rulingHash": "da8e508db6aa2437ec374d3834038d1ce6d8b6d0ddc1a40d0ef3a885849d0a5b"
+   "rulingHash": "bfd4e80446a2582c5705f0bdbc3e34d9e999b2e81425c7ac0d70c961935fd00e"
   },
   {
    "claimId": "jurassic-finance-c05",
@@ -215,13 +215,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:11.955Z",
+   "checkedAt": "2026-12-04T12:35:52.203Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "DAO account: 6wmteH…jCHcG1.",
-   "shows": "An account exists at 6wmteH…jCHcG1, owned by FUTARE…YfUxKq, at slot 477,302,063. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 6wmteH…jCHcG1, owned by FUTARE…YfUxKq, at slot 477,375,924. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -239,31 +239,31 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T08:12:01.829Z",
-     "slot": 477302063,
-     "sha256": "3337b3ce7abe1c887ffcb3bec70e2ca9e332b194197dab1561996de4f1a50f08",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302063},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":9277680,\"owner\":\"FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq\",\"rentEpoch\":18446744073709551615,\"space\":1264}},\"id\":1962}\n",
+     "ms": 247,
+     "at": "2026-12-04T12:35:38.390Z",
+     "slot": 477375924,
+     "sha256": "438b4aea570bb21cf1ba1f36f6301e41efafcc03383dd155da1b61ef456e50d9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375924},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":9277680,\"owner\":\"FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq\",\"rentEpoch\":18446744073709551615,\"space\":1264}},\"id\":4648}\n",
      "cached": false,
      "letter": "H"
     }
    ],
-   "slot": 477302063,
+   "slot": 477375924,
    "decidedBy": [],
-   "rulingHash": "f2f56a77b527d9ac8b93940ac597c58048b386dd0372d85bf4920348e7911624"
+   "rulingHash": "e93b5537486e2b7a9911ba020c80e1e306697da89bed76828e615d014ad1ef30"
   },
   {
    "claimId": "jurassic-finance-c06",
    "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
    "slug": "jurassic-finance",
    "rule": "W-201",
-   "ruleVersion": 5,
-   "checkedAt": "2026-12-04T08:12:09.587Z",
+   "ruleVersion": 6,
+   "checkedAt": "2026-12-04T12:35:46.153Z",
    "verdict": "cant_check",
    "headline": "Never held RAWR directly",
    "said": "DAO treasury vault Dv5a…TSR5 holds RAWR for this role.",
    "shows": "Never held RAWR directly",
-   "note": "The wallet holds 0 RAWR at slot 477,302,059 and its token accounts show no RAWR movements. The filing labels it \"DAO treasury vault\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "note": "The wallet holds 0 RAWR at slot 477,375,906 and its token accounts show no RAWR movements. The filing labels it \"DAO treasury vault\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -281,11 +281,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-04T08:12:00.817Z",
-     "slot": 477302058,
-     "sha256": "b60c954ea50d1a15d9ea671d80ee4d81d4bb23cd0c510558567580a27941c368",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302058},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":10000000,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1957}\n",
+     "ms": 44,
+     "at": "2026-12-04T12:35:34.516Z",
+     "slot": 477375905,
+     "sha256": "988bf8714b0325a18b55e6490dc0b395384eaed6223600dfa362f764de35b047",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375905},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":10000000,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4643}\n",
      "cached": false,
      "letter": "I"
     },
@@ -303,11 +303,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 266,
-     "at": "2026-12-04T08:12:01.083Z",
-     "slot": 477302059,
-     "sha256": "b267c626fc830714a65f8cb2b935d160d221b413534e01978bcc16ccba4d06ff",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477302059,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":1958}",
+     "ms": 268,
+     "at": "2026-12-04T12:35:34.784Z",
+     "slot": 477375906,
+     "sha256": "16117c8ae22ecfca4a5a737db9071eb1b673ab950dc5b3f9c413e1eedbc39bdd",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477375906,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":4644}",
      "cached": false,
      "letter": "J"
     },
@@ -333,11 +333,11 @@
        "limit": 1000
       }
      ],
-     "url": "https://solana-rpc.publicnode.com",
-     "ms": 97,
-     "at": "2026-12-04T08:12:01.414Z",
-     "sha256": "c6da470e4c27be9b027fc8189fabe056137b051aaf3091f57dafff2a5c7eb253",
-     "excerpt": "0 transactions read",
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 2264,
+     "at": "2026-12-04T12:35:37.282Z",
+     "sha256": "a1f1bd06cee51ba6f1b910c0075eaa7d94ed4d679fc615e15ef1f11d67ba2337",
+     "excerpt": "172 transactions read",
      "cached": false,
      "letter": "L"
     },
@@ -345,8 +345,8 @@
      "source": "solana-rpc",
      "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
-     "url": "https://solana-rpc.publicnode.com",
-     "at": "2026-12-04T08:12:01.414Z",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-04T12:35:38.096Z",
      "excerpt": "0 balance changes",
      "letter": "M"
     }
@@ -354,7 +354,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T05:45:35.986Z",
    "evidenceRoot": "6b22588a6379f82ee64b879660b611dae0e34cfd7c4245cd9e160c45a316dab7",
-   "rulingHash": "ab38d4c585f1614c91256ab7ffbfd0cf78ce34fd7f495aa20238050cc5642379"
+   "rulingHash": "d37ee0f2053c91881b6873747d809c1a19bd4500c5d6ff9108d254c6f4ba3b13"
   },
   {
    "claimId": "jurassic-finance-c07",
@@ -362,12 +362,12 @@
    "slug": "jurassic-finance",
    "rule": "T-002",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T08:12:11.955Z",
+   "checkedAt": "2026-12-04T12:35:52.204Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Mint authority Dv5a…TSR5",
    "said": "A mint authority exists (held).",
-   "shows": "Mint authority is Dv5axG…WUTSR5 at slot 477,302,060. Sources disagree: Coingecko says mint_authority null. The chain is followed.",
+   "shows": "Mint authority is Dv5axG…WUTSR5 at slot 477,375,907. Sources disagree: Coingecko says mint_authority null. The chain is followed.",
    "tolerance": "exact",
    "note": "Coingecko and the chain disagree.",
    "exhibits": [
@@ -383,10 +383,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 232,
-     "at": "2026-12-04T08:12:01.316Z",
-     "slot": 477302060,
-     "sha256": "6cc2a2141db7c5cbbe933d977a0c538dffb1b16485573aa02ac3cc1cba14aec0",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302060},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398517466\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1959}\n",
+     "at": "2026-12-04T12:35:35.016Z",
+     "slot": 477375907,
+     "sha256": "b931772dae6bad655359b3817982d73aadeac493f3b45288d76f9d4166443fd2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375907},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398499054\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4645}\n",
      "cached": false,
      "letter": "BG"
     },
@@ -403,26 +403,26 @@
      "letter": "O"
     }
    ],
-   "slot": 477302060,
+   "slot": 477375907,
    "decidedBy": [
     "chain"
    ],
    "cgAsOf": "2026-12-04T05:45:50.372Z",
    "evidenceRoot": "d3edd1017235384dce2bf48d461f01e303eb2a0d5833c093dab3faf6530d6ff8",
-   "rulingHash": "17483daf84d08103024a60de6be862f24cefe7d654b3dc1047ca88293f3a9edc"
+   "rulingHash": "faa3a6b46ca82950bf9436aeb700106f7304e77e077cde687a24367f5f8e034b"
   },
   {
    "claimId": "jurassic-finance-c08",
    "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
    "slug": "jurassic-finance",
    "rule": "W-201",
-   "ruleVersion": 5,
-   "checkedAt": "2026-12-04T08:12:11.082Z",
+   "ruleVersion": 6,
+   "checkedAt": "2026-12-04T12:35:49.085Z",
    "verdict": "cant_check",
    "headline": "Never held RAWR directly",
    "said": "member key 6sw2…PZWj holds RAWR for this role.",
    "shows": "Never held RAWR directly",
-   "note": "The wallet holds 0 RAWR at slot 477,302,101 and its token accounts show no RAWR movements. The filing labels it \"member key\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "note": "The wallet holds 0 RAWR at slot 477,375,960 and its token accounts show no RAWR movements. The filing labels it \"member key\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -440,11 +440,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 239,
-     "at": "2026-12-04T08:12:02.069Z",
-     "slot": 477302064,
-     "sha256": "5ebde00d8a6d1dba684eb2c8c39b21be966256d4dd23144beef4eae3575a095d",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302064},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":46337624,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1963}\n",
+     "ms": 259,
+     "at": "2026-12-04T12:35:38.649Z",
+     "slot": 477375925,
+     "sha256": "d255e6f8dfb927f88f04e3295be53e4460e921402a1df40c0c6b588782e8bb48",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375925},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":46337624,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4649}\n",
      "cached": false,
      "letter": "P"
     },
@@ -462,11 +462,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 272,
-     "at": "2026-12-04T08:12:09.859Z",
-     "slot": 477302101,
-     "sha256": "fabd82001f56f20de2bd1274c607d6fa5d7741595547b2f92bce1d0097859c5e",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477302101,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":1994}",
+     "ms": 259,
+     "at": "2026-12-04T12:35:46.413Z",
+     "slot": 477375960,
+     "sha256": "6df7a4b884a117740a701ce02fcf6e0957988f5032464231c3062fb116ca7e69",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477375960,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":4680}",
      "cached": false,
      "letter": "Q"
     },
@@ -493,9 +493,9 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 601,
-     "at": "2026-12-04T08:12:10.461Z",
-     "sha256": "d518d474937af9a085e74576d0e2890cdc2f749a0507c3cd771b34c8c91ab36b",
+     "ms": 2019,
+     "at": "2026-12-04T12:35:48.433Z",
+     "sha256": "70e59caddfad6afbbf97f3199caa17b737a0cb3525d8632528b4af8f621c6e25",
      "excerpt": "150 transactions read",
      "cached": false,
      "letter": "S"
@@ -505,7 +505,7 @@
      "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-04T08:12:11.081Z",
+     "at": "2026-12-04T12:35:49.084Z",
      "excerpt": "0 balance changes",
      "letter": "T"
     }
@@ -513,20 +513,20 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T05:45:45.321Z",
    "evidenceRoot": "8a75c276696c2adce8a46897d7e41ef0b970718cfcd25a2f45ba76a254e408aa",
-   "rulingHash": "c95e6e6b2636a9ab691ff12fbec2ce4d909b9bcbba1d405d46f4da620d3b4ac1"
+   "rulingHash": "4f1be9613730c6ccd577bad76d3a5bdde6ad31b2f2e3fda9a06135d8bb7439b7"
   },
   {
    "claimId": "jurassic-finance-c09",
    "filingId": "9a2b6309-e0a7-42c6-8004-045f3c2b95b2",
    "slug": "jurassic-finance",
    "rule": "W-201",
-   "ruleVersion": 5,
-   "checkedAt": "2026-12-04T08:12:11.403Z",
+   "ruleVersion": 6,
+   "checkedAt": "2026-12-04T12:35:51.646Z",
    "verdict": "cant_check",
    "headline": "Never held RAWR directly",
    "said": "member key cbVk…NgNW holds RAWR for this role.",
    "shows": "Never held RAWR directly",
-   "note": "The wallet holds 0 RAWR at slot 477,302,107 and its token accounts show no RAWR movements. The filing labels it \"member key\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "note": "The wallet holds 0 RAWR at slot 477,375,972 and its token accounts show no RAWR movements. The filing labels it \"member key\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -544,11 +544,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 249,
-     "at": "2026-12-04T08:12:02.318Z",
-     "slot": 477302065,
-     "sha256": "bddb401c4308b41781cf641039872510bcc1f4ac7a49582a4a28b310c6c5ac92",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302065},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":608675691,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1964}\n",
+     "ms": 242,
+     "at": "2026-12-04T12:35:38.891Z",
+     "slot": 477375926,
+     "sha256": "be85fc76a48fae7f112818b62ada6fc24b8897c3467901ae2a74a3ff86d41e0b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375926},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":608675691,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4650}\n",
      "cached": false,
      "letter": "U"
     },
@@ -567,10 +567,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 67,
-     "at": "2026-12-04T08:12:11.149Z",
-     "slot": 477302107,
-     "sha256": "da32eb4ab1adbd7dfb6725d93819fae36929444ebcd98fc028fa1bb13506a266",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477302107,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":1996}",
+     "at": "2026-12-04T12:35:49.152Z",
+     "slot": 477375972,
+     "sha256": "3f6e913d8884f85fc1cc9873ed64583b5439b42a3fe4fddf767634f4894b6e16",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477375972,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":4682}",
      "cached": false,
      "letter": "V"
     },
@@ -596,11 +596,11 @@
        "limit": 1000
       }
      ],
-     "url": "https://solana-rpc.publicnode.com",
-     "ms": 250,
-     "at": "2026-12-04T08:12:11.400Z",
-     "sha256": "f26abfa6694d4cadb39a760fc27b63ba1af859a753a72b577fba2c75f00c264a",
-     "excerpt": "0 transactions read",
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 1942,
+     "at": "2026-12-04T12:35:51.095Z",
+     "sha256": "9831d8a09f0efee3da8599e7bdcf4ebad739ed9c265cc588c054908a06b3dba0",
+     "excerpt": "119 transactions read",
      "cached": false,
      "letter": "X"
     },
@@ -608,8 +608,8 @@
      "source": "solana-rpc",
      "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
-     "url": "https://solana-rpc.publicnode.com",
-     "at": "2026-12-04T08:12:11.400Z",
+     "url": "https://api.mainnet-beta.solana.com",
+     "at": "2026-12-04T12:35:51.643Z",
      "excerpt": "0 balance changes",
      "letter": "Y"
     }
@@ -617,7 +617,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T05:45:48.457Z",
    "evidenceRoot": "35601f3e1fde849bc2e82fc75e9d9d84df908d076bf044866c172a06faeaaf7c",
-   "rulingHash": "9957848f648621893d8ea7b085b06eb7b3f575ee834163c301710dc9781c7da8"
+   "rulingHash": "036a7585699665d702c4b07a2951f4c1b9094a496fdd02d4b4e855c5c5fa35ac"
   },
   {
    "claimId": "jurassic-finance-c10",
@@ -625,7 +625,7 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:12.457Z",
+   "checkedAt": "2026-12-04T12:35:52.705Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "class": "existence",
@@ -649,11 +649,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 254,
-     "at": "2026-12-04T08:12:02.572Z",
-     "slot": 477302067,
-     "sha256": "ec9bd318b31dc55403b519f8ba5d5b817507c8dc8cb7536a9c057043f1ca8186",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302067},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":94549203531,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1965}\n",
+     "ms": 251,
+     "at": "2026-12-04T12:35:39.143Z",
+     "slot": 477375928,
+     "sha256": "da9130a362c98123712e6f85d28d1b65bc3a8b467a61cc2cb65ef6bfa9b077b5",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375928},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":94549203531,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4651}\n",
      "cached": false,
      "letter": "Z"
     },
@@ -669,10 +669,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 251,
-     "at": "2026-12-04T08:12:12.456Z",
-     "slot": 477302113,
-     "sha256": "b55958034b1027176fa7b4e60df22739fd410c1be924e051c2b0136495beee3f",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302113},\"value\":{\"data\":[\"kDMzo85V1Sb7ANDtkC4AAAAAUNbcAQAAAAIAAABXVo9od/+DELZNsDcqCiScuZ2D0+au3eQeH01M4V4V/AkeVSXJm2+VFsNqPlPsfaPpziGHi6RkuNAE/AuAFJVDBPoi6f1KwY6+XHFfhyBUtUsJ2y4j9dgtWt9e3PE8dM8el1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/+7ui2CvZq7G0gah/BFyIOIy7BA3es6/q13nLQJ5KfatVdDOV1xHGG05kmuQhATZwtLBkK291j8kBC0iUqyq9EEMTBgF6wqT+XGrsVSVdbS56C68iCRUoNq5A/GTKexpQPG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYQFJ0P1pAAAAAAHtCgdqAAAAACC/iFLnDQAAA4ESAAAAAAAAgDoJAAFYUo5ZYilsMYTvM92cp3UKfju22TBYNbdcejwsYRA3AgG/5TXxs80GprV5ywWBGgzZOYwMx…",
+     "at": "2026-12-04T12:35:52.704Z",
+     "slot": 477375990,
+     "sha256": "cec2f27b3c3d9631aebdafe3cd1f206d163163e0d2a5f475a80ed5e7eacbee29",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375990},\"value\":{\"data\":[\"kDMzo85V1Sb7ANDtkC4AAAAAUNbcAQAAAAIAAABXVo9od/+DELZNsDcqCiScuZ2D0+au3eQeH01M4V4V/AkeVSXJm2+VFsNqPlPsfaPpziGHi6RkuNAE/AuAFJVDBPoi6f1KwY6+XHFfhyBUtUsJ2y4j9dgtWt9e3PE8dM8el1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/+7ui2CvZq7G0gah/BFyIOIy7BA3es6/q13nLQJ5KfatVdDOV1xHGG05kmuQhATZwtLBkK291j8kBC0iUqyq9EEMTBgF6wqT+XGrsVSVdbS56C68iCRUoNq5A/GTKexpQPG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYQFJ0P1pAAAAAAHtCgdqAAAAACC/iFLnDQAAA4ESAAAAAAAAgDoJAAFYUo5ZYilsMYTvM92cp3UKfju22TBYNbdcejwsYRA3AgG/5TXxs80GprV5ywWBGgzZOYwMx…",
      "cached": false,
      "letter": "AB"
     },
@@ -688,17 +688,17 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 251,
-     "at": "2026-12-04T08:12:12.456Z",
-     "slot": 477302113,
-     "sha256": "b55958034b1027176fa7b4e60df22739fd410c1be924e051c2b0136495beee3f",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302113},\"value\":{\"data\":[\"kDMzo85V1Sb7ANDtkC4AAAAAUNbcAQAAAAIAAABXVo9od/+DELZNsDcqCiScuZ2D0+au3eQeH01M4V4V/AkeVSXJm2+VFsNqPlPsfaPpziGHi6RkuNAE/AuAFJVDBPoi6f1KwY6+XHFfhyBUtUsJ2y4j9dgtWt9e3PE8dM8el1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/+7ui2CvZq7G0gah/BFyIOIy7BA3es6/q13nLQJ5KfatVdDOV1xHGG05kmuQhATZwtLBkK291j8kBC0iUqyq9EEMTBgF6wqT+XGrsVSVdbS56C68iCRUoNq5A/GTKexpQPG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYQFJ0P1pAAAAAAHtCgdqAAAAACC/iFLnDQAAA4ESAAAAAAAAgDoJAAFYUo5ZYilsMYTvM92cp3UKfju22TBYNbdcejwsYRA3AgG/5TXxs80GprV5ywWBGgzZOYwMx…",
+     "at": "2026-12-04T12:35:52.704Z",
+     "slot": 477375990,
+     "sha256": "cec2f27b3c3d9631aebdafe3cd1f206d163163e0d2a5f475a80ed5e7eacbee29",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375990},\"value\":{\"data\":[\"kDMzo85V1Sb7ANDtkC4AAAAAUNbcAQAAAAIAAABXVo9od/+DELZNsDcqCiScuZ2D0+au3eQeH01M4V4V/AkeVSXJm2+VFsNqPlPsfaPpziGHi6RkuNAE/AuAFJVDBPoi6f1KwY6+XHFfhyBUtUsJ2y4j9dgtWt9e3PE8dM8el1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/+7ui2CvZq7G0gah/BFyIOIy7BA3es6/q13nLQJ5KfatVdDOV1xHGG05kmuQhATZwtLBkK291j8kBC0iUqyq9EEMTBgF6wqT+XGrsVSVdbS56C68iCRUoNq5A/GTKexpQPG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYQFJ0P1pAAAAAAHtCgdqAAAAACC/iFLnDQAAA4ESAAAAAAAAgDoJAAFYUo5ZYilsMYTvM92cp3UKfju22TBYNbdcejwsYRA3AgG/5TXxs80GprV5ywWBGgzZOYwMx…",
      "cached": false,
      "letter": "AB"
     }
    ],
-   "slot": 477302067,
+   "slot": 477375928,
    "decidedBy": [],
-   "rulingHash": "71c1b4cf6b8ba34a08fc5104f3dc74f003a1b8cd3009ea19dd1bce20083646e7"
+   "rulingHash": "5e72e65f7697b8dfad90d84767dac0d558a7a620c9a4f6c744702f12f7c372c1"
   },
   {
    "claimId": "jurassic-finance-c11",
@@ -706,13 +706,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:14.210Z",
+   "checkedAt": "2026-12-04T12:35:54.463Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "launch address: F5A6Bc…5AGotG.",
-   "shows": "An account exists at F5A6Bc…5AGotG, owned by moontU…exVnPM, at slot 477,302,068. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at F5A6Bc…5AGotG, owned by moontU…exVnPM, at slot 477,375,929. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -730,18 +730,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 250,
-     "at": "2026-12-04T08:12:02.822Z",
-     "slot": 477302068,
-     "sha256": "be8760e92bb8c97723167e71df03de7e9ac3b103c9cc32181862cd02f161fc9d",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302068},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":6354480,\"owner\":\"moontUzsdepotRGe5xsfip7vLPTJnVuafqdUWexVnPM\",\"rentEpoch\":18446744073709551615,\"space\":785}},\"id\":1966}\n",
+     "ms": 249,
+     "at": "2026-12-04T12:35:39.392Z",
+     "slot": 477375929,
+     "sha256": "296f2df8047bed1ba98493f86f6f1127657215cd1dfbf7f2b91410f13c196b3d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375929},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":6354480,\"owner\":\"moontUzsdepotRGe5xsfip7vLPTJnVuafqdUWexVnPM\",\"rentEpoch\":18446744073709551615,\"space\":785}},\"id\":4652}\n",
      "cached": false,
      "letter": "AC"
     }
    ],
-   "slot": 477302068,
+   "slot": 477375929,
    "decidedBy": [],
-   "rulingHash": "e061403b0050910b9c8dbde255ec69fe10c6600bd11d8158f9ce113aad99b4ab"
+   "rulingHash": "a545f6e5b509b4fc29bdcfcd47cb4569e449b4d129dfa5aa6ba62f6314bc16d5"
   },
   {
    "claimId": "jurassic-finance-c12",
@@ -749,7 +749,7 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:14.462Z",
+   "checkedAt": "2026-12-04T12:35:54.707Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "class": "existence",
@@ -773,11 +773,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 250,
-     "at": "2026-12-04T08:12:03.072Z",
-     "slot": 477302069,
-     "sha256": "b7ca39fb9ab5fd2311bac39b22b28629645195260acb9ea3e6901a518c4d91b8",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302069},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":27393920,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1967}\n",
+     "ms": 248,
+     "at": "2026-12-04T12:35:39.641Z",
+     "slot": 477375930,
+     "sha256": "71d3ba1ae93f43fd3dab3584e96ca387e0d4307fb0a862ef697db52986533a0d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375930},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":27393920,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4653}\n",
      "cached": false,
      "letter": "AD"
     },
@@ -792,11 +792,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T08:12:11.705Z",
-     "slot": 477302109,
-     "sha256": "0740906a543f27b95e04ebd200f3f9a5bb06aa361fa8fc582a45206d7733cbe1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302109},\"value\":{\"data\":[\"owkvHzRVxTEAvhqapgAZ4ggAAAAAAAAAAE10EmsAAAAAKQwHagAAAAB1NwfOBgAAAAAAAAAAAAAAdTcHzgYAAAAAAAAAAAAAAADKmjsAAAAAAAAAAAAAAAAAyBeoBAAAAAAAAAAAAAAAAAAAACq0PAYLAAAAu6GSY4kBAABRqB4lAAAAACMrumMEAAAAAACgJxKMHCsCAAAAAAAAADEwYBesKk/lxq7FUlXW0ueguvIgkVKDauQPxkynsaUDxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFLw6jsjXZx4u67orVpdmBj1Qs4o5pdNAFbauLU4feVhF/YyNIOV2Wzapdl7p1RUkVL4195/lStMteFAeueK5foAAAAAAAAAAAel1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/8JUMFfQi4ph3n0Q+uHSZhriqPoKBotKAijw/WLzCcDiL/lNfGzzQamtXnLBYEaDNk5jAzEx…",
+     "ms": 253,
+     "at": "2026-12-04T12:35:51.955Z",
+     "slot": 477375986,
+     "sha256": "25fc2f224ca40a7a9af538aca3a07219ca72d5141d6e994275fcae99e4b96638",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375986},\"value\":{\"data\":[\"owkvHzRVxTEAaDjRD+Ji4wgAAAAAAAAAAJimEmsAAAAAKQwHagAAAADjWqZpBgAAAAAAAAAAAAAA41qmaQYAAAAAAAAAAAAAAADKmjsAAAAAAAAAAAAAAAAAyBeoBAAAAAAAAAAAAAAAAAAAAFCW3+0KAAAAmnSH0IwBAAA0zx4lAAAAAL+7J2gEAAAAAACgJxKMHCsCAAAAAAAAADEwYBesKk/lxq7FUlXW0ueguvIgkVKDauQPxkynsaUDxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFLw6jsjXZx4u67orVpdmBj1Qs4o5pdNAFbauLU4feVhF/YyNIOV2Wzapdl7p1RUkVL4195/lStMteFAeueK5foAAAAAAAAAAAel1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/8JUMFfQi4ph3n0Q+uHSZhriqPoKBotKAijw/WLzCcDiL/lNfGzzQamtXnLBYEaDNk5jAzEx…",
      "cached": false,
      "letter": "AF"
     },
@@ -811,18 +811,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T08:12:11.705Z",
-     "slot": 477302109,
-     "sha256": "0740906a543f27b95e04ebd200f3f9a5bb06aa361fa8fc582a45206d7733cbe1",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302109},\"value\":{\"data\":[\"owkvHzRVxTEAvhqapgAZ4ggAAAAAAAAAAE10EmsAAAAAKQwHagAAAAB1NwfOBgAAAAAAAAAAAAAAdTcHzgYAAAAAAAAAAAAAAADKmjsAAAAAAAAAAAAAAAAAyBeoBAAAAAAAAAAAAAAAAAAAACq0PAYLAAAAu6GSY4kBAABRqB4lAAAAACMrumMEAAAAAACgJxKMHCsCAAAAAAAAADEwYBesKk/lxq7FUlXW0ueguvIgkVKDauQPxkynsaUDxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFLw6jsjXZx4u67orVpdmBj1Qs4o5pdNAFbauLU4feVhF/YyNIOV2Wzapdl7p1RUkVL4195/lStMteFAeueK5foAAAAAAAAAAAel1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/8JUMFfQi4ph3n0Q+uHSZhriqPoKBotKAijw/WLzCcDiL/lNfGzzQamtXnLBYEaDNk5jAzEx…",
+     "ms": 253,
+     "at": "2026-12-04T12:35:51.955Z",
+     "slot": 477375986,
+     "sha256": "25fc2f224ca40a7a9af538aca3a07219ca72d5141d6e994275fcae99e4b96638",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375986},\"value\":{\"data\":[\"owkvHzRVxTEAaDjRD+Ji4wgAAAAAAAAAAJimEmsAAAAAKQwHagAAAADjWqZpBgAAAAAAAAAAAAAA41qmaQYAAAAAAAAAAAAAAADKmjsAAAAAAAAAAAAAAAAAyBeoBAAAAAAAAAAAAAAAAAAAAFCW3+0KAAAAmnSH0IwBAAA0zx4lAAAAAL+7J2gEAAAAAACgJxKMHCsCAAAAAAAAADEwYBesKk/lxq7FUlXW0ueguvIgkVKDauQPxkynsaUDxvp6877brTo9ZfNqq8l0MbG75MLS9uDkfKYCA0UvXWFLw6jsjXZx4u67orVpdmBj1Qs4o5pdNAFbauLU4feVhF/YyNIOV2Wzapdl7p1RUkVL4195/lStMteFAeueK5foAAAAAAAAAAAel1CCrMYAvqE8kg33DjNBQNT7ui97XhHhbWYZ2t4xR/8JUMFfQi4ph3n0Q+uHSZhriqPoKBotKAijw/WLzCcDiL/lNfGzzQamtXnLBYEaDNk5jAzEx…",
      "cached": false,
      "letter": "AF"
     }
    ],
-   "slot": 477302069,
+   "slot": 477375930,
    "decidedBy": [],
-   "rulingHash": "0c0eecfd9cc36298a6ab386a62c45f239837e31caa200f2adc60370956045b8b"
+   "rulingHash": "cee03e993b3e05ee6ee1d51119b95e0cc73c8657a7cc858181e1dc613518e79b"
   },
   {
    "claimId": "jurassic-finance-c14",
@@ -830,12 +830,12 @@
    "slug": "jurassic-finance",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T08:12:14.464Z",
+   "checkedAt": "2026-12-04T12:35:54.710Z",
    "verdict": "cant_check",
    "headline": "37.8M now, 12M above; mint authority live",
    "said": "Supply is 25,798,472.81 RAWR.",
    "shows": "37.8M now, 12M above; mint authority live",
-   "note": "Chain supply is 37,798,398.52 RAWR at slot 477,302,060, 11,999,925.7 more than stated (46.51%). The mint authority (Dv5a…TSR5) can still mint, and neither Coingecko nor RPC gives supply on the filing date, so Sworn can't tell whether the tokens were minted before or after the filing.",
+   "note": "Chain supply is 37,798,398.5 RAWR at slot 477,375,907, 11,999,925.69 more than stated (46.51%). The mint authority (Dv5a…TSR5) can still mint, and neither Coingecko nor RPC gives supply on the filing date, so Sworn can't tell whether the tokens were minted before or after the filing.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -850,10 +850,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 232,
-     "at": "2026-12-04T08:12:01.316Z",
-     "slot": 477302060,
-     "sha256": "6cc2a2141db7c5cbbe933d977a0c538dffb1b16485573aa02ac3cc1cba14aec0",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302060},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398517466\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1959}\n",
+     "at": "2026-12-04T12:35:35.016Z",
+     "slot": 477375907,
+     "sha256": "b931772dae6bad655359b3817982d73aadeac493f3b45288d76f9d4166443fd2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375907},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398499054\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4645}\n",
      "cached": false,
      "letter": "BG"
     },
@@ -873,7 +873,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T05:45:53.564Z",
    "evidenceRoot": "3936558dccc0564e789d82f7c0699e4189b283ab9250912511e72a93a4fcba91",
-   "rulingHash": "f83539ad4366e0320eb5523640c61f2ee0eee79ab539ceb6f08ee50701717f83"
+   "rulingHash": "e8374f0e7285ecf2a544bdafab0748c8eb83c394b49f5003e17f5f990b211f93"
   },
   {
    "claimId": "jurassic-finance-c15",
@@ -881,7 +881,7 @@
    "slug": "jurassic-finance",
    "rule": "S-101",
    "ruleVersion": 4,
-   "checkedAt": "2026-12-04T08:12:14.464Z",
+   "checkedAt": "2026-12-04T12:35:54.710Z",
    "verdict": "cant_check",
    "headline": "Supply of another token",
    "said": "Supply is 999,786.79 RAWR.",
@@ -900,17 +900,17 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 247,
-     "at": "2026-12-04T08:12:03.571Z",
-     "slot": 477302072,
-     "sha256": "b2c3682a974fbde19d08d3536e5f8c50d0b244228c698429c397527da863b633",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302072},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999785183227099\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1969}\n",
+     "ms": 248,
+     "at": "2026-12-04T12:35:40.140Z",
+     "slot": 477375932,
+     "sha256": "e3a3916d809f2032a4c1115b2f1c49f348335dfb8ee5959ea674a632c245867e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375932},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"999785183227099\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4655}\n",
      "cached": true,
      "letter": "AI"
     }
    ],
    "decidedBy": [],
-   "rulingHash": "9e0521b8940ccaf83ac14cb6948af967a368a52429311de980d94ba2c48e464b"
+   "rulingHash": "c9586fdfa68b6c1621d0b47ebb85575972abdc3bcef24857b80a104c43e2445c"
   },
   {
    "claimId": "jurassic-finance-c16",
@@ -918,7 +918,7 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:14.465Z",
+   "checkedAt": "2026-12-04T12:35:54.711Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "class": "existence",
@@ -942,11 +942,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T08:12:03.323Z",
-     "slot": 477302070,
-     "sha256": "13aa4cec8a97b9859083a5c7729bafbf16e3dd74fab176287c338a4a32faec88",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302070},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1968}\n",
+     "ms": 250,
+     "at": "2026-12-04T12:35:39.891Z",
+     "slot": 477375931,
+     "sha256": "f09a08ed7422e0791c9927b7b7b5b46671c29db78eb1ebbb6b4167148671aa3a",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375931},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4654}\n",
      "cached": false,
      "letter": "AJ"
     },
@@ -961,11 +961,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 247,
-     "at": "2026-12-04T08:12:13.960Z",
-     "slot": 477302120,
-     "sha256": "b49879a930cf67a53a61df62eceae9b266c7e0c8e1b642bcfc751cf1c07cde98",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302120},\"value\":{\"data\":[\"8ZptBBGxbbygJSYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAUAAAAAAABAAAAAAAAAGCk3ADvAAAAAQAKAHgAiBMbWRJrAAAAAMsQx7q4jQYAAAAAAAAAAADRnt6Av5YCAwAAAAAAAAAAoGgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABTUMDTi0pRBgAAAAAAAAAAu+0OXCqZmiJrItPD9EcHtRom/ezU5gy9h3OyRXIOhZDG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYW+o78Kv1a1hKgVnDJ3jGxCjrKJNwIIDEMGjIr4P3iV/f8xjlXOYgm+XybYfVCpAh/BYrlixKzu8EkEz2gfOF6gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfrAPBn4AWBItiDFy8AAAAAAAA…",
+     "ms": 249,
+     "at": "2026-12-04T12:35:54.205Z",
+     "slot": 477375997,
+     "sha256": "df357773eb7299ea3edebba121d008c41f8c27cbadf0cfdaf5e1f8faade57a65",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375997},\"value\":{\"data\":[\"8ZptBBGxbbygJSYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAUAAAAAAABAAAAAAAAAGCk3ADvAAAAAQAKAHgAiBM+sRJrAAAAAMsQx7q4jQYAAAAAAAAAAAB6Q1pYN4ABAwAAAAAAAAAAYJJiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABTUMDTi0pRBgAAAAAAAAAAu+0OXCqZmiJrItPD9EcHtRom/ezU5gy9h3OyRXIOhZDG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYW+o78Kv1a1hKgVnDJ3jGxCjrKJNwIIDEMGjIr4P3iV/f8xjlXOYgm+XybYfVCpAh/BYrlixKzu8EkEz2gfOF6gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfrAPBn4AWBItiDFy8AAAAAAAA…",
      "cached": false,
      "letter": "AL"
     },
@@ -980,18 +980,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 247,
-     "at": "2026-12-04T08:12:13.960Z",
-     "slot": 477302120,
-     "sha256": "b49879a930cf67a53a61df62eceae9b266c7e0c8e1b642bcfc751cf1c07cde98",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302120},\"value\":{\"data\":[\"8ZptBBGxbbygJSYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAUAAAAAAABAAAAAAAAAGCk3ADvAAAAAQAKAHgAiBMbWRJrAAAAAMsQx7q4jQYAAAAAAAAAAADRnt6Av5YCAwAAAAAAAAAAoGgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABTUMDTi0pRBgAAAAAAAAAAu+0OXCqZmiJrItPD9EcHtRom/ezU5gy9h3OyRXIOhZDG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYW+o78Kv1a1hKgVnDJ3jGxCjrKJNwIIDEMGjIr4P3iV/f8xjlXOYgm+XybYfVCpAh/BYrlixKzu8EkEz2gfOF6gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfrAPBn4AWBItiDFy8AAAAAAAA…",
+     "ms": 249,
+     "at": "2026-12-04T12:35:54.205Z",
+     "slot": 477375997,
+     "sha256": "df357773eb7299ea3edebba121d008c41f8c27cbadf0cfdaf5e1f8faade57a65",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375997},\"value\":{\"data\":[\"8ZptBBGxbbygJSYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAUAAAAAAABAAAAAAAAAGCk3ADvAAAAAQAKAHgAiBM+sRJrAAAAAMsQx7q4jQYAAAAAAAAAAAB6Q1pYN4ABAwAAAAAAAAAAYJJiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABTUMDTi0pRBgAAAAAAAAAAu+0OXCqZmiJrItPD9EcHtRom/ezU5gy9h3OyRXIOhZDG+nrzvtutOj1l82qryXQxsbvkwtL24OR8pgIDRS9dYW+o78Kv1a1hKgVnDJ3jGxCjrKJNwIIDEMGjIr4P3iV/f8xjlXOYgm+XybYfVCpAh/BYrlixKzu8EkEz2gfOF6gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfrAPBn4AWBItiDFy8AAAAAAAA…",
      "cached": false,
      "letter": "AL"
     }
    ],
-   "slot": 477302070,
+   "slot": 477375931,
    "decidedBy": [],
-   "rulingHash": "d07f151d237f26c236af274e42be18e1e31c4d55d7d16e9d7f6ce378a5e546f3"
+   "rulingHash": "79f2555062f85cc0c6a4ecfa5ad45ee5120ef7cf17fddfc65f55389c6f99a87e"
   },
   {
    "claimId": "jurassic-finance-c17",
@@ -999,12 +999,12 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:14.730Z",
+   "checkedAt": "2026-12-04T12:35:54.978Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Not deployed, as the filing says",
    "said": "Declared address: 9Nw7vb…4W9adW.",
-   "shows": "There is no account at 9Nw7vb…4W9adW on Solana mainnet at slot 477,302,073, which is what the filing states.",
+   "shows": "There is no account at 9Nw7vb…4W9adW on Solana mainnet at slot 477,375,933, which is what the filing states.",
    "exhibits": [
     {
      "source": "solana-rpc",
@@ -1021,11 +1021,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T08:12:03.822Z",
-     "slot": 477302073,
-     "sha256": "8ccdb28f923238c067b20431c7e8b8d196bc038ce5684f169ef23941288aa44b",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302073},\"value\":null},\"id\":1970}\n",
+     "ms": 250,
+     "at": "2026-12-04T12:35:40.390Z",
+     "slot": 477375933,
+     "sha256": "6ffede1246540e3f33b6a1cc5f75dff270016896ab65c8609fef3fb24198b76d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375933},\"value\":null},\"id\":4656}\n",
      "cached": false,
      "letter": "AM"
     },
@@ -1043,21 +1043,21 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 265,
-     "at": "2026-12-04T08:12:14.730Z",
-     "slot": 477302124,
-     "sha256": "5bc81afd8b8d607794ddf3001bd5ffd994dbb7d7dae11d05508ab6939675246a",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477302124,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":2011}",
+     "ms": 266,
+     "at": "2026-12-04T12:35:54.977Z",
+     "slot": 477376001,
+     "sha256": "c64fb334d92f5f9e617e79377536a09b37027e34ee110b1e5ebf08f98e157f21",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477376001,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":4697}",
      "cached": false,
      "letter": "AN"
     }
    ],
-   "slot": 477302073,
+   "slot": 477375933,
    "class": "identity",
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "b404a3e1154eff13f452d1bfc0f22dd2275966e87cfbd04cc8654283bc533043"
+   "rulingHash": "cbcd48d8f1be47fd22e3a5324f9e62bc0bebf09f3ea63983945aa3cc8c173189"
   },
   {
    "claimId": "jurassic-finance-c18",
@@ -1065,13 +1065,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:14.966Z",
+   "checkedAt": "2026-12-04T12:35:55.210Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Declared address: 8M93PP…7ikc5j.",
-   "shows": "An account exists at 8M93PP…7ikc5j, owned by FUTARE…YfUxKq, at slot 477,302,074. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 8M93PP…7ikc5j, owned by FUTARE…YfUxKq, at slot 477,375,934. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1090,17 +1090,17 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 249,
-     "at": "2026-12-04T08:12:04.072Z",
-     "slot": 477302074,
-     "sha256": "067002a0e87566b7e38a56760e193fc7bbb1405683713d5e067e642879031dcb",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302074},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4495800,\"owner\":\"FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq\",\"rentEpoch\":18446744073709551615,\"space\":757}},\"id\":1971}\n",
+     "at": "2026-12-04T12:35:40.640Z",
+     "slot": 477375934,
+     "sha256": "9b23941b93f324a56a68b0f6b43ee1ee2b8ecb87542767de3006482c21c4d1eb",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375934},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4495800,\"owner\":\"FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq\",\"rentEpoch\":18446744073709551615,\"space\":757}},\"id\":4657}\n",
      "cached": false,
      "letter": "AO"
     }
    ],
-   "slot": 477302074,
+   "slot": 477375934,
    "decidedBy": [],
-   "rulingHash": "fa664b3669c6cae4130612a6d50fc36d992290555a5e80c782f63abbe40ebc20"
+   "rulingHash": "ffa9cbb98f9c3a8817249f64e222b3cde41eb4bd0db482bbb8eb5273ab56ac08"
   },
   {
    "claimId": "jurassic-finance-c19",
@@ -1108,13 +1108,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:14.966Z",
+   "checkedAt": "2026-12-04T12:35:55.211Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Declared address: 85QbV1…SmCkWU.",
-   "shows": "An account exists at 85QbV1…SmCkWU, owned by the Token-2022 program, at slot 477,302,075. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 85QbV1…SmCkWU, owned by the Token-2022 program, at slot 477,375,936. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1132,18 +1132,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 250,
-     "at": "2026-12-04T08:12:04.322Z",
-     "slot": 477302075,
-     "sha256": "5a1e974718448c5abefe01cb5e5037e8d2b7b45c9dc2effc9092337e7462f585",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302075},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4127280,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":465}},\"id\":1972}\n",
+     "ms": 253,
+     "at": "2026-12-04T12:35:40.894Z",
+     "slot": 477375936,
+     "sha256": "0d8ba750087a4e2ce1470c7f62f78605118d9a8ae66cd63f775983aad7e80e8f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375936},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4127280,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":465}},\"id\":4658}\n",
      "cached": false,
      "letter": "AP"
     }
    ],
-   "slot": 477302075,
+   "slot": 477375936,
    "decidedBy": [],
-   "rulingHash": "ba0744b6684d0e798c0e08b8d9d089f6454db40d7464f31a35fe5b085cce680c"
+   "rulingHash": "4cd1ee6e9b60608b0d9b1396ea7a9186c37869052bfdcf2cdd845578f94cf3dd"
   },
   {
    "claimId": "jurassic-finance-c20",
@@ -1151,13 +1151,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:15.211Z",
+   "checkedAt": "2026-12-04T12:35:55.462Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "RAWR · 2026-05-15: 5M3oyx…N8Gq8G.",
-   "shows": "An account exists at 5M3oyx…N8Gq8G, owned by cpamdp…En1sGG, at slot 477,302,077. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 5M3oyx…N8Gq8G, owned by cpamdp…En1sGG, at slot 477,375,938. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1175,18 +1175,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T08:12:04.823Z",
-     "slot": 477302077,
-     "sha256": "3b11959245b57986c698417ec05c0fad991050ffd887fb81e4c34f47e24a6ef7",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302077},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8630400,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":1974}\n",
+     "ms": 248,
+     "at": "2026-12-04T12:35:41.391Z",
+     "slot": 477375938,
+     "sha256": "2db8f123b0ac31a713b80ac8cf107dd16c0b624e40bf9dff408990e4f689b5de",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375938},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8630400,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":4660}\n",
      "cached": false,
      "letter": "AQ"
     }
    ],
-   "slot": 477302077,
+   "slot": 477375938,
    "decidedBy": [],
-   "rulingHash": "169fe476f8851f70babb0aea2601a9ae9f4f4573bedea6f72b7424d4af56e3e5"
+   "rulingHash": "9dd3470620992ef700fa1a1f31de3d8eebaef71ff2c336eed952c8c6eaa4972d"
   },
   {
    "claimId": "jurassic-finance-c21",
@@ -1194,13 +1194,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.038Z",
+   "checkedAt": "2026-12-04T12:35:57.546Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "DAO RAWR/USDC LP Position · Solana: 8bq2SU…QFGMqS.",
-   "shows": "An account exists at 8bq2SU…QFGMqS, owned by cpamdp…En1sGG, at slot 477,302,078. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 8bq2SU…QFGMqS, owned by cpamdp…En1sGG, at slot 477,375,939. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1218,11 +1218,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-04T08:12:05.074Z",
-     "slot": 477302078,
-     "sha256": "1315ddfb0498db18e4381eebd80750f6cd044a942cb43a5610796ee549a9709f",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302078},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":3730560,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":408}},\"id\":1975}\n",
+     "ms": 249,
+     "at": "2026-12-04T12:35:41.641Z",
+     "slot": 477375939,
+     "sha256": "f9963abad1e7cc68975cc5595ad0de58eca84c9c36633768882d2ed76778fdcf",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375939},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":3730560,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":408}},\"id\":4661}\n",
      "cached": false,
      "letter": "AR"
     },
@@ -1237,17 +1237,17 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 500,
-     "at": "2026-12-04T08:12:15.968Z",
-     "sha256": "42bccd79d5f195fad8dc862e22637d886bd24c68ea5e569b4d2c7663875f3193",
+     "ms": 1821,
+     "at": "2026-12-04T12:35:57.545Z",
+     "sha256": "bc715d27d31181d876ff337e8f6779e80c112c07ed9acd0b5d1c8bdadc954e86",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1793577604,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"48UMniHmzYXA86fi99UKLSRGaRhFCywanhb2UEZ2qBrAxKiuWP9wQ4n4vyQurmf564qT2BeJs6bH3dXyqGGjfw4G\",\"slot\":464285746,\"transactionIndex\":184},{\"blockTime\":1793491204,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"284sVjGj7sK35QMv4XuEFWJP6QELZYMRd4NDRxhFmZtqgGi343GWuRFDhrfNWs9muW6786w784QHDxayhSwBq9N7\",\"slot\":463882363,\"transactionIndex\":134},{\"blockTime\":1793404803,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4JRNjRUxkHZmGfiEWBj4yotaBQqRyo6G…",
      "cached": false,
      "letter": "AS"
     }
    ],
-   "slot": 477302078,
+   "slot": 477375939,
    "decidedBy": [],
-   "rulingHash": "f07b7e2c4bb9820b40deba954b66e555aed01b8a7d2c92de0161e4ef60b7137b"
+   "rulingHash": "bca039e7c9dd3a532a417d613e54a89965ee6cdfbc205991f38545de9db217c9"
   },
   {
    "claimId": "jurassic-finance-c22",
@@ -1255,13 +1255,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.135Z",
+   "checkedAt": "2026-12-04T12:35:58.912Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "DAO RAWR/USDC LP Position · Holds position NFT 85QbV1KLqXXCVRt3GeVezJ2zPDToKEnhetijpNSmCkWU for Meteora DAMM v2 position 8bq2SUUMhyWwhaDSZGN4Dma9fVEP9ETeaf4svhQFGMqS in pool 5M3oyx...: G9zPUA…XSXsyH.",
-   "shows": "An account exists at G9zPUA…XSXsyH, owned by the Token-2022 program, at slot 477,302,080. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at G9zPUA…XSXsyH, owned by the Token-2022 program, at slot 477,375,939. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1279,11 +1279,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 257,
-     "at": "2026-12-04T08:12:05.331Z",
-     "slot": 477302080,
-     "sha256": "cae92577ca965e5ad7fa6fc4acae31a3a14c383eb04605410985c7d08af1a6da",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302080},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":1976}\n",
+     "ms": 250,
+     "at": "2026-12-04T12:35:41.891Z",
+     "slot": 477375939,
+     "sha256": "c8f506e3b5260988e85880d06c395562e37c7115b34d907de1b84eb39a2fc5e0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375939},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":4662}\n",
      "cached": false,
      "letter": "AT"
     },
@@ -1297,18 +1297,18 @@
        "limit": 15
       }
      ],
-     "url": "https://solana-rpc.publicnode.com",
-     "ms": 95,
-     "at": "2026-12-04T08:12:16.134Z",
-     "sha256": "7c5dee23e1275cbfaaf5e56c7d4b9a5bc1bead6c54d40aef5bc6d0b4a7f52228",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[],\"id\":2016}\n",
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 1365,
+     "at": "2026-12-04T12:35:58.911Z",
+     "sha256": "496e716dea7b738a3c3a87ea5b4e1c00ac217212ff62000140bb3812949133e1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1793577604,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"48UMniHmzYXA86fi99UKLSRGaRhFCywanhb2UEZ2qBrAxKiuWP9wQ4n4vyQurmf564qT2BeJs6bH3dXyqGGjfw4G\",\"slot\":464285746,\"transactionIndex\":184},{\"blockTime\":1793491204,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"284sVjGj7sK35QMv4XuEFWJP6QELZYMRd4NDRxhFmZtqgGi343GWuRFDhrfNWs9muW6786w784QHDxayhSwBq9N7\",\"slot\":463882363,\"transactionIndex\":134},{\"blockTime\":1793404803,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4JRNjRUxkHZmGfiEWBj4yotaBQqRyo6G…",
      "cached": false,
      "letter": "AU"
     }
    ],
-   "slot": 477302080,
+   "slot": 477375939,
    "decidedBy": [],
-   "rulingHash": "4282c6efadab7277115912183c5a42c0e761e1d7913688dbab5d71c85358d10b"
+   "rulingHash": "729d1d0b3609ccbcd8aac336c46b0e2862b6514d4a69305c992ac1d44075d46e"
   },
   {
    "claimId": "jurassic-finance-c23",
@@ -1316,13 +1316,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.180Z",
+   "checkedAt": "2026-12-04T12:35:59.048Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Operations Squads Wallet · Wallet of Deaton the Triceratops; paid the specimen purchase price; holds the two TRCH1/USDC LP positions, 28,143.443052 USDC and 30.077826028 $TRCH1: 6Dw1xB…AbN5rV.",
-   "shows": "An account exists at 6Dw1xB…AbN5rV, owned by the System program (a plain wallet), at slot 477,302,082. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 6Dw1xB…AbN5rV, owned by the System program (a plain wallet), at slot 477,375,941. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1340,18 +1340,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 253,
-     "at": "2026-12-04T08:12:05.827Z",
-     "slot": 477302082,
-     "sha256": "07050ce43ac2e892f1bc85af91a264fd0ed37762b90824daf008e6905d5a0a5e",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302082},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2078920591,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":1978}\n",
+     "ms": 249,
+     "at": "2026-12-04T12:35:42.392Z",
+     "slot": 477375941,
+     "sha256": "0b67a41805e6fea4101100716274414f831e357208aec3b8eaaf0727bdb141f9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375941},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2078920591,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":4664}\n",
      "cached": false,
      "letter": "AV"
     }
    ],
-   "slot": 477302082,
+   "slot": 477375941,
    "decidedBy": [],
-   "rulingHash": "6aff08ca21b2beb7c8552616ca4fc6ef7b7ee7a39033902ab8557de32d78facc"
+   "rulingHash": "7c257d0c3d9540ece575b4cbca557df48ec9d1b53b8c0233d9f9d1307b155d0b"
   },
   {
    "claimId": "jurassic-finance-c24",
@@ -1359,13 +1359,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.180Z",
+   "checkedAt": "2026-12-04T12:35:59.048Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Solana: CJJ6ew…EzBiXu.",
-   "shows": "An account exists at CJJ6ew…EzBiXu, owned by the Token-2022 program, at slot 477,302,083. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at CJJ6ew…EzBiXu, owned by the Token-2022 program, at slot 477,375,943. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1384,17 +1384,17 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 251,
-     "at": "2026-12-04T08:12:06.078Z",
-     "slot": 477302083,
-     "sha256": "2a48816cc2457ee650ec8e5a6f3ed7785c3d6c953fd57cd6192a0b8873a2b913",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302083},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":3012440,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":465}},\"id\":1979}\n",
+     "at": "2026-12-04T12:35:42.643Z",
+     "slot": 477375943,
+     "sha256": "0009d7893e063f1138e70af5fdaef26a7892f41394598854e0df0b0d29dca403",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375943},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":3012440,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":465}},\"id\":4665}\n",
      "cached": false,
      "letter": "AW"
     }
    ],
-   "slot": 477302083,
+   "slot": 477375943,
    "decidedBy": [],
-   "rulingHash": "fcd6a4bc307badd731a2905c8076bda7d24e315cf83c9741df1161bd39fbaec3"
+   "rulingHash": "77f81291a88d5db29315691aca45bde2813780ed4563d22ae5966e814d2d4229"
   },
   {
    "claimId": "jurassic-finance-c25",
@@ -1402,13 +1402,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.450Z",
+   "checkedAt": "2026-12-04T12:35:59.205Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Solana: GvvRPy…ktWYGX.",
-   "shows": "An account exists at GvvRPy…ktWYGX, owned by cpamdp…En1sGG, at slot 477,302,086. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at GvvRPy…ktWYGX, owned by cpamdp…En1sGG, at slot 477,375,946. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1426,18 +1426,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 253,
-     "at": "2026-12-04T08:12:06.580Z",
-     "slot": 477302086,
-     "sha256": "f8bcb2a69cffcf5cc8f05cf0df8738a61dffa6ac3ea3fc126e89601e4d6a7330",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302086},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2722880,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":408}},\"id\":1981}\n",
+     "ms": 252,
+     "at": "2026-12-04T12:35:43.146Z",
+     "slot": 477375946,
+     "sha256": "18f6001eca52b91e750c444b55a5d6ba43c52266b3476bc803e859a50f262541",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375946},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2722880,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":408}},\"id\":4667}\n",
      "cached": false,
      "letter": "AX"
     }
    ],
-   "slot": 477302086,
+   "slot": 477375946,
    "decidedBy": [],
-   "rulingHash": "7060847e20a4e9d6ae6ee93fe9066a56a451865491462eead3c21c57ddefcb9a"
+   "rulingHash": "304c8081e3947c466121e88e531eceab62028d3b2e8ef4871d55c677d56d9424"
   },
   {
    "claimId": "jurassic-finance-c26",
@@ -1445,13 +1445,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.682Z",
+   "checkedAt": "2026-12-04T12:35:59.456Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Solana: 3SzQfN…KWX7nn.",
-   "shows": "An account exists at 3SzQfN…KWX7nn, owned by cpamdp…En1sGG, at slot 477,302,087. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 3SzQfN…KWX7nn, owned by cpamdp…En1sGG, at slot 477,375,946. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1469,18 +1469,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 261,
-     "at": "2026-12-04T08:12:06.841Z",
-     "slot": 477302087,
-     "sha256": "a74d0300a16ac7aeb8d63956d7a1fff2960a9d31464f9cf37e5c10c8450a057e",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302087},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":6299200,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":1982}\n",
+     "ms": 249,
+     "at": "2026-12-04T12:35:43.396Z",
+     "slot": 477375946,
+     "sha256": "c7913ef67af4aba28a05c474c00afc31593a3182c90dbea21a0dad8698e5fb0c",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375946},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":6299200,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":4668}\n",
      "cached": false,
      "letter": "AY"
     }
    ],
-   "slot": 477302087,
+   "slot": 477375946,
    "decidedBy": [],
-   "rulingHash": "a492cec8f4c26bd65e0833577e659daade22dfaf65e0d47545b8f1af9fb5b210"
+   "rulingHash": "c0c365f55e53b678ab2edc6bfaf34b3b5b0c2988ac284417f422eb6856a3a1a4"
   },
   {
    "claimId": "jurassic-finance-c27",
@@ -1488,13 +1488,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.682Z",
+   "checkedAt": "2026-12-04T12:35:59.457Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "TRCH1/USDC LP Position 1 (Meteora DAMM v2) · Holds position NFT CJJ6ewCwHbZcZaXmy3pC42DgD2WSgcH496PWffEzBiXu for Meteora DAMM v2 position GvvRPyaLZSQw2PqGjyv7cedAMFuuZvnaaa776bktWYGX in pool 3SzQfN6DU4pTWEibAV5jVjZi2GXzp7sy2SHgWRKWX7nn ($36,466): 5sYrr9…BS4MNM.",
-   "shows": "An account exists at 5sYrr9…BS4MNM, owned by the Token-2022 program, at slot 477,302,088. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 5sYrr9…BS4MNM, owned by the Token-2022 program, at slot 477,375,947. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1512,18 +1512,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 244,
-     "at": "2026-12-04T08:12:07.085Z",
-     "slot": 477302088,
-     "sha256": "54e5288b7efe98ed163eb96b25ea848576a81587318e72005f60bbb57ae25000",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302088},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1488440,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":1983}\n",
+     "ms": 248,
+     "at": "2026-12-04T12:35:43.645Z",
+     "slot": 477375947,
+     "sha256": "e670833d809ac61ae0c8e2771d72de3af7ad4851f5a730d4d9019b85044f7f9b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375947},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1488440,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":4669}\n",
      "cached": false,
      "letter": "AZ"
     }
    ],
-   "slot": 477302088,
+   "slot": 477375947,
    "decidedBy": [],
-   "rulingHash": "167383701059949914137b197663d64fd9d205943b7ad0a38f9c5b4106e231bf"
+   "rulingHash": "6a0e788f9cf4042a113e58d3eb658a4c38f34cb00bb1959f6d30542d44b864bf"
   },
   {
    "claimId": "jurassic-finance-c28",
@@ -1531,13 +1531,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.682Z",
+   "checkedAt": "2026-12-04T12:35:59.457Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "TRCH1/USDC LP Position 2 (Omnipair) · Solana: 9toh7P…71omLP.",
-   "shows": "An account exists at 9toh7P…71omLP, owned by the SPL Token program, at slot 477,302,090. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 9toh7P…71omLP, owned by the SPL Token program, at slot 477,375,949. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1555,18 +1555,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 249,
-     "at": "2026-12-04T08:12:07.579Z",
-     "slot": 477302090,
-     "sha256": "f4433b8dec554df096f61e8c20770cc5c7320448f9aa60272e7f1dc96c989d28",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302090},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1066800,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1985}\n",
+     "ms": 250,
+     "at": "2026-12-04T12:35:44.145Z",
+     "slot": 477375949,
+     "sha256": "8b2afa0e7f21dac0a26010665829698a51f526352728d931538def6c715b210f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375949},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1066800,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4671}\n",
      "cached": false,
      "letter": "BA"
     }
    ],
-   "slot": 477302090,
+   "slot": 477375949,
    "decidedBy": [],
-   "rulingHash": "415bb5f2fd3ed12749b5ff1e7c80ab2a1bc46e24b1a3292d4f9f2f9b34c52cb8"
+   "rulingHash": "6d62bf32b471bd1fdff43b237127e0abe2e52b748b593f351836b605843fc0ae"
   },
   {
    "claimId": "jurassic-finance-c29",
@@ -1574,13 +1574,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.932Z",
+   "checkedAt": "2026-12-04T12:35:59.707Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "TRCH1/USDC LP Position 2 (Omnipair) · Solana: CsGD9k…V3bJe7.",
-   "shows": "An account exists at CsGD9k…V3bJe7, owned by omnixg…kQDkYE, at slot 477,302,093. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at CsGD9k…V3bJe7, owned by omnixg…kQDkYE, at slot 477,375,952. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1598,18 +1598,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 260,
-     "at": "2026-12-04T08:12:08.090Z",
-     "slot": 477302093,
-     "sha256": "1f0636020dce449ffd2ed7d76fbc38e58cb059eb076acdd7ddb50aa4c85582e8",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302093},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2428240,\"owner\":\"omnixgS8fnqHfCcTGKWj6JtKjzpJZ1Y5y9pyFkQDkYE\",\"rentEpoch\":18446744073709551615,\"space\":350}},\"id\":1987}\n",
+     "ms": 249,
+     "at": "2026-12-04T12:35:44.645Z",
+     "slot": 477375952,
+     "sha256": "fcb786a120fa507d04173c54043c7abc3cf6389b230f5f01e605bca569ed63ca",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375952},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2428240,\"owner\":\"omnixgS8fnqHfCcTGKWj6JtKjzpJZ1Y5y9pyFkQDkYE\",\"rentEpoch\":18446744073709551615,\"space\":350}},\"id\":4673}\n",
      "cached": false,
      "letter": "BB"
     }
    ],
-   "slot": 477302093,
+   "slot": 477375952,
    "decidedBy": [],
-   "rulingHash": "cac96b3c9f76982b11321c2f24a0829656d96d2c08a0adf834f69e0bef36436b"
+   "rulingHash": "18e59904b094d5bf112c7dcaf41da31dde03eb2e6a939fe1bcedd546468db00e"
   },
   {
    "claimId": "jurassic-finance-c30",
@@ -1617,13 +1617,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.932Z",
+   "checkedAt": "2026-12-04T12:35:59.707Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "TRCH1/USDC LP Position 2 (Omnipair) · Holds 658.929054361 LP tokens (mint 9toh7Pm3wBdBQNbqrFvqSSzoG9nnXixYifDyMZ71omLP), about 96% of the 685.801830303 LP supply of Omnipair pair CsGD9kfDEAeo49PNK8UuJ83kjEfFY4YVwAcKCAV3bJe7 ($25,454): si5mHQ…bedGW5.",
-   "shows": "An account exists at si5mHQ…bedGW5, owned by the SPL Token program, at slot 477,302,094. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at si5mHQ…bedGW5, owned by the SPL Token program, at slot 477,375,954. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1641,18 +1641,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 242,
-     "at": "2026-12-04T08:12:08.332Z",
-     "slot": 477302094,
-     "sha256": "420fd354d608d432e0ef1ed52f2861a38a43b7f3743c63a27a27c58ef3eb11cf",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302094},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1488440,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":1988}\n",
+     "ms": 251,
+     "at": "2026-12-04T12:35:44.896Z",
+     "slot": 477375954,
+     "sha256": "0e6fd9633fe4ecb847d1b9c467c23d18a7eb5fbe223e3b71e9d812fa7ef71d3a",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375954},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":1488440,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":4674}\n",
      "cached": false,
      "letter": "BC"
     }
    ],
-   "slot": 477302094,
+   "slot": 477375954,
    "decidedBy": [],
-   "rulingHash": "4683f8a70cc287baae5c0ad081352fe457f5b1d39f90922cf6185e8905a6da8d"
+   "rulingHash": "09e74da512eb8afde7a5c95d0e67ea754a5d2e0f7f3724c0f31706a045bf17e9"
   },
   {
    "claimId": "jurassic-finance-c31",
@@ -1660,13 +1660,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.932Z",
+   "checkedAt": "2026-12-04T12:35:59.707Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "ICO Escrow Base Vault · Launch program vault for $RAWR: 6sdvY4…g1amCF.",
-   "shows": "An account exists at 6sdvY4…g1amCF, owned by the SPL Token program, at slot 477,302,096. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 6sdvY4…g1amCF, owned by the SPL Token program, at slot 477,375,956. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1684,18 +1684,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 249,
-     "at": "2026-12-04T08:12:08.835Z",
-     "slot": 477302096,
-     "sha256": "9ee1c1cefd3f8342fe898359535ff8931420dd97f1aaa6665a08c0ae0fa1a21d",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302096},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":1990}\n",
+     "ms": 251,
+     "at": "2026-12-04T12:35:45.397Z",
+     "slot": 477375956,
+     "sha256": "c7b9e27761fa8788f946c5af07efa0ffd309e9842deec4c703d8b27b1f616a16",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375956},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":4676}\n",
      "cached": false,
      "letter": "BD"
     }
    ],
-   "slot": 477302096,
+   "slot": 477375956,
    "decidedBy": [],
-   "rulingHash": "eb9532fbf6cc8390746a87772084cbac98aeb48b2a5ace0ce59176659a22858c"
+   "rulingHash": "deb85145e2611e85f8045301f8d5ecb96c7c678d5ae6219ec5129332e3f15754"
   },
   {
    "claimId": "jurassic-finance-c32",
@@ -1703,13 +1703,13 @@
    "slug": "jurassic-finance",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-04T08:12:16.932Z",
+   "checkedAt": "2026-12-04T12:35:59.707Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "ICO Escrow Quote Vault · Launch program vault for USDC; unconverted contributions claimable by participants (not project funds): DdotyK…a7CKsa.",
-   "shows": "An account exists at DdotyK…a7CKsa, owned by the SPL Token program, at slot 477,302,098. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at DdotyK…a7CKsa, owned by the SPL Token program, at slot 477,375,958. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -1727,18 +1727,18 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 246,
-     "at": "2026-12-04T08:12:09.335Z",
-     "slot": 477302098,
-     "sha256": "482c98113dc95c71d05f5872027e0386c4f46aa324060656259daf85666d6122",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302098},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":1992}\n",
+     "ms": 250,
+     "at": "2026-12-04T12:35:45.898Z",
+     "slot": 477375958,
+     "sha256": "ac6928994f201dbfddda2b352cf87e877b24ac6462efea64f2d4967cbb396717",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375958},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":4678}\n",
      "cached": false,
      "letter": "BE"
     }
    ],
-   "slot": 477302098,
+   "slot": 477375958,
    "decidedBy": [],
-   "rulingHash": "ad9bfe53549b2160e70cd37e6d84441044212b9c2812a3054ca9cdb7081cb7ca"
+   "rulingHash": "7937244ee8de991b73983afeb8f719e2443c7cbf17f70a9653c5e977d318c984"
   },
   {
    "claimId": "jurassic-finance-cg102",
@@ -1746,6 +1746,7 @@
    "slug": "jurassic-finance",
    "rule": "C-102",
    "ruleVersion": 1,
+   "basis": "coingecko_data",
    "verdict": "holds",
    "headline": "Coingecko's 0 not circulating matches the declared wallets' 0",
    "said": "The filing declares 1 wallet as locked, team, treasury or reserve (tokens a data provider counts as not circulating).",
@@ -1783,10 +1784,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 232,
-     "at": "2026-12-04T08:12:01.316Z",
-     "slot": 477302060,
-     "sha256": "6cc2a2141db7c5cbbe933d977a0c538dffb1b16485573aa02ac3cc1cba14aec0",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302060},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398517466\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1959}\n",
+     "at": "2026-12-04T12:35:35.016Z",
+     "slot": 477375907,
+     "sha256": "b931772dae6bad655359b3817982d73aadeac493f3b45288d76f9d4166443fd2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375907},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398499054\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4645}\n",
      "cached": false,
      "letter": "BG"
     }
@@ -1795,10 +1796,10 @@
     "chain",
     "coingecko"
    ],
-   "checkedAt": "2026-12-04T08:12:19.186Z",
+   "checkedAt": "2026-12-04T12:36:01.963Z",
    "cgAsOf": "2026-12-04T05:45:53.564Z",
    "evidenceRoot": "3936558dccc0564e789d82f7c0699e4189b283ab9250912511e72a93a4fcba91",
-   "rulingHash": "99297b4f3818bcdb4e46dabdcfdaa5b0203337303c51ad22f3658a3213a44515"
+   "rulingHash": "71c7b19798f5214efff2316ea6434c9e9ae66b454014ea8f1863fd4b897ab8bb"
   }
  ],
  "struck": [
@@ -1908,12 +1909,12 @@
   }
  ],
  "priceUsd": 0.02922992,
- "supplyNow": 37798398.517466,
+ "supplyNow": 37798398.499054,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {
@@ -2106,10 +2107,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 232,
-     "at": "2026-12-04T08:12:01.316Z",
-     "slot": 477302060,
-     "sha256": "6cc2a2141db7c5cbbe933d977a0c538dffb1b16485573aa02ac3cc1cba14aec0",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302060},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398517466\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1959}\n",
+     "at": "2026-12-04T12:35:35.016Z",
+     "slot": 477375907,
+     "sha256": "b931772dae6bad655359b3817982d73aadeac493f3b45288d76f9d4166443fd2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375907},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398499054\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4645}\n",
      "cached": false,
      "letter": "BG"
     }
@@ -2121,10 +2122,10 @@
     "solana"
    ],
    "multichain": false,
-   "chainSupply": 37798398.517466,
+   "chainSupply": 37798398.499054,
    "cgTotal": 37798398.517466,
    "cgCirculating": 37798398.517466,
-   "totalGapPercent": 0,
+   "totalGapPercent": 4.8711062272781526e-8,
    "exhibits": [
     {
      "source": "coingecko",
@@ -2149,10 +2150,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 232,
-     "at": "2026-12-04T08:12:01.316Z",
-     "slot": 477302060,
-     "sha256": "6cc2a2141db7c5cbbe933d977a0c538dffb1b16485573aa02ac3cc1cba14aec0",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477302060},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398517466\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1959}\n",
+     "at": "2026-12-04T12:35:35.016Z",
+     "slot": 477375907,
+     "sha256": "b931772dae6bad655359b3817982d73aadeac493f3b45288d76f9d4166443fd2",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477375907},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"Dv5axGVuk3qcoEBNofNLerFFEE3VemmuH8VsmNWUTSR5\",\"supply\":\"37798398499054\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":4645}\n",
      "cached": false,
      "letter": "BG"
     }

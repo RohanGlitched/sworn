@@ -76,7 +76,7 @@
    ],
    "cgAsOf": "2026-12-04T03:18:51.528Z",
    "evidenceRoot": "85132ba51bdf6f5713a45f01894c8e26b94fabbf9a71daa94bced9c057fd3f06",
-   "rulingHash": "ddadda0644d5abaa5209ffc0ce52d856fc7f4d93a3d1c2e88fb7c7bae777b7f1"
+   "rulingHash": "a903e90852806a261b3eee71e52b92ff378dc6aec64db9cdfa128c629d6bcdab"
   },
   {
    "claimId": "zebec-network-c02",
@@ -121,7 +121,7 @@
     "usd": -1929.350295579866,
     "percent": -0.0012340891501617431
    },
-   "rulingHash": "10ecaf6ba73d55b19b32bce18d40c32c036e46141d56a99b2af83d7bd2f125ce"
+   "rulingHash": "30de65b239c237e87b51d14bc776f9b61aa5cac6f464d0b97062859cc1ec7382"
   },
   {
    "claimId": "zebec-network-c04",
@@ -175,7 +175,7 @@
    ],
    "cgAsOf": "2026-12-04T03:18:51.708Z",
    "evidenceRoot": "7408555db816f0248604c6b7059ae60277ff8fdc9c39a6e5b0efb65e91e9a132",
-   "rulingHash": "eb7dee30c5daf21bf02084494de4f695825f7bbce327f3566ac80d1fd8144fdb"
+   "rulingHash": "27aa7fb0e6860deb1116cd0cce6acd79fc74dbe365f939ce9d0f7b4012a29d0c"
   },
   {
    "claimId": "zebec-network-c10",
@@ -192,7 +192,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "a26217bf1f03f2af4092076167db4152e6dfe19e0feece3c34b766b1a68380f5"
+   "rulingHash": "3a3c79f622f848e91cdbded68abd7615403e0688d0dc3d1b0913fa793d04bc17"
   },
   {
    "claimId": "zebec-network-c11",
@@ -209,7 +209,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "1a9c6ea6871d7b3647155df09872526843378e9b6128bf67c3668fab10856076"
+   "rulingHash": "9e9b190d7213e5de16b416eed6aad4af0bd162bbb62bf01d2dbc92359b64fd2a"
   },
   {
    "claimId": "zebec-network-c13",
@@ -264,7 +264,7 @@
    ],
    "cgAsOf": "2026-12-04T03:18:51.708Z",
    "evidenceRoot": "7408555db816f0248604c6b7059ae60277ff8fdc9c39a6e5b0efb65e91e9a132",
-   "rulingHash": "1a0222601a6ad38ed6d9fc8ed18cefc5f53abc074f5e2776f46f1eb20568cb38"
+   "rulingHash": "1eec3b4798db36443daf4deff6c7a15a3f5112f1a5142054385660265f00352e"
   }
  ],
  "struck": [
@@ -567,10 +567,10 @@
  "priceUsd": 0.00156338,
  "supplyNow": 99998765910.84984,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {

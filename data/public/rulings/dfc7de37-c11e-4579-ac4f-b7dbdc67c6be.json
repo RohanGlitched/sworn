@@ -1,8 +1,8 @@
 {
  "filingId": "dfc7de37-c11e-4579-ac4f-b7dbdc67c6be",
  "slug": "the-syndicate",
- "ruledAt": "2026-12-04T08:11:41.661Z",
- "runId": "run-20261204T080515Z",
+ "ruledAt": "2026-12-04T11:06:45.422Z",
+ "runId": "run-20261204T110504Z",
  "counts": {
   "holds": 0,
   "differs": 0,
@@ -25,7 +25,7 @@
    "slug": "the-syndicate",
    "rule": "G-701",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T08:11:39.109Z",
+   "checkedAt": "2026-12-04T11:06:42.871Z",
    "verdict": "cant_check",
    "headline": "No multisig address given",
    "said": "A 2-of-3 multisig controls it.",
@@ -33,7 +33,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "8260e9374b75f72ab02a11143ba0d13705b80b1728a0ce8bdf8d3a17a5a06e4b"
+   "rulingHash": "d0124d05119812f04818bbe2f1cb83220d02d82dc2eec39a5fda5c1e7f31efff"
   },
   {
    "claimId": "the-syndicate-c04",
@@ -41,7 +41,7 @@
    "slug": "the-syndicate",
    "rule": "S-105",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T08:11:39.109Z",
+   "checkedAt": "2026-12-04T11:06:42.871Z",
    "verdict": "cant_check",
    "headline": "Schedule not complete enough to compute",
    "said": "Schedule: 18-month vest.",
@@ -50,7 +50,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "6f9e94301b5d11ef0ea9227d05674c6f7da87f51577d3ba9e4d54751e83b196c"
+   "rulingHash": "6b0efa7512fa05fc057b2febc4741fb4c75326aec5d14011ade2d239dc161788"
   }
  ],
  "struck": [
@@ -196,10 +196,10 @@
  "priceUsd": 0.00064711,
  "supplyNow": 27157777.62944,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {
@@ -353,11 +353,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 252,
-     "at": "2026-12-04T08:11:41.661Z",
-     "slot": 477301968,
-     "sha256": "ebc11fac476f1440eb05b3e07dd181cb1229677c70a7b9e6643f44029fae4c25",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301968},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"59Km6UTvKMNmww5iwiVQ7iTKUy6Eoug1ytsMPhd36e8z\",\"supply\":\"27157777629440\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1066800,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1908}\n",
+     "ms": 243,
+     "at": "2026-12-04T11:06:45.421Z",
+     "slot": 477351039,
+     "sha256": "269c14f5a71b0cb4d265bb83851f4f668131ae9ae09455ec036559865326c904",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351039},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"59Km6UTvKMNmww5iwiVQ7iTKUy6Eoug1ytsMPhd36e8z\",\"supply\":\"27157777629440\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":1066800,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":191}\n",
      "cached": false
     }
    ]

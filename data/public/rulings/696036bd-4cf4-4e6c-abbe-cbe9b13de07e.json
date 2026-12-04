@@ -81,7 +81,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "26a25b2f681a06d02a841fa866137cd3a3720607b0485eb27b76f5dd7b8ec9ee"
+   "rulingHash": "30bf7bfafe381b6409410fd99f05e29a74f9d5896d16da794eff1a29cb9bb9c1"
   },
   {
    "claimId": "umbra-c02",
@@ -145,7 +145,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "5ef37e090a56406670b35e50c02f25f2209c5c72e6a4ee6114bca9f8e0a781b9"
+   "rulingHash": "85e51a5ba1a5804e64dbb6f5080931e491ce93f4bad01b0d22b11d31e6c3a356"
   },
   {
    "claimId": "umbra-c03",
@@ -209,7 +209,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "60de249572816968b3a81c7da9db71f0768dca566b7acbf9ff43619d2ee52604"
+   "rulingHash": "c0bbe606c746e79d15f6a57a8261d7139ab3f098377a62691ccfde4047f5e382"
   },
   {
    "claimId": "umbra-c04",
@@ -264,7 +264,7 @@
    ],
    "cgAsOf": "2026-12-04T09:08:07.068Z",
    "evidenceRoot": "d63202c56fa65480ccb7a71283ea7458e26af75f323e315c6dc6ecad149dd8db",
-   "rulingHash": "2abc8f33913079c902d3ffa1cbff7f308fead128eb9c67da86266861ca61605e"
+   "rulingHash": "a5e946eec0f6f52a6e4222f9c172756372f55ab4a83140249bcaf18fe0969272"
   },
   {
    "claimId": "umbra-c05",
@@ -318,7 +318,7 @@
    ],
    "cgAsOf": "2026-12-04T09:08:07.068Z",
    "evidenceRoot": "d63202c56fa65480ccb7a71283ea7458e26af75f323e315c6dc6ecad149dd8db",
-   "rulingHash": "fd0df24faaa0e8e85309198e9e8658ff412435005212bb46e9d3a35954a6561c"
+   "rulingHash": "f71077934a2dc53a487b462541c03c837771e0c6bcd16fe9164aba4569144cea"
   },
   {
    "claimId": "umbra-c06",
@@ -351,7 +351,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-02T12:19:56.393Z",
    "evidenceRoot": "60bd531574ae3c48985f844370a9e1249cf13b91e139e3a782edc31f8c11c7e5",
-   "rulingHash": "0b2b7069437f892ff64cd21c8f053daa6465599e7de56c1438dc3d8959bb2dcd"
+   "rulingHash": "8ea1d0b0dc39f237b00f051baf57025d6d2c740964c2e849b5bf46a3adb7e871"
   },
   {
    "claimId": "umbra-c07",
@@ -455,7 +455,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-04T06:34:25.365Z",
    "evidenceRoot": "304e01c69baaf113ae1417b687e35293e9586453589fea86617b7714ac02fda6",
-   "rulingHash": "d45026827fe36b480bfbfcb238bd0b16d9c5a0485114f5667a4c4a9a74a2597d"
+   "rulingHash": "919dee435acd76cb46af8d60c51b2bbc4148f91fa393b4810fb4c34bab1affe9"
   }
  ],
  "struck": [
@@ -626,10 +626,10 @@
  "priceUsd": 0.254581,
  "supplyNow": 27344353.214951,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {

@@ -34,7 +34,7 @@
    "explanationRequested": false,
    "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "e30bc8caf18fcccff522a5b445aa04349f54bb744d428d7693d96a37f292fd9b"
+   "rulingHash": "ff23d2a49b48b517c76634d72deeb7bed44d1edb031b03f11efce9e6dc4ff31c"
   },
   {
    "claimId": "helium-c02",
@@ -74,7 +74,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "cb6b1bae30d90521e0c7da62320e329a8b7ee8995edc4bf3df3a369910693ece"
+   "rulingHash": "78c2ee23c4a49fb89e15a3adfe01117ada81131cc2f805d6348a0c37c66a421d"
   },
   {
    "claimId": "helium-c03",
@@ -129,7 +129,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:23.920Z",
    "evidenceRoot": "41cbe95aa499304ae652607d1404998de2c3aaf4064191204460b823e2104811",
-   "rulingHash": "5cf2deb447b98bed26d8dd15492f1225e595b4a62a036f1c9a5aadb092d998c8"
+   "rulingHash": "b009fa1f17f64d5e5cbf082a8f3eea1d1166f982ebc6c371ec70f20e376c4086"
   },
   {
    "claimId": "withheld-claim",
@@ -243,7 +243,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "e3d5fad33a21f9279453671d13e56517b142efeb96833a08ba87b9af2b0e0880"
+   "rulingHash": "338f2fee0f28eaea726aecf3f53ccb1ae0d828e8fca54c1e1bcfb81e7c27bb00"
   },
   {
    "claimId": "helium-c08",
@@ -307,7 +307,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "3955ef355f20bfc87a38ce89d2d5d9d45f0d19cd0408452aa5842c769fc34859"
+   "rulingHash": "8f8be40838fc2233776db246073b7e19c039ac42de08bccc6aead37b21a020fc"
   }
  ],
  "struck": [
@@ -381,10 +381,10 @@
  "priceUsd": 0.193068,
  "supplyNow": 205997980.46459523,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {

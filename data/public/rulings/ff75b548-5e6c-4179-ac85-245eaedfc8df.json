@@ -1,8 +1,8 @@
 {
  "filingId": "ff75b548-5e6c-4179-ac85-245eaedfc8df",
  "slug": "solomon",
- "ruledAt": "2026-12-04T08:11:37.690Z",
- "runId": "run-20261204T080515Z",
+ "ruledAt": "2026-12-04T11:06:40.233Z",
+ "runId": "run-20261204T110504Z",
  "counts": {
   "holds": 1,
   "differs": 0,
@@ -25,13 +25,13 @@
    "slug": "solomon",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-04T08:11:35.261Z",
+   "checkedAt": "2026-12-04T11:06:37.728Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
    "headline": "SPL Token mint, 25,799,933.94 SOLO on chain",
    "said": "The token's mint on Solana is SoLo9o…nbmeta.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to solomon, slot 477,301,939.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to solomon, slot 477,351,006.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -45,11 +45,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 142,
-     "at": "2026-12-04T08:11:35.261Z",
-     "slot": 477301939,
-     "sha256": "2143627c3b6e307fb37128f910e12469bef2fb29c3893094b350329877105b57",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301939},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"98SPcyUZ2rqM2dgjCqqSXS4gJrNTLSNUAAVCF38xYj9u\",\"supply\":\"25799933938836\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1887}\n",
+     "ms": 48,
+     "at": "2026-12-04T11:06:37.727Z",
+     "slot": 477351006,
+     "sha256": "486865682c6f30f1dfb3c1c445f22f30218bf1f25e07ababa072de62ff0ea6ff",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351006},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"98SPcyUZ2rqM2dgjCqqSXS4gJrNTLSNUAAVCF38xYj9u\",\"supply\":\"25799933938836\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":170}\n",
      "cached": false,
      "letter": "A"
     },
@@ -66,13 +66,13 @@
      "letter": "B"
     }
    ],
-   "slot": 477301939,
+   "slot": 477351006,
    "decidedBy": [
     "chain"
    ],
    "cgAsOf": "2026-12-04T02:32:41.813Z",
    "evidenceRoot": "a94a1004f8bda193e2c0ad38730929bdad92b106e27b263449bb89e76a6558b5",
-   "rulingHash": "12ed5d7ae380ba9a9c76c67560998181e5ce9e92d2a88b6f0bea44e010784960"
+   "rulingHash": "62d1724a3057e73c3c07a9a555821f5b12273a2a20b64456eb382b408e0b1e1f"
   }
  ],
  "struck": [
@@ -190,10 +190,10 @@
  "priceUsd": 0.446206,
  "supplyNow": 25799933.938836,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {
@@ -347,11 +347,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 142,
-     "at": "2026-12-04T08:11:35.261Z",
-     "slot": 477301939,
-     "sha256": "2143627c3b6e307fb37128f910e12469bef2fb29c3893094b350329877105b57",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477301939},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"98SPcyUZ2rqM2dgjCqqSXS4gJrNTLSNUAAVCF38xYj9u\",\"supply\":\"25799933938836\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":1887}\n",
+     "ms": 48,
+     "at": "2026-12-04T11:06:37.727Z",
+     "slot": 477351006,
+     "sha256": "486865682c6f30f1dfb3c1c445f22f30218bf1f25e07ababa072de62ff0ea6ff",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477351006},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"98SPcyUZ2rqM2dgjCqqSXS4gJrNTLSNUAAVCF38xYj9u\",\"supply\":\"25799933938836\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":3461600,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":170}\n",
      "cached": false,
      "letter": "A"
     }

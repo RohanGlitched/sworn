@@ -71,7 +71,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:09.710Z",
    "evidenceRoot": "eaaaa3a04fcaff91974a1aa5bbcd1664521f6ba79dd07fb2a119f9b62265a1e9",
-   "rulingHash": "10b4ead81c285eaac863d9ef04f06b17deb16c47c3ba45662e53b0f20a614572"
+   "rulingHash": "6cd7f596f45f18652d82c1d4ff3284bd258bf98c4770b332fb9cc2380be0be09"
   },
   {
    "claimId": "drift-c02",
@@ -125,7 +125,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:09.710Z",
    "evidenceRoot": "eaaaa3a04fcaff91974a1aa5bbcd1664521f6ba79dd07fb2a119f9b62265a1e9",
-   "rulingHash": "b468afe27e66d526f7c06d6deebf6ab59e588823961e99e28a92982acf131578"
+   "rulingHash": "ecebca52d71b08556236cde7759c404a541d89730af90c192a08a1d8fcd61618"
   },
   {
    "claimId": "drift-c03",
@@ -179,7 +179,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:09.868Z",
    "evidenceRoot": "5fc861085109e282dcf820656715f00dc7ed026b7593509a467d49f293a5d6b2",
-   "rulingHash": "6233e7a8613b7c1bce400ec73fb7d023998a23429003caa4b40c9fe79dfc85ad"
+   "rulingHash": "00bdda41e877de30739d1563134d61da962d37768a5c46d8a0748241cc0bd93b"
   },
   {
    "claimId": "drift-c04",
@@ -231,7 +231,7 @@
    "decidedBy": [],
    "cgAsOf": "2026-12-03T12:05:39.436Z",
    "evidenceRoot": "d2ea9253774e1486f9401b90207cdbd696c03c0268d7d5b7a4700fbee4c6ff2b",
-   "rulingHash": "bc1e0822a1403baf0cd66931bb9021d894b3c6e14f1c14fc0d90becbbcca7060"
+   "rulingHash": "550656c8a4153cc918d8bb674f450378e997c57580abbeddc74445a33e33f0ce"
   },
   {
    "claimId": "drift-c06",
@@ -286,7 +286,7 @@
    ],
    "cgAsOf": "2026-12-04T03:19:09.710Z",
    "evidenceRoot": "eaaaa3a04fcaff91974a1aa5bbcd1664521f6ba79dd07fb2a119f9b62265a1e9",
-   "rulingHash": "3646af4a29582c96ad6befdbc75409fc7a1221ee20395fffeb0ae75b9b2ba850"
+   "rulingHash": "1ef73029868b2d0b1eee54a4918427b62df514e42c545ba7f7f8f01a6427ee8c"
   },
   {
    "claimId": "drift-c07",
@@ -345,7 +345,7 @@
    ],
    "cgAsOf": "2026-12-02T09:37:43.199Z",
    "evidenceRoot": "a1bee56ab455975829ac6ac532ca7eb5ff22b0546349a1465ae47c5c3a1836d4",
-   "rulingHash": "b2a8c4b900884d48ce4ccce746c74b751c562423a207901a0183737a8f0f5476"
+   "rulingHash": "55711e65c6a446263c6d398c68d812c113ef62836a03d8b02ee89a09f295ea77"
   },
   {
    "claimId": "drift-c08",
@@ -409,7 +409,7 @@
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "dcf3cb26cb6d50797df1726c266fa2063ac460e82a62160d5882d2898104c7c3"
+   "rulingHash": "b649e27eab8af335661dae5f253b379a1410b5d64f9b8adff3d1d58600a804a9"
   }
  ],
  "struck": [
@@ -496,10 +496,10 @@
  "priceUsd": 0.00958385,
  "supplyNow": 999997862.148111,
  "seal": {
-  "sealId": "S-498994",
-  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
+  "sealId": "S-498996-2",
+  "tx": "2nz2b7HahduR5tZg3Koxxc6Bxi5ncsb1Tt7gertAP8tu5vr4RpUa9DBzJuUQozm2UDJapyyKixFH8JN3nXyHTcPM",
   "cluster": "devnet",
-  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
+  "root": "b5da865642e037048f9fec67694a56cac0a5b5220a39bcec6dcccab33d802854"
  },
  "findings": {
   "topHolders": {
