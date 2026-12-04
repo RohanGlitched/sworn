@@ -22,7 +22,7 @@ export { examineOrder } from "./hourly-plan";
 /** One filing never holds the run: past this its last good ruling is kept, its progress is on disk, and the next filing starts. */
 export const FILING_LIMIT_MS = Number(process.env.SWORN_FILING_LIMIT_MS || 5 * 60_000);
 /** The heavy lane gives each filing longer (it is the lane for exactly those). */
-export const HEAVY_FILING_LIMIT_MS = Number(process.env.SWORN_HEAVY_FILING_LIMIT_MS || 12 * 60_000);
+export const HEAVY_FILING_LIMIT_MS = Number(process.env.SWORN_HEAVY_FILING_LIMIT_MS || 24 * 60_000);
 
 /** Credits this run may spend: what is left of the month's share, spread over the hours left, with room for a full refresh. */
 export function runCapFor(used: number, share: number, now = new Date()): number {
@@ -33,7 +33,7 @@ export function runCapFor(used: number, share: number, now = new Date()): number
 }
 
 /** Time a lane may spend on filings; past it the rest keep their last ruling and go first next hour. */
-export const LANE_BUDGET_MS = { light: Number(process.env.SWORN_LIGHT_BUDGET_MS || 12 * 60_000), heavy: Number(process.env.SWORN_RUN_BUDGET_MS || 33 * 60_000) };
+export const LANE_BUDGET_MS = { light: Number(process.env.SWORN_LIGHT_BUDGET_MS || 12 * 60_000), heavy: Number(process.env.SWORN_RUN_BUDGET_MS || 48 * 60_000) };
 
 export type Lane = "all" | "light" | "heavy" | "seal";
 

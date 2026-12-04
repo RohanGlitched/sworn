@@ -159,7 +159,7 @@ async function hourly(trigger = "trigger: schedule (hourly)") {
   // always runs, so what the earlier phases staged is sealed and published.
   const env = { SWORN_TRIGGER: trigger, SWORN_RUN_STARTED: new Date(t0).toISOString() };
   let code = 0;
-  for (const [lane, limit] of [["light", 20], ["heavy", 40], ["seal", 15]] as const) {
+  for (const [lane, limit] of [["light", 20], ["heavy", 55], ["seal", 15]] as const) {
     const c = await child(["hourly", `--lane=${lane}`], env, limit * 60_000);
     if (c) {
       code = code || c;
