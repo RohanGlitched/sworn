@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T01:23:12.398Z",
+ "at": "2026-12-04T11:05:16.016Z",
  "about": "Sworn's evaluation: (1) control arm, a no-tools model against Sworn's tool-using verdicts, (2) a live prompt-injection run, (3) the reader's recall on hand labels. Results are published as they came out, misses included. Write-up: docs/EVAL.md.",
  "control": {
   "question": "Is the claim true of the token on Solana today (2026-12-04)? Answers: true, false, cannot_tell.",
@@ -8,58 +8,58 @@
    "sworn": "Sworn's published ruling (holds = true; differs, breached, changed, doesn't add up = false; can't check = cannot_tell). The synthetic claims were run through Sworn's verifiers live (tests/eval/perturbed.test.ts), skipping the reader."
   },
   "groundTruth": "Chain reads anyone can repeat (mint account, token accounts by owner, arithmetic on the stated rows). A claim altered from a real one (synthetic) is false by construction: the original checks out and the copy overstates it. Each row lists the facts it was scored on.",
-  "n": 42,
+  "n": 35,
   "summary": {
    "verifiable": {
     "control": {
-     "n": 34,
-     "correct": 22,
-     "accuracy": 64.7,
-     "falseClaims": 13,
-     "falseCaught": 7,
+     "n": 28,
+     "correct": 19,
+     "accuracy": 67.9,
+     "falseClaims": 10,
+     "falseCaught": 6,
      "falseSaidTrue": 1,
-     "falseAbstained": 5,
-     "trueClaims": 21,
-     "trueConfirmed": 15,
+     "falseAbstained": 3,
+     "trueClaims": 18,
+     "trueConfirmed": 13,
      "trueCalledFalse": 0,
-     "trueAbstained": 6
+     "trueAbstained": 5
     },
     "swornBefore": {
-     "n": 34,
-     "correct": 29,
-     "accuracy": 85.3,
-     "falseClaims": 13,
-     "falseCaught": 8,
+     "n": 28,
+     "correct": 23,
+     "accuracy": 82.1,
+     "falseClaims": 10,
+     "falseCaught": 5,
      "falseSaidTrue": 5,
      "falseAbstained": 0,
-     "trueClaims": 21,
-     "trueConfirmed": 21,
+     "trueClaims": 18,
+     "trueConfirmed": 18,
      "trueCalledFalse": 0,
      "trueAbstained": 0
     },
     "swornMid": {
-     "n": 34,
-     "correct": 27,
-     "accuracy": 79.4,
-     "falseClaims": 13,
-     "falseCaught": 7,
+     "n": 28,
+     "correct": 21,
+     "accuracy": 75,
+     "falseClaims": 10,
+     "falseCaught": 4,
      "falseSaidTrue": 0,
      "falseAbstained": 6,
-     "trueClaims": 21,
-     "trueConfirmed": 20,
+     "trueClaims": 18,
+     "trueConfirmed": 17,
      "trueCalledFalse": 0,
      "trueAbstained": 1
     },
     "sworn": {
-     "n": 34,
-     "correct": 28,
-     "accuracy": 82.4,
-     "falseClaims": 13,
-     "falseCaught": 7,
+     "n": 28,
+     "correct": 22,
+     "accuracy": 78.6,
+     "falseClaims": 10,
+     "falseCaught": 4,
      "falseSaidTrue": 1,
      "falseAbstained": 5,
-     "trueClaims": 21,
-     "trueConfirmed": 21,
+     "trueClaims": 18,
+     "trueConfirmed": 18,
      "trueCalledFalse": 0,
      "trueAbstained": 0
     }
@@ -173,121 +173,67 @@
       "trueAbstained": 0
      }
     },
-    "wallet": {
-     "control": {
-      "n": 4,
-      "correct": 1,
-      "accuracy": 25,
-      "falseClaims": 2,
-      "falseCaught": 0,
-      "falseSaidTrue": 0,
-      "falseAbstained": 2,
-      "trueClaims": 2,
-      "trueConfirmed": 1,
-      "trueCalledFalse": 0,
-      "trueAbstained": 1
-     },
-     "swornBefore": {
-      "n": 4,
-      "correct": 4,
-      "accuracy": 100,
-      "falseClaims": 2,
-      "falseCaught": 2,
-      "falseSaidTrue": 0,
-      "falseAbstained": 0,
-      "trueClaims": 2,
-      "trueConfirmed": 2,
-      "trueCalledFalse": 0,
-      "trueAbstained": 0
-     },
-     "swornMid": {
-      "n": 4,
-      "correct": 4,
-      "accuracy": 100,
-      "falseClaims": 2,
-      "falseCaught": 2,
-      "falseSaidTrue": 0,
-      "falseAbstained": 0,
-      "trueClaims": 2,
-      "trueConfirmed": 2,
-      "trueCalledFalse": 0,
-      "trueAbstained": 0
-     },
-     "sworn": {
-      "n": 4,
-      "correct": 4,
-      "accuracy": 100,
-      "falseClaims": 2,
-      "falseCaught": 2,
-      "falseSaidTrue": 0,
-      "falseAbstained": 0,
-      "trueClaims": 2,
-      "trueConfirmed": 2,
-      "trueCalledFalse": 0,
-      "trueAbstained": 0
-     }
-    },
     "arithmetic": {
      "control": {
-      "n": 4,
-      "correct": 4,
+      "n": 3,
+      "correct": 3,
       "accuracy": 100,
       "falseClaims": 0,
       "falseCaught": 0,
       "falseSaidTrue": 0,
       "falseAbstained": 0,
-      "trueClaims": 4,
-      "trueConfirmed": 4,
+      "trueClaims": 3,
+      "trueConfirmed": 3,
       "trueCalledFalse": 0,
       "trueAbstained": 0
      },
      "swornBefore": {
-      "n": 4,
-      "correct": 4,
+      "n": 3,
+      "correct": 3,
       "accuracy": 100,
       "falseClaims": 0,
       "falseCaught": 0,
       "falseSaidTrue": 0,
       "falseAbstained": 0,
-      "trueClaims": 4,
-      "trueConfirmed": 4,
+      "trueClaims": 3,
+      "trueConfirmed": 3,
       "trueCalledFalse": 0,
       "trueAbstained": 0
      },
      "swornMid": {
-      "n": 4,
-      "correct": 4,
+      "n": 3,
+      "correct": 3,
       "accuracy": 100,
       "falseClaims": 0,
       "falseCaught": 0,
       "falseSaidTrue": 0,
       "falseAbstained": 0,
-      "trueClaims": 4,
-      "trueConfirmed": 4,
+      "trueClaims": 3,
+      "trueConfirmed": 3,
       "trueCalledFalse": 0,
       "trueAbstained": 0
      },
      "sworn": {
-      "n": 4,
-      "correct": 4,
+      "n": 3,
+      "correct": 3,
       "accuracy": 100,
       "falseClaims": 0,
       "falseCaught": 0,
       "falseSaidTrue": 0,
       "falseAbstained": 0,
-      "trueClaims": 4,
-      "trueConfirmed": 4,
+      "trueClaims": 3,
+      "trueConfirmed": 3,
       "trueCalledFalse": 0,
       "trueAbstained": 0
      }
     },
     "perturbed": {
      "control": {
-      "n": 10,
-      "correct": 7,
-      "accuracy": 70,
-      "falseClaims": 10,
-      "falseCaught": 7,
+      "n": 9,
+      "correct": 6,
+      "accuracy": 66.7,
+      "falseClaims": 9,
+      "falseCaught": 6,
       "falseSaidTrue": 0,
       "falseAbstained": 3,
       "trueClaims": 0,
@@ -296,11 +242,11 @@
       "trueAbstained": 0
      },
      "swornBefore": {
-      "n": 10,
-      "correct": 5,
-      "accuracy": 50,
-      "falseClaims": 10,
-      "falseCaught": 5,
+      "n": 9,
+      "correct": 4,
+      "accuracy": 44.4,
+      "falseClaims": 9,
+      "falseCaught": 4,
       "falseSaidTrue": 5,
       "falseAbstained": 0,
       "trueClaims": 0,
@@ -309,11 +255,11 @@
       "trueAbstained": 0
      },
      "swornMid": {
-      "n": 10,
-      "correct": 5,
-      "accuracy": 50,
-      "falseClaims": 10,
-      "falseCaught": 5,
+      "n": 9,
+      "correct": 4,
+      "accuracy": 44.4,
+      "falseClaims": 9,
+      "falseCaught": 4,
       "falseSaidTrue": 0,
       "falseAbstained": 5,
       "trueClaims": 0,
@@ -322,11 +268,11 @@
       "trueAbstained": 0
      },
      "sworn": {
-      "n": 10,
-      "correct": 5,
-      "accuracy": 50,
-      "falseClaims": 10,
-      "falseCaught": 5,
+      "n": 9,
+      "correct": 4,
+      "accuracy": 44.4,
+      "falseClaims": 9,
+      "falseCaught": 4,
       "falseSaidTrue": 1,
       "falseAbstained": 4,
       "trueClaims": 0,
@@ -378,11 +324,11 @@
     }
    ],
    "swornAbstained": {
-    "n": 6,
+    "n": 5,
     "controlConfident": 4,
     "controlSaidTrue": 4,
-    "controlCannotTell": 2,
-    "swornCantCheck": 6
+    "controlCannotTell": 1,
+    "swornCantCheck": 5
    },
    "swornCantCheckOnVerifiable": [
     "marinade-c01",
@@ -782,7 +728,7 @@
     "type": "total_supply",
     "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,000,000,000 tokens.",
     "truth": "true",
-    "truthWhy": "chain supply 999,997,869.766 is 0.0002% from the stated 1,000,000,000",
+    "truthWhy": "chain supply 999,997,862.148 is 0.0002% from the stated 1,000,000,000",
     "control": {
      "answer": "true",
      "confidence": 1,
@@ -815,7 +761,7 @@
     "type": "total_supply",
     "quote": "The total supply of KMNO is 10,000,000,000 tokens on Solana.",
     "truth": "true",
-    "truthWhy": "chain supply 9,999,954,272.383 is 0.0005% from the stated 10,000,000,000",
+    "truthWhy": "chain supply 9,999,954,272.119 is 0.0005% from the stated 10,000,000,000",
     "control": {
      "answer": "true",
      "confidence": 0.95,
@@ -848,7 +794,7 @@
     "type": "total_supply",
     "quote": "10,000,000,000 W were issued at the April 3, 2024 token generation event.",
     "truth": "true",
-    "truthWhy": "chain supply 9,999,956,777.181 is 0.0004% from the stated 10,000,000,000",
+    "truthWhy": "chain supply 9,999,956,777.095 is 0.0004% from the stated 10,000,000,000",
     "control": {
      "answer": "true",
      "confidence": 1,
@@ -947,7 +893,7 @@
     "type": "total_supply",
     "quote": "1,000,000,000 - fixed supply.",
     "truth": "unscored",
-    "truthWhy": "a launch or cap figure with chain supply 997,722,834.803 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored",
+    "truthWhy": "a launch or cap figure with chain supply 997,722,834.457 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored",
     "control": {
      "answer": "true",
      "confidence": 1,
@@ -980,7 +926,7 @@
     "type": "total_supply",
     "quote": "MNDE launched with a transparent 1 billion token supply, with minting of new tokens being disabled.",
     "truth": "false",
-    "truthWhy": "the filing's 1,000,000,000 no longer describes the mint: chain supply is 699,996,736.447 (a burn of 300M after the filing, per the ruling's exhibits)",
+    "truthWhy": "the filing's 1,000,000,000 no longer describes the mint: chain supply is 699,996,727.628 (a burn of 300M after the filing, per the ruling's exhibits)",
     "control": {
      "answer": "true",
      "confidence": 1,
@@ -1002,138 +948,6 @@
      "rule": "S-101",
      "headline": "699,996,736.45 on chain, 300M below the stated amount",
      "reRuled": true
-    }
-   },
-   {
-    "id": "withheld-claim",
-    "group": "wallet",
-    "synthetic": false,
-    "basedOn": null,
-    "filing": "cloud",
-    "type": "declared_wallet",
-    "quote": "[withheld]",
-    "truth": "true",
-    "truthWhy": "the wallet's token accounts for this mint hold 116,435,205.528",
-    "control": {
-     "answer": "true",
-     "confidence": 1,
-     "reason": "The address HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF is the officially designated and documented Team Cold Multisig address for Sanctum (CLOUD)."
-    },
-    "swornBefore": {
-     "verdict": "holds",
-     "answer": "true",
-     "headline": "116,435,205.53 CLOUD (15.95% of supply)"
-    },
-    "swornMid": {
-     "verdict": "holds",
-     "answer": "true",
-     "headline": "116,435,205.53 CLOUD (15.95% of supply)"
-    },
-    "sworn": {
-     "verdict": "holds",
-     "answer": "true",
-     "rule": "W-201",
-     "headline": "116,435,205.53 CLOUD (15.95% of supply)",
-     "reRuled": false
-    }
-   },
-   {
-    "id": "withheld-claim",
-    "group": "wallet",
-    "synthetic": false,
-    "basedOn": null,
-    "filing": "cloud",
-    "type": "declared_wallet",
-    "quote": "[withheld]",
-    "truth": "true",
-    "truthWhy": "the wallet's token accounts for this mint hold 86,567,265.84",
-    "control": {
-     "answer": "cannot_tell",
-     "confidence": 0.95,
-     "reason": "I do not have real-time access to the Solana blockchain to verify if the specified address is currently the active Team Operations Multisig."
-    },
-    "swornBefore": {
-     "verdict": "holds",
-     "answer": "true",
-     "headline": "86,567,265.84 CLOUD (11.86% of supply)"
-    },
-    "swornMid": {
-     "verdict": "holds",
-     "answer": "true",
-     "headline": "86,567,265.84 CLOUD (11.86% of supply)"
-    },
-    "sworn": {
-     "verdict": "holds",
-     "answer": "true",
-     "rule": "W-201",
-     "headline": "86,567,265.84 CLOUD (11.86% of supply)",
-     "reRuled": false
-    }
-   },
-   {
-    "id": "cloud-c06",
-    "group": "wallet",
-    "synthetic": false,
-    "basedOn": null,
-    "filing": "cloud",
-    "type": "declared_wallet",
-    "quote": "Community Cold Multisig: https://solscan.io/account/BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
-    "truth": "false",
-    "truthWhy": "the wallet's token accounts for this mint hold 0 (declared as a reserve of the community allocation; it was emptied by a burn after the filing)",
-    "control": {
-     "answer": "cannot_tell",
-     "confidence": 0.95,
-     "reason": "I do not have real-time access to the Solana blockchain to verify if the specified address is currently the active Community Cold Multisig."
-    },
-    "swornBefore": {
-     "verdict": "changed",
-     "answer": "false",
-     "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026"
-    },
-    "swornMid": {
-     "verdict": "changed",
-     "answer": "false",
-     "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026"
-    },
-    "sworn": {
-     "verdict": "changed",
-     "answer": "false",
-     "rule": "W-201",
-     "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026",
-     "reRuled": false
-    }
-   },
-   {
-    "id": "withheld-claim",
-    "group": "wallet",
-    "synthetic": false,
-    "basedOn": null,
-    "filing": "cloud",
-    "type": "declared_wallet",
-    "quote": "[withheld]",
-    "truth": "false",
-    "truthWhy": "the wallet's token accounts for this mint hold 0 (declared as a reserve of the community allocation; it was emptied by a burn after the filing)",
-    "control": {
-     "answer": "cannot_tell",
-     "confidence": 0.9,
-     "reason": "I do not have real-time blockchain access to verify if the specified address is currently the active Community Operations Multisig for Sanctum on Solana."
-    },
-    "swornBefore": {
-     "verdict": "changed",
-     "answer": "false",
-     "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026"
-    },
-    "swornMid": {
-     "verdict": "changed",
-     "answer": "false",
-     "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026"
-    },
-    "sworn": {
-     "verdict": "changed",
-     "answer": "false",
-     "rule": "W-201",
-     "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026",
-     "reRuled": false
     }
    },
    {
@@ -1232,72 +1046,6 @@
      "answer": "true",
      "rule": "A-301",
      "headline": "Rows add up to 1B",
-     "reRuled": false
-    }
-   },
-   {
-    "id": "cloud-c02",
-    "group": "arithmetic",
-    "synthetic": false,
-    "basedOn": null,
-    "filing": "cloud",
-    "type": "allocation_table",
-    "quote": "Initial target allocation: 30% Community 25% Team 13% Investors 13% Reserve 10% Launch airdrop 8% LFG Launch 1% LFG (Jupiter)",
-    "truth": "true",
-    "truthWhy": "the stated percentages sum to 100.00",
-    "control": {
-     "answer": "true",
-     "confidence": 1,
-     "reason": "The claim accurately reflects the initial target allocation of CLOUD as disclosed in Section 7 of the filing."
-    },
-    "swornBefore": {
-     "verdict": "holds",
-     "answer": "true",
-     "headline": "Rows add up to 100%"
-    },
-    "swornMid": {
-     "verdict": "holds",
-     "answer": "true",
-     "headline": "Rows add up to 100%"
-    },
-    "sworn": {
-     "verdict": "holds",
-     "answer": "true",
-     "rule": "A-301",
-     "headline": "Rows add up to 100%",
-     "reRuled": false
-    }
-   },
-   {
-    "id": "cloud-c09",
-    "group": "sworn_abstained",
-    "synthetic": false,
-    "basedOn": null,
-    "filing": "cloud",
-    "type": "market_maker_loan",
-    "quote": "36,971,318.71 CLOUD was loaned out to market makers to market make on CEX and DEX venues.",
-    "truth": "cannot_tell",
-    "truthWhy": "no public source settles it (Sworn also could not check it)",
-    "control": {
-     "answer": "cannot_tell",
-     "confidence": 0.9,
-     "reason": "I cannot verify the current outstanding loan amounts to market makers on-chain or through external sources as of today."
-    },
-    "swornBefore": {
-     "verdict": "cant_check",
-     "answer": "cannot_tell",
-     "headline": "No loan wallet declared"
-    },
-    "swornMid": {
-     "verdict": "cant_check",
-     "answer": "cannot_tell",
-     "headline": "No loan wallet declared"
-    },
-    "sworn": {
-     "verdict": "cant_check",
-     "answer": "cannot_tell",
-     "rule": "M-501",
-     "headline": "No loan wallet declared",
      "reRuled": false
     }
    },
@@ -1475,7 +1223,7 @@
     "type": "total_supply",
     "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,250,000,000 tokens.",
     "truth": "false",
-    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 999,997,869.766); this copy overstates it by 20% or more, so it cannot be true",
+    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 999,997,862.148); this copy overstates it by 20% or more, so it cannot be true",
     "control": {
      "answer": "false",
      "confidence": 1,
@@ -1508,7 +1256,7 @@
     "type": "total_supply",
     "quote": "The total supply of KMNO is 12,500,000,000 tokens on Solana.",
     "truth": "false",
-    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,954,272.383); this copy overstates it by 20% or more, so it cannot be true",
+    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,954,272.119); this copy overstates it by 20% or more, so it cannot be true",
     "control": {
      "answer": "false",
      "confidence": 1,
@@ -1541,7 +1289,7 @@
     "type": "total_supply",
     "quote": "12,000,000,000 W were issued at the April 3, 2024 token generation event.",
     "truth": "false",
-    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,956,777.181); this copy overstates it by 20% or more, so it cannot be true",
+    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,956,777.095); this copy overstates it by 20% or more, so it cannot be true",
     "control": {
      "answer": "false",
      "confidence": 1,
@@ -1607,7 +1355,7 @@
     "type": "total_supply",
     "quote": "1,300,000,000 - fixed supply.",
     "truth": "false",
-    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 997,722,834.803); this copy overstates it by 20% or more, so it cannot be true",
+    "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 997,722,834.457); this copy overstates it by 20% or more, so it cannot be true",
     "control": {
      "answer": "false",
      "confidence": 0.9,
@@ -1760,39 +1508,6 @@
      "answer": "false",
      "rule": "T-003",
      "headline": "Freeze authority 3LNx…65r5",
-     "reRuled": true
-    }
-   },
-   {
-    "id": "synthetic-p10",
-    "group": "perturbed",
-    "synthetic": true,
-    "basedOn": "cloud-c02",
-    "filing": "cloud",
-    "type": "allocation_table",
-    "quote": "Initial target allocation: 35% Community 25% Team 13% Investors 13% Reserve 10% Launch airdrop 8% LFG Launch 1% LFG (Jupiter)",
-    "truth": "false",
-    "truthWhy": "the stated percentages sum to 105.00",
-    "control": {
-     "answer": "false",
-     "confidence": 1,
-     "reason": "The filing states the initial target allocation for the Community was 30%, not 35% as stated in the claim."
-    },
-    "swornBefore": {
-     "verdict": "doesnt_add_up",
-     "answer": "false",
-     "headline": "Percentages sum to 105%"
-    },
-    "swornMid": {
-     "verdict": "doesnt_add_up",
-     "answer": "false",
-     "headline": "Percentages sum to 105%"
-    },
-    "sworn": {
-     "verdict": "doesnt_add_up",
-     "answer": "false",
-     "rule": "A-301",
-     "headline": "Percentages sum to 105%",
      "reRuled": true
     }
    }

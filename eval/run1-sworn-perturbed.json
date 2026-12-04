@@ -207,23 +207,6 @@
      "sha256": "689de854ad079d6734f1e5dfeaa5a1a88355ea37726406cb1d78a3563ab6961a"
     }
    ]
-  },
-  {
-   "id": "synthetic-p10",
-   "basedOn": "cloud-c02",
-   "rule": "A-301",
-   "ruleVersion": 2,
-   "verdict": "doesnt_add_up",
-   "headline": "Percentages sum to 105%",
-   "shows": "By the filing's own numbers, the percentages add up to 105%.",
-   "exhibits": [
-    {
-     "source": "arithmetic",
-     "label": "Rows as written in the filing",
-     "url": null,
-     "sha256": null
-    }
-   ]
   }
  ]
 }

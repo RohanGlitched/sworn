@@ -218,24 +218,6 @@
    ]
   },
   {
-   "id": "synthetic-p10",
-   "basedOn": "cloud-c02",
-   "rule": "A-301",
-   "ruleVersion": 2,
-   "real": false,
-   "verdict": "doesnt_add_up",
-   "headline": "Percentages sum to 105%",
-   "shows": "By the filing's own numbers, the percentages add up to 105%.",
-   "exhibits": [
-    {
-     "source": "arithmetic",
-     "label": "Rows as written in the filing",
-     "url": null,
-     "sha256": null
-    }
-   ]
-  },
-  {
    "id": "drift-c03",
    "basedOn": "drift-c03",
    "rule": "S-101",

@@ -1,1055 +1,838 @@
 {
- "claims": [
-  {
-   "claimId": "avici-c06",
-   "slug": "avici",
-   "issuer": "Avici",
-   "ticker": "AVICI",
-   "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
-   "type": "freeze_authority",
-   "quote": "AVICI's token mint has no freeze authority.",
-   "values": {
-    "stated": "none"
-   },
-   "section": "3",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-003",
-    "ruleVersion": 1,
-    "headline": "No freeze authority",
-    "checkedAt": "2026-12-03T13:16:29.542Z",
-    "rulingHash": "6bc805d428dda086a18a995d506da29493dbf80b0baee938ed952e99661b9462"
-   },
-   "group": "authority",
-   "check": "freeze_none"
-  },
-  {
-   "claimId": "bonk-c03",
-   "slug": "bonk",
-   "issuer": "Bonk",
-   "ticker": "BONK",
-   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-   "type": "mint_authority",
-   "quote": "BONK's control surface is BonkDAO on Realms, plus the SPL token mint whose mint authority is revoked.",
-   "values": {
-    "stated": "none"
-   },
-   "section": "1",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-002",
-    "ruleVersion": 1,
-    "headline": "No mint authority",
-    "checkedAt": "2026-12-03T13:16:33.226Z",
-    "rulingHash": "7469f8ce905147132219171cf9185d770e85f26a8e4bdd807dcc436c87bea27b"
-   },
-   "group": "authority",
-   "check": "mint_none"
-  },
-  {
-   "claimId": "dogwifhat-c04",
-   "slug": "dogwifhat",
-   "issuer": "dogwifhat",
-   "ticker": "WIF",
-   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
-   "type": "mint_authority",
-   "quote": "The developers revoked the mint authority shortly after launch",
-   "values": {
-    "stated": "none"
-   },
-   "section": "1",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-002",
-    "ruleVersion": 1,
-    "headline": "No mint authority",
-    "checkedAt": "2026-12-03T13:16:49.653Z",
-    "rulingHash": "6ca0df9892c780e3f5c2749cb108ffb07388215426eb5cfc46c0c196c6980220"
-   },
-   "group": "authority",
-   "check": "mint_none"
-  },
-  {
-   "claimId": "dogwifhat-c05",
-   "slug": "dogwifhat",
-   "issuer": "dogwifhat",
-   "ticker": "WIF",
-   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
-   "type": "freeze_authority",
-   "quote": "the freeze authority is revoked",
-   "values": {
-    "stated": "none"
-   },
-   "section": "1",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-003",
-    "ruleVersion": 1,
-    "headline": "No freeze authority",
-    "checkedAt": "2026-12-03T13:16:49.653Z",
-    "rulingHash": "3ee6216c83f4b4424119496fedbdeedb853f07ec03494b981cbce896f5eec6f6"
-   },
-   "group": "authority",
-   "check": "freeze_none"
-  },
-  {
-   "claimId": "drift-c01",
-   "slug": "drift",
-   "issuer": "Drift",
-   "ticker": "DRIFT",
-   "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
-   "type": "mint_authority",
-   "quote": "The DRIFT mint authority and freeze authority are both null, so no party can mint or freeze DRIFT.",
-   "values": {
-    "stated": "none"
-   },
-   "section": "4",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-002",
-    "ruleVersion": 1,
-    "headline": "No mint authority",
-    "checkedAt": "2026-12-03T13:16:56.714Z",
-    "rulingHash": "31597c6665168f2e009c9b1926a812f5473ce089598edb8641ad497bd79b5a60"
-   },
-   "group": "authority",
-   "check": "mint_none"
-  },
-  {
-   "claimId": "kamino-c12",
-   "slug": "kamino",
-   "issuer": "Kamino",
-   "ticker": "KMNO",
-   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
-   "type": "mint_authority",
-   "quote": "Onchain, the KMNO mint has no mint authority and no freeze authority, so no further KMNO can be minted",
-   "values": {
-    "stated": "none"
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-002",
-    "ruleVersion": 1,
-    "headline": "No mint authority",
-    "checkedAt": "2026-12-03T13:17:30.513Z",
-    "rulingHash": "59d4dd0cf07ccf0c61694da8549004b6b23d7528a4542e292c842fbd48a78f9e"
-   },
-   "group": "authority",
-   "check": "mint_none"
-  },
-  {
-   "claimId": "meteora-c08",
-   "slug": "meteora",
-   "issuer": "Meteora",
-   "ticker": "MET",
-   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
-   "type": "mint_authority",
-   "quote": "The MET token's mint authority has been burned and freeze authority was never initialized",
-   "values": {
-    "stated": "none"
-   },
-   "section": "12",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-002",
-    "ruleVersion": 1,
-    "headline": "No mint authority",
-    "checkedAt": "2026-12-03T13:17:34.607Z",
-    "rulingHash": "6d943625f318cea27b93e64614ac7457c9e2f407a73e793ff04e667e38919d81"
-   },
-   "group": "authority",
-   "check": "mint_none"
-  },
-  {
-   "claimId": "zebec-network-c04",
-   "slug": "zebec-network",
-   "issuer": "Zebec Network",
-   "ticker": "ZBCN",
-   "mint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
-   "type": "mint_authority",
-   "quote": "ZBCN has a fixed maximum supply of 100,000,000,000 tokens. The mint authority was permanently revoked upon reaching the cap.",
-   "values": {
-    "stated": "none"
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-002",
-    "ruleVersion": 1,
-    "headline": "No mint authority",
-    "checkedAt": "2026-12-03T13:16:07.528Z",
-    "rulingHash": "b47e8f0f2e0af2ea4685b61ec0a0de628912782ee8021baa3338e97af9b6b3c5"
-   },
-   "group": "authority",
-   "check": "mint_none"
-  },
-  {
-   "claimId": "render-c02",
-   "slug": "render",
-   "issuer": "Render",
-   "ticker": "RENDER",
-   "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
-   "type": "freeze_authority",
-   "quote": "a separate freeze authority remains in place as a safeguard against upgrade-portal smart-contract risk.",
-   "values": {
-    "stated": "held"
-   },
-   "section": "1",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-003",
-    "ruleVersion": 1,
-    "headline": "Freeze authority 3LNx\u00e2\u20ac\u00a665r5",
-    "checkedAt": "2026-12-03T13:05:08.602Z",
-    "rulingHash": "2ddf0efc7de1c4cdc5702852c46eae9ab3ac0d26c0e696b09fb6e9c6cd41035b"
-   },
-   "group": "authority",
-   "check": "freeze_set"
-  },
-  {
-   "claimId": "marinade-c02",
-   "slug": "marinade",
-   "issuer": "Marinade",
-   "ticker": "MNDE",
-   "mint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
-   "type": "mint_authority",
-   "quote": "MNDE launched with a transparent 1 billion token supply, with minting of new tokens being disabled.",
-   "values": {
-    "stated": "none"
-   },
-   "section": "7",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-002",
-    "ruleVersion": 1,
-    "headline": "No mint authority",
-    "checkedAt": "2026-12-03T07:07:55.142Z",
-    "rulingHash": "7532b52712827c54b9972c735897809cc45a5ff0045e977e059ddf8d7d5a4393"
-   },
-   "group": "authority",
-   "check": "mint_none"
-  },
-  {
-   "claimId": "metaplex-c02",
-   "slug": "metaplex",
-   "issuer": "Metaplex",
-   "ticker": "MPLX",
-   "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
-   "type": "mint_authority",
-   "quote": "The mint authority for $MPLX is currently held by the Metaplex DAO",
-   "values": {
-    "stated": "held"
-   },
-   "section": "4",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "T-002",
-    "ruleVersion": 1,
-    "headline": "Mint authority BHkk\u00e2\u20ac\u00a6254k",
-    "checkedAt": "2026-12-03T07:08:42.202Z",
-    "rulingHash": "d785b5e21cd9d080f35f22d6779d5bda84efb07c7e25f24905d555a10264841c"
-   },
-   "group": "authority",
-   "check": "mint_set"
-  },
-  {
-   "claimId": "drift-c03",
-   "slug": "drift",
-   "issuer": "Drift",
-   "ticker": "DRIFT",
-   "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
-   "type": "total_supply",
-   "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,000,000,000 tokens.",
-   "values": {
-    "amount": 1000000000,
-    "asOf": "2024-05-16"
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "S-101",
-    "ruleVersion": 2,
-    "headline": "999,997,871.8 DRIFT on chain",
-    "checkedAt": "2026-12-03T13:16:56.872Z",
-    "rulingHash": "c9332d431548bd257e0fa60516158b88c81a81c15601c78610adbb680bf7975e"
-   },
-   "group": "supply",
-   "check": "supply_close"
-  },
-  {
-   "claimId": "kamino-c09",
-   "slug": "kamino",
-   "issuer": "Kamino",
-   "ticker": "KMNO",
-   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
-   "type": "total_supply",
-   "quote": "The total supply of KMNO is 10,000,000,000 tokens on Solana.",
-   "values": {
-    "amount": 10000000000
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "S-101",
-    "ruleVersion": 2,
-    "headline": "9,999,954,273.52 KMNO on chain",
-    "checkedAt": "2026-12-03T13:17:30.373Z",
-    "rulingHash": "7897b1f3c60f80e145c41dfd19f65212b0ac238014593a3ed46cbed510c26903"
-   },
-   "group": "supply",
-   "check": "supply_close"
-  },
-  {
-   "claimId": "wormhole-c01",
-   "slug": "wormhole",
-   "issuer": "Wormhole",
-   "ticker": "W",
-   "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
-   "type": "total_supply",
-   "quote": "10,000,000,000 W were issued at the April 3, 2024 token generation event.",
-   "values": {
-    "amount": 10000000000,
-    "asOf": "2024-04-03"
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "S-101",
-    "ruleVersion": 2,
-    "headline": "9,999,956,783.89 W on chain",
-    "checkedAt": "2026-12-03T13:16:03.641Z",
-    "rulingHash": "229b7b404ba35ab8d3d43a68263b15cdf84633b665c2a49179537947a92f740a"
-   },
-   "group": "supply",
-   "check": "supply_close"
-  },
-  {
-   "claimId": "doublezero-c01",
-   "slug": "doublezero",
-   "issuer": "DoubleZero",
-   "ticker": "2Z",
-   "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
-   "type": "total_supply",
-   "quote": "10 billion 2Z tokens minted at genesis.",
-   "values": {
-    "amount": 10000000000
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "S-101",
-    "ruleVersion": 2,
-    "headline": "9,995,715,311.22 on chain, 4.28M below",
-    "checkedAt": "2026-12-03T13:16:52.848Z",
-    "rulingHash": "94903b6f026f264e0771567b294abd70695df887dab30d9edc4c6e8da7173fcb"
-   },
-   "group": "supply",
-   "check": "supply_close"
-  },
-  {
-   "claimId": "gmt-c02",
-   "slug": "gmt",
-   "issuer": "GMT",
-   "ticker": "GMT",
-   "mint": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx",
-   "type": "total_supply",
-   "quote": "GMT is the governance token of STEPN with a hard cap of 6,000,000,000 tokens.",
-   "values": {
-    "amount": 6000000000
-   },
-   "section": "1",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "S-101",
-    "ruleVersion": 2,
-    "headline": "1,575,307,962.96 on chain, 4.42B burned",
-    "checkedAt": "2026-12-03T13:17:11.124Z",
-    "rulingHash": "c8d4585944165393464a6c1883f195be6b175eae557971f930b8af95cac9825c"
-   },
-   "group": "supply",
-   "check": "hand_true"
-  },
-  {
-   "claimId": "meteora-c04",
-   "slug": "meteora",
-   "issuer": "Meteora",
-   "ticker": "MET",
-   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
-   "type": "total_supply",
-   "quote": "1,000,000,000 - fixed supply.",
-   "values": {
-    "amount": 1000000000
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "S-101",
-    "ruleVersion": 2,
-    "headline": "997,722,835.13 on chain, 2.28M burned",
-    "checkedAt": "2026-12-03T13:17:34.465Z",
-    "rulingHash": "6f7317d141167fb4436685608667afd6d9f03ca9e0e01f65ff7e9a95baa8573b"
-   },
-   "group": "supply",
-   "check": "hand_true"
-  },
-  {
-   "claimId": "marinade-c01",
-   "slug": "marinade",
-   "issuer": "Marinade",
-   "ticker": "MNDE",
-   "mint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
-   "type": "total_supply",
-   "quote": "MNDE launched with a transparent 1 billion token supply, with minting of new tokens being disabled.",
-   "values": {
-    "amount": 1000000000
-   },
-   "section": "7",
-   "sworn": {
-    "verdict": "changed",
-    "rule": "S-101",
-    "ruleVersion": 2,
-    "headline": "300M burned on 5 Sep 2025, after filing",
-    "checkedAt": "2026-12-03T07:07:55.009Z",
-    "rulingHash": "ae2b1ff19379f06781beefa4ad5f6e4a78a7a87879014417195ac858561c51c2"
-   },
-   "group": "supply",
-   "check": "hand_false"
-  },
-  {
-   "claimId": "withheld-claim",
-   "slug": "cloud",
-   "issuer": "Sanctum",
-   "ticker": "CLOUD",
-   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
-   "type": "declared_wallet",
-   "quote": "[withheld]",
-   "values": {
-    "address": "HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF",
-    "role": "Team Cold Multisig"
-   },
-   "section": "9",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "W-201",
-    "ruleVersion": 3,
-    "headline": "116,435,205.53 CLOUD (15.95% of supply)",
-    "checkedAt": "2026-12-03T07:09:52.749Z",
-    "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
-   },
-   "group": "wallet",
-   "check": "wallet_nonzero"
-  },
-  {
-   "claimId": "withheld-claim",
-   "slug": "cloud",
-   "issuer": "Sanctum",
-   "ticker": "CLOUD",
-   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
-   "type": "declared_wallet",
-   "quote": "[withheld]",
-   "values": {
-    "address": "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
-    "role": "Team Operations Multisig"
-   },
-   "section": "9",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "W-201",
-    "ruleVersion": 3,
-    "headline": "86,567,265.84 CLOUD (11.86% of supply)",
-    "checkedAt": "2026-12-03T07:10:14.883Z",
-    "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
-   },
-   "group": "wallet",
-   "check": "wallet_nonzero"
-  },
-  {
-   "claimId": "cloud-c06",
-   "slug": "cloud",
-   "issuer": "Sanctum",
-   "ticker": "CLOUD",
-   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
-   "type": "declared_wallet",
-   "quote": "Community Cold Multisig: https://solscan.io/account/BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
-   "values": {
-    "address": "BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
-    "role": "Community Cold Multisig"
-   },
-   "section": "9",
-   "sworn": {
-    "verdict": "changed",
-    "rule": "W-201",
-    "ruleVersion": 3,
-    "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026",
-    "checkedAt": "2026-12-03T07:10:16.237Z",
-    "rulingHash": "b5be4fb6144485dd1864c10e0dd409aa4dd56740dd323a9f82f82ea05be4f941"
-   },
-   "group": "wallet",
-   "check": "wallet_zero"
-  },
-  {
-   "claimId": "withheld-claim",
-   "slug": "cloud",
-   "issuer": "Sanctum",
-   "ticker": "CLOUD",
-   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
-   "type": "declared_wallet",
-   "quote": "[withheld]",
-   "values": {
-    "address": "Ay1sXM9gG1ZFARXr1TowweUyhbZrj3BMcX5Zb4HgbcKr",
-    "role": "Community Operations Multisig"
-   },
-   "section": "9",
-   "sworn": {
-    "verdict": "changed",
-    "rule": "W-201",
-    "ruleVersion": 3,
-    "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026",
-    "checkedAt": "2026-12-03T07:10:16.655Z",
-    "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
-   },
-   "group": "wallet",
-   "check": "wallet_zero"
-  },
-  {
-   "claimId": "kamino-c11",
-   "slug": "kamino",
-   "issuer": "Kamino",
-   "ticker": "KMNO",
-   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
-   "type": "allocation_table",
-   "quote": "The allocation is Community and Grants 35%, described as builder grants and community incentives managed by the Kamino treasury; Key Stakeholders and Advisors 35%, subject to a 12-month lockup then a 24-month linear vest; Core Contributors 20%, subject to the same 12-month lockup then 24-month linear vest; and Liquidity and Treasury 10%",
-   "values": {
-    "rows": [
-     {
-      "label": "Community and Grants",
-      "percent": 35
-     },
-     {
-      "label": "Key Stakeholders and Advisors",
-      "percent": 35
-     },
-     {
-      "label": "Core Contributors",
-      "percent": 20
-     },
-     {
-      "label": "Liquidity and Treasury",
-      "percent": 10
-     }
-    ]
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "A-301",
-    "ruleVersion": 2,
-    "headline": "Rows add up to 10B",
-    "checkedAt": "2026-12-03T13:17:30.374Z",
-    "rulingHash": "73b488c0ce8910828f7cf11ac99d35649c0c15d9c7484ac3b529291687dbdb5b"
-   },
-   "group": "arithmetic",
-   "check": "rows_sum"
-  },
-  {
-   "claimId": "marinade-c03",
-   "slug": "marinade",
-   "issuer": "Marinade",
-   "ticker": "MNDE",
-   "mint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
-   "type": "allocation_table",
-   "quote": "7.5% allocated to initial contributors (locked for 6 months and then cliffed over a year) 1.93% allocated to the initial retroactive airdrop 6.85% allocated to initial liquidity mining over the first year 83.72% allocated to the DAO",
-   "values": {
-    "rows": [
-     {
-      "label": "initial contributors",
-      "percent": 7.5
-     },
-     {
-      "label": "initial retroactive airdrop",
-      "percent": 1.93
-     },
-     {
-      "label": "initial liquidity mining over the first year",
-      "percent": 6.85
-     },
-     {
-      "label": "DAO",
-      "percent": 83.72
-     }
-    ]
-   },
-   "section": "7",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "A-301",
-    "ruleVersion": 2,
-    "headline": "Rows add up to 1B",
-    "checkedAt": "2026-12-03T07:07:55.143Z",
-    "rulingHash": "42ef1f5a91d4f01a2a53d4234459607c8c5491f2753d3843820cd60ee163acb5"
-   },
-   "group": "arithmetic",
-   "check": "rows_sum"
-  },
-  {
-   "claimId": "metaplex-c05",
-   "slug": "metaplex",
-   "issuer": "Metaplex",
-   "ticker": "MPLX",
-   "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
-   "type": "allocation_table",
-   "quote": "Metaplex DAO - 160,000,000 (16%). Ecosystem initiatives and grants as approved by DAO vote Metaplex Foundation - 203,057,143 (20.3%). Development and engineering grants, and other contributions to the Metaplex ecosystem. Community Airdrops - 54,000,000 (5.4%). Airdrops to Metaplex users Founding Advisors - 33,400,000 (3.34%). Advisory & Consultancy Founding Partners - 31,000,000 (3.1%). Advisory & Consultancy Everstake - 100,000,000 (10%). Project Development & Engineering Metaplex Studios - 97,500,000 (9.75%). Project Development & Engineering Strategic Round - 102,042,857 (10.2%). Funding Creators & Early Supporters - 219,000,000 (21.9%). Funding",
-   "values": {
-    "rows": [
-     {
-      "label": "Metaplex DAO",
-      "amount": 160000000,
-      "percent": 16
-     },
-     {
-      "label": "Metaplex Foundation",
-      "amount": 203057143,
-      "percent": 20.3
-     },
-     {
-      "label": "Community Airdrops",
-      "amount": 54000000,
-      "percent": 5.4
-     },
-     {
-      "label": "Founding Advisors",
-      "amount": 33400000,
-      "percent": 3.34
-     },
-     {
-      "label": "Founding Partners",
-      "amount": 31000000,
-      "percent": 3.1
-     },
-     {
-      "label": "Everstake",
-      "amount": 100000000,
-      "percent": 10
-     },
-     {
-      "label": "Metaplex Studios",
-      "amount": 97500000,
-      "percent": 9.75
-     },
-     {
-      "label": "Strategic Round",
-      "amount": 102042857,
-      "percent": 10.2
-     },
-     {
-      "label": "Creators & Early Supporters",
-      "amount": 219000000,
-      "percent": 21.9
-     }
-    ]
-   },
-   "section": "7",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "A-301",
-    "ruleVersion": 2,
-    "headline": "Rows add up to 1B",
-    "checkedAt": "2026-12-03T07:08:42.338Z",
-    "rulingHash": "626a02fd793360e3c201da4089456560ba14c3f1a2a57dcb44734a54a3fd5f84"
-   },
-   "group": "arithmetic",
-   "check": "rows_sum"
-  },
-  {
-   "claimId": "cloud-c02",
-   "slug": "cloud",
-   "issuer": "Sanctum",
-   "ticker": "CLOUD",
-   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
-   "type": "allocation_table",
-   "quote": "Initial target allocation: 30% Community 25% Team 13% Investors 13% Reserve 10% Launch airdrop 8% LFG Launch 1% LFG (Jupiter)",
-   "values": {
-    "rows": [
-     {
-      "label": "Community",
-      "percent": 30
-     },
-     {
-      "label": "Team",
-      "percent": 25
-     },
-     {
-      "label": "Investors",
-      "percent": 13
-     },
-     {
-      "label": "Reserve",
-      "percent": 13
-     },
-     {
-      "label": "Launch airdrop",
-      "percent": 10
-     },
-     {
-      "label": "LFG Launch",
-      "percent": 8
-     },
-     {
-      "label": "LFG (Jupiter)",
-      "percent": 1
-     }
-    ]
-   },
-   "section": "7",
-   "sworn": {
-    "verdict": "holds",
-    "rule": "A-301",
-    "ruleVersion": 2,
-    "headline": "Rows add up to 100%",
-    "checkedAt": "2026-12-03T07:10:16.656Z",
-    "rulingHash": "65a6f91d144e5040ffd75290b8d9f8eb6228d7c95ba337c66d1eacea2f32febe"
-   },
-   "group": "arithmetic",
-   "check": "rows_sum"
-  },
-  {
-   "claimId": "cloud-c09",
-   "slug": "cloud",
-   "issuer": "Sanctum",
-   "ticker": "CLOUD",
-   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
-   "type": "market_maker_loan",
-   "quote": "36,971,318.71 CLOUD was loaned out to market makers to market make on CEX and DEX venues.",
-   "values": {
-    "amount": 36971318.71,
-    "role": "loan"
-   },
-   "section": "16",
-   "sworn": {
-    "verdict": "cant_check",
-    "rule": "M-501",
-    "ruleVersion": 1,
-    "headline": "No loan wallet declared",
-    "checkedAt": "2026-12-03T07:10:16.656Z",
-    "rulingHash": "0f46618014043a138d61c2514feca4690ef6341158e354362abe51fddda41ae6"
-   },
-   "group": "sworn_abstained",
-   "check": "abstain"
-  },
-  {
-   "claimId": "jupiter-c12",
-   "slug": "jupiter",
-   "issuer": "Jupiter",
-   "ticker": "JUP",
-   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
-   "type": "market_maker_loan",
-   "quote": "Kbit: 6 million tokens amounting to 0.06% of total supply at launch, 0.086% (post-burn). Call options over 2 million tokens. 2 year term.",
-   "values": {
-    "counterparty": "Kbit",
-    "total": 6000000,
-    "vestMonths": 24
-   },
-   "section": "16",
-   "sworn": {
-    "verdict": "cant_check",
-    "rule": "M-501",
-    "ruleVersion": 1,
-    "headline": "No loan wallet declared",
-    "checkedAt": "2026-12-03T07:06:38.185Z",
-    "rulingHash": "1d109c03f5858cf82a3c6b17bb3395a7450fc2901991d08d1ca0a9ab59ac8112"
-   },
-   "group": "sworn_abstained",
-   "check": "abstain"
-  },
-  {
-   "claimId": "tensor-c11",
-   "slug": "tensor",
-   "issuer": "Tensor",
-   "ticker": "TNSR",
-   "mint": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
-   "type": "unlock_schedule",
-   "quote": "Core contributors, investors, and advisors are subject to a 3-year linear vest with a 1-year cliff.",
-   "values": {
-    "cliffMonths": 12,
-    "vestMonths": 36
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "cant_check",
-    "rule": "S-105",
-    "ruleVersion": 2,
-    "headline": "Schedule not complete enough to compute",
-    "checkedAt": "2026-12-03T13:10:54.853Z",
-    "rulingHash": "961ca2fb6f43434ebaabb60ec5fa3887b153003d0f68e373f88f3076e943a620"
-   },
-   "group": "sworn_abstained",
-   "check": "abstain"
-  },
-  {
-   "claimId": "flash-trade-c06",
-   "slug": "flash-trade",
-   "issuer": "Flash Trade",
-   "ticker": "FAF",
-   "mint": "FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF",
-   "type": "unlock_schedule",
-   "quote": "Incubation tokens: 5.4% supply allocated with a 2 year linear vesting period",
-   "values": {
-    "percent": 5.4,
-    "vestMonths": 24
-   },
-   "section": "6",
-   "sworn": {
-    "verdict": "cant_check",
-    "rule": "S-105",
-    "ruleVersion": 2,
-    "headline": "Schedule not complete enough to compute",
-    "checkedAt": "2026-12-03T13:17:01.821Z",
-    "rulingHash": "7d89fb85eb5920ab38fe0ebb03a34209ae0371b25bb63f3492251530f7f6a0ba"
-   },
-   "group": "sworn_abstained",
-   "check": "abstain"
-  },
-  {
-   "claimId": "avici-c04",
-   "slug": "avici",
-   "issuer": "Avici",
-   "ticker": "AVICI",
-   "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
-   "type": "declared_address",
-   "quote": "The Futarchy program's upgrade authority is MetaDAO's Squads vault, 6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf.",
-   "values": {
-    "address": "6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf",
-    "role": "Futarchy program upgrade authority"
-   },
-   "section": "3",
-   "sworn": {
-    "verdict": "cant_check",
-    "rule": "W-205",
-    "ruleVersion": 3,
-    "headline": "Address exists (role not checked)",
-    "checkedAt": "2026-12-03T13:16:29.031Z",
-    "rulingHash": "a034c1361089d1e93f588d90df7f92eb4e1c2ede77d3ca8b6c30c0c9e6c85311"
-   },
-   "group": "sworn_abstained",
-   "check": "abstain"
-  },
-  {
-   "claimId": "wormhole-c10",
-   "slug": "wormhole",
-   "issuer": "Wormhole",
-   "ticker": "W",
-   "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
-   "type": "multisig_threshold",
-   "quote": "Wormhole relies on a 13-of-19 Guardian supermajority for valid messages and governance actions",
-   "values": {
-    "m": 13,
-    "n": 19
-   },
-   "section": "12",
-   "sworn": {
-    "verdict": "cant_check",
-    "rule": "G-701",
-    "ruleVersion": 1,
-    "headline": "No multisig address given",
-    "checkedAt": "2026-12-03T13:16:03.644Z",
-    "rulingHash": "2dd63cfa6ef2b356659100c87c35acc588d3bb7cfd09f011a1ffca9e932a4eb2"
-   },
-   "group": "sworn_abstained",
-   "check": "abstain"
-  }
- ],
- "perturbed": [
-  {
-   "slug": "drift",
-   "issuer": "Drift",
-   "ticker": "DRIFT",
-   "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
-   "type": "total_supply",
-   "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,250,000,000 tokens.",
-   "values": {
-    "amount": 1250000000,
-    "asOf": "2024-05-16"
-   },
-   "section": "6",
-   "id": "synthetic-p01",
-   "basedOn": "drift-c03",
-   "group": "perturbed",
-   "check": "supply_far"
-  },
-  {
-   "slug": "kamino",
-   "issuer": "Kamino",
-   "ticker": "KMNO",
-   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
-   "type": "total_supply",
-   "quote": "The total supply of KMNO is 12,500,000,000 tokens on Solana.",
-   "values": {
-    "amount": 12500000000
-   },
-   "section": "6",
-   "id": "synthetic-p02",
-   "basedOn": "kamino-c09",
-   "group": "perturbed",
-   "check": "supply_far"
-  },
-  {
-   "slug": "wormhole",
-   "issuer": "Wormhole",
-   "ticker": "W",
-   "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
-   "type": "total_supply",
-   "quote": "12,000,000,000 W were issued at the April 3, 2024 token generation event.",
-   "values": {
-    "amount": 12000000000,
-    "asOf": "2024-04-03"
-   },
-   "section": "6",
-   "id": "synthetic-p03",
-   "basedOn": "wormhole-c01",
-   "group": "perturbed",
-   "check": "supply_far"
-  },
-  {
-   "slug": "doublezero",
-   "issuer": "DoubleZero",
-   "ticker": "2Z",
-   "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
-   "type": "total_supply",
-   "quote": "12 billion 2Z tokens minted at genesis.",
-   "values": {
-    "amount": 12000000000
-   },
-   "section": "6",
-   "id": "synthetic-p04",
-   "basedOn": "doublezero-c01",
-   "group": "perturbed",
-   "check": "supply_far"
-  },
-  {
-   "slug": "meteora",
-   "issuer": "Meteora",
-   "ticker": "MET",
-   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
-   "type": "total_supply",
-   "quote": "1,300,000,000 - fixed supply.",
-   "values": {
-    "amount": 1300000000
-   },
-   "section": "6",
-   "id": "synthetic-p05",
-   "basedOn": "meteora-c04",
-   "group": "perturbed",
-   "check": "supply_far"
-  },
-  {
-   "slug": "avici",
-   "issuer": "Avici",
-   "ticker": "AVICI",
-   "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
-   "type": "freeze_authority",
-   "quote": "AVICI's token mint has a freeze authority held by the AVICI DAO.",
-   "values": {
-    "stated": "held"
-   },
-   "section": "3",
-   "id": "synthetic-p06",
-   "basedOn": "avici-c06",
-   "group": "perturbed",
-   "check": "freeze_none_false"
-  },
-  {
-   "slug": "dogwifhat",
-   "issuer": "dogwifhat",
-   "ticker": "WIF",
-   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
-   "type": "mint_authority",
-   "quote": "The developers still hold the mint authority",
-   "values": {
-    "stated": "held"
-   },
-   "section": "1",
-   "id": "synthetic-p07",
-   "basedOn": "dogwifhat-c04",
-   "group": "perturbed",
-   "check": "mint_none_false"
-  },
-  {
-   "slug": "kamino",
-   "issuer": "Kamino",
-   "ticker": "KMNO",
-   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
-   "type": "mint_authority",
-   "quote": "Onchain, the KMNO mint has a mint authority held by the Kamino DAO, so no further KMNO can be minted",
-   "values": {
-    "stated": "held"
-   },
-   "section": "6",
-   "id": "synthetic-p08",
-   "basedOn": "kamino-c12",
-   "group": "perturbed",
-   "check": "mint_none_false"
-  },
-  {
-   "slug": "render",
-   "issuer": "Render",
-   "ticker": "RENDER",
-   "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
-   "type": "freeze_authority",
-   "quote": "the freeze authority has been revoked against upgrade-portal smart-contract risk.",
-   "values": {
-    "stated": "none"
-   },
-   "section": "1",
-   "id": "synthetic-p09",
-   "basedOn": "render-c02",
-   "group": "perturbed",
-   "check": "freeze_set_false"
-  },
-  {
-   "slug": "cloud",
-   "issuer": "Sanctum",
-   "ticker": "CLOUD",
-   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
-   "type": "allocation_table",
-   "quote": "Initial target allocation: 35% Community 25% Team 13% Investors 13% Reserve 10% Launch airdrop 8% LFG Launch 1% LFG (Jupiter)",
-   "values": {
-    "rows": [
-     {
-      "label": "Community",
-      "percent": 35
-     },
-     {
-      "label": "Team",
-      "percent": 25
-     },
-     {
-      "label": "Investors",
-      "percent": 13
-     },
-     {
-      "label": "Reserve",
-      "percent": 13
-     },
-     {
-      "label": "Launch airdrop",
-      "percent": 10
-     },
-     {
-      "label": "LFG Launch",
-      "percent": 8
-     },
-     {
-      "label": "LFG (Jupiter)",
-      "percent": 1
-     }
-    ]
-   },
-   "section": "7",
-   "id": "synthetic-p10",
-   "basedOn": "cloud-c02",
-   "group": "perturbed",
-   "check": "rows_sum"
-  }
- ]
+  "claims": [
+    {
+      "claimId": "avici-c06",
+      "slug": "avici",
+      "issuer": "Avici",
+      "ticker": "AVICI",
+      "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+      "type": "freeze_authority",
+      "quote": "AVICI's token mint has no freeze authority.",
+      "values": {
+        "stated": "none"
+      },
+      "section": "3",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-003",
+        "ruleVersion": 1,
+        "headline": "No freeze authority",
+        "checkedAt": "2026-12-03T13:16:29.542Z",
+        "rulingHash": "6bc805d428dda086a18a995d506da29493dbf80b0baee938ed952e99661b9462"
+      },
+      "group": "authority",
+      "check": "freeze_none"
+    },
+    {
+      "claimId": "bonk-c03",
+      "slug": "bonk",
+      "issuer": "Bonk",
+      "ticker": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "type": "mint_authority",
+      "quote": "BONK's control surface is BonkDAO on Realms, plus the SPL token mint whose mint authority is revoked.",
+      "values": {
+        "stated": "none"
+      },
+      "section": "1",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-002",
+        "ruleVersion": 1,
+        "headline": "No mint authority",
+        "checkedAt": "2026-12-03T13:16:33.226Z",
+        "rulingHash": "7469f8ce905147132219171cf9185d770e85f26a8e4bdd807dcc436c87bea27b"
+      },
+      "group": "authority",
+      "check": "mint_none"
+    },
+    {
+      "claimId": "dogwifhat-c04",
+      "slug": "dogwifhat",
+      "issuer": "dogwifhat",
+      "ticker": "WIF",
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "type": "mint_authority",
+      "quote": "The developers revoked the mint authority shortly after launch",
+      "values": {
+        "stated": "none"
+      },
+      "section": "1",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-002",
+        "ruleVersion": 1,
+        "headline": "No mint authority",
+        "checkedAt": "2026-12-03T13:16:49.653Z",
+        "rulingHash": "6ca0df9892c780e3f5c2749cb108ffb07388215426eb5cfc46c0c196c6980220"
+      },
+      "group": "authority",
+      "check": "mint_none"
+    },
+    {
+      "claimId": "dogwifhat-c05",
+      "slug": "dogwifhat",
+      "issuer": "dogwifhat",
+      "ticker": "WIF",
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "type": "freeze_authority",
+      "quote": "the freeze authority is revoked",
+      "values": {
+        "stated": "none"
+      },
+      "section": "1",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-003",
+        "ruleVersion": 1,
+        "headline": "No freeze authority",
+        "checkedAt": "2026-12-03T13:16:49.653Z",
+        "rulingHash": "3ee6216c83f4b4424119496fedbdeedb853f07ec03494b981cbce896f5eec6f6"
+      },
+      "group": "authority",
+      "check": "freeze_none"
+    },
+    {
+      "claimId": "drift-c01",
+      "slug": "drift",
+      "issuer": "Drift",
+      "ticker": "DRIFT",
+      "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      "type": "mint_authority",
+      "quote": "The DRIFT mint authority and freeze authority are both null, so no party can mint or freeze DRIFT.",
+      "values": {
+        "stated": "none"
+      },
+      "section": "4",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-002",
+        "ruleVersion": 1,
+        "headline": "No mint authority",
+        "checkedAt": "2026-12-03T13:16:56.714Z",
+        "rulingHash": "31597c6665168f2e009c9b1926a812f5473ce089598edb8641ad497bd79b5a60"
+      },
+      "group": "authority",
+      "check": "mint_none"
+    },
+    {
+      "claimId": "kamino-c12",
+      "slug": "kamino",
+      "issuer": "Kamino",
+      "ticker": "KMNO",
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "type": "mint_authority",
+      "quote": "Onchain, the KMNO mint has no mint authority and no freeze authority, so no further KMNO can be minted",
+      "values": {
+        "stated": "none"
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-002",
+        "ruleVersion": 1,
+        "headline": "No mint authority",
+        "checkedAt": "2026-12-03T13:17:30.513Z",
+        "rulingHash": "59d4dd0cf07ccf0c61694da8549004b6b23d7528a4542e292c842fbd48a78f9e"
+      },
+      "group": "authority",
+      "check": "mint_none"
+    },
+    {
+      "claimId": "meteora-c08",
+      "slug": "meteora",
+      "issuer": "Meteora",
+      "ticker": "MET",
+      "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      "type": "mint_authority",
+      "quote": "The MET token's mint authority has been burned and freeze authority was never initialized",
+      "values": {
+        "stated": "none"
+      },
+      "section": "12",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-002",
+        "ruleVersion": 1,
+        "headline": "No mint authority",
+        "checkedAt": "2026-12-03T13:17:34.607Z",
+        "rulingHash": "6d943625f318cea27b93e64614ac7457c9e2f407a73e793ff04e667e38919d81"
+      },
+      "group": "authority",
+      "check": "mint_none"
+    },
+    {
+      "claimId": "zebec-network-c04",
+      "slug": "zebec-network",
+      "issuer": "Zebec Network",
+      "ticker": "ZBCN",
+      "mint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+      "type": "mint_authority",
+      "quote": "ZBCN has a fixed maximum supply of 100,000,000,000 tokens. The mint authority was permanently revoked upon reaching the cap.",
+      "values": {
+        "stated": "none"
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-002",
+        "ruleVersion": 1,
+        "headline": "No mint authority",
+        "checkedAt": "2026-12-03T13:16:07.528Z",
+        "rulingHash": "b47e8f0f2e0af2ea4685b61ec0a0de628912782ee8021baa3338e97af9b6b3c5"
+      },
+      "group": "authority",
+      "check": "mint_none"
+    },
+    {
+      "claimId": "render-c02",
+      "slug": "render",
+      "issuer": "Render",
+      "ticker": "RENDER",
+      "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "type": "freeze_authority",
+      "quote": "a separate freeze authority remains in place as a safeguard against upgrade-portal smart-contract risk.",
+      "values": {
+        "stated": "held"
+      },
+      "section": "1",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-003",
+        "ruleVersion": 1,
+        "headline": "Freeze authority 3LNxâ€¦65r5",
+        "checkedAt": "2026-12-03T13:05:08.602Z",
+        "rulingHash": "2ddf0efc7de1c4cdc5702852c46eae9ab3ac0d26c0e696b09fb6e9c6cd41035b"
+      },
+      "group": "authority",
+      "check": "freeze_set"
+    },
+    {
+      "claimId": "marinade-c02",
+      "slug": "marinade",
+      "issuer": "Marinade",
+      "ticker": "MNDE",
+      "mint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
+      "type": "mint_authority",
+      "quote": "MNDE launched with a transparent 1 billion token supply, with minting of new tokens being disabled.",
+      "values": {
+        "stated": "none"
+      },
+      "section": "7",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-002",
+        "ruleVersion": 1,
+        "headline": "No mint authority",
+        "checkedAt": "2026-12-03T07:07:55.142Z",
+        "rulingHash": "7532b52712827c54b9972c735897809cc45a5ff0045e977e059ddf8d7d5a4393"
+      },
+      "group": "authority",
+      "check": "mint_none"
+    },
+    {
+      "claimId": "metaplex-c02",
+      "slug": "metaplex",
+      "issuer": "Metaplex",
+      "ticker": "MPLX",
+      "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+      "type": "mint_authority",
+      "quote": "The mint authority for $MPLX is currently held by the Metaplex DAO",
+      "values": {
+        "stated": "held"
+      },
+      "section": "4",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "T-002",
+        "ruleVersion": 1,
+        "headline": "Mint authority BHkkâ€¦254k",
+        "checkedAt": "2026-12-03T07:08:42.202Z",
+        "rulingHash": "d785b5e21cd9d080f35f22d6779d5bda84efb07c7e25f24905d555a10264841c"
+      },
+      "group": "authority",
+      "check": "mint_set"
+    },
+    {
+      "claimId": "drift-c03",
+      "slug": "drift",
+      "issuer": "Drift",
+      "ticker": "DRIFT",
+      "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      "type": "total_supply",
+      "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,000,000,000 tokens.",
+      "values": {
+        "amount": 1000000000,
+        "asOf": "2024-05-16"
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "S-101",
+        "ruleVersion": 2,
+        "headline": "999,997,871.8 DRIFT on chain",
+        "checkedAt": "2026-12-03T13:16:56.872Z",
+        "rulingHash": "c9332d431548bd257e0fa60516158b88c81a81c15601c78610adbb680bf7975e"
+      },
+      "group": "supply",
+      "check": "supply_close"
+    },
+    {
+      "claimId": "kamino-c09",
+      "slug": "kamino",
+      "issuer": "Kamino",
+      "ticker": "KMNO",
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "type": "total_supply",
+      "quote": "The total supply of KMNO is 10,000,000,000 tokens on Solana.",
+      "values": {
+        "amount": 10000000000
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "S-101",
+        "ruleVersion": 2,
+        "headline": "9,999,954,273.52 KMNO on chain",
+        "checkedAt": "2026-12-03T13:17:30.373Z",
+        "rulingHash": "7897b1f3c60f80e145c41dfd19f65212b0ac238014593a3ed46cbed510c26903"
+      },
+      "group": "supply",
+      "check": "supply_close"
+    },
+    {
+      "claimId": "wormhole-c01",
+      "slug": "wormhole",
+      "issuer": "Wormhole",
+      "ticker": "W",
+      "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "type": "total_supply",
+      "quote": "10,000,000,000 W were issued at the April 3, 2024 token generation event.",
+      "values": {
+        "amount": 10000000000,
+        "asOf": "2024-04-03"
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "S-101",
+        "ruleVersion": 2,
+        "headline": "9,999,956,783.89 W on chain",
+        "checkedAt": "2026-12-03T13:16:03.641Z",
+        "rulingHash": "229b7b404ba35ab8d3d43a68263b15cdf84633b665c2a49179537947a92f740a"
+      },
+      "group": "supply",
+      "check": "supply_close"
+    },
+    {
+      "claimId": "doublezero-c01",
+      "slug": "doublezero",
+      "issuer": "DoubleZero",
+      "ticker": "2Z",
+      "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+      "type": "total_supply",
+      "quote": "10 billion 2Z tokens minted at genesis.",
+      "values": {
+        "amount": 10000000000
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "S-101",
+        "ruleVersion": 2,
+        "headline": "9,995,715,311.22 on chain, 4.28M below",
+        "checkedAt": "2026-12-03T13:16:52.848Z",
+        "rulingHash": "94903b6f026f264e0771567b294abd70695df887dab30d9edc4c6e8da7173fcb"
+      },
+      "group": "supply",
+      "check": "supply_close"
+    },
+    {
+      "claimId": "gmt-c02",
+      "slug": "gmt",
+      "issuer": "GMT",
+      "ticker": "GMT",
+      "mint": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx",
+      "type": "total_supply",
+      "quote": "GMT is the governance token of STEPN with a hard cap of 6,000,000,000 tokens.",
+      "values": {
+        "amount": 6000000000
+      },
+      "section": "1",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "S-101",
+        "ruleVersion": 2,
+        "headline": "1,575,307,962.96 on chain, 4.42B burned",
+        "checkedAt": "2026-12-03T13:17:11.124Z",
+        "rulingHash": "c8d4585944165393464a6c1883f195be6b175eae557971f930b8af95cac9825c"
+      },
+      "group": "supply",
+      "check": "hand_true"
+    },
+    {
+      "claimId": "meteora-c04",
+      "slug": "meteora",
+      "issuer": "Meteora",
+      "ticker": "MET",
+      "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      "type": "total_supply",
+      "quote": "1,000,000,000 - fixed supply.",
+      "values": {
+        "amount": 1000000000
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "S-101",
+        "ruleVersion": 2,
+        "headline": "997,722,835.13 on chain, 2.28M burned",
+        "checkedAt": "2026-12-03T13:17:34.465Z",
+        "rulingHash": "6f7317d141167fb4436685608667afd6d9f03ca9e0e01f65ff7e9a95baa8573b"
+      },
+      "group": "supply",
+      "check": "hand_true"
+    },
+    {
+      "claimId": "marinade-c01",
+      "slug": "marinade",
+      "issuer": "Marinade",
+      "ticker": "MNDE",
+      "mint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
+      "type": "total_supply",
+      "quote": "MNDE launched with a transparent 1 billion token supply, with minting of new tokens being disabled.",
+      "values": {
+        "amount": 1000000000
+      },
+      "section": "7",
+      "sworn": {
+        "verdict": "changed",
+        "rule": "S-101",
+        "ruleVersion": 2,
+        "headline": "300M burned on 5 Sep 2025, after filing",
+        "checkedAt": "2026-12-03T07:07:55.009Z",
+        "rulingHash": "ae2b1ff19379f06781beefa4ad5f6e4a78a7a87879014417195ac858561c51c2"
+      },
+      "group": "supply",
+      "check": "hand_false"
+    },
+    {
+      "claimId": "kamino-c11",
+      "slug": "kamino",
+      "issuer": "Kamino",
+      "ticker": "KMNO",
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "type": "allocation_table",
+      "quote": "The allocation is Community and Grants 35%, described as builder grants and community incentives managed by the Kamino treasury; Key Stakeholders and Advisors 35%, subject to a 12-month lockup then a 24-month linear vest; Core Contributors 20%, subject to the same 12-month lockup then 24-month linear vest; and Liquidity and Treasury 10%",
+      "values": {
+        "rows": [
+          {
+            "label": "Community and Grants",
+            "percent": 35
+          },
+          {
+            "label": "Key Stakeholders and Advisors",
+            "percent": 35
+          },
+          {
+            "label": "Core Contributors",
+            "percent": 20
+          },
+          {
+            "label": "Liquidity and Treasury",
+            "percent": 10
+          }
+        ]
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "A-301",
+        "ruleVersion": 2,
+        "headline": "Rows add up to 10B",
+        "checkedAt": "2026-12-03T13:17:30.374Z",
+        "rulingHash": "73b488c0ce8910828f7cf11ac99d35649c0c15d9c7484ac3b529291687dbdb5b"
+      },
+      "group": "arithmetic",
+      "check": "rows_sum"
+    },
+    {
+      "claimId": "marinade-c03",
+      "slug": "marinade",
+      "issuer": "Marinade",
+      "ticker": "MNDE",
+      "mint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
+      "type": "allocation_table",
+      "quote": "7.5% allocated to initial contributors (locked for 6 months and then cliffed over a year) 1.93% allocated to the initial retroactive airdrop 6.85% allocated to initial liquidity mining over the first year 83.72% allocated to the DAO",
+      "values": {
+        "rows": [
+          {
+            "label": "initial contributors",
+            "percent": 7.5
+          },
+          {
+            "label": "initial retroactive airdrop",
+            "percent": 1.93
+          },
+          {
+            "label": "initial liquidity mining over the first year",
+            "percent": 6.85
+          },
+          {
+            "label": "DAO",
+            "percent": 83.72
+          }
+        ]
+      },
+      "section": "7",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "A-301",
+        "ruleVersion": 2,
+        "headline": "Rows add up to 1B",
+        "checkedAt": "2026-12-03T07:07:55.143Z",
+        "rulingHash": "42ef1f5a91d4f01a2a53d4234459607c8c5491f2753d3843820cd60ee163acb5"
+      },
+      "group": "arithmetic",
+      "check": "rows_sum"
+    },
+    {
+      "claimId": "metaplex-c05",
+      "slug": "metaplex",
+      "issuer": "Metaplex",
+      "ticker": "MPLX",
+      "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+      "type": "allocation_table",
+      "quote": "Metaplex DAO - 160,000,000 (16%). Ecosystem initiatives and grants as approved by DAO vote Metaplex Foundation - 203,057,143 (20.3%). Development and engineering grants, and other contributions to the Metaplex ecosystem. Community Airdrops - 54,000,000 (5.4%). Airdrops to Metaplex users Founding Advisors - 33,400,000 (3.34%). Advisory & Consultancy Founding Partners - 31,000,000 (3.1%). Advisory & Consultancy Everstake - 100,000,000 (10%). Project Development & Engineering Metaplex Studios - 97,500,000 (9.75%). Project Development & Engineering Strategic Round - 102,042,857 (10.2%). Funding Creators & Early Supporters - 219,000,000 (21.9%). Funding",
+      "values": {
+        "rows": [
+          {
+            "label": "Metaplex DAO",
+            "amount": 160000000,
+            "percent": 16
+          },
+          {
+            "label": "Metaplex Foundation",
+            "amount": 203057143,
+            "percent": 20.3
+          },
+          {
+            "label": "Community Airdrops",
+            "amount": 54000000,
+            "percent": 5.4
+          },
+          {
+            "label": "Founding Advisors",
+            "amount": 33400000,
+            "percent": 3.34
+          },
+          {
+            "label": "Founding Partners",
+            "amount": 31000000,
+            "percent": 3.1
+          },
+          {
+            "label": "Everstake",
+            "amount": 100000000,
+            "percent": 10
+          },
+          {
+            "label": "Metaplex Studios",
+            "amount": 97500000,
+            "percent": 9.75
+          },
+          {
+            "label": "Strategic Round",
+            "amount": 102042857,
+            "percent": 10.2
+          },
+          {
+            "label": "Creators & Early Supporters",
+            "amount": 219000000,
+            "percent": 21.9
+          }
+        ]
+      },
+      "section": "7",
+      "sworn": {
+        "verdict": "holds",
+        "rule": "A-301",
+        "ruleVersion": 2,
+        "headline": "Rows add up to 1B",
+        "checkedAt": "2026-12-03T07:08:42.338Z",
+        "rulingHash": "626a02fd793360e3c201da4089456560ba14c3f1a2a57dcb44734a54a3fd5f84"
+      },
+      "group": "arithmetic",
+      "check": "rows_sum"
+    },
+    {
+      "claimId": "jupiter-c12",
+      "slug": "jupiter",
+      "issuer": "Jupiter",
+      "ticker": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "type": "market_maker_loan",
+      "quote": "Kbit: 6 million tokens amounting to 0.06% of total supply at launch, 0.086% (post-burn). Call options over 2 million tokens. 2 year term.",
+      "values": {
+        "counterparty": "Kbit",
+        "total": 6000000,
+        "vestMonths": 24
+      },
+      "section": "16",
+      "sworn": {
+        "verdict": "cant_check",
+        "rule": "M-501",
+        "ruleVersion": 1,
+        "headline": "No loan wallet declared",
+        "checkedAt": "2026-12-03T07:06:38.185Z",
+        "rulingHash": "1d109c03f5858cf82a3c6b17bb3395a7450fc2901991d08d1ca0a9ab59ac8112"
+      },
+      "group": "sworn_abstained",
+      "check": "abstain"
+    },
+    {
+      "claimId": "tensor-c11",
+      "slug": "tensor",
+      "issuer": "Tensor",
+      "ticker": "TNSR",
+      "mint": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+      "type": "unlock_schedule",
+      "quote": "Core contributors, investors, and advisors are subject to a 3-year linear vest with a 1-year cliff.",
+      "values": {
+        "cliffMonths": 12,
+        "vestMonths": 36
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "cant_check",
+        "rule": "S-105",
+        "ruleVersion": 2,
+        "headline": "Schedule not complete enough to compute",
+        "checkedAt": "2026-12-03T13:10:54.853Z",
+        "rulingHash": "961ca2fb6f43434ebaabb60ec5fa3887b153003d0f68e373f88f3076e943a620"
+      },
+      "group": "sworn_abstained",
+      "check": "abstain"
+    },
+    {
+      "claimId": "flash-trade-c06",
+      "slug": "flash-trade",
+      "issuer": "Flash Trade",
+      "ticker": "FAF",
+      "mint": "FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF",
+      "type": "unlock_schedule",
+      "quote": "Incubation tokens: 5.4% supply allocated with a 2 year linear vesting period",
+      "values": {
+        "percent": 5.4,
+        "vestMonths": 24
+      },
+      "section": "6",
+      "sworn": {
+        "verdict": "cant_check",
+        "rule": "S-105",
+        "ruleVersion": 2,
+        "headline": "Schedule not complete enough to compute",
+        "checkedAt": "2026-12-03T13:17:01.821Z",
+        "rulingHash": "7d89fb85eb5920ab38fe0ebb03a34209ae0371b25bb63f3492251530f7f6a0ba"
+      },
+      "group": "sworn_abstained",
+      "check": "abstain"
+    },
+    {
+      "claimId": "avici-c04",
+      "slug": "avici",
+      "issuer": "Avici",
+      "ticker": "AVICI",
+      "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+      "type": "declared_address",
+      "quote": "The Futarchy program's upgrade authority is MetaDAO's Squads vault, 6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf.",
+      "values": {
+        "address": "6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf",
+        "role": "Futarchy program upgrade authority"
+      },
+      "section": "3",
+      "sworn": {
+        "verdict": "cant_check",
+        "rule": "W-205",
+        "ruleVersion": 3,
+        "headline": "Address exists (role not checked)",
+        "checkedAt": "2026-12-03T13:16:29.031Z",
+        "rulingHash": "a034c1361089d1e93f588d90df7f92eb4e1c2ede77d3ca8b6c30c0c9e6c85311"
+      },
+      "group": "sworn_abstained",
+      "check": "abstain"
+    },
+    {
+      "claimId": "wormhole-c10",
+      "slug": "wormhole",
+      "issuer": "Wormhole",
+      "ticker": "W",
+      "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "type": "multisig_threshold",
+      "quote": "Wormhole relies on a 13-of-19 Guardian supermajority for valid messages and governance actions",
+      "values": {
+        "m": 13,
+        "n": 19
+      },
+      "section": "12",
+      "sworn": {
+        "verdict": "cant_check",
+        "rule": "G-701",
+        "ruleVersion": 1,
+        "headline": "No multisig address given",
+        "checkedAt": "2026-12-03T13:16:03.644Z",
+        "rulingHash": "2dd63cfa6ef2b356659100c87c35acc588d3bb7cfd09f011a1ffca9e932a4eb2"
+      },
+      "group": "sworn_abstained",
+      "check": "abstain"
+    }
+  ],
+  "perturbed": [
+    {
+      "slug": "drift",
+      "issuer": "Drift",
+      "ticker": "DRIFT",
+      "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      "type": "total_supply",
+      "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,250,000,000 tokens.",
+      "values": {
+        "amount": 1250000000,
+        "asOf": "2024-05-16"
+      },
+      "section": "6",
+      "id": "synthetic-p01",
+      "basedOn": "drift-c03",
+      "group": "perturbed",
+      "check": "supply_far"
+    },
+    {
+      "slug": "kamino",
+      "issuer": "Kamino",
+      "ticker": "KMNO",
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "type": "total_supply",
+      "quote": "The total supply of KMNO is 12,500,000,000 tokens on Solana.",
+      "values": {
+        "amount": 12500000000
+      },
+      "section": "6",
+      "id": "synthetic-p02",
+      "basedOn": "kamino-c09",
+      "group": "perturbed",
+      "check": "supply_far"
+    },
+    {
+      "slug": "wormhole",
+      "issuer": "Wormhole",
+      "ticker": "W",
+      "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "type": "total_supply",
+      "quote": "12,000,000,000 W were issued at the April 3, 2024 token generation event.",
+      "values": {
+        "amount": 12000000000,
+        "asOf": "2024-04-03"
+      },
+      "section": "6",
+      "id": "synthetic-p03",
+      "basedOn": "wormhole-c01",
+      "group": "perturbed",
+      "check": "supply_far"
+    },
+    {
+      "slug": "doublezero",
+      "issuer": "DoubleZero",
+      "ticker": "2Z",
+      "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+      "type": "total_supply",
+      "quote": "12 billion 2Z tokens minted at genesis.",
+      "values": {
+        "amount": 12000000000
+      },
+      "section": "6",
+      "id": "synthetic-p04",
+      "basedOn": "doublezero-c01",
+      "group": "perturbed",
+      "check": "supply_far"
+    },
+    {
+      "slug": "meteora",
+      "issuer": "Meteora",
+      "ticker": "MET",
+      "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      "type": "total_supply",
+      "quote": "1,300,000,000 - fixed supply.",
+      "values": {
+        "amount": 1300000000
+      },
+      "section": "6",
+      "id": "synthetic-p05",
+      "basedOn": "meteora-c04",
+      "group": "perturbed",
+      "check": "supply_far"
+    },
+    {
+      "slug": "avici",
+      "issuer": "Avici",
+      "ticker": "AVICI",
+      "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+      "type": "freeze_authority",
+      "quote": "AVICI's token mint has a freeze authority held by the AVICI DAO.",
+      "values": {
+        "stated": "held"
+      },
+      "section": "3",
+      "id": "synthetic-p06",
+      "basedOn": "avici-c06",
+      "group": "perturbed",
+      "check": "freeze_none_false"
+    },
+    {
+      "slug": "dogwifhat",
+      "issuer": "dogwifhat",
+      "ticker": "WIF",
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "type": "mint_authority",
+      "quote": "The developers still hold the mint authority",
+      "values": {
+        "stated": "held"
+      },
+      "section": "1",
+      "id": "synthetic-p07",
+      "basedOn": "dogwifhat-c04",
+      "group": "perturbed",
+      "check": "mint_none_false"
+    },
+    {
+      "slug": "kamino",
+      "issuer": "Kamino",
+      "ticker": "KMNO",
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "type": "mint_authority",
+      "quote": "Onchain, the KMNO mint has a mint authority held by the Kamino DAO, so no further KMNO can be minted",
+      "values": {
+        "stated": "held"
+      },
+      "section": "6",
+      "id": "synthetic-p08",
+      "basedOn": "kamino-c12",
+      "group": "perturbed",
+      "check": "mint_none_false"
+    },
+    {
+      "slug": "render",
+      "issuer": "Render",
+      "ticker": "RENDER",
+      "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "type": "freeze_authority",
+      "quote": "the freeze authority has been revoked against upgrade-portal smart-contract risk.",
+      "values": {
+        "stated": "none"
+      },
+      "section": "1",
+      "id": "synthetic-p09",
+      "basedOn": "render-c02",
+      "group": "perturbed",
+      "check": "freeze_set_false"
+    }
+  ]
 }

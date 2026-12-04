@@ -8,7 +8,7 @@
 // Outputs: data/public/eval-control.json (merged into data/public/eval.json), docs/EVAL.md.
 // Only public rulings and synthetic claims are used; nothing under review or withheld is read.
 import { execSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import {existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
@@ -36,6 +36,20 @@ const filingText = (slug) => {
   const blocks = JSON.parse(readFileSync(path.join(ROOT, `data/public/filings/${slug}/blocks.json`), "utf8"));
   return blocks.filter((b) => !b.template && b.section && b.section !== "attribution").map((b) => "§" + b.section + (b.sub ? b.sub : "") + " " + b.text).join("\n");
 };
+// Exclude any filing that has a ruling under review right now (public rulings with verdict under_review), and any
+// synthetic claim built from one of its claims. The frozen set was already scrubbed of the cloud filing on 4 Dec.
+const heldSlugs = new Set();
+{
+  const dir = path.join(ROOT, "data/public/rulings");
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    const j = JSON.parse(readFileSync(path.join(dir, f), "utf8"));
+    if ((j.rulings ?? []).some((r) => r.verdict === "under_review")) heldSlugs.add(j.slug);
+  }
+  const heldIds = new Set(set.claims.filter((c) => heldSlugs.has(c.slug)).map((c) => c.claimId));
+  set.claims = set.claims.filter((c) => !heldSlugs.has(c.slug));
+  set.perturbed = set.perturbed.filter((p) => !heldIds.has(p.basedOn));
+  console.log("filings excluded (ruling under review):", [...heldSlugs].join(", ") || "none");
+}
 const items = [
   ...set.claims.map((c) => ({ ...c, id: c.claimId, synthetic: false })),
   ...set.perturbed.map((c) => ({ ...c, synthetic: true, issuerQuote: null })),
