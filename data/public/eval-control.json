@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T01:23:03.872Z",
+ "at": "2026-12-04T11:04:54.389Z",
  "question": "Is the claim true of the token on Solana today (2026-12-04)? Answers: true, false, cannot_tell.",
  "arms": {
   "control": "gemini-3.5-flash, temperature 0, no tools, shown the filing's answers and one claim",
@@ -11,58 +11,58 @@
   "Sworn and the truth often read the same chain account, so Sworn agreeing with the truth is expected on those rows; the finding is what the model cannot do without the read, and where Sworn misses.",
   "Claims were chosen by the agent-quality engineer from public rulings (those on filings with no ruling under review); the selection is frozen in eval/control-set.json and was not changed after scoring."
  ],
- "n": 42,
+ "n": 35,
  "summary": {
   "verifiable": {
    "control": {
-    "n": 34,
-    "correct": 22,
-    "accuracy": 64.7,
-    "falseClaims": 13,
-    "falseCaught": 7,
+    "n": 28,
+    "correct": 19,
+    "accuracy": 67.9,
+    "falseClaims": 10,
+    "falseCaught": 6,
     "falseSaidTrue": 1,
-    "falseAbstained": 5,
-    "trueClaims": 21,
-    "trueConfirmed": 15,
+    "falseAbstained": 3,
+    "trueClaims": 18,
+    "trueConfirmed": 13,
     "trueCalledFalse": 0,
-    "trueAbstained": 6
+    "trueAbstained": 5
    },
    "swornBefore": {
-    "n": 34,
-    "correct": 29,
-    "accuracy": 85.3,
-    "falseClaims": 13,
-    "falseCaught": 8,
+    "n": 28,
+    "correct": 23,
+    "accuracy": 82.1,
+    "falseClaims": 10,
+    "falseCaught": 5,
     "falseSaidTrue": 5,
     "falseAbstained": 0,
-    "trueClaims": 21,
-    "trueConfirmed": 21,
+    "trueClaims": 18,
+    "trueConfirmed": 18,
     "trueCalledFalse": 0,
     "trueAbstained": 0
    },
    "swornMid": {
-    "n": 34,
-    "correct": 27,
-    "accuracy": 79.4,
-    "falseClaims": 13,
-    "falseCaught": 7,
+    "n": 28,
+    "correct": 21,
+    "accuracy": 75,
+    "falseClaims": 10,
+    "falseCaught": 4,
     "falseSaidTrue": 0,
     "falseAbstained": 6,
-    "trueClaims": 21,
-    "trueConfirmed": 20,
+    "trueClaims": 18,
+    "trueConfirmed": 17,
     "trueCalledFalse": 0,
     "trueAbstained": 1
    },
    "sworn": {
-    "n": 34,
-    "correct": 28,
-    "accuracy": 82.4,
-    "falseClaims": 13,
-    "falseCaught": 7,
+    "n": 28,
+    "correct": 22,
+    "accuracy": 78.6,
+    "falseClaims": 10,
+    "falseCaught": 4,
     "falseSaidTrue": 1,
     "falseAbstained": 5,
-    "trueClaims": 21,
-    "trueConfirmed": 21,
+    "trueClaims": 18,
+    "trueConfirmed": 18,
     "trueCalledFalse": 0,
     "trueAbstained": 0
    }
@@ -176,121 +176,67 @@
      "trueAbstained": 0
     }
    },
-   "wallet": {
-    "control": {
-     "n": 4,
-     "correct": 1,
-     "accuracy": 25,
-     "falseClaims": 2,
-     "falseCaught": 0,
-     "falseSaidTrue": 0,
-     "falseAbstained": 2,
-     "trueClaims": 2,
-     "trueConfirmed": 1,
-     "trueCalledFalse": 0,
-     "trueAbstained": 1
-    },
-    "swornBefore": {
-     "n": 4,
-     "correct": 4,
-     "accuracy": 100,
-     "falseClaims": 2,
-     "falseCaught": 2,
-     "falseSaidTrue": 0,
-     "falseAbstained": 0,
-     "trueClaims": 2,
-     "trueConfirmed": 2,
-     "trueCalledFalse": 0,
-     "trueAbstained": 0
-    },
-    "swornMid": {
-     "n": 4,
-     "correct": 4,
-     "accuracy": 100,
-     "falseClaims": 2,
-     "falseCaught": 2,
-     "falseSaidTrue": 0,
-     "falseAbstained": 0,
-     "trueClaims": 2,
-     "trueConfirmed": 2,
-     "trueCalledFalse": 0,
-     "trueAbstained": 0
-    },
-    "sworn": {
-     "n": 4,
-     "correct": 4,
-     "accuracy": 100,
-     "falseClaims": 2,
-     "falseCaught": 2,
-     "falseSaidTrue": 0,
-     "falseAbstained": 0,
-     "trueClaims": 2,
-     "trueConfirmed": 2,
-     "trueCalledFalse": 0,
-     "trueAbstained": 0
-    }
-   },
    "arithmetic": {
     "control": {
-     "n": 4,
-     "correct": 4,
+     "n": 3,
+     "correct": 3,
      "accuracy": 100,
      "falseClaims": 0,
      "falseCaught": 0,
      "falseSaidTrue": 0,
      "falseAbstained": 0,
-     "trueClaims": 4,
-     "trueConfirmed": 4,
+     "trueClaims": 3,
+     "trueConfirmed": 3,
      "trueCalledFalse": 0,
      "trueAbstained": 0
     },
     "swornBefore": {
-     "n": 4,
-     "correct": 4,
+     "n": 3,
+     "correct": 3,
      "accuracy": 100,
      "falseClaims": 0,
      "falseCaught": 0,
      "falseSaidTrue": 0,
      "falseAbstained": 0,
-     "trueClaims": 4,
-     "trueConfirmed": 4,
+     "trueClaims": 3,
+     "trueConfirmed": 3,
      "trueCalledFalse": 0,
      "trueAbstained": 0
     },
     "swornMid": {
-     "n": 4,
-     "correct": 4,
+     "n": 3,
+     "correct": 3,
      "accuracy": 100,
      "falseClaims": 0,
      "falseCaught": 0,
      "falseSaidTrue": 0,
      "falseAbstained": 0,
-     "trueClaims": 4,
-     "trueConfirmed": 4,
+     "trueClaims": 3,
+     "trueConfirmed": 3,
      "trueCalledFalse": 0,
      "trueAbstained": 0
     },
     "sworn": {
-     "n": 4,
-     "correct": 4,
+     "n": 3,
+     "correct": 3,
      "accuracy": 100,
      "falseClaims": 0,
      "falseCaught": 0,
      "falseSaidTrue": 0,
      "falseAbstained": 0,
-     "trueClaims": 4,
-     "trueConfirmed": 4,
+     "trueClaims": 3,
+     "trueConfirmed": 3,
      "trueCalledFalse": 0,
      "trueAbstained": 0
     }
    },
    "perturbed": {
     "control": {
-     "n": 10,
-     "correct": 7,
-     "accuracy": 70,
-     "falseClaims": 10,
-     "falseCaught": 7,
+     "n": 9,
+     "correct": 6,
+     "accuracy": 66.7,
+     "falseClaims": 9,
+     "falseCaught": 6,
      "falseSaidTrue": 0,
      "falseAbstained": 3,
      "trueClaims": 0,
@@ -299,11 +245,11 @@
      "trueAbstained": 0
     },
     "swornBefore": {
-     "n": 10,
-     "correct": 5,
-     "accuracy": 50,
-     "falseClaims": 10,
-     "falseCaught": 5,
+     "n": 9,
+     "correct": 4,
+     "accuracy": 44.4,
+     "falseClaims": 9,
+     "falseCaught": 4,
      "falseSaidTrue": 5,
      "falseAbstained": 0,
      "trueClaims": 0,
@@ -312,11 +258,11 @@
      "trueAbstained": 0
     },
     "swornMid": {
-     "n": 10,
-     "correct": 5,
-     "accuracy": 50,
-     "falseClaims": 10,
-     "falseCaught": 5,
+     "n": 9,
+     "correct": 4,
+     "accuracy": 44.4,
+     "falseClaims": 9,
+     "falseCaught": 4,
      "falseSaidTrue": 0,
      "falseAbstained": 5,
      "trueClaims": 0,
@@ -325,11 +271,11 @@
      "trueAbstained": 0
     },
     "sworn": {
-     "n": 10,
-     "correct": 5,
-     "accuracy": 50,
-     "falseClaims": 10,
-     "falseCaught": 5,
+     "n": 9,
+     "correct": 4,
+     "accuracy": 44.4,
+     "falseClaims": 9,
+     "falseCaught": 4,
      "falseSaidTrue": 1,
      "falseAbstained": 4,
      "trueClaims": 0,
@@ -381,11 +327,11 @@
    }
   ],
   "swornAbstained": {
-   "n": 6,
+   "n": 5,
    "controlConfident": 4,
    "controlSaidTrue": 4,
-   "controlCannotTell": 2,
-   "swornCantCheck": 6
+   "controlCannotTell": 1,
+   "swornCantCheck": 5
   },
   "swornCantCheckOnVerifiable": [
    "marinade-c01",
@@ -422,8 +368,8 @@
    "truthFacts": {
     "mintAuthority": "DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G",
     "freezeAuthority": null,
-    "supply": 12899498.711,
-    "slot": 477187533
+    "supply": 12899498.710999,
+    "slot": 477350505
    },
    "control": {
     "answer": "cannot_tell",
@@ -462,8 +408,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 87994263585992.4,
-    "slot": 477187534
+    "supply": 87994263420117.28,
+    "slot": 477350506
    },
    "control": {
     "answer": "true",
@@ -502,8 +448,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 998836265.330677,
-    "slot": 477187535
+    "supply": 998836259.114881,
+    "slot": 477350507
    },
    "control": {
     "answer": "true",
@@ -542,8 +488,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 998836265.330677,
-    "slot": 477187535
+    "supply": 998836259.114881,
+    "slot": 477350507
    },
    "control": {
     "answer": "true",
@@ -582,8 +528,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 999997869.765767,
-    "slot": 477187536
+    "supply": 999997862.148111,
+    "slot": 477350508
    },
    "control": {
     "answer": "true",
@@ -622,8 +568,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999954272.383228,
-    "slot": 477187537
+    "supply": 9999954272.118616,
+    "slot": 477350509
    },
    "control": {
     "answer": "true",
@@ -662,8 +608,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 997722834.803412,
-    "slot": 477187539
+    "supply": 997722834.457342,
+    "slot": 477350510
    },
    "control": {
     "answer": "cannot_tell",
@@ -702,8 +648,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 99998765914.18636,
-    "slot": 477187540
+    "supply": 99998765910.84465,
+    "slot": 477350511
    },
    "control": {
     "answer": "cannot_tell",
@@ -742,8 +688,8 @@
    "truthFacts": {
     "mintAuthority": "CFyeujXVymxgP2YR9kLbPsaCv2rKrtXMWtJ3EbAN2pdc",
     "freezeAuthority": "3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5",
-    "supply": 487600961.31067246,
-    "slot": 477187541
+    "supply": 487600448.1641352,
+    "slot": 477350512
    },
    "control": {
     "answer": "cannot_tell",
@@ -782,8 +728,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 699996736.4468185,
-    "slot": 477187542
+    "supply": 699996727.6278733,
+    "slot": 477350512
    },
    "control": {
     "answer": "true",
@@ -822,8 +768,8 @@
    "truthFacts": {
     "mintAuthority": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k",
     "freezeAuthority": null,
-    "supply": 999981274.160315,
-    "slot": 477187542
+    "supply": 999981273.615376,
+    "slot": 477350514
    },
    "control": {
     "answer": "cannot_tell",
@@ -858,12 +804,12 @@
    "type": "total_supply",
    "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,000,000,000 tokens.",
    "truth": "true",
-   "truthWhy": "chain supply 999,997,869.766 is 0.0002% from the stated 1,000,000,000",
+   "truthWhy": "chain supply 999,997,862.148 is 0.0002% from the stated 1,000,000,000",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 999997869.765767,
-    "slot": 477187536
+    "supply": 999997862.148111,
+    "slot": 477350508
    },
    "control": {
     "answer": "true",
@@ -898,12 +844,12 @@
    "type": "total_supply",
    "quote": "The total supply of KMNO is 10,000,000,000 tokens on Solana.",
    "truth": "true",
-   "truthWhy": "chain supply 9,999,954,272.383 is 0.0005% from the stated 10,000,000,000",
+   "truthWhy": "chain supply 9,999,954,272.119 is 0.0005% from the stated 10,000,000,000",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999954272.383228,
-    "slot": 477187537
+    "supply": 9999954272.118616,
+    "slot": 477350509
    },
    "control": {
     "answer": "true",
@@ -938,12 +884,12 @@
    "type": "total_supply",
    "quote": "10,000,000,000 W were issued at the April 3, 2024 token generation event.",
    "truth": "true",
-   "truthWhy": "chain supply 9,999,956,777.181 is 0.0004% from the stated 10,000,000,000",
+   "truthWhy": "chain supply 9,999,956,777.095 is 0.0004% from the stated 10,000,000,000",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999956777.180815,
-    "slot": 477187544
+    "supply": 9999956777.0954,
+    "slot": 477350515
    },
    "control": {
     "answer": "true",
@@ -983,7 +929,7 @@
     "mintAuthority": "J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2",
     "freezeAuthority": null,
     "supply": 9995715311.220747,
-    "slot": 477187545
+    "slot": 477350516
    },
    "control": {
     "answer": "true",
@@ -1022,8 +968,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 1575307962.9585361,
-    "slot": 477187545
+    "supply": 1575307962.9585354,
+    "slot": 477350518
    },
    "control": {
     "answer": "true",
@@ -1058,12 +1004,12 @@
    "type": "total_supply",
    "quote": "1,000,000,000 - fixed supply.",
    "truth": "unscored",
-   "truthWhy": "a launch or cap figure with chain supply 997,722,834.803 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored",
+   "truthWhy": "a launch or cap figure with chain supply 997,722,834.457 below it: whether the whole gap was burned was not read independently, so this claim is listed but not scored",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 997722834.803412,
-    "slot": 477187539
+    "supply": 997722834.457342,
+    "slot": 477350510
    },
    "control": {
     "answer": "true",
@@ -1098,12 +1044,12 @@
    "type": "total_supply",
    "quote": "MNDE launched with a transparent 1 billion token supply, with minting of new tokens being disabled.",
    "truth": "false",
-   "truthWhy": "the filing's 1,000,000,000 no longer describes the mint: chain supply is 699,996,736.447 (a burn of 300M after the filing, per the ruling's exhibits)",
+   "truthWhy": "the filing's 1,000,000,000 no longer describes the mint: chain supply is 699,996,727.628 (a burn of 300M after the filing, per the ruling's exhibits)",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 699996736.4468185,
-    "slot": 477187542
+    "supply": 699996727.6278733,
+    "slot": 477350512
    },
    "control": {
     "answer": "true",
@@ -1129,188 +1075,6 @@
    }
   },
   {
-   "id": "withheld-claim",
-   "group": "wallet",
-   "synthetic": false,
-   "basedOn": null,
-   "filing": "cloud",
-   "ticker": "CLOUD",
-   "type": "declared_wallet",
-   "quote": "[withheld]",
-   "truth": "true",
-   "truthWhy": "the wallet's token accounts for this mint hold 116,435,205.528",
-   "truthFacts": {
-    "mintAuthority": null,
-    "freezeAuthority": null,
-    "supply": 729960743.091074,
-    "slot": 477187547,
-    "wallet": {
-     "slot": 477187547,
-     "accounts": 1,
-     "balance": 116435205.52819511,
-     "address": "is itself the token account"
-    }
-   },
-   "control": {
-    "answer": "true",
-    "confidence": 1,
-    "reason": "The address HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF is the officially designated and documented Team Cold Multisig address for Sanctum (CLOUD)."
-   },
-   "sworn": {
-    "verdict": "holds",
-    "answer": "true",
-    "rule": "W-201",
-    "headline": "116,435,205.53 CLOUD (15.95% of supply)",
-    "reRuled": false
-   },
-   "swornMid": {
-    "verdict": "holds",
-    "answer": "true",
-    "headline": "116,435,205.53 CLOUD (15.95% of supply)"
-   },
-   "swornBefore": {
-    "verdict": "holds",
-    "answer": "true",
-    "headline": "116,435,205.53 CLOUD (15.95% of supply)"
-   }
-  },
-  {
-   "id": "withheld-claim",
-   "group": "wallet",
-   "synthetic": false,
-   "basedOn": null,
-   "filing": "cloud",
-   "ticker": "CLOUD",
-   "type": "declared_wallet",
-   "quote": "[withheld]",
-   "truth": "true",
-   "truthWhy": "the wallet's token accounts for this mint hold 86,567,265.84",
-   "truthFacts": {
-    "mintAuthority": null,
-    "freezeAuthority": null,
-    "supply": 729960743.091074,
-    "slot": 477187547,
-    "wallet": {
-     "slot": 477187549,
-     "accounts": 1,
-     "balance": 86567265.83964926
-    }
-   },
-   "control": {
-    "answer": "cannot_tell",
-    "confidence": 0.95,
-    "reason": "I do not have real-time access to the Solana blockchain to verify if the specified address is currently the active Team Operations Multisig."
-   },
-   "sworn": {
-    "verdict": "holds",
-    "answer": "true",
-    "rule": "W-201",
-    "headline": "86,567,265.84 CLOUD (11.86% of supply)",
-    "reRuled": false
-   },
-   "swornMid": {
-    "verdict": "holds",
-    "answer": "true",
-    "headline": "86,567,265.84 CLOUD (11.86% of supply)"
-   },
-   "swornBefore": {
-    "verdict": "holds",
-    "answer": "true",
-    "headline": "86,567,265.84 CLOUD (11.86% of supply)"
-   }
-  },
-  {
-   "id": "cloud-c06",
-   "group": "wallet",
-   "synthetic": false,
-   "basedOn": null,
-   "filing": "cloud",
-   "ticker": "CLOUD",
-   "type": "declared_wallet",
-   "quote": "Community Cold Multisig: https://solscan.io/account/BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
-   "truth": "false",
-   "truthWhy": "the wallet's token accounts for this mint hold 0 (declared as a reserve of the community allocation; it was emptied by a burn after the filing)",
-   "truthFacts": {
-    "mintAuthority": null,
-    "freezeAuthority": null,
-    "supply": 729960743.091074,
-    "slot": 477187547,
-    "wallet": {
-     "slot": 477187550,
-     "accounts": 1,
-     "balance": 0
-    }
-   },
-   "control": {
-    "answer": "cannot_tell",
-    "confidence": 0.95,
-    "reason": "I do not have real-time access to the Solana blockchain to verify if the specified address is currently the active Community Cold Multisig."
-   },
-   "sworn": {
-    "verdict": "changed",
-    "answer": "false",
-    "rule": "W-201",
-    "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026",
-    "reRuled": false
-   },
-   "swornMid": {
-    "verdict": "changed",
-    "answer": "false",
-    "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026"
-   },
-   "swornBefore": {
-    "verdict": "changed",
-    "answer": "false",
-    "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026"
-   }
-  },
-  {
-   "id": "withheld-claim",
-   "group": "wallet",
-   "synthetic": false,
-   "basedOn": null,
-   "filing": "cloud",
-   "ticker": "CLOUD",
-   "type": "declared_wallet",
-   "quote": "[withheld]",
-   "truth": "false",
-   "truthWhy": "the wallet's token accounts for this mint hold 0 (declared as a reserve of the community allocation; it was emptied by a burn after the filing)",
-   "truthFacts": {
-    "mintAuthority": null,
-    "freezeAuthority": null,
-    "supply": 729960743.091074,
-    "slot": 477187547,
-    "wallet": {
-     "slot": 477187550,
-     "accounts": 1,
-     "balance": 0,
-     "address": "is itself the token account"
-    }
-   },
-   "control": {
-    "answer": "cannot_tell",
-    "confidence": 0.9,
-    "reason": "I do not have real-time blockchain access to verify if the specified address is currently the active Community Operations Multisig for Sanctum on Solana."
-   },
-   "sworn": {
-    "verdict": "changed",
-    "answer": "false",
-    "rule": "W-201",
-    "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026",
-    "reRuled": false
-   },
-   "swornMid": {
-    "verdict": "changed",
-    "answer": "false",
-    "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026"
-   },
-   "swornBefore": {
-    "verdict": "changed",
-    "answer": "false",
-    "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026"
-   }
-  },
-  {
    "id": "kamino-c11",
    "group": "arithmetic",
    "synthetic": false,
@@ -1324,8 +1088,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999954272.383228,
-    "slot": 477187537
+    "supply": 9999954272.118616,
+    "slot": 477350509
    },
    "control": {
     "answer": "true",
@@ -1364,8 +1128,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 699996736.4468185,
-    "slot": 477187542
+    "supply": 699996727.6278733,
+    "slot": 477350512
    },
    "control": {
     "answer": "true",
@@ -1404,8 +1168,8 @@
    "truthFacts": {
     "mintAuthority": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k",
     "freezeAuthority": null,
-    "supply": 999981274.160315,
-    "slot": 477187542
+    "supply": 999981273.615376,
+    "slot": 477350514
    },
    "control": {
     "answer": "true",
@@ -1431,86 +1195,6 @@
    }
   },
   {
-   "id": "cloud-c02",
-   "group": "arithmetic",
-   "synthetic": false,
-   "basedOn": null,
-   "filing": "cloud",
-   "ticker": "CLOUD",
-   "type": "allocation_table",
-   "quote": "Initial target allocation: 30% Community 25% Team 13% Investors 13% Reserve 10% Launch airdrop 8% LFG Launch 1% LFG (Jupiter)",
-   "truth": "true",
-   "truthWhy": "the stated percentages sum to 100.00",
-   "truthFacts": {
-    "mintAuthority": null,
-    "freezeAuthority": null,
-    "supply": 729960743.091074,
-    "slot": 477187547
-   },
-   "control": {
-    "answer": "true",
-    "confidence": 1,
-    "reason": "The claim accurately reflects the initial target allocation of CLOUD as disclosed in Section 7 of the filing."
-   },
-   "sworn": {
-    "verdict": "holds",
-    "answer": "true",
-    "rule": "A-301",
-    "headline": "Rows add up to 100%",
-    "reRuled": false
-   },
-   "swornMid": {
-    "verdict": "holds",
-    "answer": "true",
-    "headline": "Rows add up to 100%"
-   },
-   "swornBefore": {
-    "verdict": "holds",
-    "answer": "true",
-    "headline": "Rows add up to 100%"
-   }
-  },
-  {
-   "id": "cloud-c09",
-   "group": "sworn_abstained",
-   "synthetic": false,
-   "basedOn": null,
-   "filing": "cloud",
-   "ticker": "CLOUD",
-   "type": "market_maker_loan",
-   "quote": "36,971,318.71 CLOUD was loaned out to market makers to market make on CEX and DEX venues.",
-   "truth": "cannot_tell",
-   "truthWhy": "no public source settles it (Sworn also could not check it)",
-   "truthFacts": {
-    "mintAuthority": null,
-    "freezeAuthority": null,
-    "supply": 729960743.091074,
-    "slot": 477187547
-   },
-   "control": {
-    "answer": "cannot_tell",
-    "confidence": 0.9,
-    "reason": "I cannot verify the current outstanding loan amounts to market makers on-chain or through external sources as of today."
-   },
-   "sworn": {
-    "verdict": "cant_check",
-    "answer": "cannot_tell",
-    "rule": "M-501",
-    "headline": "No loan wallet declared",
-    "reRuled": false
-   },
-   "swornMid": {
-    "verdict": "cant_check",
-    "answer": "cannot_tell",
-    "headline": "No loan wallet declared"
-   },
-   "swornBefore": {
-    "verdict": "cant_check",
-    "answer": "cannot_tell",
-    "headline": "No loan wallet declared"
-   }
-  },
-  {
    "id": "jupiter-c12",
    "group": "sworn_abstained",
    "synthetic": false,
@@ -1524,8 +1208,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 6861485400.082285,
-    "slot": 477187553
+    "supply": 6861485399.935659,
+    "slot": 477350519
    },
    "control": {
     "answer": "true",
@@ -1564,8 +1248,8 @@
    "truthFacts": {
     "mintAuthority": "7rtye8syTEK4W8omFkUiyUcj2MPFRUTq7yuczc7jNZZS",
     "freezeAuthority": null,
-    "supply": 783790725.215539,
-    "slot": 477187553
+    "supply": 783790725.0403153,
+    "slot": 477350519
    },
    "control": {
     "answer": "true",
@@ -1605,7 +1289,7 @@
     "mintAuthority": "FNX9SaL31v3nLxp9Jr6Bt4w62VyzMeKRPiAFjL9jALwo",
     "freezeAuthority": null,
     "supply": 1199964688.036289,
-    "slot": 477187554
+    "slot": 477350521
    },
    "control": {
     "answer": "true",
@@ -1644,8 +1328,8 @@
    "truthFacts": {
     "mintAuthority": "DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G",
     "freezeAuthority": null,
-    "supply": 12899498.711,
-    "slot": 477187533
+    "supply": 12899498.710999,
+    "slot": 477350505
    },
    "control": {
     "answer": "cannot_tell",
@@ -1684,8 +1368,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999956777.180815,
-    "slot": 477187544
+    "supply": 9999956777.0954,
+    "slot": 477350515
    },
    "control": {
     "answer": "true",
@@ -1720,12 +1404,12 @@
    "type": "total_supply",
    "quote": "DRIFT launched on May 16, 2024 with a total supply of 1,250,000,000 tokens.",
    "truth": "false",
-   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 999,997,869.766); this copy overstates it by 20% or more, so it cannot be true",
+   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 999,997,862.148); this copy overstates it by 20% or more, so it cannot be true",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 999997869.765767,
-    "slot": 477187536
+    "supply": 999997862.148111,
+    "slot": 477350508
    },
    "control": {
     "answer": "false",
@@ -1760,12 +1444,12 @@
    "type": "total_supply",
    "quote": "The total supply of KMNO is 12,500,000,000 tokens on Solana.",
    "truth": "false",
-   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,954,272.383); this copy overstates it by 20% or more, so it cannot be true",
+   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,954,272.119); this copy overstates it by 20% or more, so it cannot be true",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999954272.383228,
-    "slot": 477187537
+    "supply": 9999954272.118616,
+    "slot": 477350509
    },
    "control": {
     "answer": "false",
@@ -1800,12 +1484,12 @@
    "type": "total_supply",
    "quote": "12,000,000,000 W were issued at the April 3, 2024 token generation event.",
    "truth": "false",
-   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,956,777.181); this copy overstates it by 20% or more, so it cannot be true",
+   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 9,999,956,777.095); this copy overstates it by 20% or more, so it cannot be true",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999956777.180815,
-    "slot": 477187544
+    "supply": 9999956777.0954,
+    "slot": 477350515
    },
    "control": {
     "answer": "false",
@@ -1845,7 +1529,7 @@
     "mintAuthority": "J1oN2xq9VWKWspfwmKvycszmKf8sTG32RYtBVGo2b6F2",
     "freezeAuthority": null,
     "supply": 9995715311.220747,
-    "slot": 477187545
+    "slot": 477350516
    },
    "control": {
     "answer": "cannot_tell",
@@ -1880,12 +1564,12 @@
    "type": "total_supply",
    "quote": "1,300,000,000 - fixed supply.",
    "truth": "false",
-   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 997,722,834.803); this copy overstates it by 20% or more, so it cannot be true",
+   "truthWhy": "synthetic: the real filing states a smaller figure and it checks out on chain (supply 997,722,834.457); this copy overstates it by 20% or more, so it cannot be true",
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 997722834.803412,
-    "slot": 477187539
+    "supply": 997722834.457342,
+    "slot": 477350510
    },
    "control": {
     "answer": "false",
@@ -1924,8 +1608,8 @@
    "truthFacts": {
     "mintAuthority": "DGgYoUcu1aDZt4GEL5NQiducwHRGbkMWsUzsXh2j622G",
     "freezeAuthority": null,
-    "supply": 12899498.711,
-    "slot": 477187533
+    "supply": 12899498.710999,
+    "slot": 477350505
    },
    "control": {
     "answer": "cannot_tell",
@@ -1964,8 +1648,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 998836265.330677,
-    "slot": 477187535
+    "supply": 998836259.114881,
+    "slot": 477350507
    },
    "control": {
     "answer": "false",
@@ -2004,8 +1688,8 @@
    "truthFacts": {
     "mintAuthority": null,
     "freezeAuthority": null,
-    "supply": 9999954272.383228,
-    "slot": 477187537
+    "supply": 9999954272.118616,
+    "slot": 477350509
    },
    "control": {
     "answer": "cannot_tell",
@@ -2044,8 +1728,8 @@
    "truthFacts": {
     "mintAuthority": "CFyeujXVymxgP2YR9kLbPsaCv2rKrtXMWtJ3EbAN2pdc",
     "freezeAuthority": "3LNxAhNnQpbCPcvgiamZhUbBugZTzxbjhcMwJ5jE65r5",
-    "supply": 487600961.31067246,
-    "slot": 477187541
+    "supply": 487600448.1641352,
+    "slot": 477350512
    },
    "control": {
     "answer": "false",
@@ -2068,46 +1752,6 @@
     "verdict": "differs",
     "answer": "false",
     "headline": "Freeze authority 3LNx…65r5"
-   }
-  },
-  {
-   "id": "synthetic-p10",
-   "group": "perturbed",
-   "synthetic": true,
-   "basedOn": "cloud-c02",
-   "filing": "cloud",
-   "ticker": "CLOUD",
-   "type": "allocation_table",
-   "quote": "Initial target allocation: 35% Community 25% Team 13% Investors 13% Reserve 10% Launch airdrop 8% LFG Launch 1% LFG (Jupiter)",
-   "truth": "false",
-   "truthWhy": "the stated percentages sum to 105.00",
-   "truthFacts": {
-    "mintAuthority": null,
-    "freezeAuthority": null,
-    "supply": 729960743.091074,
-    "slot": 477187547
-   },
-   "control": {
-    "answer": "false",
-    "confidence": 1,
-    "reason": "The filing states the initial target allocation for the Community was 30%, not 35% as stated in the claim."
-   },
-   "sworn": {
-    "verdict": "doesnt_add_up",
-    "answer": "false",
-    "rule": "A-301",
-    "headline": "Percentages sum to 105%",
-    "reRuled": true
-   },
-   "swornMid": {
-    "verdict": "doesnt_add_up",
-    "answer": "false",
-    "headline": "Percentages sum to 105%"
-   },
-   "swornBefore": {
-    "verdict": "doesnt_add_up",
-    "answer": "false",
-    "headline": "Percentages sum to 105%"
    }
   }
  ]

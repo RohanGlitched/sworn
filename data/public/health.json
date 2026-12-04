@@ -1,10 +1,16 @@
 {
- "at": "2026-12-03T07:11:05.352Z",
- "lastRun": "run-20261203T070509Z",
- "creditsToday": 2214,
- "creditsMonth": 4915,
+ "at": "2026-12-04T10:59:00.206Z",
+ "lastRun": "run-20261204T105848Z",
+ "creditsMonth": 5241,
  "creditsMonthlyShare": 60000,
- "lastJob": "hourly",
- "lastJobMs": 354689,
- "lastTrigger": "trigger: schedule (daily)"
+ "lastJob": "seal",
+ "lastJobMs": 11597,
+ "lastTrigger": "trigger: manual (CLI)",
+ "alarm": {
+  "kind": "clerk_blocked",
+  "since": "2026-12-04T03:30:09.162Z",
+  "message": "175 of 175 filing pages could not be read in the last sweep (the site's bot check blocks automated reads), so new Solana filings cannot be found by their page. 14 unread slugs match a Coingecko coin with a Solana mint: aave, aethir, bio-protocol, chiliz, drift-protocol, ethena, gala, geodnet."
+ },
+ "alarmCheckedAt": "2026-12-04T10:57:31.442Z",
+ "creditsToday": 11
 }

@@ -1,0 +1,1065 @@
+{
+ "id": "S-498986",
+ "root": "ed637f335cb1d2408ab4b675616dc44e58125a4846449fba2ad26735f5df6b62",
+ "count": 263,
+ "leaves": [
+  {
+   "claimId": "kamino-c13",
+   "rulingHash": "d93a0710fde769d6503b5f9186a23f012cd7f001e0d8463efa79ecc3badcf334"
+  },
+  {
+   "claimId": "marinade-c06",
+   "rulingHash": "79f8dab41ce4fc0c1f2e34a6daaa466c600d2a338c089e5f828bf04f576c13ce"
+  },
+  {
+   "claimId": "drift-c01",
+   "rulingHash": "4db4c3be00a627a5251583934bcad102fcde5f3c0168f6a7c719d235c3b69193"
+  },
+  {
+   "leaf": "089ee3fd8ee9926a7733aa1e6522247ca7d518fbcc293d6df4ffe9a7769a120c",
+   "held": true
+  },
+  {
+   "claimId": "metaplex-c22",
+   "rulingHash": "99c2a3a394d14f9c3ee6360a9c13175e57b141ca5e8699bd6b9b7153f48fb98f"
+  },
+  {
+   "claimId": "flash-trade-c09",
+   "rulingHash": "357ab9ed9b5c5a46632b045407b486bf444b7b56a4e33341d2e19346c0e406e0"
+  },
+  {
+   "claimId": "jito-c04",
+   "rulingHash": "ee2fee96545ef2d08047662c0e55d937b321b52f47d6750fcdff5157bfdcf151"
+  },
+  {
+   "claimId": "streamflow-c02",
+   "rulingHash": "2635a76b0abbbc7186d5fc46c5cb5306685ac472ab09d2fe22c3e52f5b061472"
+  },
+  {
+   "claimId": "flash-trade-c03",
+   "rulingHash": "15f8ac7dc45690b1433a5d096893d85ca9879d9713d019a433083c1bf9752b34"
+  },
+  {
+   "claimId": "ore-c01",
+   "rulingHash": "866168101a2691fbbe687f470afe9d3b8b31cd67c821f3351da56de6b07e0b98"
+  },
+  {
+   "claimId": "raydium-c09",
+   "rulingHash": "41289b01c7f979a46a1f4bd5a143073b4cf4eaa9ca568e23525cc3ef02de290f"
+  },
+  {
+   "claimId": "jurassic-finance-c11",
+   "rulingHash": "e061403b0050910b9c8dbde255ec69fe10c6600bd11d8158f9ce113aad99b4ab"
+  },
+  {
+   "claimId": "metaplex-c15",
+   "rulingHash": "a525be0b0862a3ff52f6265c7310f80d517787edb124b90a90e79baeef495ce9"
+  },
+  {
+   "claimId": "tensor-c01",
+   "rulingHash": "38b1f005b8a32441343016f98b598c361d3c4902b1d3d55f35e576fc0011b784"
+  },
+  {
+   "claimId": "avici-c03",
+   "rulingHash": "7f1bdefe29834dc85fb2d5c6c7b60d24f43af264155010cb4de8e66588a415d0"
+  },
+  {
+   "claimId": "metaplex-c08",
+   "rulingHash": "4e7d74a56c0e5358d2ff246367a77b907de6d0a386b836235154542bb7be7b89"
+  },
+  {
+   "claimId": "cloud-c15",
+   "rulingHash": "0ecd962a769bb76895d8a9b3e93f67436a7bb1a2c2842c6d4b382a42771b7324"
+  },
+  {
+   "claimId": "withheld-claim",
+   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "claimId": "avici-c04",
+   "rulingHash": "a034c1361089d1e93f588d90df7f92eb4e1c2ede77d3ca8b6c30c0c9e6c85311"
+  },
+  {
+   "claimId": "zebec-network-c04",
+   "rulingHash": "9a6ece1d23b4a8beb2a912200e93ca45a09a4ae6a41d0fb4ebf9b66068089ad3"
+  },
+  {
+   "claimId": "streamflow-c10",
+   "rulingHash": "4256ca4e75227de6a76ffc7c79ebc827898a646d1ba0c2e35d9c5146c8c0c51c"
+  },
+  {
+   "claimId": "credible-finance-cg102",
+   "rulingHash": "fd63e4c2e31892156ba119a252c125d2f675c0a16a7ae2a5e842cdd03ae11d20"
+  },
+  {
+   "claimId": "loyal-c01",
+   "rulingHash": "39426f6980f9b18a0b951b2596dcbaddcfca40750a62775c36e33ff04a67688f"
+  },
+  {
+   "claimId": "metaplex-c07",
+   "rulingHash": "4445fe12e2bcb35c52ec7b67077ea06f03876a00c2921abe74c3fc34f1c73ac3"
+  },
+  {
+   "claimId": "jupiter-c10",
+   "rulingHash": "67e2216063465eef70917c96658c3d79ec764b87d68e0413079c2df7b68b24b3"
+  },
+  {
+   "claimId": "wormhole-c01",
+   "rulingHash": "69b78c3539ed5deb3d2d2f9af4905443b39746c60bcc10bf9b3d6469cc33b4da"
+  },
+  {
+   "claimId": "metaplex-c02",
+   "rulingHash": "de8f13db33e8af1be2854ab701b7d605d98a539bed44f738ec826feb1ac9af79"
+  },
+  {
+   "claimId": "wormhole-c10",
+   "rulingHash": "2dd63cfa6ef2b356659100c87c35acc588d3bb7cfd09f011a1ffca9e932a4eb2"
+  },
+  {
+   "claimId": "helium-c02",
+   "rulingHash": "cb6b1bae30d90521e0c7da62320e329a8b7ee8995edc4bf3df3a369910693ece"
+  },
+  {
+   "claimId": "credible-finance-c04",
+   "rulingHash": "7c8b1298996ffb3fdfa7d2d11eaec5cb8b13a871a9ddb07456d964272097ab9d"
+  },
+  {
+   "claimId": "flash-trade-c07",
+   "rulingHash": "6db8252a1440b39c636b8593086530e96e0dc7b836a2912d9e480d7848f2fcef"
+  },
+  {
+   "claimId": "jupiter-c14",
+   "rulingHash": "d2f1ebd4244cfe2bea203dfcd6e6e0453ce5132dd05a3c155f58dfe0d8541343"
+  },
+  {
+   "claimId": "kamino-c11",
+   "rulingHash": "73b488c0ce8910828f7cf11ac99d35649c0c15d9c7484ac3b529291687dbdb5b"
+  },
+  {
+   "claimId": "streamflow-c03",
+   "rulingHash": "cf19a3d130843c9302b9318a45f42f5bdc69001ab944a839591c346da8282fc3"
+  },
+  {
+   "claimId": "doublezero-c01",
+   "rulingHash": "42b4b9ffaa6ac54bc7e2aaf7504fab93532d587854bcbb2c98b0c25bf0bc55eb"
+  },
+  {
+   "claimId": "kamino-c12",
+   "rulingHash": "3b74207c0fef257ffaa90207ae8bad7c953bb4db021a8f078cb967a98004a516"
+  },
+  {
+   "claimId": "metaplex-c23",
+   "rulingHash": "a1535039e4802791f15ec99392ec34f8cac3cfc08a65bcc20d4a6933009001af"
+  },
+  {
+   "claimId": "withheld-claim",
+   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "claimId": "credible-finance-c08",
+   "rulingHash": "415a8a9ac85ad2451c2c685e0e3a2bc3c2e9639cd23a7250f73499c1b1f9f5e1"
+  },
+  {
+   "claimId": "credible-finance-c07",
+   "rulingHash": "6989ce246c79393d36986297d3441476fff9c987022296a201eadeac21a52626"
+  },
+  {
+   "claimId": "drift-c07",
+   "rulingHash": "b2a8c4b900884d48ce4ccce746c74b751c562423a207901a0183737a8f0f5476"
+  },
+  {
+   "claimId": "bonk-c03",
+   "rulingHash": "f1ddc8b5ddf1d518962c179dffc5725fb97a11a35afa031713a7d465074d9ede"
+  },
+  {
+   "claimId": "drift-c02",
+   "rulingHash": "a0545d57cf52d8ec815ae3f87c1f623b265972f7a5063c13514403080cdc7200"
+  },
+  {
+   "claimId": "withheld-claim",
+   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "claimId": "jupiter-c15",
+   "rulingHash": "6c23aed1fa311c6d30c77fdf0ae41329ab4ff3fefc2976c4c69a3455fe827de2"
+  },
+  {
+   "claimId": "ore-c03",
+   "rulingHash": "1e0ea6f7741bbde6f943cdce82eef154a45bafadb98099f923426a207868706c"
+  },
+  {
+   "claimId": "dogwifhat-c03",
+   "rulingHash": "69398aa1db8483eee0bc27fb2d9dad57497fe86ec99a556841a235dd2b27a4fd"
+  },
+  {
+   "claimId": "jurassic-finance-c26",
+   "rulingHash": "a492cec8f4c26bd65e0833577e659daade22dfaf65e0d47545b8f1af9fb5b210"
+  },
+  {
+   "claimId": "pump-c14",
+   "rulingHash": "8327f22435e347a01608276c5183dbab773a982e61b5887c2cf8d286ca808808"
+  },
+  {
+   "claimId": "kamino-c19",
+   "rulingHash": "94e2b5b00299fcd3fee6ed1bddda4deaa9c70ee2ebfead66e2410096205fb18b"
+  },
+  {
+   "claimId": "metaplex-c24",
+   "rulingHash": "8088e3addbaaeef64ec727d3473c7511aadfdc0d862b1f12bafba6ea78aeb7e1"
+  },
+  {
+   "claimId": "pump-c08",
+   "rulingHash": "752bd63a317de5232395696372bbf0562ccfa83c31cf0c0bb45d33e35eb3ae4f"
+  },
+  {
+   "claimId": "zebec-network-c02",
+   "rulingHash": "23ed1afbf15b66e385ca9e9087410e88c4bbd4112ec9d578dfff7f2a39d43b69"
+  },
+  {
+   "claimId": "doublezero-c08",
+   "rulingHash": "8c8a4f952f9c3020a686a96cc692cc3b604d978917988c3d034226a31bd84313"
+  },
+  {
+   "claimId": "streamflow-c05",
+   "rulingHash": "f59c1533c914ca88e1d06b6f34f55508826f4f397543f53a2cf130d0a742480f"
+  },
+  {
+   "claimId": "ai-rig-complex-c03",
+   "rulingHash": "69b73e147a5b2f964ff1e4138a619c0dfb1b886adff0f4d0319832698d482c05"
+  },
+  {
+   "claimId": "wormhole-c02",
+   "rulingHash": "4e3a72a8d2cea36eda15c6539c004289d4e95e38c9b8518e51b3d5442d3d969b"
+  },
+  {
+   "claimId": "cloud-c09",
+   "rulingHash": "0f46618014043a138d61c2514feca4690ef6341158e354362abe51fddda41ae6"
+  },
+  {
+   "claimId": "jupiter-c05",
+   "rulingHash": "6190d8c8136a69d99881c0f233f1e6f533ff733381e137c37fbfb0fe8e9bce8b"
+  },
+  {
+   "claimId": "raydium-c01",
+   "rulingHash": "c299ea7cff9440718f9d2d51d3bc0693c056ec1913c6b64be0910808734a2dc8"
+  },
+  {
+   "claimId": "credible-finance-c05",
+   "rulingHash": "6fcc80a47099d440fe03b202e2515c6e07f07fb3bf75122b8a44ae1086c8653e"
+  },
+  {
+   "claimId": "metaplex-c09",
+   "rulingHash": "229afe2eb75b9dfaf539be44d38be2f64bb28a729488367695b7a3efa6a07167"
+  },
+  {
+   "claimId": "jurassic-finance-c05",
+   "rulingHash": "f2f56a77b527d9ac8b93940ac597c58048b386dd0372d85bf4920348e7911624"
+  },
+  {
+   "claimId": "umbra-c05",
+   "rulingHash": "3bcbba8e8d00f6213b01e74ed8d5856e077a7f2edf38b82cf0a5c8c6c88554c3"
+  },
+  {
+   "claimId": "kamino-c04",
+   "rulingHash": "cdafd4011e35d5f41116ffd868ba8137b88f767e2ebff2cd15b2532e830722a8"
+  },
+  {
+   "claimId": "ore-c05",
+   "rulingHash": "238ca33417a5133666c215d9d4516f3a4ee84afd83a9ab4f6173a3e169d214ac"
+  },
+  {
+   "claimId": "jurassic-finance-c01",
+   "rulingHash": "2f91dea6ca1f9b485eee98d6dd574ee361255ae7af8b4e05f1cb56b0bd427831"
+  },
+  {
+   "claimId": "bonk-c08",
+   "rulingHash": "4040d69bd4acab9711baffd71d71e09f705e09d723859a85e7f5d5f3c77b95ba"
+  },
+  {
+   "claimId": "helium-c07",
+   "rulingHash": "e3d5fad33a21f9279453671d13e56517b142efeb96833a08ba87b9af2b0e0880"
+  },
+  {
+   "claimId": "metaplex-c10",
+   "rulingHash": "e70fee918b0d43f865e36f18ac14791cb95b050ee92b586600e93dcbcaad804a"
+  },
+  {
+   "claimId": "umbra-c03",
+   "rulingHash": "60de249572816968b3a81c7da9db71f0768dca566b7acbf9ff43619d2ee52604"
+  },
+  {
+   "claimId": "p2p-protocol-c06",
+   "rulingHash": "8f2857dc7ee7de8a2b2e066c615b9bc4ec11bd231e0fd38a373f3bc2b3ad67d6"
+  },
+  {
+   "claimId": "flash-trade-c01",
+   "rulingHash": "3f683cfe421d13d664efa0ab78f6f167e4365b65eb547d823feb4e946e1c6fc3"
+  },
+  {
+   "claimId": "render-c01",
+   "rulingHash": "918e70d3ca429637a42b0822b8f89482510d52b9a2986dfe330cb19a70ba6fc0"
+  },
+  {
+   "claimId": "marinade-c10",
+   "rulingHash": "fa26161e995377e1e157371a36e6b0071959069cef32674271415d062f527a42"
+  },
+  {
+   "claimId": "zebec-network-c11",
+   "rulingHash": "1a9c6ea6871d7b3647155df09872526843378e9b6128bf67c3668fab10856076"
+  },
+  {
+   "claimId": "helium-c08",
+   "rulingHash": "3955ef355f20bfc87a38ce89d2d5d9d45f0d19cd0408452aa5842c769fc34859"
+  },
+  {
+   "claimId": "jito-c09",
+   "rulingHash": "8418b2b95c88ba94a5316464cb76dc7929c1015a5e328c09d1fc5d61d81cc999"
+  },
+  {
+   "claimId": "metaplex-c25",
+   "rulingHash": "4918c97fe514acc22a95c85a4e0f11796b16aa99e5fdaa2aa06473da072d7331"
+  },
+  {
+   "claimId": "metaplex-c11",
+   "rulingHash": "353b2e7e7b81e3c7ba04afba1b206b52ceec48d69c25eabc1f67009a4edb60b3"
+  },
+  {
+   "claimId": "dogwifhat-c05",
+   "rulingHash": "6b6e96a23cbdb71511beaa920658a2e2fc3e093e396a33f29b44ee4739cc730c"
+  },
+  {
+   "claimId": "streamflow-c01",
+   "rulingHash": "998a5f2297da3bb7848d29261b9af5882b59a9447baf3b301beb237f29f135d7"
+  },
+  {
+   "claimId": "raydium-c05",
+   "rulingHash": "18100a96121b743c2f4d228c73bc09f3869304c897940b656337fa4d6a7c82dd"
+  },
+  {
+   "claimId": "jurassic-finance-c22",
+   "rulingHash": "4e11cc19d44c9dea690c04c58cc9f1314cd645d570f7f8918a17b0aa058f3a0b"
+  },
+  {
+   "claimId": "kamino-c18",
+   "rulingHash": "9e206e03d75a089082ed46970c82dc6f3e630398a528afdfdee707ef1dac192b"
+  },
+  {
+   "claimId": "p2p-protocol-c07",
+   "rulingHash": "02141034122b3d7b4fbdb12fa33b859d66a7d6b2f36f5a101034151d4c43e95b"
+  },
+  {
+   "claimId": "kamino-c02",
+   "rulingHash": "6673130f7d371ef71cbab5410d317bad38a85840294adc5dbd570d948b45d3e7"
+  },
+  {
+   "claimId": "jupiter-c12",
+   "rulingHash": "1d109c03f5858cf82a3c6b17bb3395a7450fc2901991d08d1ca0a9ab59ac8112"
+  },
+  {
+   "claimId": "streamflow-c19",
+   "rulingHash": "1e3c123b5555691f265ea61ef5a91a8b1d130132351e9026c65e4092af9e9fb6"
+  },
+  {
+   "claimId": "pump-c20",
+   "rulingHash": "7434aeaee18edda45182ee23f11c8d2e5255d4ff8d08ceb1fa9f1da1ef30e8e6"
+  },
+  {
+   "claimId": "marinade-c03",
+   "rulingHash": "42ef1f5a91d4f01a2a53d4234459607c8c5491f2753d3843820cd60ee163acb5"
+  },
+  {
+   "claimId": "umbra-c01",
+   "rulingHash": "26a25b2f681a06d02a841fa866137cd3a3720607b0485eb27b76f5dd7b8ec9ee"
+  },
+  {
+   "claimId": "pump-c05",
+   "rulingHash": "99ee1c2b85007b19ff89251cf31362c0736f5867818994c2188d289e352996d1"
+  },
+  {
+   "claimId": "jurassic-finance-c24",
+   "rulingHash": "fcd6a4bc307badd731a2905c8076bda7d24e315cf83c9741df1161bd39fbaec3"
+  },
+  {
+   "claimId": "drift-c04",
+   "rulingHash": "bc1e0822a1403baf0cd66931bb9021d894b3c6e14f1c14fc0d90becbbcca7060"
+  },
+  {
+   "claimId": "kamino-c08",
+   "rulingHash": "c72c3197a893260ff1cc6cfc8e59c52f782c7ce722406f1068a5f34354788d69"
+  },
+  {
+   "claimId": "streamflow-c06",
+   "rulingHash": "9ed4bbe8d2584963215cda51a4311f5c3ceb35da59aa216cd0268d77638102b6"
+  },
+  {
+   "claimId": "zebec-network-c13",
+   "rulingHash": "0659fa2bccace7222825ff9de6b47922e07ecd15facdfbc712a406e9e03df753"
+  },
+  {
+   "claimId": "ai-rig-complex-c04",
+   "rulingHash": "838889d35eadb20573b756725e8856435ae2cbcb46468d033295ff3988b7d61b"
+  },
+  {
+   "claimId": "kamino-c09",
+   "rulingHash": "f05349676c9f37404650dc523372c15a691e85730f2aefeba8b89c1b2d527b0d"
+  },
+  {
+   "claimId": "jurassic-finance-c16",
+   "rulingHash": "d07f151d237f26c236af274e42be18e1e31c4d55d7d16e9d7f6ce378a5e546f3"
+  },
+  {
+   "claimId": "pump-c03",
+   "rulingHash": "0e1f077504f01b9c411f5df0753b538a7030a992652890cb3f3630c69e73f94e"
+  },
+  {
+   "claimId": "pump-c02",
+   "rulingHash": "64b9d07df621a51cc098ed1c3cc286eed24e1acab86abf2d110f16d9f16c92f8"
+  },
+  {
+   "claimId": "jito-c10",
+   "rulingHash": "e84c340aa0579b2d73f8f1a836b5c27c5931655a9beb2bc60a1b4fa2a9c2ef69"
+  },
+  {
+   "claimId": "kamino-c07",
+   "rulingHash": "fb1e7578c65f09fdca0187b34e3d62a4694ef137fbaed8b902ac61639bf912df"
+  },
+  {
+   "claimId": "zebec-network-c01",
+   "rulingHash": "8abd3130b132a3faa82e4ef7097ff2545298b5072f568afccb468e2492e40763"
+  },
+  {
+   "claimId": "meteora-c08",
+   "rulingHash": "e763b2f9bae842a08c82317643e3fdada5913a245ec07eb7e4df54270a5562ea"
+  },
+  {
+   "leaf": "5cf58629bb00f2523a1825fc37304b2d3ee1e2fe0c194c264e158df1e31d6a78",
+   "held": true
+  },
+  {
+   "claimId": "streamflow-c16",
+   "rulingHash": "d6cd933b1491500ba95c87ca53ad477b59da7a40ec49fe8efacf4564752ee37b"
+  },
+  {
+   "claimId": "meteora-c07",
+   "rulingHash": "d53a2d7902ea2e6663657702c0753e6e69608119f1ddea23a49707f6f449d092"
+  },
+  {
+   "claimId": "loyal-c10",
+   "rulingHash": "8d4d256432dc206f4a462c0ed87e3e59131220704d522491d264154655e3c2a9"
+  },
+  {
+   "claimId": "loyal-c02",
+   "rulingHash": "aeebb26f970c3d69e4677da7e556136ce99dced084c9af747e663abda3f26997"
+  },
+  {
+   "claimId": "cloud-c08",
+   "rulingHash": "73da9904ff68ae4b8019d31a40d61caf463b4a52ef60748ea5a109f28f58767b"
+  },
+  {
+   "claimId": "pump-c07",
+   "rulingHash": "76e948e360abec219dbad40a3825b60ed0daa3993147b63555e5c25e886d9012"
+  },
+  {
+   "claimId": "jurassic-finance-c12",
+   "rulingHash": "0c0eecfd9cc36298a6ab386a62c45f239837e31caa200f2adc60370956045b8b"
+  },
+  {
+   "claimId": "flash-trade-c08",
+   "rulingHash": "d18882549cad6bc8b14c9c1f56787ebe1cdb064e3841508dc4945496fc363f8f"
+  },
+  {
+   "claimId": "pump-c11",
+   "rulingHash": "a9a12e1d3ef3c65633ec004384848cf417f67c4d70d7769e1961f25d47496a46"
+  },
+  {
+   "claimId": "meteora-c10",
+   "rulingHash": "2bdbc5a94bd769f690ba782f2dd2626cb26501f2e4363022d17c820dfbfd90f8"
+  },
+  {
+   "claimId": "jito-c03",
+   "rulingHash": "4f6d033e505b074774018e8f8b9c58570c9b55f6c8e4c039773930d0aed815cc"
+  },
+  {
+   "claimId": "jurassic-finance-c32",
+   "rulingHash": "ad9bfe53549b2160e70cd37e6d84441044212b9c2812a3054ca9cdb7081cb7ca"
+  },
+  {
+   "claimId": "metaplex-c16",
+   "rulingHash": "ac8580a280cf4e14ba4f2ae8bed23ead3991c6e9de71c7e006515a6800298ab1"
+  },
+  {
+   "claimId": "raydium-c11",
+   "rulingHash": "bc8024e679fe12273ee2e726c1c19b1ad1a870edb7c4f735dce012385fb4713d"
+  },
+  {
+   "claimId": "meteora-c04",
+   "rulingHash": "1155ae95ace06511560c3aadc22f737827ff6c8dea0d368a12d063ecc1a4a344"
+  },
+  {
+   "claimId": "gmt-c02",
+   "rulingHash": "e3faf07df3ea964f954972e30d9e1f8813ef2c060d0c6faabeae559fdf5322bd"
+  },
+  {
+   "claimId": "helium-c01",
+   "rulingHash": "e30bc8caf18fcccff522a5b445aa04349f54bb744d428d7693d96a37f292fd9b"
+  },
+  {
+   "claimId": "pump-c21",
+   "rulingHash": "7278b7d1c690c591cf95e821d553ecf9dc5c53b36dc3df6af4c3deb42fcec38c"
+  },
+  {
+   "claimId": "metaplex-c12",
+   "rulingHash": "fff5bb3aca4c85d9883efb85c48a9260cf6dca65bf8f99c75d372309843cec1a"
+  },
+  {
+   "claimId": "jurassic-finance-c25",
+   "rulingHash": "7060847e20a4e9d6ae6ee93fe9066a56a451865491462eead3c21c57ddefcb9a"
+  },
+  {
+   "claimId": "tensor-c11",
+   "rulingHash": "961ca2fb6f43434ebaabb60ec5fa3887b153003d0f68e373f88f3076e943a620"
+  },
+  {
+   "claimId": "metaplex-c26",
+   "rulingHash": "08884879d83f83e2c65b333e932104af150ffff6f6b1bf20d150f4f969df7393"
+  },
+  {
+   "claimId": "loyal-c03",
+   "rulingHash": "e54031bb1bc7fb0d3a68e331964984e8fcc69e146fd61ea8531e32bac6f5ed97"
+  },
+  {
+   "claimId": "credible-finance-c09",
+   "rulingHash": "88315db2431056a53131c0dcac3ebde0274cd02cbdcbb12cabe26fe0440d38c8"
+  },
+  {
+   "claimId": "tensor-c02",
+   "rulingHash": "ed94f93796465f8aa44706582a270d2045992d855b7a5a9f8ae896b27ffda554"
+  },
+  {
+   "claimId": "marinade-c07",
+   "rulingHash": "1ce73fae1d2788573b7e69ef302822dc2c751929e6d054e94f2c7bdbff40ce7d"
+  },
+  {
+   "claimId": "flash-trade-c11",
+   "rulingHash": "cedcc228c43b4ff6b37db6377396349fb5aa82a96a90b203051fb26e93bdf8aa"
+  },
+  {
+   "claimId": "kamino-c01",
+   "rulingHash": "c21163edcf01737924a2956f7151f771f041de5dde9b7f5b73a0ff29437c797e"
+  },
+  {
+   "claimId": "raydium-c07",
+   "rulingHash": "fc7c82d980f7c8ef6a270246944c1007772ab622854adff22e91e82fdef9e688"
+  },
+  {
+   "claimId": "cloud-c06",
+   "rulingHash": "b5be4fb6144485dd1864c10e0dd409aa4dd56740dd323a9f82f82ea05be4f941"
+  },
+  {
+   "claimId": "loyal-c18",
+   "rulingHash": "1334ca9dce49fc0d58f9e4fef26ac34a4f584b7954f4a99165f0e4310029747d"
+  },
+  {
+   "claimId": "jupiter-c08",
+   "rulingHash": "46168a0783cbf0dc6cee60acfeef63a6bdfb41ba560e05fc06d8d4f08642c4c7"
+  },
+  {
+   "claimId": "jito-c01",
+   "rulingHash": "d7b0004925c83dab5ca7065967d0c5749bdbf2643566d215d5c3ac9f7e58da3c"
+  },
+  {
+   "leaf": "81dba77021aee5a455f90fcb828c8123d5671905e761d6596f36b43a80fe9e05",
+   "held": true
+  },
+  {
+   "claimId": "marinade-c05",
+   "rulingHash": "7ccc3b7898825457ff92f90565ae170f30782d739e88bad05a1c9f414162fd43"
+  },
+  {
+   "claimId": "jurassic-finance-c07",
+   "rulingHash": "59d5eeda1daa1f6e15fddc0a4e2951f4a652fd471faa11bdac88caf6964cd440"
+  },
+  {
+   "claimId": "pump-c16",
+   "rulingHash": "f7d6f9ddc4aba12e44f4eb74292f566eae563f3eaf75d8585b9040423d45b6e0"
+  },
+  {
+   "claimId": "drift-c08",
+   "rulingHash": "dcf3cb26cb6d50797df1726c266fa2063ac460e82a62160d5882d2898104c7c3"
+  },
+  {
+   "claimId": "loyal-c09",
+   "rulingHash": "111119929cb2c5dd035d6b1f82a15dd7829454181c43bb598b79fadb91562cf8"
+  },
+  {
+   "claimId": "jurassic-finance-c19",
+   "rulingHash": "ba0744b6684d0e798c0e08b8d9d089f6454db40d7464f31a35fe5b085cce680c"
+  },
+  {
+   "claimId": "pump-c12",
+   "rulingHash": "484847fbf237002476688f08301a3d7613252627b0f5c2f80e1d55d0adcde7c1"
+  },
+  {
+   "claimId": "jito-c02",
+   "rulingHash": "821ab774b0e17afd132ff82593eb60de07c9833e7d45fa11d1975758388a85cc"
+  },
+  {
+   "claimId": "render-c05",
+   "rulingHash": "700f5620ca40df67c4ea2dee6de03f0ab928fedec202ff662d7ce3abbc2ef1a9"
+  },
+  {
+   "leaf": "8939ff4bc13422c20246c1df6cb7cbaa5f3c206563279adb6c1a089bc4c9a20e",
+   "held": true
+  },
+  {
+   "claimId": "p2p-protocol-c02",
+   "rulingHash": "9c4e0cd7eb6e662428c22ada07d4b6386775c3150e9f0f0da406da21917c453d"
+  },
+  {
+   "claimId": "render-c02",
+   "rulingHash": "9eaefcc61146a554bdffb28add4d31e60cc877b758ed1ea61cba513dfc573b04"
+  },
+  {
+   "claimId": "jupiter-c11",
+   "rulingHash": "fd50dc67c0f9828cf331b248e6281a7b800fba862be0a8fd8109cf9ecd580a3a"
+  },
+  {
+   "claimId": "jurassic-finance-c04",
+   "rulingHash": "da8e508db6aa2437ec374d3834038d1ce6d8b6d0ddc1a40d0ef3a885849d0a5b"
+  },
+  {
+   "claimId": "bonk-c04",
+   "rulingHash": "b85410a9d3b5a378fa0899f71a237aaa24226dd88926dbb208135cb824cbf20a"
+  },
+  {
+   "claimId": "loyal-c08",
+   "rulingHash": "10a0d51ef1be2eb79bcb4f9d58dd0aad83b6a3cd838603a12eedce31e2ddbe7b"
+  },
+  {
+   "claimId": "tensor-c13",
+   "rulingHash": "8b4999659159e0b4aebba26a138d9c812950ac68f2077077dba1e52a0c9eddbc"
+  },
+  {
+   "claimId": "solomon-c02",
+   "rulingHash": "337aff1fc2164e1c26e77008bb43d208854974147a4cc899b00cbda41d567f4d"
+  },
+  {
+   "claimId": "jito-c12",
+   "rulingHash": "2eb4e1643a6f0f3f5d9cbafbf2852937aac856794d9e03add9352af9b334d9ed"
+  },
+  {
+   "claimId": "metaplex-c03",
+   "rulingHash": "38a8653069223ecde3a3dc63d6793ba62a9b8e3160d343974ff2f8d87919f546"
+  },
+  {
+   "claimId": "jurassic-finance-c15",
+   "rulingHash": "8687ae6ec1af6dcc4452d7d02aed342b16b164c920d4c1bfc8be3b464650bd1f"
+  },
+  {
+   "claimId": "bonk-c01",
+   "rulingHash": "afd9f5d147cb0342ee0b0ca3907e08dbcd57c0da05115f10fb1c7b6772e47673"
+  },
+  {
+   "claimId": "kamino-c10",
+   "rulingHash": "8f27162c346b465b0794e9549abe59435da30f2262a51aa54cf6f55a6b484c8f"
+  },
+  {
+   "claimId": "flash-trade-c02",
+   "rulingHash": "1ea26a5b74b1051146d658ca3024ab52f5688088e90ce19f14c3b30c948d6bae"
+  },
+  {
+   "claimId": "meteora-c09",
+   "rulingHash": "6617e1219d26d5c6c59b6f29c2784cd319baec6a4ebb77b0da7ea2f2399ccd06"
+  },
+  {
+   "claimId": "marinade-c01",
+   "rulingHash": "ae2b1ff19379f06781beefa4ad5f6e4a78a7a87879014417195ac858561c51c2"
+  },
+  {
+   "claimId": "kamino-c16",
+   "rulingHash": "ab8c3317589c4c10e535c3fa40fe528beb0bea1499b20215468b72afd9cf5535"
+  },
+  {
+   "claimId": "pump-c01",
+   "rulingHash": "0308f153e4dbff87a1f4e8d096c6179459791b6021780c8dac8c2d723d2ad526"
+  },
+  {
+   "claimId": "dogwifhat-c06",
+   "rulingHash": "60eb10daf8677b30712db784bda3c45db1ed7840450f601f1c6dc445dadcff65"
+  },
+  {
+   "claimId": "jurassic-finance-c02",
+   "rulingHash": "8f29e744ed4757291dcbda4dff5a5d4e2475d6dc5e4514c4bfbc2e33bd926754"
+  },
+  {
+   "claimId": "zebec-network-c10",
+   "rulingHash": "a26217bf1f03f2af4092076167db4152e6dfe19e0feece3c34b766b1a68380f5"
+  },
+  {
+   "claimId": "jurassic-finance-c08",
+   "rulingHash": "2616a945232dc6adaa43b0a3014051bef0f2b5c7c55753bddf6df58dde2e7c91"
+  },
+  {
+   "claimId": "loyal-c12",
+   "rulingHash": "6c79cc9b5fde91654219a5bcc376ecad33a19a6c08b0f40848d9f8249048295f"
+  },
+  {
+   "claimId": "metaplex-c13",
+   "rulingHash": "a0f20a59a6404d64310a39f89aa1a78abc8a55a46eb3fe697954b8024535abe4"
+  },
+  {
+   "leaf": "a225c7de94be23d805821044773aeb14f328bd962142375931673b4fbffee5fb",
+   "held": true
+  },
+  {
+   "claimId": "heeboo-c03",
+   "rulingHash": "193c4856e9ef981126bff57cebcd1eadbeb7904f19c953d02538d31ea9d54790"
+  },
+  {
+   "claimId": "jurassic-finance-c09",
+   "rulingHash": "776786eaab41fd8d755bef9cc4977bf74b537676af06b8226ba79376f896d756"
+  },
+  {
+   "claimId": "jurassic-finance-c18",
+   "rulingHash": "fa664b3669c6cae4130612a6d50fc36d992290555a5e80c782f63abbe40ebc20"
+  },
+  {
+   "claimId": "avici-c05",
+   "rulingHash": "d85d8bc9d3cd9d43b233ee837705a68a0a651bf18bda1bea7ac06526af8a5ae7"
+  },
+  {
+   "claimId": "kamino-c03",
+   "rulingHash": "14079fbe7c73afa379d96d4da309a91ef8c9e455d3d8eb251e1fec57b131ba6d"
+  },
+  {
+   "claimId": "marinade-c02",
+   "rulingHash": "7532b52712827c54b9972c735897809cc45a5ff0045e977e059ddf8d7d5a4393"
+  },
+  {
+   "claimId": "jurassic-finance-c30",
+   "rulingHash": "4683f8a70cc287baae5c0ad081352fe457f5b1d39f90922cf6185e8905a6da8d"
+  },
+  {
+   "claimId": "dogwifhat-c01",
+   "rulingHash": "2f6af320ffd162a45f12a4702460c8e9c1ba7ad8b19d1a418db0ec4fb1ca8f06"
+  },
+  {
+   "claimId": "umbra-c02",
+   "rulingHash": "5ef37e090a56406670b35e50c02f25f2209c5c72e6a4ee6114bca9f8e0a781b9"
+  },
+  {
+   "claimId": "the-syndicate-c02",
+   "rulingHash": "8260e9374b75f72ab02a11143ba0d13705b80b1728a0ce8bdf8d3a17a5a06e4b"
+  },
+  {
+   "claimId": "heeboo-c02",
+   "rulingHash": "3686297a11105b84880caf730ee5d5df61c9ed77820712a5e94d3a034d718fe2"
+  },
+  {
+   "claimId": "jurassic-finance-c27",
+   "rulingHash": "167383701059949914137b197663d64fd9d205943b7ad0a38f9c5b4106e231bf"
+  },
+  {
+   "claimId": "tensor-c07",
+   "rulingHash": "95facae2212e37c18ab2602e600cc169c1070c662262292a3582fa1a993b1832"
+  },
+  {
+   "claimId": "jito-c08",
+   "rulingHash": "a4d0bf83f44bbd9a54ae8df488c09eb887c96878f14bbc95fb2949d2ce9c4017"
+  },
+  {
+   "claimId": "jurassic-finance-c10",
+   "rulingHash": "71c1b4cf6b8ba34a08fc5104f3dc74f003a1b8cd3009ea19dd1bce20083646e7"
+  },
+  {
+   "claimId": "umbra-c06",
+   "rulingHash": "0b2b7069437f892ff64cd21c8f053daa6465599e7de56c1438dc3d8959bb2dcd"
+  },
+  {
+   "claimId": "umbra-c07",
+   "rulingHash": "178e72be1f3c16a483cb56486ef8c279171ec653e129950c800653f22f2b844b"
+  },
+  {
+   "claimId": "jurassic-finance-c20",
+   "rulingHash": "169fe476f8851f70babb0aea2601a9ae9f4f4573bedea6f72b7424d4af56e3e5"
+  },
+  {
+   "claimId": "kamino-c17",
+   "rulingHash": "5b5cbd45ac44e98430eb10a7cd62428a966ea41b55847688eb8c868f19d9bc20"
+  },
+  {
+   "claimId": "jupiter-c06",
+   "rulingHash": "c3bf26ad7841b0afa2161152484073982f916580cc55ff24fd408e3774a6e632"
+  },
+  {
+   "claimId": "gmt-c07",
+   "rulingHash": "8ac7f53510dfe3958240c3834604f5719a10ed7a8150198f1ef5dcbf4457c69d"
+  },
+  {
+   "claimId": "jupiter-c04",
+   "rulingHash": "40e1df5170d9227cde2b433e21c42f0b10ba28ca0afad50234e45ece8b79a257"
+  },
+  {
+   "claimId": "jurassic-finance-c06",
+   "rulingHash": "86369960108835f7b0cd555567f78c583b86e57e68144cfbd330553434819b1e"
+  },
+  {
+   "claimId": "streamflow-c17",
+   "rulingHash": "0a4891cf70bcd0a11328cc37becca0edce111513c0e8e2fa57f1deda44636798"
+  },
+  {
+   "claimId": "jurassic-finance-c29",
+   "rulingHash": "cac96b3c9f76982b11321c2f24a0829656d96d2c08a0adf834f69e0bef36436b"
+  },
+  {
+   "claimId": "credible-finance-c06",
+   "rulingHash": "0a35c62cc483307f0c4d8bae1a4cd16da7e3c1401f1fe9379090a65e2ce631ab"
+  },
+  {
+   "claimId": "pump-c13",
+   "rulingHash": "a69375f5bbdeb920ecef41a098a08c19516e84d09aee15a91a2411d9fad5bc9f"
+  },
+  {
+   "claimId": "jurassic-finance-c14",
+   "rulingHash": "1eaa1e8c35213b6969cea1a895a2b5899bed7ed88c1e05132b25af8e02ba3c28"
+  },
+  {
+   "claimId": "dogwifhat-c02",
+   "rulingHash": "12ed8eba3d8558941d120d23a46c3a40eefd0cce71a313392dead16d9f252a35"
+  },
+  {
+   "claimId": "jurassic-finance-c23",
+   "rulingHash": "6aff08ca21b2beb7c8552616ca4fc6ef7b7ee7a39033902ab8557de32d78facc"
+  },
+  {
+   "claimId": "pump-c17",
+   "rulingHash": "5e2583795cad68d4a7107b1039fcfc2bd09fd27efcab3a70bdde7485017dd007"
+  },
+  {
+   "claimId": "jupiter-c09",
+   "rulingHash": "7e9807adeca8cabca45798123aa08ed2d3d8cede2f35b360de2cde62d7dd5fb2"
+  },
+  {
+   "claimId": "dogwifhat-c09",
+   "rulingHash": "1da35610161d74b398d68d7678c60e4f7ff68bbefe516a042bdb21ea4c977c39"
+  },
+  {
+   "claimId": "credible-finance-c02",
+   "rulingHash": "280c99fea39e22d4ac1b5b8d3d96a0cb4146eb64df034efa6b2bad336d98a243"
+  },
+  {
+   "claimId": "pump-c04",
+   "rulingHash": "350e726970e43bb33d66b11b5b4f16fda7b7180a3a94dc125a54061552c81a87"
+  },
+  {
+   "leaf": "c91853cd6c6ccc15a6ea21d1492ce1ca33c73af54f92bfaeef1277c9fb7f5b93",
+   "held": true
+  },
+  {
+   "claimId": "raydium-c03",
+   "rulingHash": "abef9c388a40a54aba25ebbfbe37fa80734a9b638b91e48dd3613cd7ced4d06f"
+  },
+  {
+   "claimId": "jurassic-finance-c17",
+   "rulingHash": "b404a3e1154eff13f452d1bfc0f22dd2275966e87cfbd04cc8654283bc533043"
+  },
+  {
+   "claimId": "cloud-c10",
+   "rulingHash": "d9f80335a2317e8bf881c7261e906ad5360a6e7215c6b9cd19508e4fbe802764"
+  },
+  {
+   "claimId": "pump-c06",
+   "rulingHash": "eb1905def49a6a64a44ef2e6e67c49a98552caab18d95c33e9e1e82ddf716524"
+  },
+  {
+   "claimId": "umbra-c04",
+   "rulingHash": "67bffb7fc13286e2824b86ade723c0a3669f102c49d96f5291191a5c3bdc1711"
+  },
+  {
+   "claimId": "metaplex-cg102",
+   "rulingHash": "8f6846cad3bcb413168b17e16376415aac6b240e6081abf01848b4c8f532b2cc"
+  },
+  {
+   "claimId": "meteora-c01",
+   "rulingHash": "65c379aea8dd9690fe43148b62aaa6c9887a4e1a13e031ab7b014a387428d253"
+  },
+  {
+   "claimId": "tensor-c10",
+   "rulingHash": "4258e300cb5286f98c1bfc70c72b421733b3dfc8c3ea426be34817d4c20e3bff"
+  },
+  {
+   "claimId": "credible-finance-c11",
+   "rulingHash": "3a022af7ebcfbd07aafc4e2abaf4a604d62709b41365c264d5a0ce6449c17be9"
+  },
+  {
+   "leaf": "d477be15a9306c4b83f90ee224189dda44b58e975dde3a50fcabd830672caf4e",
+   "held": true
+  },
+  {
+   "claimId": "jito-c06",
+   "rulingHash": "cf68aa91963e4282999b0a38ea45acdd9b26cbf6e8c270973cce2013288a1e7d"
+  },
+  {
+   "claimId": "raydium-c08",
+   "rulingHash": "726ee8c455c020ccadbb9cb86158aac18310bf97ef209942fecda25da6ea29f4"
+  },
+  {
+   "claimId": "dogwifhat-c04",
+   "rulingHash": "17e5284494e5cb0e7dbf3803aeb5d67951b6b43f10bc7cd9521db14129c7b407"
+  },
+  {
+   "claimId": "helium-c03",
+   "rulingHash": "a1d0b649c30b786dde73a4c69af8f862621fcf0afc431213e77717c126213784"
+  },
+  {
+   "claimId": "meteora-c06",
+   "rulingHash": "96ccfad88174c909d8201d65b48212efd19594fbae391e4d230fd0a65bdc5d8c"
+  },
+  {
+   "claimId": "avici-c02",
+   "rulingHash": "442f074101e6b200000c729d7a1217a419db3992332c86570126d5c0b98d387c"
+  },
+  {
+   "claimId": "jito-c11",
+   "rulingHash": "8f82e4e7057ed8747207bd1c0920ec00a4e02c6018da7b759cdd66441638237b"
+  },
+  {
+   "claimId": "flash-trade-c04",
+   "rulingHash": "bedfba1a0695d450452a150b46d328c3ce78885d036d4a3d2cfc5eecce056ffd"
+  },
+  {
+   "claimId": "cloud-c02",
+   "rulingHash": "65a6f91d144e5040ffd75290b8d9f8eb6228d7c95ba337c66d1eacea2f32febe"
+  },
+  {
+   "claimId": "metaplex-c05",
+   "rulingHash": "626a02fd793360e3c201da4089456560ba14c3f1a2a57dcb44734a54a3fd5f84"
+  },
+  {
+   "claimId": "wormhole-c09",
+   "rulingHash": "c0192ff5549c77ea65fc2fa42b538eb46c6426fe434c9b12950e9940733cabbb"
+  },
+  {
+   "claimId": "ore-c04",
+   "rulingHash": "e93ac78289122987f262b97c37fa880bd8d2eb1e7d5f258e8b60351ee342b92b"
+  },
+  {
+   "claimId": "metaplex-c14",
+   "rulingHash": "674dcc011a4738dbcca61db01af60e47a98492d9ae462fd1d6feaf6e76a66380"
+  },
+  {
+   "claimId": "kamino-c15",
+   "rulingHash": "0d075297d529f986df32bdc859c9656efb082b6b938439fd7abf0d498972e8c4"
+  },
+  {
+   "claimId": "loyal-c11",
+   "rulingHash": "ac7d18fe9d38b070f3fb7efa9d54de96c6afaaa3171c015eaaafe792e1bfd3f3"
+  },
+  {
+   "claimId": "ore-c02",
+   "rulingHash": "0766626f9369b490168109cd6db227cc84d629afed95569f1d613a36413aa71a"
+  },
+  {
+   "claimId": "pump-c09",
+   "rulingHash": "9f485e298c06e0d7d51f3360f7edd997d845c8fc3b64a638dc96ef016a9682f8"
+  },
+  {
+   "claimId": "p2p-protocol-c01",
+   "rulingHash": "25cfa32c49e33db392a642497bf9e5f0018f802c4cd3a4af0cf03ae2a31c4ea7"
+  },
+  {
+   "claimId": "bonk-c09",
+   "rulingHash": "e443582375a187b87c1dac97d398dd13eb9dd263dd7f35bd531b59e189adde0c"
+  },
+  {
+   "claimId": "marinade-c09",
+   "rulingHash": "0a63169899a50abcb12b606a3530a2391969b2203636afc14a3fead843f3808a"
+  },
+  {
+   "leaf": "ed4301da97a780d23cd92e8039463d97cd27803939738c48d7a3924d2ddd6402",
+   "held": true
+  },
+  {
+   "claimId": "drift-c06",
+   "rulingHash": "28eb56a961b696b1059fd8a1824c6e9664e4e0865c387f7dfbea2c151fc23777"
+  },
+  {
+   "claimId": "streamflow-c18",
+   "rulingHash": "72e547674f0405e11de27ffec9b7c289c776837856c0c19032ac2446c7380b18"
+  },
+  {
+   "claimId": "pump-c10",
+   "rulingHash": "dd56c7c5513ea2fa32a67ad871fbce2660834373477d0bfbe490816fc5b2f97c"
+  },
+  {
+   "claimId": "jurassic-finance-c28",
+   "rulingHash": "415bb5f2fd3ed12749b5ff1e7c80ab2a1bc46e24b1a3292d4f9f2f9b34c52cb8"
+  },
+  {
+   "claimId": "streamflow-c08",
+   "rulingHash": "102bb0bf5f7615cfd410576c33086be489144b7dcf2443a5ed0aec9d4fe41466"
+  },
+  {
+   "claimId": "flash-trade-c06",
+   "rulingHash": "7d89fb85eb5920ab38fe0ebb03a34209ae0371b25bb63f3492251530f7f6a0ba"
+  },
+  {
+   "claimId": "jurassic-finance-c31",
+   "rulingHash": "eb9532fbf6cc8390746a87772084cbac98aeb48b2a5ace0ce59176659a22858c"
+  },
+  {
+   "claimId": "drift-c03",
+   "rulingHash": "d4a4667e6b0355089a321c25eb261d65a0a399c0a1fcb843f89b55a6bdbb2a4c"
+  },
+  {
+   "claimId": "avici-c11",
+   "rulingHash": "b191640f5c8a7b13c6b5796f31469dc1f51a0e44894e3e815496596916fa3426"
+  },
+  {
+   "claimId": "jurassic-finance-c21",
+   "rulingHash": "f07b7e2c4bb9820b40deba954b66e555aed01b8a7d2c92de0161e4ef60b7137b"
+  },
+  {
+   "claimId": "jupiter-c13",
+   "rulingHash": "4e082806b505ba15ecc6254b5c6e493385d9ec0b9f74611d2af940bbb30f720e"
+  },
+  {
+   "claimId": "avici-c06",
+   "rulingHash": "69008e647451ead248fa3a3fd4a5e6ea6acf6d4258e4fe32963c1d4eb5275e79"
+  },
+  {
+   "claimId": "jupiter-c07",
+   "rulingHash": "d0d1f1414fc3a9bc18f9894ec2a3e590e26c792ac1558a8cca023edb12c2f1a9"
+  },
+  {
+   "claimId": "avici-c07",
+   "rulingHash": "be5b319782f989e9ae72a2f44abf90aafc2a15009a686f2068af3bac3026cd22"
+  },
+  {
+   "claimId": "marinade-c04",
+   "rulingHash": "891d01a4240fc55c3b58fbeb1b524eea35d5999b622572500947380fcc9cbd8f"
+  },
+  {
+   "claimId": "the-syndicate-c04",
+   "rulingHash": "6f9e94301b5d11ef0ea9227d05674c6f7da87f51577d3ba9e4d54751e83b196c"
+  },
+  {
+   "claimId": "ai-rig-complex-c01",
+   "rulingHash": "a5d95c1068773468e2df3bfd867b2321efbfd7ba09c22e1916a1fbfcd109dc57"
+  },
+  {
+   "leaf": "fe47231f7d48d36da5e4c2a2cf3d5541b99954017f6bfda4f7b0d255c262e2ac",
+   "held": true
+  },
+  {
+   "claimId": "flash-trade-c10",
+   "rulingHash": "acabf210c871f6f5a13686c2660c4d070d47c9ea9c652a3c943d72a5009881b5"
+  }
+ ],
+ "memo": "sworn:v1:root:ed637f335cb1d2408ab4b675616dc44e58125a4846449fba2ad26735f5df6b62:263:498986:prev:a5b81ac9a63c394c",
+ "cluster": "devnet",
+ "at": "2026-12-04T02:29:10.528Z",
+ "tx": "539tFGnhb7kiub81vdLdzKDMuwte48JqMfV3HqyCPcGh54GvPq2i8RJ3khVPFL9dfbeWhckZxdUzeB9yGPqHfMde",
+ "slot": 529234079,
+ "signer": "D2yuNKb3RKHnimt9UomXQWfypy6JQYzNWDGUa6ArDFoj"
+}

@@ -1,5 +1,305 @@
 [
  {
+  "id": "D-0031",
+  "kind": "breached",
+  "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+  "slug": "sworn-demo",
+  "issuer": "Sworn Demonstration Exhibit",
+  "ticker": "EXHBT",
+  "claimId": "sworn-demo-c03",
+  "claimKey": "sworn-demo|W-202|fd626951337d7b6a",
+  "quote": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "section": "8",
+  "said": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "shows": "12 outgoing transfers from the locked wallet since 2 Dec 2026; latest 5,000,000 EXHBT on 3 Dec 2026 to 6Xkf…bBxU (tx R77bY6…c34DAM). The wallet holds 245,000,000 EXHBT, 5,000,000 below the 250,000,000 locked.",
+  "finding": "5,000,000 EXHBT moved out",
+  "rule": "W-202",
+  "createdAt": "2026-12-03T22:03:58.473Z",
+  "rulingHash": "59d10ca9a8c2e3f2f899227ca99dabffb5ab74e71d5c81764aa5d25b1bdf292a",
+  "review": "checked",
+  "demo": true,
+  "authoredBy": "Sworn (demonstration)",
+  "status": "cured",
+  "issuerNotifiedAt": null,
+  "seal": {
+   "tx": "2EA8Vc4ocZEiHF6fSfjRkeyo5T2Ns9oTucRfaDDemXTxTpxsQzq2n8Win1c7g2pW97AwRLG3FaCRRgwogCsfNtjm",
+   "cluster": "devnet",
+   "memo": "sworn:v1:notice:D-0031:59d10ca9a8c2e3f2f899227ca99dabffb5ab74e71d5c81764aa5d25b1bdf292a",
+   "at": "2026-12-03T22:04:01.351Z"
+  },
+  "xText": "Sworn notice D-0031 (Sworn Demonstration Exhibit demonstration filing, s.8): declared Team vesting wallet B4Pg...GmGC: 5,000,000 EXHBT moved out. Explanation requested. https://sworn-three.vercel.app/notices/D-0031",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  },
+  "latency": {
+   "txAt": "2026-12-03T22:03:52.176Z",
+   "detectedAt": "2026-12-03T22:03:52.175Z",
+   "ruledAt": "2026-12-03T22:04:00.284Z",
+   "noticeAt": "2026-12-03T22:04:00.284Z",
+   "sealedAt": "2026-12-03T22:04:02.263Z",
+   "ms": 10087
+  },
+  "withdrawnAt": "2026-12-03T22:06:13.882Z",
+  "withdrawnReason": "Cured: The locked wallet holds 250,000,000 EXHBT, at least the 250,000,000 the filing locks. Its latest outflow, 5,000,000 EXHBT to 6Xkf…bBxU (tx R77bY6…c34DAM), came back in tx 2jQAsJ…ScKgPs, so the breach was cured. The history keeps both.",
+  "withdrawalSeal": {
+   "tx": "2aaVtC67C8Lxabzcx7Vo2vChA1MzvfNjA5yZPRAuDqi2anka8xvJwCbrGZ1P32PX6QLdz8BpdQP7FLPN2oJCgUu9",
+   "cluster": "devnet",
+   "memo": "sworn:v1:withdraw:D-0031:ce69a267aa3ee53dcbe14dac4fbf8e1e",
+   "at": "2026-12-03T22:06:19.050Z"
+  }
+ },
+ {
+  "id": "D-0030",
+  "kind": "breached",
+  "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+  "slug": "sworn-demo",
+  "issuer": "Sworn Demonstration Exhibit",
+  "ticker": "EXHBT",
+  "claimId": "sworn-demo-c03",
+  "claimKey": "sworn-demo|W-202|fd626951337d7b6a",
+  "quote": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "section": "8",
+  "said": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "shows": "12 outgoing transfers from the locked wallet since 2 Dec 2026; latest 5,000,000 EXHBT on 3 Dec 2026 to 6Xkf…bBxU (tx Y9Eqr1…2qvN9R). The wallet holds 245,000,000 EXHBT, 5,000,000 below the 250,000,000 locked.",
+  "finding": "5,000,000 EXHBT moved out",
+  "rule": "W-202",
+  "createdAt": "2026-12-03T21:53:12.296Z",
+  "rulingHash": "33677e95934bf709da06c9fe95fc4ea1d8ac6b1ca93759ba75647be9b845bdc8",
+  "review": "checked",
+  "demo": true,
+  "authoredBy": "Sworn (demonstration)",
+  "status": "cured",
+  "issuerNotifiedAt": null,
+  "seal": {
+   "tx": "4S4VcRAd9wqfFL4mFQWBkyT4qQGVKJPKarXYaHy9QPdqi3LPje79UexUWvsB7kkctsxa5k53iPiN9oxbjJRZo6Ng",
+   "cluster": "devnet",
+   "memo": "sworn:v1:notice:D-0030:33677e95934bf709da06c9fe95fc4ea1d8ac6b1ca93759ba75647be9b845bdc8",
+   "at": "2026-12-03T21:53:14.203Z"
+  },
+  "xText": "Sworn notice D-0030 (Sworn Demonstration Exhibit demonstration filing, s.8): declared Team vesting wallet B4Pg...GmGC: 5,000,000 EXHBT moved out. Explanation requested. https://sworn-three.vercel.app/notices/D-0030",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  },
+  "latency": {
+   "txAt": "2026-12-03T21:53:07.334Z",
+   "detectedAt": "2026-12-03T21:53:07.332Z",
+   "ruledAt": "2026-12-03T21:53:13.292Z",
+   "noticeAt": "2026-12-03T21:53:13.292Z",
+   "sealedAt": "2026-12-03T21:53:15.261Z",
+   "ms": 7927
+  },
+  "withdrawnAt": "2026-12-03T21:55:26.316Z",
+  "withdrawnReason": "Cured: The locked wallet holds 250,000,000 EXHBT, at least the 250,000,000 the filing locks. Its latest outflow, 5,000,000 EXHBT to 6Xkf…bBxU (tx Y9Eqr1…2qvN9R), came back in tx zpuBna…y6cKNu, so the breach was cured. The history keeps both.",
+  "withdrawalSeal": {
+   "tx": "5Wmw4keSpwakK7nVdE5VDi1s4hNihSiTU4RvTBahY4u851f4HmRDDHaLCXnTFY9P5ZBF84HXfgehavmzB2hJCQpW",
+   "cluster": "devnet",
+   "memo": "sworn:v1:withdraw:D-0030:6472d4f2ecd0dfaae840a6404ff36156",
+   "at": "2026-12-03T21:55:28.763Z"
+  }
+ },
+ {
+  "id": "D-0029",
+  "kind": "breached",
+  "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+  "slug": "sworn-demo",
+  "issuer": "Sworn Demonstration Exhibit",
+  "ticker": "EXHBT",
+  "claimId": "sworn-demo-c03",
+  "claimKey": "sworn-demo|W-202|fd626951337d7b6a",
+  "quote": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "section": "8",
+  "said": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "shows": "12 outgoing transfers from the locked wallet since 2 Dec 2026; latest 5,000,000 EXHBT on 3 Dec 2026 to 6Xkf…bBxU (tx 2RYasw…eQFTNb). The wallet holds 245,000,000 EXHBT, 5,000,000 below the 250,000,000 locked.",
+  "finding": "5,000,000 EXHBT moved out",
+  "rule": "W-202",
+  "createdAt": "2026-12-03T21:17:42.265Z",
+  "rulingHash": "f08cf08493a66fcd9f9849b6f912efffecca77c6789ee9462de7143d4514085e",
+  "review": "checked",
+  "demo": true,
+  "authoredBy": "Sworn (demonstration)",
+  "status": "cured",
+  "issuerNotifiedAt": null,
+  "seal": {
+   "tx": "5uPktq3uQwL7r9v2f8WQAY6WPpAvjoxJd4zn9ykGLGGGa58KzXCjnuP65M4qRfahd6f2Df9JS5vdRn9TxpdEApo4",
+   "cluster": "devnet",
+   "memo": "sworn:v1:notice:D-0029:f08cf08493a66fcd9f9849b6f912efffecca77c6789ee9462de7143d4514085e",
+   "at": "2026-12-03T21:17:44.241Z"
+  },
+  "xText": "Sworn notice D-0029 (Sworn Demonstration Exhibit demonstration filing, s.8): declared Team vesting wallet B4Pg...GmGC: 5,000,000 EXHBT moved out. Explanation requested. https://sworn-three.vercel.app/notices/D-0029",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  },
+  "latency": {
+   "txAt": "2026-12-03T21:17:36.779Z",
+   "detectedAt": "2026-12-03T21:17:37.851Z",
+   "ruledAt": "2026-12-03T21:17:43.204Z",
+   "noticeAt": "2026-12-03T21:17:43.204Z",
+   "sealedAt": "2026-12-03T21:17:45.036Z",
+   "ms": 8257
+  },
+  "withdrawnAt": "2026-12-03T21:19:51.525Z",
+  "withdrawnReason": "Cured: The locked wallet holds 250,000,000 EXHBT, at least the 250,000,000 the filing locks. Its latest outflow, 5,000,000 EXHBT to 6Xkf…bBxU (tx 2RYasw…eQFTNb), came back in tx 5RoYea…JrLLtc, so the breach was cured. The history keeps both.",
+  "withdrawalSeal": {
+   "tx": "2gPgcgNyveiRqaGDFQcCU7rj1kdy5iiuNErq5pTd7nRLozojUu1R73SPvK11UF7gcv8CZn8QjZPtwPczt4VnCiqQ",
+   "cluster": "devnet",
+   "memo": "sworn:v1:withdraw:D-0029:a8e06908f9f8f63872e0dff8f89a93e3",
+   "at": "2026-12-03T21:19:53.973Z"
+  }
+ },
+ {
+  "id": "D-0028",
+  "kind": "breached",
+  "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+  "slug": "sworn-demo",
+  "issuer": "Sworn Demonstration Exhibit",
+  "ticker": "EXHBT",
+  "claimId": "sworn-demo-c03",
+  "claimKey": "sworn-demo|W-202|fd626951337d7b6a",
+  "quote": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "section": "8",
+  "said": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "shows": "12 outgoing transfers from the locked wallet since 2 Dec 2026; latest 5,000,000 EXHBT on 3 Dec 2026 to 6Xkf…bBxU (tx DFumbo…P1qVkT). The wallet holds 245,000,000 EXHBT, 5,000,000 below the 250,000,000 locked.",
+  "finding": "5,000,000 EXHBT moved out",
+  "rule": "W-202",
+  "createdAt": "2026-12-03T20:58:25.088Z",
+  "rulingHash": "18040e29f96e7d0d5ed4ace40aadd516e16cafdc14d5e0e62e6752ee250cebd7",
+  "review": "checked",
+  "demo": true,
+  "authoredBy": "Sworn (demonstration)",
+  "status": "cured",
+  "issuerNotifiedAt": null,
+  "seal": {
+   "tx": "43h86rJdeHYpUr1nWUVMyRe8F1JE63GerLKYMpiNzbLs5SCH2wMSVi7K6orEUjUwTDpW7jvSNiHFrkjKuDSCM6JF",
+   "cluster": "devnet",
+   "memo": "sworn:v1:notice:D-0028:18040e29f96e7d0d5ed4ace40aadd516e16cafdc14d5e0e62e6752ee250cebd7",
+   "at": "2026-12-03T20:58:26.873Z"
+  },
+  "xText": "Sworn notice D-0028 (Sworn Demonstration Exhibit demonstration filing, s.8): declared Team vesting wallet B4Pg...GmGC: 5,000,000 EXHBT moved out. Explanation requested. https://sworn-three.vercel.app/notices/D-0028",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  },
+  "latency": {
+   "txAt": "2026-12-03T20:58:19.760Z",
+   "detectedAt": "2026-12-03T20:58:20.874Z",
+   "ruledAt": "2026-12-03T20:58:25.929Z",
+   "noticeAt": "2026-12-03T20:58:25.929Z",
+   "sealedAt": "2026-12-03T20:58:27.670Z",
+   "ms": 7910
+  },
+  "withdrawnAt": "2026-12-03T21:00:34.567Z",
+  "withdrawnReason": "Cured: The locked wallet holds 250,000,000 EXHBT, at least the 250,000,000 the filing locks. Its latest outflow, 5,000,000 EXHBT to 6Xkf…bBxU (tx DFumbo…P1qVkT), came back in tx 2APdxR…keKzKq, so the breach was cured. The history keeps both.",
+  "withdrawalSeal": {
+   "tx": "2b4LqkyeeWKddmYa31voAnAz7HJWrjh2wm2f9Acjw8W7K96gPHwcJx8gNwoJZWWsZMe987ujCwECFDgaTitR4Z31",
+   "cluster": "devnet",
+   "memo": "sworn:v1:withdraw:D-0028:0eeba39defd83255c566b072f885a8ad",
+   "at": "2026-12-03T21:00:36.923Z"
+  }
+ },
+ {
+  "id": "D-0027",
+  "kind": "breached",
+  "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+  "slug": "sworn-demo",
+  "issuer": "Sworn Demonstration Exhibit",
+  "ticker": "EXHBT",
+  "claimId": "sworn-demo-c03",
+  "claimKey": "sworn-demo|W-202|fd626951337d7b6a",
+  "quote": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "section": "8",
+  "said": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "shows": "12 outgoing transfers from the locked wallet since 2 Dec 2026; latest 5,000,000 EXHBT on 3 Dec 2026 to 6Xkf…bBxU (tx 28gWb2…xVbmfF). The wallet holds 245,000,000 EXHBT, 5,000,000 below the 250,000,000 locked.",
+  "finding": "5,000,000 EXHBT moved out",
+  "rule": "W-202",
+  "createdAt": "2026-12-03T20:47:51.473Z",
+  "rulingHash": "50e16a1142a726181bb947933f24718f862b0e5960777b95d50efbfc25fb5edd",
+  "review": "checked",
+  "demo": true,
+  "authoredBy": "Sworn (demonstration)",
+  "status": "cured",
+  "issuerNotifiedAt": null,
+  "seal": {
+   "tx": "298UUayTFu1LLXdzhcNcRTnEHC8rrJVfZUxiN7ieTEJTM4phUWD2LQ3o7dmhMHga2bRowHLyN1P46KeH5AHFrB9A",
+   "cluster": "devnet",
+   "memo": "sworn:v1:notice:D-0027:50e16a1142a726181bb947933f24718f862b0e5960777b95d50efbfc25fb5edd",
+   "at": "2026-12-03T20:47:55.709Z"
+  },
+  "xText": "Sworn notice D-0027 (Sworn Demonstration Exhibit demonstration filing, s.8): declared Team vesting wallet B4Pg...GmGC: 5,000,000 EXHBT moved out. Explanation requested. https://sworn-three.vercel.app/notices/D-0027",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  },
+  "latency": {
+   "txAt": "2026-12-03T20:47:45.979Z",
+   "detectedAt": "2026-12-03T20:47:46.989Z",
+   "ruledAt": "2026-12-03T20:47:52.564Z",
+   "noticeAt": "2026-12-03T20:47:52.564Z",
+   "sealedAt": "2026-12-03T20:47:56.456Z",
+   "ms": 10477
+  },
+  "withdrawnAt": "2026-12-03T20:50:03.153Z",
+  "withdrawnReason": "Cured: The locked wallet holds 250,000,000 EXHBT, at least the 250,000,000 the filing locks. Its latest outflow, 5,000,000 EXHBT to 6Xkf…bBxU (tx 28gWb2…xVbmfF), came back in tx 25EzQY…Ta6Xx7, so the breach was cured. The history keeps both.",
+  "withdrawalSeal": {
+   "tx": "26mC9Ff6wSMyYrNFbb6Wnr7kXdPFg26yvq7FhdxLxNSeYevFH9ARHtXeCKLRGnzoEuNc7x7BDhzxW1yD47p5nvq7",
+   "cluster": "devnet",
+   "memo": "sworn:v1:withdraw:D-0027:c322490992891668865c69b0945d9c6e",
+   "at": "2026-12-03T20:50:05.502Z"
+  }
+ },
+ {
+  "id": "D-0026",
+  "kind": "breached",
+  "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
+  "slug": "sworn-demo",
+  "issuer": "Sworn Demonstration Exhibit",
+  "ticker": "EXHBT",
+  "claimId": "sworn-demo-c03",
+  "claimKey": "sworn-demo|W-202|fd626951337d7b6a",
+  "quote": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "section": "8",
+  "said": "The team vesting wallet B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC holds 250,000,000 EXHBT, locked with no transfers out before June 30, 2027.",
+  "shows": "12 outgoing transfers from the locked wallet since 2 Dec 2026; latest 5,000,000 EXHBT on 3 Dec 2026 to 6Xkf…bBxU (tx 2ChJft…6GJuE9). The wallet holds 245,000,000 EXHBT, 5,000,000 below the 250,000,000 locked.",
+  "finding": "5,000,000 EXHBT moved out",
+  "rule": "W-202",
+  "createdAt": "2026-12-03T09:06:17.479Z",
+  "rulingHash": "28992c7a00cf5b4ba762f95843ef4dd8e4789d8cc2ed923ad31498a7dc2bcd72",
+  "review": "checked",
+  "demo": true,
+  "authoredBy": "Sworn (demonstration)",
+  "status": "cured",
+  "issuerNotifiedAt": null,
+  "seal": {
+   "tx": "3xSgFcrXaMH8kTvGQyvbjCDewWFx4kyoNJtrTfxSYGPtyLPRQmDUg9Gm6tCLjeWKSgyU5dL9ycMRfAjhasPpTgpi",
+   "cluster": "devnet",
+   "memo": "sworn:v1:notice:D-0026:28992c7a00cf5b4ba762f95843ef4dd8e4789d8cc2ed923ad31498a7dc2bcd72",
+   "at": "2026-12-03T09:06:18.859Z"
+  },
+  "xText": "Sworn notice D-0026 (Sworn Demonstration Exhibit demonstration filing, s.8): declared Team vesting wallet B4Pg...GmGC: 5,000,000 EXHBT moved out. Explanation requested. https://sworn-three.vercel.app/notices/D-0026",
+  "latency": {
+   "txAt": "2026-12-03T09:06:12.273Z",
+   "detectedAt": "2026-12-03T09:06:13.037Z",
+   "ruledAt": "2026-12-03T09:06:18.020Z",
+   "noticeAt": "2026-12-03T09:06:18.020Z",
+   "sealedAt": "2026-12-03T09:06:19.376Z",
+   "ms": 7103
+  },
+  "withdrawnAt": "2026-12-03T09:08:26.456Z",
+  "withdrawnReason": "Cured: The locked wallet holds 250,000,000 EXHBT, at least the 250,000,000 the filing locks. Its latest outflow, 5,000,000 EXHBT to 6Xkf…bBxU (tx 2ChJft…6GJuE9), came back in tx cFmAjc…e6yFzt, so the breach was cured. The history keeps both.",
+  "withdrawalSeal": {
+   "tx": "M2yUciraBGKTDYbvHtUDek3KcpLTXxzDet1BKMszxEW8tEcN6yw9uK8XSfBr5Fjsk69KuMheAW3demmqwaHbWVq",
+   "cluster": "devnet",
+   "memo": "sworn:v1:withdraw:D-0026:0e5c0fc6c4e356b80a4d0216d633508e",
+   "at": "2026-12-03T09:08:28.206Z"
+  },
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
+ },
+ {
   "id": "D-0025",
   "kind": "breached",
   "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
@@ -43,6 +343,10 @@
    "cluster": "devnet",
    "memo": "sworn:v1:withdraw:D-0025:cbdb2d8d52faf9fa9457f2dcb06be3cc",
    "at": "2026-12-02T17:15:59.851Z"
+  },
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
   }
  },
  {
@@ -90,7 +394,11 @@
    "memo": "sworn:v1:withdraw:N-0031:b6e78e6db631ff28c4ec1415187f8667",
    "at": "2026-12-02T14:30:45.237Z"
   },
-  "formerId": "N-0031"
+  "formerId": "N-0031",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0023",
@@ -137,7 +445,11 @@
    "memo": "sworn:v1:withdraw:N-0030:03cda0ea829e30d0b14ae8264c92d2d3",
    "at": "2026-12-02T13:39:09.636Z"
   },
-  "formerId": "N-0030"
+  "formerId": "N-0030",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0022",
@@ -184,7 +496,11 @@
    "memo": "sworn:v1:withdraw:N-0029:ad1997783038d5ee26bb02b1e6d9a142",
    "at": "2026-12-02T13:01:48.686Z"
   },
-  "formerId": "N-0029"
+  "formerId": "N-0029",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0021",
@@ -231,7 +547,11 @@
    "memo": "sworn:v1:withdraw:N-0028:14771e0d2d5a05d1eab5c5bbb43e5b2e",
    "at": "2026-12-02T12:54:02.903Z"
   },
-  "formerId": "N-0028"
+  "formerId": "N-0028",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0020",
@@ -278,7 +598,11 @@
    "memo": "sworn:v1:withdraw:N-0027:0d5dcac35cbaf1c49d607cb31997cecc",
    "at": "2026-12-02T12:53:30.531Z"
   },
-  "formerId": "N-0027"
+  "formerId": "N-0027",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0019",
@@ -325,7 +649,11 @@
    "memo": "sworn:v1:withdraw:N-0026:e0c1355389d5f0455229c7d35b0ea311",
    "at": "2026-12-02T12:52:58.802Z"
   },
-  "formerId": "N-0026"
+  "formerId": "N-0026",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0018",
@@ -372,7 +700,11 @@
    "memo": "sworn:v1:withdraw:N-0025:39aaa3fad5488bd40b9bb2f7cd59a2d4",
    "at": "2026-12-02T12:52:27.019Z"
   },
-  "formerId": "N-0025"
+  "formerId": "N-0025",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0017",
@@ -419,7 +751,11 @@
    "memo": "sworn:v1:withdraw:N-0024:13bda5548ac8fd2dd18cdbfba75e34d1",
    "at": "2026-12-02T12:51:55.665Z"
   },
-  "formerId": "N-0024"
+  "formerId": "N-0024",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0016",
@@ -466,7 +802,11 @@
    "memo": "sworn:v1:withdraw:N-0023:0cb36d1df4c422570dc8674a726c3ecd",
    "at": "2026-12-02T12:51:24.168Z"
   },
-  "formerId": "N-0023"
+  "formerId": "N-0023",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0015",
@@ -513,7 +853,11 @@
    "memo": "sworn:v1:withdraw:N-0022:e00cb21e71588a82f8604eba9e842073",
    "at": "2026-12-02T12:50:52.591Z"
   },
-  "formerId": "N-0022"
+  "formerId": "N-0022",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0014",
@@ -560,7 +904,11 @@
    "memo": "sworn:v1:withdraw:N-0021:47606fbabecd453b78bf74f17c6f9e9e",
    "at": "2026-12-02T12:50:20.732Z"
   },
-  "formerId": "N-0021"
+  "formerId": "N-0021",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0013",
@@ -607,7 +955,11 @@
    "memo": "sworn:v1:withdraw:N-0020:e60f483a3fb2968d6f73675d2f105e4a",
    "at": "2026-12-02T12:49:49.256Z"
   },
-  "formerId": "N-0020"
+  "formerId": "N-0020",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0012",
@@ -654,7 +1006,11 @@
    "memo": "sworn:v1:withdraw:N-0019:20b09757763807af5976e2c09a7eaf78",
    "at": "2026-12-02T12:49:18.156Z"
   },
-  "formerId": "N-0019"
+  "formerId": "N-0019",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0011",
@@ -701,7 +1057,11 @@
    "memo": "sworn:v1:withdraw:N-0018:fca7f4dd4cfd368fd575777a30c038fc",
    "at": "2026-12-02T12:48:46.324Z"
   },
-  "formerId": "N-0018"
+  "formerId": "N-0018",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0010",
@@ -748,7 +1108,11 @@
    "memo": "sworn:v1:withdraw:N-0017:e8952eedaf611e845b5212218b94612d",
    "at": "2026-12-02T12:48:14.351Z"
   },
-  "formerId": "N-0017"
+  "formerId": "N-0017",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0009",
@@ -795,7 +1159,11 @@
    "memo": "sworn:v1:withdraw:N-0016:d95c8c36d94d213abbac21df27fb28aa",
    "at": "2026-12-02T12:47:43.038Z"
   },
-  "formerId": "N-0016"
+  "formerId": "N-0016",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0008",
@@ -842,7 +1210,11 @@
    "memo": "sworn:v1:withdraw:N-0015:847590a6b5127768b274ea005202e6fe",
    "at": "2026-12-02T12:47:11.443Z"
   },
-  "formerId": "N-0015"
+  "formerId": "N-0015",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0007",
@@ -889,7 +1261,11 @@
    "memo": "sworn:v1:withdraw:N-0014:ad8bd52a71758ce6e20c6d9779dd3643",
    "at": "2026-12-02T12:46:39.263Z"
   },
-  "formerId": "N-0014"
+  "formerId": "N-0014",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0006",
@@ -936,7 +1312,11 @@
    "memo": "sworn:v1:withdraw:N-0013:f52cd97a9c5c4d2e82dd78e4ba8a4434",
    "at": "2026-12-02T12:46:07.422Z"
   },
-  "formerId": "N-0013"
+  "formerId": "N-0013",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0005",
@@ -983,7 +1363,11 @@
    "memo": "sworn:v1:withdraw:N-0012:dbd28a8026736245b63649cc8698c9e3",
    "at": "2026-12-02T12:45:35.410Z"
   },
-  "formerId": "N-0012"
+  "formerId": "N-0012",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0004",
@@ -1030,7 +1414,11 @@
    "memo": "sworn:v1:withdraw:N-0011:007b93c2cc089b2e08c816e2ee7857a2",
    "at": "2026-12-02T12:45:00.374Z"
   },
-  "formerId": "N-0011"
+  "formerId": "N-0011",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0003",
@@ -1077,7 +1465,11 @@
    "memo": "sworn:v1:withdraw:N-0010:a893cccc44102b9ab409d31686bc1b52",
    "at": "2026-12-02T12:44:28.428Z"
   },
-  "formerId": "N-0010"
+  "formerId": "N-0010",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0002",
@@ -1124,7 +1516,11 @@
    "memo": "sworn:v1:withdraw:N-0009:837230a5cb45233a1e11dcbf1c58b19a",
    "at": "2026-12-02T12:43:55.771Z"
   },
-  "formerId": "N-0009"
+  "formerId": "N-0009",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  },
  {
   "id": "D-0001",
@@ -1171,6 +1567,10 @@
    "memo": "sworn:v1:withdraw:N-0006:dec5f6ba6d32260a6bc14e8a3177a7ca",
    "at": "2026-12-02T11:47:52.066Z"
   },
-  "formerId": "N-0006"
+  "formerId": "N-0006",
+  "issuerChannel": {
+   "label": "Issuers reply here",
+   "url": "https://github.com/RohanGlitched/sworn/issues/new?template=issuer-reply.md"
+  }
  }
 ]

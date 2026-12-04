@@ -1,8 +1,8 @@
 {
  "filingId": "696036bd-4cf4-4e6c-abbe-cbe9b13de07e",
  "slug": "umbra",
- "ruledAt": "2026-12-03T20:18:32.803Z",
- "runId": "run-20261203T200508Z",
+ "ruledAt": "2026-12-04T09:08:09.486Z",
+ "runId": "run-20261204T090516Z",
  "counts": {
   "holds": 5,
   "differs": 0,
@@ -25,7 +25,7 @@
    "slug": "umbra",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T20:18:29.774Z",
+   "checkedAt": "2026-12-04T09:08:06.804Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -47,11 +47,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 64,
-     "at": "2026-12-03T20:18:28.995Z",
-     "slot": 477102338,
-     "sha256": "580f5480e61ef966064344a03d2099d6e2c2c57b36a5534362cdaf888ba9c609",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102338},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":713}\n",
+     "ms": 132,
+     "at": "2026-12-04T09:08:06.247Z",
+     "slot": 477317763,
+     "sha256": "7f9ef2e69577338c2b246d2bab525670a7cf7ccc083319974ad1f7939e467f5b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317763},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":384}\n",
      "cached": false,
      "letter": "E"
     },
@@ -66,16 +66,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 502,
-     "at": "2026-12-03T20:18:29.745Z",
-     "slot": 477102341,
-     "sha256": "89704bc0e80a2360a9f3ab3c68731ae40ec8655f0588b1e881ef42ccf095badc",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102341},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAULAPAAAAAABAAAAAAAAAAPgRFwAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAkNoUAAAAAACQ2hQAAAAAAAAQAAAAAAAAAQAAAAYAAACw2xQAAAAAALDbFAAAAAAAsNsUAAAAAAAgtAAAAAAAACC0AAAAAAAAABAAAAAAAAABAAAABAAAAJCQFQAAAAAAkJAVAAAAAACQkBUAAAAAABCBAQAAAAAAEIEBAAAAAAAAEAAAAAAAAAIAAAAGAAAA0I8VAAAAAADQjxUAAAAAANCPFQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvzcAAAAAAAB7Gjj/AAAAAGtaSv8AAAAAa0pI…",
+     "ms": 288,
+     "at": "2026-12-04T09:08:06.786Z",
+     "slot": 477317765,
+     "sha256": "9c60dbb42d6e7b6cf101cb932887ff107cd3851f340f716f78b4c68c056319e7",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317765},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAULAPAAAAAABAAAAAAAAAAPgRFwAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAkNoUAAAAAACQ2hQAAAAAAAAQAAAAAAAAAQAAAAYAAACw2xQAAAAAALDbFAAAAAAAsNsUAAAAAAAgtAAAAAAAACC0AAAAAAAAABAAAAAAAAABAAAABAAAAJCQFQAAAAAAkJAVAAAAAACQkBUAAAAAABCBAQAAAAAAEIEBAAAAAAAAEAAAAAAAAAIAAAAGAAAA0I8VAAAAAADQjxUAAAAAANCPFQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvzcAAAAAAAB7Gjj/AAAAAGtaSv8AAAAAa0pI…",
      "cached": false,
      "letter": "F"
     }
    ],
-   "slot": 477102338,
+   "slot": 477317763,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -89,7 +89,7 @@
    "slug": "umbra",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T20:18:29.774Z",
+   "checkedAt": "2026-12-04T09:08:06.804Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -111,11 +111,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 64,
-     "at": "2026-12-03T20:18:28.995Z",
-     "slot": 477102338,
-     "sha256": "580f5480e61ef966064344a03d2099d6e2c2c57b36a5534362cdaf888ba9c609",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102338},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":713}\n",
+     "ms": 132,
+     "at": "2026-12-04T09:08:06.247Z",
+     "slot": 477317763,
+     "sha256": "7f9ef2e69577338c2b246d2bab525670a7cf7ccc083319974ad1f7939e467f5b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317763},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":384}\n",
      "cached": false,
      "letter": "E"
     },
@@ -130,16 +130,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 502,
-     "at": "2026-12-03T20:18:29.745Z",
-     "slot": 477102341,
-     "sha256": "89704bc0e80a2360a9f3ab3c68731ae40ec8655f0588b1e881ef42ccf095badc",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102341},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAULAPAAAAAABAAAAAAAAAAPgRFwAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAkNoUAAAAAACQ2hQAAAAAAAAQAAAAAAAAAQAAAAYAAACw2xQAAAAAALDbFAAAAAAAsNsUAAAAAAAgtAAAAAAAACC0AAAAAAAAABAAAAAAAAABAAAABAAAAJCQFQAAAAAAkJAVAAAAAACQkBUAAAAAABCBAQAAAAAAEIEBAAAAAAAAEAAAAAAAAAIAAAAGAAAA0I8VAAAAAADQjxUAAAAAANCPFQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvzcAAAAAAAB7Gjj/AAAAAGtaSv8AAAAAa0pI…",
+     "ms": 288,
+     "at": "2026-12-04T09:08:06.786Z",
+     "slot": 477317765,
+     "sha256": "9c60dbb42d6e7b6cf101cb932887ff107cd3851f340f716f78b4c68c056319e7",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317765},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAULAPAAAAAABAAAAAAAAAAPgRFwAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAkNoUAAAAAACQ2hQAAAAAAAAQAAAAAAAAAQAAAAYAAACw2xQAAAAAALDbFAAAAAAAsNsUAAAAAAAgtAAAAAAAACC0AAAAAAAAABAAAAAAAAABAAAABAAAAJCQFQAAAAAAkJAVAAAAAACQkBUAAAAAABCBAQAAAAAAEIEBAAAAAAAAEAAAAAAAAAIAAAAGAAAA0I8VAAAAAADQjxUAAAAAANCPFQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvzcAAAAAAAB7Gjj/AAAAAGtaSv8AAAAAa0pI…",
      "cached": false,
      "letter": "F"
     }
    ],
-   "slot": 477102338,
+   "slot": 477317763,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -153,7 +153,7 @@
    "slug": "umbra",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T20:18:29.774Z",
+   "checkedAt": "2026-12-04T09:08:06.804Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -175,11 +175,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 64,
-     "at": "2026-12-03T20:18:28.995Z",
-     "slot": 477102338,
-     "sha256": "580f5480e61ef966064344a03d2099d6e2c2c57b36a5534362cdaf888ba9c609",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102338},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":713}\n",
+     "ms": 132,
+     "at": "2026-12-04T09:08:06.247Z",
+     "slot": 477317763,
+     "sha256": "7f9ef2e69577338c2b246d2bab525670a7cf7ccc083319974ad1f7939e467f5b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317763},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":384}\n",
      "cached": false,
      "letter": "E"
     },
@@ -194,16 +194,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 502,
-     "at": "2026-12-03T20:18:29.745Z",
-     "slot": 477102341,
-     "sha256": "89704bc0e80a2360a9f3ab3c68731ae40ec8655f0588b1e881ef42ccf095badc",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102341},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAULAPAAAAAABAAAAAAAAAAPgRFwAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAkNoUAAAAAACQ2hQAAAAAAAAQAAAAAAAAAQAAAAYAAACw2xQAAAAAALDbFAAAAAAAsNsUAAAAAAAgtAAAAAAAACC0AAAAAAAAABAAAAAAAAABAAAABAAAAJCQFQAAAAAAkJAVAAAAAACQkBUAAAAAABCBAQAAAAAAEIEBAAAAAAAAEAAAAAAAAAIAAAAGAAAA0I8VAAAAAADQjxUAAAAAANCPFQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvzcAAAAAAAB7Gjj/AAAAAGtaSv8AAAAAa0pI…",
+     "ms": 288,
+     "at": "2026-12-04T09:08:06.786Z",
+     "slot": 477317765,
+     "sha256": "9c60dbb42d6e7b6cf101cb932887ff107cd3851f340f716f78b4c68c056319e7",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317765},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAULAPAAAAAABAAAAAAAAAAPgRFwAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAkNoUAAAAAACQ2hQAAAAAAAAQAAAAAAAAAQAAAAYAAACw2xQAAAAAALDbFAAAAAAAsNsUAAAAAAAgtAAAAAAAACC0AAAAAAAAABAAAAAAAAABAAAABAAAAJCQFQAAAAAAkJAVAAAAAACQkBUAAAAAABCBAQAAAAAAEIEBAAAAAAAAEAAAAAAAAAIAAAAGAAAA0I8VAAAAAADQjxUAAAAAANCPFQAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvzcAAAAAAAB7Gjj/AAAAAGtaSv8AAAAAa0pI…",
      "cached": false,
      "letter": "F"
     }
    ],
-   "slot": 477102338,
+   "slot": 477317763,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -217,13 +217,13 @@
    "slug": "umbra",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T20:18:30.053Z",
+   "checkedAt": "2026-12-04T09:08:07.070Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
    "headline": "SPL Token mint, 27,344,353.21 UMBRA on chain",
    "said": "The token's mint on Solana is PRVT6T…sgmeta.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to umbra, slot 477,102,125.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to umbra, slot 477,317,762.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -237,11 +237,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 235,
-     "at": "2026-12-03T20:17:42.718Z",
-     "slot": 477102125,
-     "sha256": "5babea6efcb9210ab7ebad5ffabce91c827bc0d1fbc8014c0dcdcf19b1a52cb8",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102125},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"6VsC8PuKkXm5xo54c2vbrAaSfQipkpGHqNuKTxXFySx6\",\"supply\":\"27344353214951\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":80678836462,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":708}\n",
+     "ms": 233,
+     "at": "2026-12-04T09:08:05.998Z",
+     "slot": 477317762,
+     "sha256": "3c311bc85a5eafbaa7143cc98cb1ae62cc5f7ea066477c0947ec0b9794f546d8",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317762},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"6VsC8PuKkXm5xo54c2vbrAaSfQipkpGHqNuKTxXFySx6\",\"supply\":\"27344353214951\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":80678836462,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":382}\n",
      "cached": false,
      "letter": "I"
     },
@@ -250,20 +250,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta/info",
      "status": 200,
-     "ms": 279,
-     "at": "2026-12-03T20:18:30.053Z",
-     "sha256": "eee8dea9560947af3f1d561df6eb835f0e9f93860e741b10538a8076a93d6138",
+     "ms": 264,
+     "at": "2026-12-04T09:08:07.068Z",
+     "sha256": "eadadc731c814b562efd6383d7db305df68ecc942c9c83231b004f0186217804",
      "excerpt": "{\"data\":{\"id\":\"solana_PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"name\":\"Umbra\",\"symbol\":\"UMBRA\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/69818/large/UMBRA-200.png?1791900539\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/69818/thumb/UMBRA-200.png?1791900539\",\"small\":\"https://coin-images.coingecko.com/coins/images/69818/small/UMBRA-200.png?1791900539\",\"large\":\"https://coin-images.coingecko.com/coins/images/69818/large/UMBRA-200.png?1791900539\"},\"banner_image…",
      "cached": false,
      "letter": "J"
     }
    ],
-   "slot": 477102125,
+   "slot": 477317762,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "d00bea5cda1f748585d95f58bd013f083bbe6d074497f379b6952f60f723abd9",
-   "rulingHash": "67bffb7fc13286e2824b86ade723c0a3669f102c49d96f5291191a5c3bdc1711"
+   "cgAsOf": "2026-12-04T09:08:07.068Z",
+   "evidenceRoot": "d63202c56fa65480ccb7a71283ea7458e26af75f323e315c6dc6ecad149dd8db",
+   "rulingHash": "2abc8f33913079c902d3ffa1cbff7f308fead128eb9c67da86266861ca61605e"
   },
   {
    "claimId": "umbra-c05",
@@ -271,12 +272,12 @@
    "slug": "umbra",
    "rule": "T-003",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T20:18:30.054Z",
+   "checkedAt": "2026-12-04T09:08:07.070Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No freeze authority",
    "said": "There is no freeze authority.",
-   "shows": "No freeze authority on the mint at slot 477,102,125. Coingecko token info agrees (freeze_authority: null).",
+   "shows": "No freeze authority on the mint at slot 477,317,762. Coingecko token info agrees (freeze_authority: null).",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -290,11 +291,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 235,
-     "at": "2026-12-03T20:17:42.718Z",
-     "slot": 477102125,
-     "sha256": "5babea6efcb9210ab7ebad5ffabce91c827bc0d1fbc8014c0dcdcf19b1a52cb8",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102125},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"6VsC8PuKkXm5xo54c2vbrAaSfQipkpGHqNuKTxXFySx6\",\"supply\":\"27344353214951\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":80678836462,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":708}\n",
+     "ms": 233,
+     "at": "2026-12-04T09:08:05.998Z",
+     "slot": 477317762,
+     "sha256": "3c311bc85a5eafbaa7143cc98cb1ae62cc5f7ea066477c0947ec0b9794f546d8",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317762},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"6VsC8PuKkXm5xo54c2vbrAaSfQipkpGHqNuKTxXFySx6\",\"supply\":\"27344353214951\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":80678836462,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":382}\n",
      "cached": false,
      "letter": "I"
     },
@@ -303,20 +304,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta/info",
      "status": 200,
-     "ms": 279,
-     "at": "2026-12-03T20:18:30.053Z",
-     "sha256": "eee8dea9560947af3f1d561df6eb835f0e9f93860e741b10538a8076a93d6138",
+     "ms": 264,
+     "at": "2026-12-04T09:08:07.068Z",
+     "sha256": "eadadc731c814b562efd6383d7db305df68ecc942c9c83231b004f0186217804",
      "excerpt": "{\"data\":{\"id\":\"solana_PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"type\":\"token\",\"attributes\":{\"address\":\"PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"name\":\"Umbra\",\"symbol\":\"UMBRA\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/69818/large/UMBRA-200.png?1791900539\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/69818/thumb/UMBRA-200.png?1791900539\",\"small\":\"https://coin-images.coingecko.com/coins/images/69818/small/UMBRA-200.png?1791900539\",\"large\":\"https://coin-images.coingecko.com/coins/images/69818/large/UMBRA-200.png?1791900539\"},\"banner_image…",
      "cached": false,
      "letter": "J"
     }
    ],
-   "slot": 477102125,
+   "slot": 477317762,
    "decidedBy": [
     "chain"
    ],
-   "evidenceRoot": "d00bea5cda1f748585d95f58bd013f083bbe6d074497f379b6952f60f723abd9",
-   "rulingHash": "3bcbba8e8d00f6213b01e74ed8d5856e077a7f2edf38b82cf0a5c8c6c88554c3"
+   "cgAsOf": "2026-12-04T09:08:07.068Z",
+   "evidenceRoot": "d63202c56fa65480ccb7a71283ea7458e26af75f323e315c6dc6ecad149dd8db",
+   "rulingHash": "fd0df24faaa0e8e85309198e9e8658ff412435005212bb46e9d3a35954a6561c"
   },
   {
    "claimId": "umbra-c06",
@@ -324,7 +326,7 @@
    "slug": "umbra",
    "rule": "S-104",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T20:18:30.055Z",
+   "checkedAt": "2026-12-04T09:08:07.071Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "headline": "10.02M implied on 14 Oct 2025",
@@ -347,6 +349,7 @@
     }
    ],
    "decidedBy": [],
+   "cgAsOf": "2026-12-02T12:19:56.393Z",
    "evidenceRoot": "60bd531574ae3c48985f844370a9e1249cf13b91e139e3a782edc31f8c11c7e5",
    "rulingHash": "0b2b7069437f892ff64cd21c8f053daa6465599e7de56c1438dc3d8959bb2dcd"
   },
@@ -356,12 +359,12 @@
    "slug": "umbra",
    "rule": "W-201",
    "ruleVersion": 5,
-   "checkedAt": "2026-12-03T20:18:28.995Z",
+   "checkedAt": "2026-12-04T09:08:06.249Z",
    "verdict": "cant_check",
    "headline": "Never held UMBRA directly",
    "said": "Liquidity - AMM Pool 7dVr…fDte holds UMBRA for this role.",
    "shows": "Never held UMBRA directly",
-   "note": "The wallet holds 0 UMBRA at slot 477,102,124 and its token accounts show no UMBRA movements. The filing labels it \"Liquidity - AMM Pool\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
+   "note": "The wallet holds 0 UMBRA at slot 477,317,760 and its token accounts show no UMBRA movements. The filing labels it \"Liquidity - AMM Pool\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -379,11 +382,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 51,
-     "at": "2026-12-03T20:17:42.221Z",
-     "slot": 477102123,
-     "sha256": "6db6aa12ed89b85508339d3a2439700087a8739cfb3eff0e065da9d8b5cd8c3c",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102123},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8630400,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":706}\n",
+     "ms": 46,
+     "at": "2026-12-04T09:08:05.496Z",
+     "slot": 477317759,
+     "sha256": "830694c2135485239c617f5959fefc2d12e83d3ae75cdf1a737d3cffa669ead0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317759},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":8630400,\"owner\":\"cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG\",\"rentEpoch\":18446744073709551615,\"space\":1112}},\"id\":380}\n",
      "cached": false,
      "letter": "L"
     },
@@ -401,11 +404,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 262,
-     "at": "2026-12-03T20:17:42.483Z",
-     "slot": 477102124,
-     "sha256": "d8b4200fa8f870ee31916b34561401ba2c949c93498e2deacf1fc98a8af8a727",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477102124,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":707}",
+     "ms": 267,
+     "at": "2026-12-04T09:08:05.764Z",
+     "slot": 477317760,
+     "sha256": "2c346c0f52847ff7c9f08e9f419dbee3e537f9024bffd4d7a2a6bdf32c0f61b9",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477317760,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[]},\"id\":381}",
      "cached": false,
      "letter": "M"
     },
@@ -414,25 +417,45 @@
      "label": "Wallet token balances",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte/balances?networks=solana",
      "status": 200,
-     "ms": 973,
-     "at": "2026-12-03T14:27:56.155Z",
-     "sha256": "b67986967f46618ca253a62d5e8d9e4526ecd395e9908c3a3982d7baf8d8d212",
-     "excerpt": "{\"data\":{\"id\":\"7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte\",\"total_value_usd\":\"0.573008460528\",\"total_holdings\":1,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"0.573008460528\",\"holdings\":1,\"last_updated_at\":\"2026-12-03T14:27:26Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"8630400\",\"balance\":\"0.0086304\",\"price_usd\":\"66.394195\",\"value_usd\":\"0.573008460…",
+     "ms": 949,
+     "at": "2026-12-04T06:34:25.365Z",
+     "sha256": "93c4c44e269da22e72669f096fb5c5800fc68b9e0b85adb272af17c674f36701",
+     "excerpt": "{\"data\":{\"id\":\"7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte\",\"total_value_usd\":\"0.580863169710866\",\"total_holdings\":1,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"0.580863169710866\",\"holdings\":1,\"last_updated_at\":\"2026-12-04T06:33:53Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"8630400\",\"balance\":\"0.0086304\",\"price_usd\":\"67.3043161048\",\"value_usd\":\"0…",
      "cached": true,
      "letter": "N"
     },
     {
      "source": "solana-rpc",
+     "label": "The holder's own signatures (to find token accounts it closed or replaced)",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "7dVri3qjYD3uobSZL3Zth8vSCgU6r6R2nvFsh7uVfDte",
+      {
+       "limit": 1000
+      }
+     ],
+     "url": "https://solana-rpc.publicnode.com",
+     "ms": 111,
+     "at": "2026-12-04T09:08:06.114Z",
+     "sha256": "f606e2a2da52cd19cb1dcbc8856a525a70bb379ffc3210e18cbbfcf295c60f48",
+     "excerpt": "0 transactions read",
+     "cached": false,
+     "letter": "O"
+    },
+    {
+     "source": "solana-rpc",
      "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
-     "at": "2026-12-03T20:18:28.931Z",
+     "url": "https://solana-rpc.publicnode.com",
+     "at": "2026-12-04T09:08:06.114Z",
      "excerpt": "0 balance changes",
-     "letter": "O"
+     "letter": "P"
     }
    ],
    "decidedBy": [],
-   "evidenceRoot": "bd6407f2f84de4354664aa0807e4074f602c84547ad388550cffe17eef15987f",
-   "rulingHash": "178e72be1f3c16a483cb56486ef8c279171ec653e129950c800653f22f2b844b"
+   "cgAsOf": "2026-12-04T06:34:25.365Z",
+   "evidenceRoot": "304e01c69baaf113ae1417b687e35293e9586453589fea86617b7714ac02fda6",
+   "rulingHash": "d45026827fe36b480bfbfcb238bd0b16d9c5a0485114f5667a4c4a9a74a2597d"
   }
  ],
  "struck": [
@@ -600,26 +623,26 @@
    }
   }
  ],
- "priceUsd": 0.213867,
+ "priceUsd": 0.254581,
  "supplyNow": 27344353.214951,
  "seal": {
-  "sealId": "S-498984",
-  "tx": "5dSZ5uh7JKGDboahaDZiqsmpXzWCBZFpTYYbAorhUTWdUUsi6g5chiofsNBg1JPDHW8diuDBZb4qHX4reLZdcsuz",
+  "sealId": "S-498994",
+  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
   "cluster": "devnet",
-  "root": "a5b81ac9a63c394c0733b69552ecdb184d77a5be0e8f48bb96d2b20e9fbb13b7"
+  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-03T20:18:30.201Z",
+   "at": "2026-12-04T09:08:07.183Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta/top_holders",
     "status": 200,
-    "ms": 145,
-    "at": "2026-12-03T20:18:30.201Z",
-    "sha256": "1a1673a7b99fefe9889f06ba4ae798563caade384b0e66a521c27c2219f5b33e",
-    "excerpt": "{\"data\":{\"id\":\"solana_PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T20:15:59.801Z\",\"holders\":[{\"rank\":1,\"address\":\"3kX3EWm9iPB6oxFS2NJ71L6v5wzFZ8rQMEG6HC8QHJtF\",\"label\":null,\"amount\":\"13500000.3\",\"percentage\":\"49.3703\",\"value\":\"3416278.66\"},{\"rank\":2,\"address\":\"BLkBSE96kQys7SrMioKxeMiVbeo4Ckk2Y4n1JphKxYnv\",\"label\":\"LP\",\"amount\":\"2180251.793052\",\"percentage\":\"7.9733\",\"value\":\"551729.45\"},{\"rank\":3,\"address\":\"7qRUKe5B663FVyMij1LAtpH51JvyzWwavTRqwMAD2G24\",\"label\":null,\"amount\":\"666657.001197\",\"percentage\":\"2.438\",\"value\":\"168702.67\"},…",
+    "ms": 111,
+    "at": "2026-12-04T09:08:07.183Z",
+    "sha256": "c34150509534e6faee5c6db36872501b39058b24371f4d9fc44c736beed47165",
+    "excerpt": "{\"data\":{\"id\":\"solana_PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T08:59:19.391Z\",\"holders\":[{\"rank\":1,\"address\":\"3kX3EWm9iPB6oxFS2NJ71L6v5wzFZ8rQMEG6HC8QHJtF\",\"label\":null,\"amount\":\"13500000.3\",\"percentage\":\"49.3703\",\"value\":\"3402281.92\"},{\"rank\":2,\"address\":\"BLkBSE96kQys7SrMioKxeMiVbeo4Ckk2Y4n1JphKxYnv\",\"label\":\"LP\",\"amount\":\"2183447.137589\",\"percentage\":\"7.985\",\"value\":\"550274.26\"},{\"rank\":3,\"address\":\"7qRUKe5B663FVyMij1LAtpH51JvyzWwavTRqwMAD2G24\",\"label\":null,\"amount\":\"666657.001197\",\"percentage\":\"2.438\",\"value\":\"168011.48\"},{…",
     "cached": false
    },
    "undeclared": [
@@ -629,7 +652,7 @@
      "label": null,
      "amount": 13500000.3,
      "percent": 49.3703,
-     "usd": 3416278.66,
+     "usd": 3402281.92,
      "owner": "pbPPQH7jyKoSLu8QYs3rSY3YkDRXEBojKbTgnUg7NDS",
      "ask": false
     },
@@ -637,9 +660,9 @@
      "rank": 2,
      "address": "BLkBSE96kQys7SrMioKxeMiVbeo4Ckk2Y4n1JphKxYnv",
      "label": "LP",
-     "amount": 2180251.793052,
-     "percent": 7.9733,
-     "usd": 551729.45,
+     "amount": 2183447.137589,
+     "percent": 7.985,
+     "usd": 550274.26,
      "owner": "FUTARELBfJfQ8RDGhg1wdhddq1odMAJUePHFuBYfUxKq",
      "ask": false
     },
@@ -649,7 +672,7 @@
      "label": null,
      "amount": 666657.001197,
      "percent": 2.438,
-     "usd": 168702.67,
+     "usd": 168011.48,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -659,7 +682,7 @@
      "label": null,
      "amount": 600134.078201,
      "percent": 2.1947,
-     "usd": 151868.53,
+     "usd": 151246.32,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -669,7 +692,7 @@
      "label": null,
      "amount": 573452.104071,
      "percent": 2.0972,
-     "usd": 145116.45,
+     "usd": 144521.9,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -679,7 +702,7 @@
      "label": null,
      "amount": 546890,
      "percent": 2,
-     "usd": 138394.71,
+     "usd": 137827.7,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -689,7 +712,7 @@
      "label": null,
      "amount": 427772.785474,
      "percent": 1.5644,
-     "usd": 108251.19,
+     "usd": 107807.67,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -697,9 +720,9 @@
      "rank": 8,
      "address": "2sjnjABJHPEZS8oVdp8nztPBUVUAT7uJawc8eQTMHTfa",
      "label": null,
-     "amount": 414803.547884,
+     "amount": 414806.537202,
      "percent": 1.517,
-     "usd": 104969.22,
+     "usd": 104539.91,
      "owner": null,
      "ask": false
     },
@@ -709,7 +732,7 @@
      "label": null,
      "amount": 393820.943724,
      "percent": 1.4402,
-     "usd": 99659.41,
+     "usd": 99251.1,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -719,7 +742,7 @@
      "label": null,
      "amount": 354093.691765,
      "percent": 1.2949,
-     "usd": 89606.13,
+     "usd": 89239,
      "owner": "11111111111111111111111111111111",
      "ask": true
     }
@@ -728,16 +751,16 @@
    "checked": 10
   },
   "supplyBreakdown": {
-   "at": "2026-12-03T20:18:32.802Z",
+   "at": "2026-12-04T09:08:09.484Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Supply breakdown (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/coins/umbra/supply_breakdown",
     "status": 200,
-    "ms": 128,
-    "at": "2026-12-03T20:18:32.802Z",
-    "sha256": "d0bbb250e6ebf3668b00bac1995072cc9de131e6ac9b8b5200bf6acd2eee537c",
-    "excerpt": "{\"id\":\"umbra\",\"symbol\":\"umbra\",\"name\":\"Umbra\",\"supply_data\":{\"total_supply\":27344353.214951,\"circulating_supply\":13844417.0,\"outstanding_supply\":0.0,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-03T20:17:10.000Z\"},\"non_circulating_wallets\":[]}",
+    "ms": 95,
+    "at": "2026-12-04T09:08:09.484Z",
+    "sha256": "f479bebc4fd8e20620b34e4abfc3808598d95de49700eea6b88c593d7ae8d785",
+    "excerpt": "{\"id\":\"umbra\",\"symbol\":\"umbra\",\"name\":\"Umbra\",\"supply_data\":{\"total_supply\":27344353.214951,\"circulating_supply\":13844417.0,\"outstanding_supply\":0.0,\"non_circulating_supply\":null,\"last_updated\":\"2026-12-04T09:06:50.000Z\"},\"non_circulating_wallets\":[]}",
     "cached": false
    },
    "cgWallets": 0,
@@ -755,7 +778,11 @@
    "impliedNonCirculating": 13499936.214951001
   },
   "cgVsChain": {
-   "at": "2026-12-03T20:18:32.673Z",
+   "at": "2026-12-04T09:08:09.388Z",
+   "platforms": [
+    "solana"
+   ],
+   "multichain": false,
    "chainSupply": 27344353.214951,
    "cgTotal": 27344353.214951,
    "cgCirculating": 13844417,
@@ -766,9 +793,9 @@
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/umbra?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 152,
-     "at": "2026-12-03T20:18:32.673Z",
-     "sha256": "f3001fa03eee020f09677942e01cbdd1d650fdb27397aa3357308ebd944029a7",
+     "ms": 154,
+     "at": "2026-12-04T09:08:09.388Z",
+     "sha256": "f338ed77a4941f57f0701d82f0e1c5cb9143e9e1f1c92235b58376ed1a8a67a8",
      "excerpt": "{\"id\":\"umbra\",\"symbol\":\"umbra\",\"name\":\"Umbra\",\"web_slug\":\"umbra\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Solana Ecosystem\",\"MetaDAO Launchpad\",\"Privacy Infrastructure\",\"Privacy\"],\"preview_listing\":false,\"public_notice\":null,\"additional_notices\":[],\"de…",
      "cached": false
     },
@@ -783,11 +810,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 235,
-     "at": "2026-12-03T20:17:42.718Z",
-     "slot": 477102125,
-     "sha256": "5babea6efcb9210ab7ebad5ffabce91c827bc0d1fbc8014c0dcdcf19b1a52cb8",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477102125},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"6VsC8PuKkXm5xo54c2vbrAaSfQipkpGHqNuKTxXFySx6\",\"supply\":\"27344353214951\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":80678836462,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":708}\n",
+     "ms": 233,
+     "at": "2026-12-04T09:08:05.998Z",
+     "slot": 477317762,
+     "sha256": "3c311bc85a5eafbaa7143cc98cb1ae62cc5f7ea066477c0947ec0b9794f546d8",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317762},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":\"6VsC8PuKkXm5xo54c2vbrAaSfQipkpGHqNuKTxXFySx6\",\"supply\":\"27344353214951\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":80678836462,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":382}\n",
      "cached": false,
      "letter": "I"
     }

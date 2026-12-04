@@ -1,19 +1,19 @@
 {
  "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
  "slug": "cloud",
- "ruledAt": "2026-12-03T07:10:18.083Z",
- "runId": "run-20261203T070509Z",
+ "ruledAt": "2026-12-04T10:07:27.299Z",
+ "runId": "run-20261204T100516Z",
  "counts": {
-  "holds": 4,
+  "holds": 2,
   "differs": 0,
   "breached": 0,
-  "changed": 2,
+  "changed": 0,
   "doesnt_add_up": 0,
-  "cant_check": 3,
-  "under_review": 0
+  "cant_check": 4,
+  "under_review": 3
  },
  "classes": {
-  "substantiveHolds": 3,
+  "substantiveHolds": 2,
   "identity": 1,
   "existence": 0,
   "coingecko": 1
@@ -25,7 +25,7 @@
    "slug": "cloud",
    "rule": "A-301",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-03T07:10:16.656Z",
+   "checkedAt": "2026-12-04T10:07:25.276Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Rows add up to 100%",
@@ -35,7 +35,7 @@
     {
      "source": "arithmetic",
      "label": "Rows as written in the filing",
-     "at": "2026-12-03T07:09:35.271Z",
+     "at": "2026-12-04T10:06:44.209Z",
      "excerpt": "Community: — (30%)\nTeam: — (25%)\nInvestors: — (13%)\nReserve: — (13%)\nLaunch airdrop: — (10%)\nLFG Launch: — (8%)\nLFG (Jupiter): — (1%)",
      "letter": "A"
     }
@@ -47,232 +47,51 @@
    "rulingHash": "65a6f91d144e5040ffd75290b8d9f8eb6228d7c95ba337c66d1eacea2f32febe"
   },
   {
-   "claimId": "withheld-claim",
+   "claimId": "held-42aca1af",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
-   "rule": "W-201",
-   "ruleVersion": 3,
-   "checkedAt": "2026-12-03T07:09:52.749Z",
-   "verdict": "holds",
+   "rule": "",
+   "ruleVersion": 0,
+   "verdict": "under_review",
+   "headline": "Under review (N-0011)",
+   "said": "",
+   "shows": "Notice N-0011 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
    "explanationRequested": false,
-   "exhibits": [
-    {
-     "source": "solana-rpc",
-     "label": "Account record (exists, owner program)",
-     "method": "getAccountInfo",
-     "params": [
-      "HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF",
-      {
-       "encoding": "base64",
-       "dataSlice": {
-        "offset": 0,
-        "length": 0
-       }
-      }
-     ],
-     "url": "https://api.mainnet-beta.solana.com",
-     "ms": 76,
-     "at": "2026-12-03T07:09:35.370Z",
-     "slot": 476881869,
-     "sha256": "3e37e801561a360a6574d59f04921a62bbee1a8c5d8a1bd3f78dfd787d826de2",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881869},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":460}\n",
-     "cached": false,
-     "letter": "B"
-    },
-    {
-     "source": "solana-rpc",
-     "label": "Token account (mint, owner, amount)",
-     "method": "getAccountInfo",
-     "params": [
-      "HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF",
-      {
-       "encoding": "jsonParsed"
-      }
-     ],
-     "url": "https://api.mainnet-beta.solana.com",
-     "ms": 89,
-     "at": "2026-12-03T07:09:35.459Z",
-     "slot": 476881869,
-     "sha256": "2c20f3985dbbdb4961aa5d184e51e8c2e2d3a431e33113ea9cf50ebe10ee8ee7",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881869},\"value\":{\"data\":{\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"owner\":\"DEnpgmzoAGKXjRCGoLTALm91XMAw88q6npDHPRAmMQj1\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"116435205528195122\",\"decimals\":9,\"uiAmount\":116435205.52819511,\"uiAmountString\":\"116435205.528195122\"}},\"type\":\"account\"},\"program\":\"spl-token\",\"space\":165},\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":461}\n",
-     "cached": false,
-     "letter": "C"
-    },
-    {
-     "source": "coingecko",
-     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
-     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/DEnpgmzoAGKXjRCGoLTALm91XMAw88q6npDHPRAmMQj1/transfers?token=CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu&direction=out&from=2025-08-19&to=2025-09-17",
-     "status": 200,
-     "ms": 3687,
-     "at": "2026-12-02T13:16:51.640Z",
-     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
-     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
-     "cached": true,
-     "letter": "D"
-    },
-    {
-     "source": "coingecko",
-     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
-     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/DEnpgmzoAGKXjRCGoLTALm91XMAw88q6npDHPRAmMQj1/transfers?token=CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu&direction=out&from=2025-09-18&to=2025-10-17",
-     "status": 200,
-     "ms": 698,
-     "at": "2026-12-02T13:16:52.338Z",
-     "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
-     "excerpt": "{\"data\":[],\"meta\":{\"next_cursor\":null}}",
-     "cached": true,
-     "letter": "E"
-    }
-   ],
-   "slot": 476881869,
-   "note": "The address is itself a token account, owned by DEnp…MQj1.",
-   "moved": {
-    "since": "2025-08-19",
-    "transfers": 0,
-    "tokens": 0,
-    "usd": 0,
-    "toDeclared": 0,
-    "capped": false
-   },
-   "decidedBy": [
-    "chain"
-   ],
-   "headline": "116,435,205.53 CLOUD (15.95% of supply)",
-   "said": "Team Cold Multisig HtDH…vsQF holds CLOUD for this role.",
-   "shows": "The wallet holds 116,435,205.53 CLOUD at slot 476,881,869, about $8.15M. Coingecko lists no outgoing CLOUD transfers since the filing date.",
-   "tolerance": "> 0.01% of supply or $1,000",
-   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
+   "exhibits": [],
+   "checkedAt": "2026-12-04T10:06:47.237Z",
+   "withheld": {
+    "notice": "N-0011"
+   }
   },
   {
-   "claimId": "withheld-claim",
+   "claimId": "held-4939d55a",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
-   "rule": "W-201",
-   "ruleVersion": 3,
-   "checkedAt": "2026-12-03T07:10:14.883Z",
-   "verdict": "holds",
+   "rule": "",
+   "ruleVersion": 0,
+   "verdict": "under_review",
+   "headline": "Under review (N-0013)",
+   "said": "",
+   "shows": "Notice N-0013 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
    "explanationRequested": false,
-   "exhibits": [
-    {
-     "source": "solana-rpc",
-     "label": "Account record (exists, owner program)",
-     "method": "getAccountInfo",
-     "params": [
-      "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
-      {
-       "encoding": "base64",
-       "dataSlice": {
-        "offset": 0,
-        "length": 0
-       }
-      }
-     ],
-     "url": "https://api.mainnet-beta.solana.com",
-     "ms": 135,
-     "at": "2026-12-03T07:09:52.461Z",
-     "slot": 476881948,
-     "sha256": "c6a2ed88caab533ee09956456fb4713d0e4cf01b7f34016c2a8cf368197ca8a0",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881948},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":94078681,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":463}\n",
-     "cached": false,
-     "letter": "F"
-    },
-    {
-     "source": "solana-rpc",
-     "label": "Token accounts held by the wallet for this mint",
-     "method": "getTokenAccountsByOwner",
-     "params": [
-      "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
-      {
-       "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu"
-      },
-      {
-       "encoding": "jsonParsed"
-      }
-     ],
-     "url": "https://api.mainnet-beta.solana.com",
-     "ms": 136,
-     "at": "2026-12-03T07:09:52.885Z",
-     "slot": 476881951,
-     "sha256": "256611679978183e822f6cdd20755d5a86880e7567d40fd3b62a753f4b98be2d",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476881951,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"EVABZeauZgUphyQR4Nvvy11kJ4dofAxuu8zaFxcruQEE\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"owner\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"86567265839649265\",\"decimals\":9,\"uiAmount\":86567265.83964926,\"uiAmountString\":\"86567265.839649265\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":…",
-     "cached": false,
-     "letter": "G"
-    },
-    {
-     "source": "coingecko",
-     "label": "Wallet token balances",
-     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk/balances?networks=solana",
-     "status": 200,
-     "ms": 2541,
-     "at": "2026-12-03T07:09:55.427Z",
-     "sha256": "bffb2107f04cf93005b6973dfc5bc499f345841ce4fe1f6cf56638f3bb6d1932",
-     "excerpt": "{\"data\":{\"id\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"total_value_usd\":\"5972634.99494182\",\"total_holdings\":24,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"5972634.99494182\",\"holdings\":24,\"last_updated_at\":\"2026-12-03T07:09:26Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"token_type\":\"spl\",\"name\":\"Cloud\",\"symbol\":\"CLOUD\",\"decimals\":9,\"coingecko_coin_id\":\"sanctum-2\",\"balance_raw\":\"86567265839649265\",\"balance\":\"86567265.839649265\",\"price_usd…",
-     "cached": false,
-     "letter": "H"
-    },
-    {
-     "source": "coingecko",
-     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
-     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk/transfers?token=CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu&direction=out&from=2025-08-19&to=2025-09-17",
-     "status": 200,
-     "ms": 1096,
-     "at": "2026-12-02T13:17:15.521Z",
-     "sha256": "c3b38b2a0c95a3d7c7d56bc265861769f69daba827886a4283c5c032d0be3f62",
-     "excerpt": "{\"data\":[{\"id\":\"solana_366764786_qLYZpasa4vHiC3K2HZKxJaogxZhRgHUvK6kAkmSHry43QdZ7sZBWwx9Bt6dzNB1Ur2AvyiTew6bZJUCwk3rhh1U_3_5_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":366764786,\"tx_hash\":\"qLYZpasa4vHiC3K2HZKxJaogxZhRgHUvK6kAkmSHry43QdZ7sZBWwx9Bt6dzNB1Ur2AvyiTew6bZJUCwk3rhh1U\",\"direction\":\"out\",\"token_address\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"amount_raw\":\"42148190000000\",\"amount\":\"42148.19\",\"block_timestamp\":\"2025-09-14T12:22:41Z\",\"from_address\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"to_address\":\"FZvustGADadw8dJ2ornUQPe6pr2Km7Q8Z5PDqz5zZQ3e\",\"name\":\"Cloud\",\"sym…",
-     "cached": true,
-     "letter": "I"
-    },
-    {
-     "source": "coingecko",
-     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
-     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk/transfers?token=CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu&direction=out&from=2025-09-18&to=2025-10-17",
-     "status": 200,
-     "ms": 1120,
-     "at": "2026-12-02T13:17:16.641Z",
-     "sha256": "254077face305abd7b6b82de5d9dd91612decbbdde739a2efabd8275eb30a016",
-     "excerpt": "{\"data\":[{\"id\":\"solana_369983611_1jind5sE6cyqsacw9wY3XKNJbZ5kEgnC2nG5sqwSJkQx85qTo5ugWBaZ7r7hmT5EfpJWcBgehXpJXWbXQiAwAnz_3_1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":369983611,\"tx_hash\":\"1jind5sE6cyqsacw9wY3XKNJbZ5kEgnC2nG5sqwSJkQx85qTo5ugWBaZ7r7hmT5EfpJWcBgehXpJXWbXQiAwAnz\",\"direction\":\"out\",\"token_address\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"amount_raw\":\"26399648365000000\",\"amount\":\"26399648.365\",\"block_timestamp\":\"2025-09-29T06:07:36Z\",\"from_address\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"to_address\":\"DEnpgmzoAGKXjRCGoLTALm91XMAw88q6npDHPRAmMQj1\",\"name\":\"Clou…",
-     "cached": true,
-     "letter": "J"
-    },
-    {
-     "source": "coingecko",
-     "label": "Coingecko transfers out since the filing (16 windows of ≤ 30 days, 16 pages)",
-     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk/transfers?token=CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu&direction=out&from=2025-10-18&to=2025-11-16",
-     "status": 200,
-     "ms": 819,
-     "at": "2026-12-02T13:17:17.460Z",
-     "sha256": "12bb41ac4d9c5c8d07b1f241a83a1e473aa615b22595a17ba984c915e13b2335",
-     "excerpt": "{\"data\":[{\"id\":\"solana_377673032_3ARqyXFFbCca8CnrwYnKxYs32g8Szm1GHD7dwPx5mujLSG2Y8tgKq8Ca6CZF3cWg19ZUYA3f7JxhRrLwfHn87ECq_3_1_out\",\"type\":\"transfer\",\"attributes\":{\"block_number\":377673032,\"tx_hash\":\"3ARqyXFFbCca8CnrwYnKxYs32g8Szm1GHD7dwPx5mujLSG2Y8tgKq8Ca6CZF3cWg19ZUYA3f7JxhRrLwfHn87ECq\",\"direction\":\"out\",\"token_address\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"amount_raw\":\"26811700000000\",\"amount\":\"26811.7\",\"block_timestamp\":\"2025-11-03T14:56:47Z\",\"from_address\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"to_address\":\"FZvustGADadw8dJ2ornUQPe6pr2Km7Q8Z5PDqz5zZQ3e\",\"name\":\"Cloud\",\"sy…",
-     "cached": true,
-     "letter": "K"
-    }
-   ],
-   "slot": 476881951,
-   "moved": {
-    "since": "2025-08-19",
-    "transfers": 16,
-    "tokens": 68693148.10499999,
-    "usd": 4806253.493462535,
-    "toDeclared": 26399648.365,
-    "capped": false
-   },
-   "decidedBy": [
-    "chain",
-    "coingecko"
-   ],
-   "headline": "86,567,265.84 CLOUD (11.86% of supply)",
-   "said": "Team Operations Multisig 8VE2…6BGk holds CLOUD for this role.",
-   "shows": "The wallet holds 86,567,265.84 CLOUD at slot 476,881,951, about $6.06M. Coingecko's wallet balance agrees. Since the filing date, Coingecko lists 16 outgoing transfers of 68,693,148.1 CLOUD (about $4.81M at today's price), 26,399,648.37 of it to other declared wallets.",
-   "tolerance": "> 0.01% of supply or $1,000",
-   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
+   "exhibits": [],
+   "checkedAt": "2026-12-04T10:07:01.778Z",
+   "withheld": {
+    "notice": "N-0013"
+   }
   },
   {
    "claimId": "cloud-c06",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
    "rule": "W-201",
-   "ruleVersion": 3,
-   "checkedAt": "2026-12-03T07:10:16.237Z",
-   "verdict": "changed",
+   "ruleVersion": 5,
+   "checkedAt": "2026-12-04T10:07:16.517Z",
+   "verdict": "cant_check",
+   "headline": "Never held CLOUD directly",
+   "said": "Community Cold Multisig BdVo…qvD4 holds CLOUD for this role.",
+   "shows": "Never held CLOUD directly",
+   "note": "The wallet holds 0 CLOUD at slot 477,334,276 and its token accounts show no CLOUD movements. The filing labels it \"Community Cold Multisig\" but states no amount. A pool or program address often keeps its tokens in vault accounts owned by another authority, so this is not ruled a difference; the filing would need to name the vault or an amount.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -290,13 +109,13 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 46,
-     "at": "2026-12-03T07:09:52.508Z",
-     "slot": 476881949,
-     "sha256": "429bac996a86d7d9e17cb0e4d0897e389127b0962db2c6b28b4af9f37c6821ec",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881949},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":228586070,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":464}\n",
+     "ms": 250,
+     "at": "2026-12-04T10:06:45.286Z",
+     "slot": 477334198,
+     "sha256": "a7754a7b4b6fe9a0a10911953feb523bec3f5f4d1b659e6421c4ca02849874b4",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477334198},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":228586070,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":139}\n",
      "cached": false,
-     "letter": "L"
+     "letter": "S"
     },
     {
      "source": "solana-rpc",
@@ -312,25 +131,25 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 156,
-     "at": "2026-12-03T07:10:15.040Z",
-     "slot": 476882053,
-     "sha256": "48df2e7d6deacb5a8b669d13add8fa9b4b0fd96e5970b461077a0a4282cfad5f",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476882053,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"9uyCjS84BfeF56WbANu2xHFtrjTe7GsSpLzMJ4adWNXY\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"owner\":\"BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":…",
+     "ms": 244,
+     "at": "2026-12-04T10:07:02.023Z",
+     "slot": 477334276,
+     "sha256": "10441facd3d6168a8ddfb96a6eadc892473cc93622b539fba56eeb5f44b8fb90",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477334276,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"9uyCjS84BfeF56WbANu2xHFtrjTe7GsSpLzMJ4adWNXY\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"owner\":\"BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":false,\"rentEpoch\":18446744073709551615,\"space\":…",
      "cached": false,
-     "letter": "M"
+     "letter": "T"
     },
     {
      "source": "coingecko",
      "label": "Wallet token balances",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4/balances?networks=solana",
      "status": 200,
-     "ms": 998,
-     "at": "2026-12-03T07:10:16.039Z",
-     "sha256": "016dd82bd094201e570d3abde0ffa9788ee1f22c3b2cc9962998708a41891b17",
-     "excerpt": "{\"data\":{\"id\":\"BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4\",\"total_value_usd\":\"19.1577834706185\",\"total_holdings\":7,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"19.1577834706185\",\"holdings\":7,\"last_updated_at\":\"2026-12-03T07:09:26Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"228586070\",\"balance\":\"0.22858607\",\"price_usd\":\"67.8726441474\",\"value_usd\":\"…",
-     "cached": false,
-     "letter": "N"
+     "ms": 1052,
+     "at": "2026-12-04T05:27:08.608Z",
+     "sha256": "45ff5643c62246b046c777ea171bf20dd585626b1879e9f55d8372a46568bc7d",
+     "excerpt": "{\"data\":{\"id\":\"BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4\",\"total_value_usd\":\"19.3116136717925\",\"total_holdings\":7,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"19.3116136717925\",\"holdings\":7,\"last_updated_at\":\"2026-12-04T05:26:52Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"11111111111111111111111111111111\",\"token_type\":\"native\",\"name\":\"Solana\",\"symbol\":\"SOL\",\"decimals\":9,\"coingecko_coin_id\":\"solana\",\"balance_raw\":\"228586070\",\"balance\":\"0.22858607\",\"price_usd\":\"68.393278836\",\"value_usd\":\"1…",
+     "cached": true,
+     "letter": "U"
     },
     {
      "source": "solana-rpc",
@@ -342,63 +161,93 @@
        "limit": 1000
       }
      ],
-     "url": "https://api.mainnet-beta.solana.com",
-     "ms": 185,
-     "at": "2026-12-03T07:10:16.225Z",
-     "sha256": "21820d5c0b405d429cecd7663bffa4f4ca02a108b5d1f80047812bec37e579b9",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1791254607,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4hrhHhkFxuJUt175ntcg3HTCN45NULo9FNXhMgyUP3EpHCfqBhLeuzUMJjPU1TSCjsxJx6PSgKRXgLUVWvDHgU9H\",\"slot\":453770313,\"transactionIndex\":401},{\"blockTime\":1730007720,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"5rQbpLKyrPdNGH8NqnEgFan4q8pFjgEYu6njGNXrt2iCLRDfDnmnwePFSqiZcJczhfhfS6pzzibfTDPDtbAFQkJ7\",\"slot\":297937844,\"transactionIndex\":302},{\"blockTime\":1721674150,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"5esLCEL4GTurrKgqJfiQEJr4Ran8J1u6…",
+     "url": "https://solana-rpc.publicnode.com",
+     "ms": 236,
+     "at": "2026-12-04T10:07:02.270Z",
+     "sha256": "50c96d478d52fd41170b2bebeefbba4a8478f2fe6ea8b1257177ecff7b328790",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[],\"id\":150}\n",
      "cached": false,
-     "letter": "O"
+     "letter": "V"
     },
     {
      "source": "solana-rpc",
-     "label": "getTransaction, 47 calls: token-balance change of the wallet in each",
-     "method": "getTransaction",
+     "label": "The holder's own signatures (to find token accounts it closed or replaced)",
+     "method": "getSignaturesForAddress",
+     "params": [
+      "BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
+      {
+       "limit": 1000
+      }
+     ],
      "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-03T07:10:16.236Z",
-     "excerpt": "13 transactions changed the balance (1 burn)",
-     "explorer": "https://explorer.solana.com/tx/4hrhHhkFxuJUt175ntcg3HTCN45NULo9FNXhMgyUP3EpHCfqBhLeuzUMJjPU1TSCjsxJx6PSgKRXgLUVWvDHgU9H",
-     "letter": "P"
-    }
-   ],
-   "slot": 476882053,
-   "timeline": [
-    {
-     "at": "2024-07-13T15:09:35.000Z",
-     "tx": "3AWbJ79pyP7uoGngHZ96gdE6E2x6vrYCXxqajrdZKyMc9VL2KJPbDVZWjAwfK9nmAuf3ioj4WYbL9xZcJcubXxWo",
-     "change": 400000000,
-     "balanceAfter": 400000000,
-     "counterparty": null,
-     "counterpartyDeclared": null
+     "ms": 499,
+     "at": "2026-12-04T10:07:02.769Z",
+     "sha256": "58efef12f5a35c7a61dd6f168de737f6b2644164d35e1671d1080cda721e0d1a",
+     "excerpt": "66 transactions read",
+     "cached": false,
+     "letter": "W"
     },
     {
-     "at": "2026-10-06T02:43:27.000Z",
-     "tx": "4hrhHhkFxuJUt175ntcg3HTCN45NULo9FNXhMgyUP3EpHCfqBhLeuzUMJjPU1TSCjsxJx6PSgKRXgLUVWvDHgU9H",
-     "change": -250000000.06619918,
-     "balanceAfter": 0,
-     "counterparty": null,
-     "counterpartyDeclared": null,
-     "kind": "burn",
-     "via": "Squads"
+     "source": "solana-rpc",
+     "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://solana-rpc.publicnode.com",
+     "at": "2026-12-04T10:07:16.517Z",
+     "excerpt": "0 balance changes",
+     "letter": "X"
     }
    ],
-   "note": "The reserve was burned after the filing; nothing is asked of the issuer.",
-   "headline": "0 CLOUD since 6 Oct 2026; 250M burned on 6 Oct 2026",
-   "said": "Community Cold Multisig BdVo…qvD4 holds CLOUD for this role.",
-   "shows": "The wallet holds 0 CLOUD at slot 476,882,053. On the filing date, 19 Aug 2025, it held 250,000,000.07 CLOUD. It peaked at 400,000,000 CLOUD on 13 Jul 2024. Since the filing: 250,000,000.07 burned on 6 Oct 2026. A burn removes the tokens from supply; nobody received them. Before the filing its largest outflows were 150,000,000 to DW5V…Vcmb (declared: Community Operations Multisig) on 16 Jul 2024; 31,971,276.71 to 8VE2…6BGk (declared: Team Operations Multisig) on 22 Jul 2024.",
-   "decidedBy": [
-    "chain"
-   ],
-   "rulingHash": "b5be4fb6144485dd1864c10e0dd409aa4dd56740dd323a9f82f82ea05be4f941"
+   "decidedBy": [],
+   "cgAsOf": "2026-12-04T05:27:08.608Z",
+   "evidenceRoot": "b57d6e2578fc07f9f165649980b63c69451b16d50ecb0dc646cd9be6a924b7d1",
+   "rulingHash": "5e20128b1321cd2173b31b1009eabd431c395bf61e713ac6d32c4711bd2f6ebe"
   },
   {
-   "claimId": "withheld-claim",
+   "claimId": "held-bddf6972",
    "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
    "slug": "cloud",
-   "rule": "W-201",
-   "ruleVersion": 3,
-   "checkedAt": "2026-12-03T07:10:16.655Z",
-   "verdict": "changed",
+   "rule": "",
+   "ruleVersion": 0,
+   "verdict": "under_review",
+   "headline": "Under review (N-0012)",
+   "said": "",
+   "shows": "Notice N-0012 is under review. What it says is published only after a hand check and 48 hours' notice to the issuer.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "checkedAt": "2026-12-04T10:07:25.276Z",
+   "withheld": {
+    "notice": "N-0012"
+   }
+  },
+  {
+   "claimId": "cloud-c08",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "rule": "S-105",
+   "ruleVersion": 2,
+   "checkedAt": "2026-12-04T10:07:25.276Z",
+   "verdict": "cant_check",
+   "headline": "Schedule not complete enough to compute",
+   "said": "Schedule: 12-month cliff, 24-month vest.",
+   "shows": "Schedule not complete enough to compute",
+   "note": "Needs launch amount, vesting length, total and start date in the filing.",
+   "explanationRequested": false,
+   "exhibits": [],
+   "decidedBy": [],
+   "rulingHash": "27ab70bad0014833cbb08ef3fef6254437bb2ec4ac7bb6dc9e368d7f8f441d34"
+  },
+  {
+   "claimId": "cloud-c09",
+   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
+   "slug": "cloud",
+   "rule": "M-501",
+   "ruleVersion": 1,
+   "checkedAt": "2026-12-04T10:07:25.286Z",
+   "verdict": "cant_check",
+   "headline": "Loan wallet declared (Team Operations Multisig); loans not matched",
+   "said": "A market maker was lent 36,971,318.71 CLOUD.",
+   "shows": "Loan wallet declared (Team Operations Multisig); loans not matched",
+   "note": "The filing names the Team Operations Multisig (8VE2…6BGk) as the wallet used for market-maker loans: \"Team Ops Multisig: used for day-to-day operations involving CLOUD under the ambit of the team eg MM loans.\" Its history shows no outflow to a wallet the filing doesn't declare. The filing gives no recipient, date or wallet for each loan, so the 36,971,318.71 CLOUD can't be matched to these transfers.",
    "explanationRequested": false,
    "exhibits": [
     {
@@ -406,7 +255,7 @@
      "label": "Account record (exists, owner program)",
      "method": "getAccountInfo",
      "params": [
-      "Ay1sXM9gG1ZFARXr1TowweUyhbZrj3BMcX5Zb4HgbcKr",
+      "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
       {
        "encoding": "base64",
        "dataSlice": {
@@ -416,67 +265,20 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 122,
-     "at": "2026-12-03T07:09:52.630Z",
-     "slot": 476881949,
-     "sha256": "bc52aedf1a86e545f0317de70d5fdcdf60ffc692083b03e6d6f3f1f8dd708c08",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881949},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":465}\n",
+     "ms": 223,
+     "at": "2026-12-04T10:06:45.036Z",
+     "slot": 477334196,
+     "sha256": "137e4e0dc0b481e5d5024a11c31d077837d0e9c55525fe2e895d37e3c0ba928d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477334196},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":94078681,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":138}\n",
      "cached": false,
-     "letter": "Q"
-    },
-    {
-     "source": "solana-rpc",
-     "label": "Token account (mint, owner, amount)",
-     "method": "getAccountInfo",
-     "params": [
-      "Ay1sXM9gG1ZFARXr1TowweUyhbZrj3BMcX5Zb4HgbcKr",
-      {
-       "encoding": "jsonParsed"
-      }
-     ],
-     "url": "https://api.mainnet-beta.solana.com",
-     "ms": 118,
-     "at": "2026-12-03T07:09:52.748Z",
-     "slot": 476881949,
-     "sha256": "249a9585114ab90dca4c69523d0675cfa2110a43200a3095bc4d3369e0f6c0f8",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881949},\"value\":{\"data\":{\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"owner\":\"DW5VgWAyTiPt8NN5S61NWiKEzVizVWuTtZjJeUovVcmb\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"0\",\"decimals\":9,\"uiAmount\":0.0,\"uiAmountString\":\"0\"}},\"type\":\"account\"},\"program\":\"spl-token\",\"space\":165},\"executable\":false,\"lamports\":2039280,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":165}},\"id\":466}\n",
-     "cached": false,
-     "letter": "R"
-    },
-    {
-     "source": "solana-rpc",
-     "label": "Every signature on the wallet's token account",
-     "method": "getSignaturesForAddress",
-     "params": [
-      "Ay1sXM9gG1ZFARXr1TowweUyhbZrj3BMcX5Zb4HgbcKr",
-      {
-       "limit": 1000
-      }
-     ],
-     "url": "https://api.mainnet-beta.solana.com",
-     "ms": 238,
-     "at": "2026-12-03T07:10:16.475Z",
-     "sha256": "9f10c2b6e03645a814fbe1b48fb467e109b4aa5e77d7021fba912265a1b22554",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1791254667,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3Yt4pQ5jNKtNkkCSBUNHNGpdY2eeJ5ydLkBbnkhpL7ZezxbcfopbYivwAQfwFXZgJttKRe6UFgeQFXR6PvoTf5NZ\",\"slot\":453770539,\"transactionIndex\":641},{\"blockTime\":1788349296,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"E3UwjYCaWS76KUh16YcuLSJJ7PVG9NDGtLmNZEFsqDf3PnnaeqXnoQZVPcBL51LiTyhoeKRe8xLZJzyz8jhKMwf\",\"slot\":443687875,\"transactionIndex\":86},{\"blockTime\":1788167757,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"V2EJ3JpBJEKibA15SfiaNGwkw2y2QkssEk…",
-     "cached": false,
-     "letter": "S"
-    },
-    {
-     "source": "solana-rpc",
-     "label": "getTransaction, 63 calls: token-balance change of the wallet in each",
-     "method": "getTransaction",
-     "url": "https://api.mainnet-beta.solana.com",
-     "at": "2026-12-03T07:10:16.486Z",
-     "excerpt": "49 transactions changed the balance (1 burn)",
-     "explorer": "https://explorer.solana.com/tx/3Yt4pQ5jNKtNkkCSBUNHNGpdY2eeJ5ydLkBbnkhpL7ZezxbcfopbYivwAQfwFXZgJttKRe6UFgeQFXR6PvoTf5NZ",
-     "letter": "T"
+     "letter": "AI"
     },
     {
      "source": "solana-rpc",
      "label": "Token accounts held by the wallet for this mint",
      "method": "getTokenAccountsByOwner",
      "params": [
-      "A9Z2mcWvZ1qg4ZLUEpgD4BxeeWSx7WyQzkbXy1eRpUpC",
+      "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
       {
        "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu"
       },
@@ -485,105 +287,40 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 66,
-     "at": "2026-12-03T07:10:16.553Z",
-     "slot": 476882060,
-     "sha256": "7faa27699afc2d549dda08f7ca2f55e9ebe8deb09fe4023528488e55d52b7543",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":476882060,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"Gq1DP2cx1TcDDtmp13aApgtfGjLdDdUS5wRag2ZMrXs4\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"owner\":\"A9Z2mcWvZ1qg4ZLUEpgD4BxeeWSx7WyQzkbXy1eRpUpC\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"3509497162825055\",\"decimals\":9,\"uiAmount\":3509497.162825055,\"uiAmountString\":\"3509497.162825055\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":fa…",
+     "ms": 345,
+     "at": "2026-12-04T10:06:47.582Z",
+     "slot": 477334207,
+     "sha256": "b723b1160e91f66d42ab8839e8f380e2807e5c7d61360a2c88863849297e10f1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477334207,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"EVABZeauZgUphyQR4Nvvy11kJ4dofAxuu8zaFxcruQEE\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"owner\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"86567265839649265\",\"decimals\":9,\"uiAmount\":86567265.83964926,\"uiAmountString\":\"86567265.839649265\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":…",
      "cached": false,
-     "letter": "U"
+     "letter": "AJ"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk/balances?networks=solana",
+     "status": 200,
+     "ms": 811,
+     "at": "2026-12-04T05:20:39.734Z",
+     "sha256": "a4cee99a05d59657f225899aa2f5ebeae18629a074909ec0ff1537a062811a35",
+     "excerpt": "{\"data\":{\"id\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"total_value_usd\":\"5313914.5433653\",\"total_holdings\":24,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"5313914.5433653\",\"holdings\":24,\"last_updated_at\":\"2026-12-04T05:20:26Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"token_type\":\"spl\",\"name\":\"Cloud\",\"symbol\":\"CLOUD\",\"decimals\":9,\"coingecko_coin_id\":\"sanctum-2\",\"balance_raw\":\"86567265839649265\",\"balance\":\"86567265.839649265\",\"price_usd\":…",
+     "cached": true,
+     "letter": "AK"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://solana-rpc.publicnode.com",
+     "at": "2026-12-04T10:07:01.776Z",
+     "excerpt": "0 balance changes",
+     "letter": "AL"
     }
    ],
-   "slot": 476881949,
-   "timeline": [
-    {
-     "at": "2024-07-16T10:09:25.000Z",
-     "tx": "3ZRKX8ym8xkGsCb9y78sLhy5au8JCiQyEBWRabX2W3HPXb53tttjLx24o7uHV1rqfT9o11NP5j6dTbMHSHYQA68C",
-     "change": 150000000,
-     "balanceAfter": 150000000,
-     "counterparty": "BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
-     "counterpartyDeclared": "Community Cold Multisig",
-     "via": "Squads"
-    },
-    {
-     "at": "2025-09-03T04:12:27.000Z",
-     "tx": "gfiE9KFManjLMpr1Tfyir8qKg8SwoHaFJnNhvmV3oKCRhyG5XRa9sjDnKRVBvV7py2HBMSCtRActMwQPMhN7rSy",
-     "change": -14998379.050874118,
-     "balanceAfter": 24321837.531252306,
-     "counterparty": "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
-     "counterpartyDeclared": "Team Operations Multisig",
-     "via": "Squads"
-    },
-    {
-     "at": "2026-08-21T06:49:40.000Z",
-     "tx": "3Livt4fSTjx6wDqNdSj4kc8uEGQctkrPgX3NHkNpHUnsWMCX9NBzkepDpeNCcMs9xFidgTxMxS3xpkiMnuGtdmF1",
-     "change": -15000000.000000002,
-     "balanceAfter": 9321837.531252304,
-     "counterparty": "A9Z2mcWvZ1qg4ZLUEpgD4BxeeWSx7WyQzkbXy1eRpUpC",
-     "counterpartyDeclared": null,
-     "via": "Squads"
-    },
-    {
-     "at": "2026-09-02T11:41:36.000Z",
-     "tx": "E3UwjYCaWS76KUh16YcuLSJJ7PVG9NDGtLmNZEFsqDf3PnnaeqXnoQZVPcBL51LiTyhoeKRe8xLZJzyz8jhKMwf",
-     "change": -17270689.81874919,
-     "balanceAfter": 9321837.531252302,
-     "counterparty": "DEnpgmzoAGKXjRCGoLTALm91XMAw88q6npDHPRAmMQj1",
-     "counterpartyDeclared": "Team Cold Multisig",
-     "via": "Squads"
-    },
-    {
-     "at": "2026-10-06T02:44:27.000Z",
-     "tx": "3Yt4pQ5jNKtNkkCSBUNHNGpdY2eeJ5ydLkBbnkhpL7ZezxbcfopbYivwAQfwFXZgJttKRe6UFgeQFXR6PvoTf5NZ",
-     "change": -9321837.531252302,
-     "balanceAfter": 0,
-     "counterparty": null,
-     "counterpartyDeclared": null,
-     "kind": "burn",
-     "via": "Squads"
-    }
-   ],
-   "note": "The address is itself a token account, owned by DW5V…Vcmb.",
-   "headline": "0 CLOUD since 6 Oct 2026; 15M left on 21 Aug 2026 for an undeclared wallet, 17.27M to declared Team Cold Multisig on 2 Sep 2026, 9.32M burned on 6 Oct 2026",
-   "said": "Community Operations Multisig Ay1s…bcKr holds CLOUD for this role.",
-   "shows": "The wallet holds 0 CLOUD at slot 476,881,949. On the filing date, 19 Aug 2025, it held 39,320,216.58 CLOUD. It peaked at 150,000,000 CLOUD on 16 Jul 2024. Since the filing: 14,998,379.05 to 8VE2…6BGk (declared: Team Operations Multisig) on 3 Sep 2025; 15,000,000 to A9Z2…pUpC on 21 Aug 2026; 17,270,689.82 to DEnp…MQj1 (declared: Team Cold Multisig) on 2 Sep 2026; 9,321,837.53 burned on 6 Oct 2026. A burn removes the tokens from supply; nobody received them. Before the filing its largest outflows were 100,000,000 to 3d5a…BrQE on 16 Jul 2024; 15,000,000 to 5jbz…14cv on 20 May 2025. The largest outflow to a wallet this filing doesn't declare, 15,000,000 to A9Z2…pUpC (9R2CZD…861XqJ), is held there as 3,509,497.16 CLOUD now; only the issuer can say whether it is a successor wallet.",
-   "decidedBy": [
-    "chain"
-   ],
-   "rulingHash": "0000000000000000000000000000000000000000000000000000000000000000"
-  },
-  {
-   "claimId": "cloud-c08",
-   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
-   "slug": "cloud",
-   "rule": "S-105",
-   "ruleVersion": 1,
-   "checkedAt": "2026-12-03T07:10:16.656Z",
-   "verdict": "cant_check",
-   "headline": "Schedule not complete enough to compute",
-   "said": "Schedule: 12-month cliff, 24-month vest.",
-   "shows": "Schedule not complete enough to compute",
-   "note": "Needs launch amount, vesting length, total and start date in the filing.",
-   "explanationRequested": false,
-   "exhibits": [],
    "decidedBy": [],
-   "rulingHash": "73da9904ff68ae4b8019d31a40d61caf463b4a52ef60748ea5a109f28f58767b"
-  },
-  {
-   "claimId": "cloud-c09",
-   "filingId": "930a3f1d-77e3-4c04-b35f-8c23f58deeac",
-   "slug": "cloud",
-   "rule": "M-501",
-   "ruleVersion": 1,
-   "checkedAt": "2026-12-03T07:10:16.656Z",
-   "verdict": "cant_check",
-   "headline": "No loan wallet declared",
-   "said": "A market maker was lent 36,971,318.71 CLOUD.",
-   "shows": "No loan wallet declared",
-   "explanationRequested": false,
-   "exhibits": [],
-   "decidedBy": [],
-   "rulingHash": "0f46618014043a138d61c2514feca4690ef6341158e354362abe51fddda41ae6"
+   "cgAsOf": "2026-12-04T05:20:39.734Z",
+   "evidenceRoot": "3955ace2ba2c5911ba7a5a9fe25b37fb60c6fc34f730c2174c3cd4a84ddd81df",
+   "rulingHash": "3cdd91f3205d0fca7663ccd6a0f057d69655968d72abc39387dfa07c69ae74df"
   },
   {
    "claimId": "cloud-c10",
@@ -591,15 +328,85 @@
    "slug": "cloud",
    "rule": "M-501",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T07:10:16.656Z",
+   "checkedAt": "2026-12-04T10:07:25.287Z",
    "verdict": "cant_check",
-   "headline": "No loan wallet declared",
+   "headline": "Loan wallet declared (Team Operations Multisig); loans not matched",
    "said": "MetaDAO has a market-making agreement; the filing gives no size for it.",
-   "shows": "No loan wallet declared",
+   "shows": "Loan wallet declared (Team Operations Multisig); loans not matched",
+   "note": "The filing names the Team Operations Multisig (8VE2…6BGk) as the wallet used for market-maker loans: \"Team Ops Multisig: used for day-to-day operations involving CLOUD under the ambit of the team eg MM loans.\" Its history shows no outflow to a wallet the filing doesn't declare. The filing gives no recipient, date or wallet for each loan, so the loan can't be matched to these transfers.",
    "explanationRequested": false,
-   "exhibits": [],
+   "exhibits": [
+    {
+     "source": "solana-rpc",
+     "label": "Account record (exists, owner program)",
+     "method": "getAccountInfo",
+     "params": [
+      "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
+      {
+       "encoding": "base64",
+       "dataSlice": {
+        "offset": 0,
+        "length": 0
+       }
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 223,
+     "at": "2026-12-04T10:06:45.036Z",
+     "slot": 477334196,
+     "sha256": "137e4e0dc0b481e5d5024a11c31d077837d0e9c55525fe2e895d37e3c0ba928d",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477334196},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":94078681,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":138}\n",
+     "cached": false,
+     "letter": "AI"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Token accounts held by the wallet for this mint",
+     "method": "getTokenAccountsByOwner",
+     "params": [
+      "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
+      {
+       "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu"
+      },
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 345,
+     "at": "2026-12-04T10:06:47.582Z",
+     "slot": 477334207,
+     "sha256": "b723b1160e91f66d42ab8839e8f380e2807e5c7d61360a2c88863849297e10f1",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"slot\":477334207,\"apiVersion\":\"4.3.0-beta.2\"},\"value\":[{\"pubkey\":\"EVABZeauZgUphyQR4Nvvy11kJ4dofAxuu8zaFxcruQEE\",\"account\":{\"lamports\":2039280,\"data\":{\"program\":\"spl-token\",\"parsed\":{\"info\":{\"isNative\":false,\"mint\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"owner\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"86567265839649265\",\"decimals\":9,\"uiAmount\":86567265.83964926,\"uiAmountString\":\"86567265.839649265\"}},\"type\":\"account\"},\"space\":165},\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"executable\":…",
+     "cached": false,
+     "letter": "AJ"
+    },
+    {
+     "source": "coingecko",
+     "label": "Wallet token balances",
+     "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk/balances?networks=solana",
+     "status": 200,
+     "ms": 811,
+     "at": "2026-12-04T05:20:39.734Z",
+     "sha256": "a4cee99a05d59657f225899aa2f5ebeae18629a074909ec0ff1537a062811a35",
+     "excerpt": "{\"data\":{\"id\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"type\":\"wallet_balance\",\"attributes\":{\"wallet_address\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"total_value_usd\":\"5313914.5433653\",\"total_holdings\":24,\"networks\":[{\"network\":\"solana\",\"value_usd\":\"5313914.5433653\",\"holdings\":24,\"last_updated_at\":\"2026-12-04T05:20:26Z\"}],\"balances\":[{\"network\":\"solana\",\"address\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"token_type\":\"spl\",\"name\":\"Cloud\",\"symbol\":\"CLOUD\",\"decimals\":9,\"coingecko_coin_id\":\"sanctum-2\",\"balance_raw\":\"86567265839649265\",\"balance\":\"86567265.839649265\",\"price_usd\":…",
+     "cached": true,
+     "letter": "AK"
+    },
+    {
+     "source": "solana-rpc",
+     "label": "getTransaction, 0 calls: token-balance change of the wallet in each",
+     "method": "getTransaction",
+     "url": "https://solana-rpc.publicnode.com",
+     "at": "2026-12-04T10:07:01.776Z",
+     "excerpt": "0 balance changes",
+     "letter": "AL"
+    }
+   ],
    "decidedBy": [],
-   "rulingHash": "d9f80335a2317e8bf881c7261e906ad5360a6e7215c6b9cd19508e4fbe802764"
+   "cgAsOf": "2026-12-04T05:20:39.734Z",
+   "evidenceRoot": "3955ace2ba2c5911ba7a5a9fe25b37fb60c6fc34f730c2174c3cd4a84ddd81df",
+   "rulingHash": "381331e8791f1763a850218c7c03a37445a1fe120083a4ed9018b4eb81eb1234"
   },
   {
    "claimId": "cloud-c15",
@@ -607,13 +414,13 @@
    "slug": "cloud",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T07:10:16.796Z",
+   "checkedAt": "2026-12-04T10:07:25.288Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "SPL Token mint, 729,960,750.8 CLOUD on chain",
+   "headline": "SPL Token mint, 729,960,741.33 CLOUD on chain",
    "said": "The token's mint on Solana is CLoUDK…yHFzAu.",
-   "shows": "A SPL Token mint with 9 decimals; Coingecko maps it to sanctum-2, slot 476,881,870.",
+   "shows": "A SPL Token mint with 9 decimals; Coingecko maps it to sanctum-2, slot 477,334,195.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -627,32 +434,34 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 128,
-     "at": "2026-12-03T07:09:35.587Z",
-     "slot": 476881870,
-     "sha256": "837011524b06f9cc54768bbe2236701c29d6b921be843760dfb327c26577af11",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":476881870},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"729960750804863984\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":19601474848,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":462}\n",
+     "ms": 172,
+     "at": "2026-12-04T10:06:44.785Z",
+     "slot": 477334195,
+     "sha256": "0eececc302175aea07a9417e6ea67c673a5373d29262602bce6f04965d3c7b3f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477334195},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"729960741329282668\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":19601474848,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":137}\n",
      "cached": false,
-     "letter": "V"
+     "letter": "AM"
     },
     {
      "source": "coingecko",
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu/info",
      "status": 200,
-     "ms": 139,
-     "at": "2026-12-03T07:10:16.795Z",
-     "sha256": "1ea6a962e77df4bf24c60e54f9dbc3ebd040d6f84e008a1cbfadac6b1d8f2c9f",
+     "ms": 125,
+     "at": "2026-12-04T05:27:11.472Z",
+     "sha256": "661af5027fbc50600ed8c967326df3aac3f8c9ea73d0f6f618d4568e2dfd53d9",
      "excerpt": "{\"data\":{\"id\":\"solana_CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"type\":\"token\",\"attributes\":{\"address\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"name\":\"Cloud\",\"symbol\":\"CLOUD\",\"decimals\":9,\"image_url\":\"https://coin-images.coingecko.com/coins/images/38485/large/CLOUD_128x128.png?1721331750\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/38485/thumb/CLOUD_128x128.png?1721331750\",\"small\":\"https://coin-images.coingecko.com/coins/images/38485/small/CLOUD_128x128.png?1721331750\",\"large\":\"https://coin-images.coingecko.com/coins/images/38485/large/CLOUD_128x128.png?17213317…",
-     "cached": false,
-     "letter": "W"
+     "cached": true,
+     "letter": "AN"
     }
    ],
-   "slot": 476881870,
+   "slot": 477334195,
    "decidedBy": [
     "chain"
    ],
-   "rulingHash": "0ecd962a769bb76895d8a9b3e93f67436a7bb1a2c2842c6d4b382a42771b7324"
+   "cgAsOf": "2026-12-04T05:27:11.472Z",
+   "evidenceRoot": "9cf279f1d8debe0601de43cbf94837d45211933d0682628121dcdc6a8beeca33",
+   "rulingHash": "8196287481bf7ca6b5e59015d0bbe46dd842699a2ef294561a0430c6e8834527"
   }
  ],
  "struck": [
@@ -748,7 +557,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as withheld-claim"
+      "note": "same type and values as a claim held for hand check"
      }
     ]
    }
@@ -782,7 +591,7 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as withheld-claim"
+      "note": "same type and values as a claim held for hand check"
      }
     ]
    }
@@ -850,33 +659,33 @@
      {
       "rule": "G7 not a duplicate",
       "ok": false,
-      "note": "same type and values as withheld-claim"
+      "note": "same type and values as a claim held for hand check"
      }
     ]
    }
   }
  ],
- "priceUsd": 0.069967,
- "supplyNow": 729960750.804864,
+ "priceUsd": 0.062975,
+ "supplyNow": 729960741.3292826,
  "seal": {
-  "sealId": "S-498984",
-  "tx": "5dSZ5uh7JKGDboahaDZiqsmpXzWCBZFpTYYbAorhUTWdUUsi6g5chiofsNBg1JPDHW8diuDBZb4qHX4reLZdcsuz",
+  "sealId": "S-498994",
+  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
   "cluster": "devnet",
-  "root": "a5b81ac9a63c394c0733b69552ecdb184d77a5be0e8f48bb96d2b20e9fbb13b7"
+  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-03T07:10:16.914Z",
+   "at": "2026-12-04T05:27:11.599Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu/top_holders",
     "status": 200,
-    "ms": 116,
-    "at": "2026-12-03T07:10:16.914Z",
-    "sha256": "d1315b520b1354ae8348832cb6930cacc809aaff72d0b4365220f6fa7ea53030",
-    "excerpt": "{\"data\":{\"id\":\"solana_CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T07:09:42.888Z\",\"holders\":[{\"rank\":1,\"address\":\"How2rJVQCFKP8iabjBXHoJqvFHCmHUHmFUj6HE9on8hs\",\"label\":null,\"amount\":\"126199852.22222222\",\"percentage\":\"17.2886\",\"value\":\"8770202.35\"},{\"rank\":2,\"address\":\"DEnpgmzoAGKXjRCGoLTALm91XMAw88q6npDHPRAmMQj1\",\"label\":null,\"amount\":\"116435205.52819511\",\"percentage\":\"15.9509\",\"value\":\"8091612.59\"},{\"rank\":3,\"address\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"label\":null,\"amount\":\"86567265.83964926\",\"percentage\":\"11.8592\",…",
-    "cached": false
+    "ms": 125,
+    "at": "2026-12-04T05:27:11.599Z",
+    "sha256": "36e203974a830a5132aed1574626185ac225dc0b1cf6e0f4bff28c3ae13cae73",
+    "excerpt": "{\"data\":{\"id\":\"solana_CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T05:20:17.386Z\",\"holders\":[{\"rank\":1,\"address\":\"How2rJVQCFKP8iabjBXHoJqvFHCmHUHmFUj6HE9on8hs\",\"label\":null,\"amount\":\"126199852.22222222\",\"percentage\":\"17.2886\",\"value\":\"7646977.41\"},{\"rank\":2,\"address\":\"DEnpgmzoAGKXjRCGoLTALm91XMAw88q6npDHPRAmMQj1\",\"label\":null,\"amount\":\"116435205.52819511\",\"percentage\":\"15.9509\",\"value\":\"7055296.59\"},{\"rank\":3,\"address\":\"8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk\",\"label\":null,\"amount\":\"86567265.83964926\",\"percentage\":\"11.8592\",…",
+    "cached": true
    },
    "undeclared": [
     {
@@ -885,7 +694,7 @@
      "label": null,
      "amount": 126199852.22222222,
      "percent": 17.2886,
-     "usd": 8770202.35,
+     "usd": 7646977.41,
      "owner": "magnaSHyv8zzKJJmr8NSz5JXmtdGDTTFPEADmvNAwbj",
      "ask": false
     },
@@ -893,9 +702,9 @@
      "rank": 4,
      "address": "C4zcqskHy4Xdd6bJoRVPKHA2VKd3ZXpUrSPJAvjmTNkn",
      "label": null,
-     "amount": 42749371.96275521,
-     "percent": 5.8564,
-     "usd": 2970848.51,
+     "amount": 43306386.668979734,
+     "percent": 5.9327,
+     "usd": 2624115.28,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -905,7 +714,7 @@
      "label": null,
      "amount": 32721061.2546943,
      "percent": 4.4826,
-     "usd": 2273935.53,
+     "usd": 1982706.1,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -915,7 +724,7 @@
      "label": null,
      "amount": 30000000,
      "percent": 4.1098,
-     "usd": 2084836.6,
+     "usd": 1817825.6,
      "owner": null,
      "ask": false
     },
@@ -925,7 +734,7 @@
      "label": null,
      "amount": 28611111.111111112,
      "percent": 3.9195,
-     "usd": 1988316.38,
+     "usd": 1733667.01,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -935,7 +744,7 @@
      "label": null,
      "amount": 28273192.3134205,
      "percent": 3.8732,
-     "usd": 1964832.87,
+     "usd": 1713191.1,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -945,7 +754,7 @@
      "label": null,
      "amount": 16980120.346980225,
      "percent": 2.3262,
-     "usd": 1180025.88,
+     "usd": 1028896.58,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -953,9 +762,9 @@
      "rank": 10,
      "address": "5jbzpJeGZFpPFrwXAdeWn25UJiParK8rayQYJY3r14cv",
      "label": null,
-     "amount": 14342852.65781372,
-     "percent": 1.9649,
-     "usd": 996750.14,
+     "amount": 14341850.522560908,
+     "percent": 1.9647,
+     "usd": 869032.77,
      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
      "ask": false
     }
@@ -964,24 +773,24 @@
    "checked": 10
   },
   "supplyBreakdown": {
-   "at": "2026-12-03T07:10:17.899Z",
+   "at": "2026-12-04T05:27:13.696Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Supply breakdown (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/coins/sanctum-2/supply_breakdown",
     "status": 200,
-    "ms": 83,
-    "at": "2026-12-03T07:10:17.899Z",
-    "sha256": "418b968c6a2785be7743ede980df21e13e51fbd66051954cf11432a241367195",
-    "excerpt": "{\"id\":\"sanctum-2\",\"symbol\":\"sanc\",\"name\":\"Sanctum\",\"supply_data\":{\"total_supply\":729960750.8048818,\"circulating_supply\":488163319.5826596,\"outstanding_supply\":614363172.5409677,\"non_circulating_supply\":241797431.2222222,\"last_updated\":\"2026-12-03T07:09:00.000Z\"},\"non_circulating_wallets\":[{\"address\":\"\",\"label\":\"Team Reserve\",\"balance\":115597579.0,\"percentage_of_total_supply\":15.83613624054962,\"anomaly\":false,\"last_updated\":\"2026-12-03T07:00:00.000Z\"},{\"address\":\"How2rJVQCFKP8iabjBXHoJqvFHCmHUHmFUj6HE9on8hs\",\"label\":\"Magna Vesting\",\"balance\":126199852.2222222,\"percentage_of_total_supply\":17.288…",
-    "cached": false
+    "ms": 100,
+    "at": "2026-12-04T05:27:13.696Z",
+    "sha256": "06de71ea26b13fcc051ce7cb10c0342490d29e03fcab321a51e13eedd919bd92",
+    "excerpt": "{\"id\":\"sanctum-2\",\"symbol\":\"sanc\",\"name\":\"Sanctum\",\"supply_data\":{\"total_supply\":729960741.399307,\"circulating_supply\":488163310.1770848,\"outstanding_supply\":614363162.399307,\"non_circulating_supply\":241797431.2222222,\"last_updated\":\"2026-12-04T05:25:50.000Z\"},\"non_circulating_wallets\":[{\"address\":\"\",\"label\":\"Team Reserve\",\"balance\":115597579.0,\"percentage_of_total_supply\":15.836136444598901,\"anomaly\":false,\"last_updated\":\"2026-12-04T05:00:00.000Z\"},{\"address\":\"How2rJVQCFKP8iabjBXHoJqvFHCmHUHmFUj6HE9on8hs\",\"label\":\"Magna Vesting\",\"balance\":126199852.2222222,\"percentage_of_total_supply\":17.2885…",
+    "cached": true
    },
    "cgWallets": 2,
    "declared": [
     {
      "address": "HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF",
      "role": "Team Cold Multisig",
-     "balance": 0
+     "balance": 116435205.52819513
     },
     {
      "address": "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
@@ -1000,7 +809,121 @@
     }
    ],
    "cgNonCirculating": 241797431.2222222,
-   "declaredSum": 86567265.83964926
+   "declaredSum": 203002471.3678444,
+   "cgCirculating": 488163310.1770848,
+   "cgTotal": 729960741.399307,
+   "impliedNonCirculating": 241797431.2222222
+  },
+  "nonCirculating": {
+   "at": "2026-12-04T05:27:13.595Z",
+   "rule": "C-102",
+   "verdict": "cant_check",
+   "headline": "Coingecko counts 241.8M as not circulating; the filing declares wallets holding 203M",
+   "shows": "Coingecko lists 729,960,741.4 CLOUD total and 488,163,310.18 circulating, so 241,797,431.22 not circulating. The 4 wallets this filing declares as locked, team, treasury or reserve hold 203,002,471.37 CLOUD on chain now. The gap is 38,794,959.85 CLOUD (5.31% of supply, about $2.44M). Coingecko counts more as not circulating than the filing declares: the rest is allocations the filing does not declare as wallets, which is not a difference and not reported as one.",
+   "cgTotal": 729960741.399307,
+   "cgCirculating": 488163310.1770848,
+   "impliedNonCirculating": 241797431.2222222,
+   "declaredSum": 203002471.3678444,
+   "wallets": [
+    {
+     "address": "HtDHJ7P8fuMa9SkAK13qeQQUMraeLDmScpEWEoQCvsQF",
+     "role": "Team Cold Multisig",
+     "balance": 116435205.52819513
+    },
+    {
+     "address": "8VE2uJkoheDbJd9rCyKzfXmiMqAS4o1B3XGshEh86BGk",
+     "role": "Team Operations Multisig",
+     "balance": 86567265.83964926
+    },
+    {
+     "address": "BdVocCXHMpTdcPi8kYpBzK4MJXAn5KzcehGxhMBJqvD4",
+     "role": "Community Cold Multisig",
+     "balance": 0
+    },
+    {
+     "address": "Ay1sXM9gG1ZFARXr1TowweUyhbZrj3BMcX5Zb4HgbcKr",
+     "role": "Community Operations Multisig",
+     "balance": 0
+    }
+   ],
+   "gap": 38794959.854377806,
+   "gapPercentOfSupply": 5.3146638795575365,
+   "gapUsd": 2443112.5968294423,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko): total and circulating supply",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/sanctum-2?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 196,
+     "at": "2026-12-04T05:27:13.595Z",
+     "sha256": "6e5ef2dc41c8cc8d3ed83a531fb3931fd8d3c2dad167923ed4ac0c924dafd810",
+     "excerpt": "{\"id\":\"sanctum-2\",\"symbol\":\"sanc\",\"name\":\"Sanctum\",\"web_slug\":\"cloud\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Liquid Staking Governance Tokens\",\"LSDFi\",\"Liquid Staking\",\"Governance\"],\"preview_listin…",
+     "cached": true
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 172,
+     "at": "2026-12-04T10:06:44.785Z",
+     "slot": 477334195,
+     "sha256": "0eececc302175aea07a9417e6ea67c673a5373d29262602bce6f04965d3c7b3f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477334195},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"729960741329282668\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":19601474848,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":137}\n",
+     "cached": false,
+     "letter": "AM"
+    }
+   ]
+  },
+  "cgVsChain": {
+   "at": "2026-12-04T05:27:13.595Z",
+   "platforms": [
+    "solana"
+   ],
+   "multichain": false,
+   "chainSupply": 729960741.3292826,
+   "cgTotal": 729960741.399307,
+   "cgCirculating": 488163310.1770848,
+   "totalGapPercent": 9.592895505536239e-9,
+   "exhibits": [
+    {
+     "source": "coingecko",
+     "label": "Coin record (Coingecko)",
+     "url": "https://pro-api.coingecko.com/api/v3/coins/sanctum-2?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+     "status": 200,
+     "ms": 196,
+     "at": "2026-12-04T05:27:13.595Z",
+     "sha256": "6e5ef2dc41c8cc8d3ed83a531fb3931fd8d3c2dad167923ed4ac0c924dafd810",
+     "excerpt": "{\"id\":\"sanctum-2\",\"symbol\":\"sanc\",\"name\":\"Sanctum\",\"web_slug\":\"cloud\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":9,\"contract_address\":\"CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Solana Ecosystem\",\"Liquid Staking Governance Tokens\",\"LSDFi\",\"Liquid Staking\",\"Governance\"],\"preview_listin…",
+     "cached": true
+    },
+    {
+     "source": "solana-rpc",
+     "label": "Mint account (supply, mint and freeze authority)",
+     "method": "getAccountInfo",
+     "params": [
+      "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
+      {
+       "encoding": "jsonParsed"
+      }
+     ],
+     "url": "https://api.mainnet-beta.solana.com",
+     "ms": 172,
+     "at": "2026-12-04T10:06:44.785Z",
+     "slot": 477334195,
+     "sha256": "0eececc302175aea07a9417e6ea67c673a5373d29262602bce6f04965d3c7b3f",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477334195},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":9,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"729960741329282668\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":19601474848,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":137}\n",
+     "cached": false,
+     "letter": "AM"
+    }
+   ]
   }
  }
 }

@@ -1,8 +1,8 @@
 {
  "filingId": "33b8013f-1e18-418a-97a1-0a28a61ef0f1",
  "slug": "sworn-demo",
- "ruledAt": "2026-12-04T01:33:37.250Z",
- "runId": "run-20261204T013329Z",
+ "ruledAt": "2026-12-04T10:57:33.990Z",
+ "runId": "run-20261204T105727Z",
  "counts": {
   "holds": 10,
   "differs": 0,
@@ -99,7 +99,7 @@
    "slug": "sworn-demo",
    "rule": "W-202",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-04T01:33:37.245Z",
+   "checkedAt": "2026-12-04T10:57:33.986Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Cured: 5,000,000 EXHBT returned",
@@ -121,11 +121,11 @@
       }
      ],
      "url": "https://api.devnet.solana.com",
-     "ms": 147,
-     "at": "2026-12-04T01:33:35.797Z",
-     "slot": 529220192,
-     "sha256": "5dff28cf880ee340406041033f82956ec58ad7ea317e15cbb2dd6b5d2ff3b867",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529220192},\"value\":null},\"id\":2}\n",
+     "ms": 35,
+     "at": "2026-12-04T10:57:32.121Z",
+     "slot": 529361065,
+     "sha256": "edb79913b7873f18db18fdc45bb6a9ffb5d5defa2b84decbc418071038064095",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529361065},\"value\":null},\"id\":3}\n",
      "cached": false,
      "letter": "D"
     },
@@ -143,11 +143,11 @@
       }
      ],
      "url": "https://api.devnet.solana.com",
-     "ms": 252,
-     "at": "2026-12-04T01:33:36.049Z",
-     "slot": 529220193,
-     "sha256": "dff25962aaed317f7eda0f264b126f28a22bdeedd2323718990abd9b35f3c7ca",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529220193},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"250000000000000\",\"decimals\":6,\"uiAmount\":250000000.0,\"uiAmountString\":\"250000000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":1844674…",
+     "ms": 259,
+     "at": "2026-12-04T10:57:32.381Z",
+     "slot": 529361067,
+     "sha256": "212489015b49dea2f965aefbc993d0d9b89011480f6dbbaa26e6f0ea2e5f4a28",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":529361067},\"value\":[{\"account\":{\"data\":{\"parsed\":{\"info\":{\"extensions\":[{\"extension\":\"immutableOwner\"}],\"isNative\":false,\"mint\":\"DT9SjdPphTLEhjt9YawPbj45xWgjD9uiT6NzZfLG8Eoy\",\"owner\":\"B4PgnRvwNd1eY6JVf2em2nC7C52QMASQdRE6mRBEGmGC\",\"state\":\"initialized\",\"tokenAmount\":{\"amount\":\"250000000000000\",\"decimals\":6,\"uiAmount\":250000000.0,\"uiAmountString\":\"250000000\"}},\"type\":\"account\"},\"program\":\"spl-token-2022\",\"space\":170},\"executable\":false,\"lamports\":767350,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":1844674…",
      "cached": false,
      "letter": "E"
     },
@@ -162,8 +162,8 @@
       }
      ],
      "url": "https://api.devnet.solana.com",
-     "ms": 609,
-     "at": "2026-12-04T01:33:36.661Z",
+     "ms": 602,
+     "at": "2026-12-04T10:57:32.987Z",
      "sha256": "fcab35e688ca1da7b76889b023ae74f140dec4496b6b1affb5ab0ad9d2c3610f",
      "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1796335568,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2jQAsJMgzEBFKfwmAyRVDG8ZG1tozkt5nEBgqGZFyJv2jgmTUGLcHCqrhAzh3VhxKv92asKeKaJEVg1tq4ScKgPs\",\"slot\":529168385,\"transactionIndex\":4},{\"blockTime\":1796335431,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"R77bY6GfNxujfkok7vTNeeditQy271J8asFwcZPZJm8Zf4qzbFndYkkCyJcNQopX9W7R1EQJAMx8XcXgic34DAM\",\"slot\":529167819,\"transactionIndex\":6},{\"blockTime\":1796334920,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"zpuBnaZnRfJL3iEwYZYoLipGmzDrPYG2gYz1w…",
      "cached": false,
@@ -180,8 +180,8 @@
       }
      ],
      "url": "https://api.devnet.solana.com",
-     "ms": 456,
-     "at": "2026-12-04T01:33:37.119Z",
+     "ms": 454,
+     "at": "2026-12-04T10:57:33.443Z",
      "sha256": "cb25e46ad4afd75669d79e10a4d2c05f508570bea27b67810bceda6b67611319",
      "excerpt": "0 transactions read",
      "cached": false,
@@ -192,12 +192,12 @@
      "label": "getTransaction, 24 calls: token-balance change of the wallet in each",
      "method": "getTransaction",
      "url": "https://api.devnet.solana.com",
-     "at": "2026-12-04T01:33:37.174Z",
+     "at": "2026-12-04T10:57:33.955Z",
      "excerpt": "24 balance changes; newest 24 of 63 read",
      "letter": "H"
     }
    ],
-   "slot": 529220193,
+   "slot": 529361067,
    "timeline": [
     {
      "at": "2026-12-03T21:17:36.000Z",

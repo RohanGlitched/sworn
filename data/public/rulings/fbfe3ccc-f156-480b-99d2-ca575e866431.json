@@ -1,8 +1,8 @@
 {
  "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
  "slug": "kamino",
- "ruledAt": "2026-12-03T22:17:28.002Z",
- "runId": "run-20261203T221608Z",
+ "ruledAt": "2026-12-04T09:07:50.711Z",
+ "runId": "run-20261204T090516Z",
  "counts": {
   "holds": 12,
   "differs": 0,
@@ -25,7 +25,7 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:23.497Z",
+   "checkedAt": "2026-12-04T09:07:46.201Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Upgrade authority of 2 declared programs",
@@ -48,10 +48,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 48,
-     "at": "2026-12-03T22:17:18.937Z",
-     "slot": 477135548,
-     "sha256": "1f68dfcf502cdd56ed8adbd41330314828796a72e46f873f29c6631b8147c98f",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135548},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4565760,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":528}},\"id\":171}\n",
+     "at": "2026-12-04T09:07:41.595Z",
+     "slot": 477317649,
+     "sha256": "bca228fb5cdcafd3a05573eb5623ea5088fee671547451b1da7c7294cd2a4c29",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317649},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4565760,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":528}},\"id\":311}\n",
      "cached": false,
      "letter": "A"
     },
@@ -66,11 +66,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 465,
-     "at": "2026-12-03T22:17:21.404Z",
-     "slot": 477135558,
-     "sha256": "ff876e8e88ad7f7bd51c1b46798e4f40400bb5e778a29a458e97aca5e51215fd",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135558},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAePwZAAAAAABAAAAAAAAAAPjiJgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAyN4hAAAAAADI3iEAAAAAAAAQAAAAAAAAAQAAAAYAAADw3yEAAAAAAPDfIQAAAAAA8N8hAAAAAABosAEAAAAAAGiwAQAAAAAAABAAAAAAAAABAAAABAAAABiRIwAAAAAAGJEjAAAAAAAYkSMAAAAAAIhRAwAAAAAAiFEDAAAAAAAAEAAAAAAAAAIAAAAGAAAAWJAjAAAAAABYkCMAAAAAAFiQIwAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
+     "ms": 427,
+     "at": "2026-12-04T09:07:44.027Z",
+     "slot": 477317659,
+     "sha256": "da8e9b82ed8aa191e81ee9b11bd58cf77aa6837700c464ae582840ad47169355",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317659},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAePwZAAAAAABAAAAAAAAAAPjiJgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAyN4hAAAAAADI3iEAAAAAAAAQAAAAAAAAAQAAAAYAAADw3yEAAAAAAPDfIQAAAAAA8N8hAAAAAABosAEAAAAAAGiwAQAAAAAAABAAAAAAAAABAAAABAAAABiRIwAAAAAAGJEjAAAAAAAYkSMAAAAAAIhRAwAAAAAAiFEDAAAAAAAAEAAAAAAAAAIAAAAGAAAAWJAjAAAAAABYkCMAAAAAAFiQIwAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
      "cached": false,
      "letter": "V"
     },
@@ -85,16 +85,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 420,
-     "at": "2026-12-03T22:17:22.270Z",
-     "slot": 477135563,
-     "sha256": "514cefb63a9cb8522c7684e403d518664664e7d5c30e540fd9cc297e99b6142b",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135563},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAAOwJAAAAAABAAAAAAAAAAPBhEgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAA6K4PAAAAAADorg8AAAAAAAAQAAAAAAAAAQAAAAYAAAAQsA8AAAAAABCwDwAAAAAAELAPAAAAAAD4AgEAAAAAAPgCAQAAAAAAABAAAAAAAAABAAAABAAAAMizEAAAAAAAyLMQAAAAAADIsxAAAAAAANCtAQAAAAAA0K0BAAAAAAAAEAAAAAAAAAIAAAAGAAAACLMQAAAAAAAIsxAAAAAAAAizEAAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
+     "ms": 392,
+     "at": "2026-12-04T09:07:44.870Z",
+     "slot": 477317664,
+     "sha256": "8f8a2794201f431eab3683028d7746c9f74b3d41b5dd0e05dbfe6ba44a72fa04",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317664},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAAOwJAAAAAABAAAAAAAAAAPBhEgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAA6K4PAAAAAADorg8AAAAAAAAQAAAAAAAAAQAAAAYAAAAQsA8AAAAAABCwDwAAAAAAELAPAAAAAAD4AgEAAAAAAPgCAQAAAAAAABAAAAAAAAABAAAABAAAAMizEAAAAAAAyLMQAAAAAADIsxAAAAAAANCtAQAAAAAA0K0BAAAAAAAAEAAAAAAAAAIAAAAGAAAACLMQAAAAAAAIsxAAAAAAAAizEAAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
      "cached": false,
      "letter": "X"
     }
    ],
-   "slot": 477135548,
+   "slot": 477317649,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -107,7 +107,7 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:23.748Z",
+   "checkedAt": "2026-12-04T09:07:46.451Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Upgrade authority of 1 declared program",
@@ -129,11 +129,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-03T22:17:19.441Z",
-     "slot": 477135550,
-     "sha256": "09242f5eb4e33eb279bb28e0348607d64e222f3bdb0cc02e7db0562f15ff9821",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135550},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4106400,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":462}},\"id\":173}\n",
+     "ms": 249,
+     "at": "2026-12-04T09:07:42.093Z",
+     "slot": 477317652,
+     "sha256": "aae20f8bc3f197de0d48ceb6f4794f71d5ec007a64cf46a916c73b992cca717e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317652},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4106400,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":462}},\"id\":313}\n",
      "cached": false,
      "letter": "D"
     },
@@ -148,16 +148,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 398,
-     "at": "2026-12-03T22:17:23.086Z",
-     "slot": 477135567,
-     "sha256": "71c7aee4d9877b2d7d873c47510c5f5a234ac4a7ec896773c4fa514a571fb247",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135567},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"CivjSDKgTpmkRNL4zYcmv9D9QqPJg6yTxBVxMGcXvMuY\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAwKsHAAAAAABAAAAAAAAAAOgIDQAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaBcLAAAAAABoFwsAAAAAAAAQAAAAAAAAAQAAAAYAAACQGAsAAAAAAJAYCwAAAAAAkBgLAAAAAADAswAAAAAAAMCzAAAAAAAAABAAAAAAAAABAAAABAAAABDNCwAAAAAAEM0LAAAAAAAQzQsAAAAAAIA7AQAAAAAAgDsBAAAAAAAAEAAAAAAAAAIAAAAGAAAAUMwLAAAAAABQzAsAAAAAAFDMCwAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
+     "ms": 457,
+     "at": "2026-12-04T09:07:45.766Z",
+     "slot": 477317668,
+     "sha256": "9eb292937a9ff86a50d2bdea1dcce01fbe12374135069dc67a476ad6e86b8476",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317668},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"CivjSDKgTpmkRNL4zYcmv9D9QqPJg6yTxBVxMGcXvMuY\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAwKsHAAAAAABAAAAAAAAAAOgIDQAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaBcLAAAAAABoFwsAAAAAAAAQAAAAAAAAAQAAAAYAAACQGAsAAAAAAJAYCwAAAAAAkBgLAAAAAADAswAAAAAAAMCzAAAAAAAAABAAAAAAAAABAAAABAAAABDNCwAAAAAAEM0LAAAAAAAQzQsAAAAAAIA7AQAAAAAAgDsBAAAAAAAAEAAAAAAAAAIAAAAGAAAAUMwLAAAAAABQzAsAAAAAAFDMCwAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
      "cached": false,
      "letter": "Z"
     }
    ],
-   "slot": 477135550,
+   "slot": 477317652,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -170,7 +170,7 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:24.502Z",
+   "checkedAt": "2026-12-04T09:07:47.204Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Recorded in 7u3H…5PfF as lending_market_owner",
@@ -192,11 +192,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 248,
-     "at": "2026-12-03T22:17:19.689Z",
-     "slot": 477135551,
-     "sha256": "64d3388ed2970a5988a7c343cdb471bf9375838337d9bf9432e99616167dbc18",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135551},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4106400,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":462}},\"id\":174}\n",
+     "ms": 257,
+     "at": "2026-12-04T09:07:42.350Z",
+     "slot": 477317653,
+     "sha256": "c446783c1b61e147a19c66455849fc72d3f2171218c60989a0d46a608cd64527",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317653},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":4106400,\"owner\":\"SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf\",\"rentEpoch\":18446744073709551615,\"space\":462}},\"id\":314}\n",
      "cached": false,
      "letter": "F"
     },
@@ -211,16 +211,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-03T22:17:24.501Z",
-     "slot": 477135574,
-     "sha256": "6311eb6faa486953f1a43c5e680457f3c2d54042e3eefcba07d115555c2f7886",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135574},\"value\":{\"data\":[\"9nIyYkidHHgBAAAAAAAAAPgAAAAAAAAAD7a8UIycqXItqGqIS81pueR6D7yvbpWi+5mchZzvpFIPtrxQjJypci2oaohLzWm55HoPvK9ulaL7mZyFnO+kUlVTRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAACl8CAAAAAAAAAKAlJgAAAAAAAAAAAAAAAAAAo+ERAAAAADP5UjC2ENevJ/+lo3JLMGPEy8W3mTH2+trZcKrg1blyAAAAAAAAAAD0AQFVXAEBALPKiW/dnnMZom4GzfmtX+5OI/JJu0BnyJ1bYCrNIuBsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQJXXAECAAk8ejCokAUbOOcI8fx0NpyuoZuLWgrfO8ed64nNCy2RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQNVXAEBAO537p88ii1bTqnP0mdJ9ppL9CwzwvOE1y2ak…",
+     "ms": 248,
+     "at": "2026-12-04T09:07:47.203Z",
+     "slot": 477317675,
+     "sha256": "f2125d75617689a835bd2778fd3cdf2fea15edfc8cc8c82d49f140792afae8f0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317675},\"value\":{\"data\":[\"9nIyYkidHHgBAAAAAAAAAPgAAAAAAAAAD7a8UIycqXItqGqIS81pueR6D7yvbpWi+5mchZzvpFIPtrxQjJypci2oaohLzWm55HoPvK9ulaL7mZyFnO+kUlVTRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAACl8CAAAAAAAAAKAlJgAAAAAAAAAAAAAAAAAAo+ERAAAAADP5UjC2ENevJ/+lo3JLMGPEy8W3mTH2+trZcKrg1blyAAAAAAAAAAD0AQFVXAEBALPKiW/dnnMZom4GzfmtX+5OI/JJu0BnyJ1bYCrNIuBsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQJXXAECAAk8ejCokAUbOOcI8fx0NpyuoZuLWgrfO8ed64nNCy2RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQNVXAEBAO537p88ii1bTqnP0mdJ9ppL9CwzwvOE1y2ak…",
      "cached": false,
      "letter": "J"
     }
    ],
-   "slot": 477135551,
+   "slot": 477317653,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -233,7 +233,7 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:24.754Z",
+   "checkedAt": "2026-12-04T09:07:47.459Z",
    "verdict": "cant_check",
    "explanationRequested": false,
    "class": "existence",
@@ -258,10 +258,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 248,
-     "at": "2026-12-03T22:17:19.937Z",
-     "slot": 477135551,
-     "sha256": "ad6d5601dcd97c638bf46b506935952aa43f805e65434c03c725a62bfb5d9527",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135551},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":501000001,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":175}\n",
+     "at": "2026-12-04T09:07:42.598Z",
+     "slot": 477317654,
+     "sha256": "01d4192e4aad2a288b233c327e5d49c159d0e9b90429224d6836d20fc4be315a",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317654},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":501000001,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":315}\n",
      "cached": false,
      "letter": "H"
     },
@@ -276,11 +276,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-03T22:17:24.501Z",
-     "slot": 477135574,
-     "sha256": "6311eb6faa486953f1a43c5e680457f3c2d54042e3eefcba07d115555c2f7886",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135574},\"value\":{\"data\":[\"9nIyYkidHHgBAAAAAAAAAPgAAAAAAAAAD7a8UIycqXItqGqIS81pueR6D7yvbpWi+5mchZzvpFIPtrxQjJypci2oaohLzWm55HoPvK9ulaL7mZyFnO+kUlVTRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAACl8CAAAAAAAAAKAlJgAAAAAAAAAAAAAAAAAAo+ERAAAAADP5UjC2ENevJ/+lo3JLMGPEy8W3mTH2+trZcKrg1blyAAAAAAAAAAD0AQFVXAEBALPKiW/dnnMZom4GzfmtX+5OI/JJu0BnyJ1bYCrNIuBsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQJXXAECAAk8ejCokAUbOOcI8fx0NpyuoZuLWgrfO8ed64nNCy2RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQNVXAEBAO537p88ii1bTqnP0mdJ9ppL9CwzwvOE1y2ak…",
+     "ms": 248,
+     "at": "2026-12-04T09:07:47.203Z",
+     "slot": 477317675,
+     "sha256": "f2125d75617689a835bd2778fd3cdf2fea15edfc8cc8c82d49f140792afae8f0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317675},\"value\":{\"data\":[\"9nIyYkidHHgBAAAAAAAAAPgAAAAAAAAAD7a8UIycqXItqGqIS81pueR6D7yvbpWi+5mchZzvpFIPtrxQjJypci2oaohLzWm55HoPvK9ulaL7mZyFnO+kUlVTRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAACl8CAAAAAAAAAKAlJgAAAAAAAAAAAAAAAAAAo+ERAAAAADP5UjC2ENevJ/+lo3JLMGPEy8W3mTH2+trZcKrg1blyAAAAAAAAAAD0AQFVXAEBALPKiW/dnnMZom4GzfmtX+5OI/JJu0BnyJ1bYCrNIuBsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQJXXAECAAk8ejCokAUbOOcI8fx0NpyuoZuLWgrfO8ed64nNCy2RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQNVXAEBAO537p88ii1bTqnP0mdJ9ppL9CwzwvOE1y2ak…",
      "cached": false,
      "letter": "J"
     },
@@ -295,16 +295,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 251,
-     "at": "2026-12-03T22:17:24.501Z",
-     "slot": 477135574,
-     "sha256": "6311eb6faa486953f1a43c5e680457f3c2d54042e3eefcba07d115555c2f7886",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135574},\"value\":{\"data\":[\"9nIyYkidHHgBAAAAAAAAAPgAAAAAAAAAD7a8UIycqXItqGqIS81pueR6D7yvbpWi+5mchZzvpFIPtrxQjJypci2oaohLzWm55HoPvK9ulaL7mZyFnO+kUlVTRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAACl8CAAAAAAAAAKAlJgAAAAAAAAAAAAAAAAAAo+ERAAAAADP5UjC2ENevJ/+lo3JLMGPEy8W3mTH2+trZcKrg1blyAAAAAAAAAAD0AQFVXAEBALPKiW/dnnMZom4GzfmtX+5OI/JJu0BnyJ1bYCrNIuBsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQJXXAECAAk8ejCokAUbOOcI8fx0NpyuoZuLWgrfO8ed64nNCy2RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQNVXAEBAO537p88ii1bTqnP0mdJ9ppL9CwzwvOE1y2ak…",
+     "ms": 248,
+     "at": "2026-12-04T09:07:47.203Z",
+     "slot": 477317675,
+     "sha256": "f2125d75617689a835bd2778fd3cdf2fea15edfc8cc8c82d49f140792afae8f0",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317675},\"value\":{\"data\":[\"9nIyYkidHHgBAAAAAAAAAPgAAAAAAAAAD7a8UIycqXItqGqIS81pueR6D7yvbpWi+5mchZzvpFIPtrxQjJypci2oaohLzWm55HoPvK9ulaL7mZyFnO+kUlVTRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAACl8CAAAAAAAAAKAlJgAAAAAAAAAAAAAAAAAAo+ERAAAAADP5UjC2ENevJ/+lo3JLMGPEy8W3mTH2+trZcKrg1blyAAAAAAAAAAD0AQFVXAEBALPKiW/dnnMZom4GzfmtX+5OI/JJu0BnyJ1bYCrNIuBsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQJXXAECAAk8ejCokAUbOOcI8fx0NpyuoZuLWgrfO8ed64nNCy2RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AQNVXAEBAO537p88ii1bTqnP0mdJ9ppL9CwzwvOE1y2ak…",
      "cached": false,
      "letter": "J"
     }
    ],
-   "slot": 477135551,
+   "slot": 477317654,
    "decidedBy": [],
    "rulingHash": "cdafd4011e35d5f41116ffd868ba8137b88f767e2ebff2cd15b2532e830722a8"
   },
@@ -314,13 +314,13 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:24.997Z",
+   "checkedAt": "2026-12-04T09:07:47.705Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Scope upgrade authority: 4R33WT…bPkXX7.",
-   "shows": "An account exists at 4R33WT…bPkXX7, owned by the System program (a plain wallet), at slot 477,135,553. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at 4R33WT…bPkXX7, owned by the System program (a plain wallet), at slot 477,317,655. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -338,16 +338,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 256,
-     "at": "2026-12-03T22:17:20.194Z",
-     "slot": 477135553,
-     "sha256": "0b1f869833f9dfe3bfeb909c1c73b8ca89c06f633904032e689f33bd35a46f60",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135553},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":499293120,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":176}\n",
+     "ms": 248,
+     "at": "2026-12-04T09:07:42.846Z",
+     "slot": 477317655,
+     "sha256": "c638a2281f40cca0dff4fad9b86559bdaf481a07327e81cbf5ceb70c7f8b23a7",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317655},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":499293120,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":316}\n",
      "cached": false,
      "letter": "K"
     }
    ],
-   "slot": 477135553,
+   "slot": 477317655,
    "decidedBy": [],
    "rulingHash": "fb1e7578c65f09fdca0187b34e3d62a4694ef137fbaed8b902ac61639bf912df"
   },
@@ -357,13 +357,13 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:25.251Z",
+   "checkedAt": "2026-12-04T09:07:47.956Z",
    "verdict": "cant_check",
    "class": "existence",
    "explanationRequested": false,
    "headline": "Address exists (role not checked)",
    "said": "Limit Orders upgrade authority: E4NYRj…iQ8rCs.",
-   "shows": "An account exists at E4NYRj…iQ8rCs, owned by the System program (a plain wallet), at slot 477,135,555. Sworn found no on-chain record of the role the filing gives it.",
+   "shows": "An account exists at E4NYRj…iQ8rCs, owned by the System program (a plain wallet), at slot 477,317,655. Sworn found no on-chain record of the role the filing gives it.",
    "note": "Existence is not the role. This ruling is not counted with Holds.",
    "exhibits": [
     {
@@ -381,16 +381,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 252,
-     "at": "2026-12-03T22:17:20.446Z",
-     "slot": 477135555,
-     "sha256": "27a7d420cdefd468d26c864790ba5677275f938bbcb25e2099b5a10fadde5b7b",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135555},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":134403909,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":177}\n",
+     "ms": 250,
+     "at": "2026-12-04T09:07:43.097Z",
+     "slot": 477317655,
+     "sha256": "189ec42d1f20b2961929894f066d3ba82061f55e22512bd8a350d1ed40da3f2e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317655},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":134403909,\"owner\":\"11111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":0}},\"id\":317}\n",
      "cached": false,
      "letter": "L"
     }
    ],
-   "slot": 477135555,
+   "slot": 477317655,
    "decidedBy": [],
    "rulingHash": "c72c3197a893260ff1cc6cfc8e59c52f782c7ce722406f1068a5f34354788d69"
   },
@@ -399,8 +399,8 @@
    "filingId": "fbfe3ccc-f156-480b-99d2-ca575e866431",
    "slug": "kamino",
    "rule": "S-101",
-   "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:25.252Z",
+   "ruleVersion": 4,
+   "checkedAt": "2026-12-04T09:07:47.957Z",
    "verdict": "holds",
    "explanationRequested": false,
    "exhibits": [
@@ -416,10 +416,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 249,
-     "at": "2026-12-03T22:17:24.249Z",
-     "slot": 477135573,
-     "sha256": "70e643fada87fb910e4b520a10385a2dbdd35a4db4a39cbe40139694d2cdee21",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135573},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272383227\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":191}\n",
+     "at": "2026-12-04T09:07:46.952Z",
+     "slot": 477317674,
+     "sha256": "626ba2611358f89992653584270fa3ba17f0fc0f491a90aeaa4cc49f2fd78e57",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317674},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272118617\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":331}\n",
      "cached": false,
      "letter": "AA"
     },
@@ -428,25 +428,25 @@
      "label": "Coin record (supply, price)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/kamino?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 212,
-     "at": "2026-12-03T14:07:25.381Z",
-     "sha256": "4fbdce1342a27d34ba37df1eacb0a69971c512a04fcb979dbe6c4e00978db6d0",
+     "ms": 235,
+     "at": "2026-12-04T03:19:35.456Z",
+     "sha256": "f2259e5d170765f7cc1742d6169da64c4ca4ac2ae712efdcd0349858d1ebb30e",
      "excerpt": "{\"id\":\"kamino\",\"symbol\":\"kmno\",\"name\":\"Kamino\",\"web_slug\":\"kamino\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Lending/Borrowing Protocols\",\"Solana Ecosystem\",\"Binance Alpha Spotlight\"],\"preview_listing\":false,\"public_notice…",
      "cached": true,
      "letter": "N"
     }
    ],
-   "slot": 477135573,
+   "slot": 477317674,
    "tolerance": "0.001%",
-   "headline": "9,999,954,272.38 KMNO on chain",
+   "headline": "9,999,954,272.12 KMNO on chain",
    "said": "Supply is 10,000,000,000 KMNO.",
-   "shows": "Chain supply is 9,999,954,272.38 KMNO at slot 477,135,573.",
+   "shows": "Chain supply is 9,999,954,272.12 KMNO at slot 477,317,674.",
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-03T14:07:25.381Z",
-   "evidenceRoot": "ad2796172725fa659321f3164f6a1a8d6a2d28e0fdec7353622fe5fe13ec741a",
-   "rulingHash": "9765bc73c3fad648bb124f65d7692019460b7ac61eff08d369e1b9f5fb141be6"
+   "cgAsOf": "2026-12-04T03:19:35.456Z",
+   "evidenceRoot": "a98fa7c12dd5cb2b2da8e1f6a5dfd6cfdeb39a096642c585edd296898684c618",
+   "rulingHash": "3048012f4816b9b731bc9246726726fb36bccf4de048960f3a501777630a1966"
   },
   {
    "claimId": "kamino-c10",
@@ -454,7 +454,7 @@
    "slug": "kamino",
    "rule": "S-104",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T22:17:25.252Z",
+   "checkedAt": "2026-12-04T09:07:47.958Z",
    "verdict": "cant_check",
    "headline": "Launch date not stated",
    "said": "Initial circulating supply was 1,000,000,000 KMNO.",
@@ -470,7 +470,7 @@
    "slug": "kamino",
    "rule": "A-301",
    "ruleVersion": 2,
-   "checkedAt": "2026-12-03T22:17:25.253Z",
+   "checkedAt": "2026-12-04T09:07:47.958Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Rows add up to 10B",
@@ -480,14 +480,14 @@
     {
      "source": "arithmetic",
      "label": "Rows as written in the filing",
-     "at": "2026-12-03T22:17:18.855Z",
+     "at": "2026-12-04T09:07:41.518Z",
      "excerpt": "Community and Grants: — (35%)\nKey Stakeholders and Advisors: — (35%)\nCore Contributors: — (20%)\nLiquidity and Treasury: — (10%)",
      "letter": "O"
     },
     {
      "source": "filing",
      "label": "Filing §6(a) (kamino-c09)",
-     "at": "2026-12-03T22:17:18.855Z",
+     "at": "2026-12-04T09:07:41.518Z",
      "excerpt": "The total supply of KMNO is 10,000,000,000 tokens on Solana.",
      "letter": "P"
     }
@@ -504,12 +504,12 @@
    "slug": "kamino",
    "rule": "T-002",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T22:17:25.254Z",
+   "checkedAt": "2026-12-04T09:07:47.959Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No mint authority",
    "said": "There is no mint authority.",
-   "shows": "No mint authority on the mint at slot 477,135,573. Coingecko token info agrees (mint_authority: \"no\").",
+   "shows": "No mint authority on the mint at slot 477,317,674. Coingecko token info agrees (mint_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -524,10 +524,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 249,
-     "at": "2026-12-03T22:17:24.249Z",
-     "slot": 477135573,
-     "sha256": "70e643fada87fb910e4b520a10385a2dbdd35a4db4a39cbe40139694d2cdee21",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135573},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272383227\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":191}\n",
+     "at": "2026-12-04T09:07:46.952Z",
+     "slot": 477317674,
+     "sha256": "626ba2611358f89992653584270fa3ba17f0fc0f491a90aeaa4cc49f2fd78e57",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317674},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272118617\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":331}\n",
      "cached": false,
      "letter": "AA"
     },
@@ -536,21 +536,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS/info",
      "status": 200,
-     "ms": 183,
-     "at": "2026-12-03T14:07:25.566Z",
-     "sha256": "eb4f4c11959bbbdee26138c5ba4d1971b70b283c9089720fd44a6676c6cefb76",
+     "ms": 195,
+     "at": "2026-12-04T03:19:35.653Z",
+     "sha256": "0e85c3c6ec3b0ccd0a25cbb8b01b230f2cddb4d1c3997edfb6bdf6e2192831d5",
      "excerpt": "{\"data\":{\"id\":\"solana_KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"type\":\"token\",\"attributes\":{\"address\":\"KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"name\":\"Kamino\",\"symbol\":\"KMNO\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/35801/large/Kamino_200x200.png?1767944671\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/35801/thumb/Kamino_200x200.png?1767944671\",\"small\":\"https://coin-images.coingecko.com/coins/images/35801/small/Kamino_200x200.png?1767944671\",\"large\":\"https://coin-images.coingecko.com/coins/images/35801/large/Kamino_200x200.png?176794…",
      "cached": true,
      "letter": "AB"
     }
    ],
-   "slot": 477135573,
+   "slot": 477317674,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-03T14:07:25.566Z",
-   "evidenceRoot": "030f2a9a13f264184c9ff331191aa2836bac96d6d47d8be5f8fc4436bf321c84",
-   "rulingHash": "3b74207c0fef257ffaa90207ae8bad7c953bb4db021a8f078cb967a98004a516"
+   "cgAsOf": "2026-12-04T03:19:35.653Z",
+   "evidenceRoot": "6e383ec22b6a315e2ae5fbc1799688e336244fdaac23f2ed6501a9aad13080e2",
+   "rulingHash": "9c6bbc5a3370bdb551c0884e5117e60cc0dc1c580ca6d786f319dec3aad98c57"
   },
   {
    "claimId": "kamino-c13",
@@ -558,12 +558,12 @@
    "slug": "kamino",
    "rule": "T-003",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T22:17:25.254Z",
+   "checkedAt": "2026-12-04T09:07:47.959Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "No freeze authority",
    "said": "There is no freeze authority.",
-   "shows": "No freeze authority on the mint at slot 477,135,573. Coingecko token info agrees (freeze_authority: \"no\").",
+   "shows": "No freeze authority on the mint at slot 477,317,674. Coingecko token info agrees (freeze_authority: \"no\").",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -578,10 +578,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 249,
-     "at": "2026-12-03T22:17:24.249Z",
-     "slot": 477135573,
-     "sha256": "70e643fada87fb910e4b520a10385a2dbdd35a4db4a39cbe40139694d2cdee21",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135573},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272383227\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":191}\n",
+     "at": "2026-12-04T09:07:46.952Z",
+     "slot": 477317674,
+     "sha256": "626ba2611358f89992653584270fa3ba17f0fc0f491a90aeaa4cc49f2fd78e57",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317674},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272118617\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":331}\n",
      "cached": false,
      "letter": "AA"
     },
@@ -590,21 +590,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS/info",
      "status": 200,
-     "ms": 183,
-     "at": "2026-12-03T14:07:25.566Z",
-     "sha256": "eb4f4c11959bbbdee26138c5ba4d1971b70b283c9089720fd44a6676c6cefb76",
+     "ms": 195,
+     "at": "2026-12-04T03:19:35.653Z",
+     "sha256": "0e85c3c6ec3b0ccd0a25cbb8b01b230f2cddb4d1c3997edfb6bdf6e2192831d5",
      "excerpt": "{\"data\":{\"id\":\"solana_KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"type\":\"token\",\"attributes\":{\"address\":\"KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"name\":\"Kamino\",\"symbol\":\"KMNO\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/35801/large/Kamino_200x200.png?1767944671\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/35801/thumb/Kamino_200x200.png?1767944671\",\"small\":\"https://coin-images.coingecko.com/coins/images/35801/small/Kamino_200x200.png?1767944671\",\"large\":\"https://coin-images.coingecko.com/coins/images/35801/large/Kamino_200x200.png?176794…",
      "cached": true,
      "letter": "AB"
     }
    ],
-   "slot": 477135573,
+   "slot": 477317674,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-03T14:07:25.566Z",
-   "evidenceRoot": "030f2a9a13f264184c9ff331191aa2836bac96d6d47d8be5f8fc4436bf321c84",
-   "rulingHash": "d93a0710fde769d6503b5f9186a23f012cd7f001e0d8463efa79ecc3badcf334"
+   "cgAsOf": "2026-12-04T03:19:35.653Z",
+   "evidenceRoot": "6e383ec22b6a315e2ae5fbc1799688e336244fdaac23f2ed6501a9aad13080e2",
+   "rulingHash": "8b3ab6d9cb063354c763a8b66d186746e5e13663d7c3235650ac8c350d660a63"
   },
   {
    "claimId": "kamino-c15",
@@ -612,7 +612,7 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:25.254Z",
+   "checkedAt": "2026-12-04T09:07:47.959Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -634,11 +634,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 256,
-     "at": "2026-12-03T22:17:20.702Z",
-     "slot": 477135556,
-     "sha256": "d9dbd3f3ffe3de30def89dbc031618d4276dc4786fc9bf10364370b6ee6b2cc0",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135556},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":33141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":178}\n",
+     "ms": 255,
+     "at": "2026-12-04T09:07:43.352Z",
+     "slot": 477317656,
+     "sha256": "e0561a83b29c9ba1e69fc47e1cf92ff8228de971b277f291b2483eab7e4b97c7",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317656},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":33141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":318}\n",
      "cached": false,
      "letter": "U"
     },
@@ -653,16 +653,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 465,
-     "at": "2026-12-03T22:17:21.404Z",
-     "slot": 477135558,
-     "sha256": "ff876e8e88ad7f7bd51c1b46798e4f40400bb5e778a29a458e97aca5e51215fd",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135558},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAePwZAAAAAABAAAAAAAAAAPjiJgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAyN4hAAAAAADI3iEAAAAAAAAQAAAAAAAAAQAAAAYAAADw3yEAAAAAAPDfIQAAAAAA8N8hAAAAAABosAEAAAAAAGiwAQAAAAAAABAAAAAAAAABAAAABAAAABiRIwAAAAAAGJEjAAAAAAAYkSMAAAAAAIhRAwAAAAAAiFEDAAAAAAAAEAAAAAAAAAIAAAAGAAAAWJAjAAAAAABYkCMAAAAAAFiQIwAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
+     "ms": 427,
+     "at": "2026-12-04T09:07:44.027Z",
+     "slot": 477317659,
+     "sha256": "da8e9b82ed8aa191e81ee9b11bd58cf77aa6837700c464ae582840ad47169355",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317659},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAePwZAAAAAABAAAAAAAAAAPjiJgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAyN4hAAAAAADI3iEAAAAAAAAQAAAAAAAAAQAAAAYAAADw3yEAAAAAAPDfIQAAAAAA8N8hAAAAAABosAEAAAAAAGiwAQAAAAAAABAAAAAAAAABAAAABAAAABiRIwAAAAAAGJEjAAAAAAAYkSMAAAAAAIhRAwAAAAAAiFEDAAAAAAAAEAAAAAAAAAIAAAAGAAAAWJAjAAAAAABYkCMAAAAAAFiQIwAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
      "cached": false,
      "letter": "V"
     }
    ],
-   "slot": 477135556,
+   "slot": 477317656,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -676,7 +676,7 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:25.254Z",
+   "checkedAt": "2026-12-04T09:07:47.959Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -698,11 +698,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 67,
-     "at": "2026-12-03T22:17:21.615Z",
-     "slot": 477135561,
-     "sha256": "33d40083473f169f7f1f5899860fb7f0f831349f59163db4cbde48ceb03576bd",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135561},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":181}\n",
+     "ms": 45,
+     "at": "2026-12-04T09:07:44.224Z",
+     "slot": 477317661,
+     "sha256": "2a0ae22ef2880417cc053b0335331857d95b1fd42222cba4b443933b8b4ea84b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317661},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":321}\n",
      "cached": false,
      "letter": "W"
     },
@@ -717,16 +717,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 420,
-     "at": "2026-12-03T22:17:22.270Z",
-     "slot": 477135563,
-     "sha256": "514cefb63a9cb8522c7684e403d518664664e7d5c30e540fd9cc297e99b6142b",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135563},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAAOwJAAAAAABAAAAAAAAAAPBhEgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAA6K4PAAAAAADorg8AAAAAAAAQAAAAAAAAAQAAAAYAAAAQsA8AAAAAABCwDwAAAAAAELAPAAAAAAD4AgEAAAAAAPgCAQAAAAAAABAAAAAAAAABAAAABAAAAMizEAAAAAAAyLMQAAAAAADIsxAAAAAAANCtAQAAAAAA0K0BAAAAAAAAEAAAAAAAAAIAAAAGAAAACLMQAAAAAAAIsxAAAAAAAAizEAAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
+     "ms": 392,
+     "at": "2026-12-04T09:07:44.870Z",
+     "slot": 477317664,
+     "sha256": "8f8a2794201f431eab3683028d7746c9f74b3d41b5dd0e05dbfe6ba44a72fa04",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317664},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAAOwJAAAAAABAAAAAAAAAAPBhEgAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAA6K4PAAAAAADorg8AAAAAAAAQAAAAAAAAAQAAAAYAAAAQsA8AAAAAABCwDwAAAAAAELAPAAAAAAD4AgEAAAAAAPgCAQAAAAAAABAAAAAAAAABAAAABAAAAMizEAAAAAAAyLMQAAAAAADIsxAAAAAAANCtAQAAAAAA0K0BAAAAAAAAEAAAAAAAAAIAAAAGAAAACLMQAAAAAAAIsxAAAAAAAAizEAAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
      "cached": false,
      "letter": "X"
     }
    ],
-   "slot": 477135561,
+   "slot": 477317661,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -740,7 +740,7 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:25.254Z",
+   "checkedAt": "2026-12-04T09:07:47.959Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "Deployed program",
@@ -762,11 +762,11 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 48,
-     "at": "2026-12-03T22:17:22.435Z",
-     "slot": 477135564,
-     "sha256": "e3cdb9d278ffd7aa1ab88f36db06b92dbac3c5a6fb5bc15d5b995f53784df23c",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135564},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":184}\n",
+     "ms": 46,
+     "at": "2026-12-04T09:07:45.058Z",
+     "slot": 477317666,
+     "sha256": "e65b8ea50e807a506173e43317930fe68b5e93afd156a7e4eb0e130179553c9b",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317666},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":true,\"lamports\":1141440,\"owner\":\"BPFLoaderUpgradeab1e11111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":36}},\"id\":324}\n",
      "cached": false,
      "letter": "Y"
     },
@@ -781,16 +781,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 398,
-     "at": "2026-12-03T22:17:23.086Z",
-     "slot": 477135567,
-     "sha256": "71c7aee4d9877b2d7d873c47510c5f5a234ac4a7ec896773c4fa514a571fb247",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135567},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"CivjSDKgTpmkRNL4zYcmv9D9QqPJg6yTxBVxMGcXvMuY\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAwKsHAAAAAABAAAAAAAAAAOgIDQAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaBcLAAAAAABoFwsAAAAAAAAQAAAAAAAAAQAAAAYAAACQGAsAAAAAAJAYCwAAAAAAkBgLAAAAAADAswAAAAAAAMCzAAAAAAAAABAAAAAAAAABAAAABAAAABDNCwAAAAAAEM0LAAAAAAAQzQsAAAAAAIA7AQAAAAAAgDsBAAAAAAAAEAAAAAAAAAIAAAAGAAAAUMwLAAAAAABQzAsAAAAAAFDMCwAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
+     "ms": 457,
+     "at": "2026-12-04T09:07:45.766Z",
+     "slot": 477317668,
+     "sha256": "9eb292937a9ff86a50d2bdea1dcce01fbe12374135069dc67a476ad6e86b8476",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317668},\"value\":{\"data\":{\"parsed\":{\"info\":{\"authority\":\"CivjSDKgTpmkRNL4zYcmv9D9QqPJg6yTxBVxMGcXvMuY\",\"data\":[\"f0VMRgIBAQAAAAAAAAAAAAMA9wABAAAAwKsHAAAAAABAAAAAAAAAAOgIDQAAAAAAAAAAAEAAOAAEAEAACgAJAAEAAAAFAAAAIAEAAAAAAAAgAQAAAAAAACABAAAAAAAAaBcLAAAAAABoFwsAAAAAAAAQAAAAAAAAAQAAAAYAAACQGAsAAAAAAJAYCwAAAAAAkBgLAAAAAADAswAAAAAAAMCzAAAAAAAAABAAAAAAAAABAAAABAAAABDNCwAAAAAAEM0LAAAAAAAQzQsAAAAAAIA7AQAAAAAAgDsBAAAAAAAAEAAAAAAAAAIAAAAGAAAAUMwLAAAAAABQzAsAAAAAAFDMCwAAAAAAwAAAAAAAAADAAAAAAAAAAAgAAAAAAAAAvxYAAAAAAAB5IQgAAAAAAFUBCQAAAAAAv6EA…",
      "cached": false,
      "letter": "Z"
     }
    ],
-   "slot": 477135564,
+   "slot": 477317666,
    "tolerance": "exact",
    "class": "identity",
    "decidedBy": [
@@ -804,13 +804,13 @@
    "slug": "kamino",
    "rule": "T-001",
    "ruleVersion": 1,
-   "checkedAt": "2026-12-03T22:17:25.254Z",
+   "checkedAt": "2026-12-04T09:07:47.959Z",
    "verdict": "holds",
    "explanationRequested": false,
    "class": "identity",
-   "headline": "SPL Token mint, 9,999,954,272.38 KMNO on chain",
+   "headline": "SPL Token mint, 9,999,954,272.12 KMNO on chain",
    "said": "The token's mint on Solana is KMNo3n…UBo9sS.",
-   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to kamino, slot 477,135,573.",
+   "shows": "A SPL Token mint with 6 decimals; Coingecko maps it to kamino, slot 477,317,674.",
    "tolerance": "exact",
    "exhibits": [
     {
@@ -825,10 +825,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 249,
-     "at": "2026-12-03T22:17:24.249Z",
-     "slot": 477135573,
-     "sha256": "70e643fada87fb910e4b520a10385a2dbdd35a4db4a39cbe40139694d2cdee21",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135573},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272383227\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":191}\n",
+     "at": "2026-12-04T09:07:46.952Z",
+     "slot": 477317674,
+     "sha256": "626ba2611358f89992653584270fa3ba17f0fc0f491a90aeaa4cc49f2fd78e57",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317674},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272118617\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":331}\n",
      "cached": false,
      "letter": "AA"
     },
@@ -837,21 +837,21 @@
      "label": "Onchain token info (authorities, holders)",
      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS/info",
      "status": 200,
-     "ms": 183,
-     "at": "2026-12-03T14:07:25.566Z",
-     "sha256": "eb4f4c11959bbbdee26138c5ba4d1971b70b283c9089720fd44a6676c6cefb76",
+     "ms": 195,
+     "at": "2026-12-04T03:19:35.653Z",
+     "sha256": "0e85c3c6ec3b0ccd0a25cbb8b01b230f2cddb4d1c3997edfb6bdf6e2192831d5",
      "excerpt": "{\"data\":{\"id\":\"solana_KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"type\":\"token\",\"attributes\":{\"address\":\"KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"name\":\"Kamino\",\"symbol\":\"KMNO\",\"decimals\":6,\"image_url\":\"https://coin-images.coingecko.com/coins/images/35801/large/Kamino_200x200.png?1767944671\",\"image\":{\"thumb\":\"https://coin-images.coingecko.com/coins/images/35801/thumb/Kamino_200x200.png?1767944671\",\"small\":\"https://coin-images.coingecko.com/coins/images/35801/small/Kamino_200x200.png?1767944671\",\"large\":\"https://coin-images.coingecko.com/coins/images/35801/large/Kamino_200x200.png?176794…",
      "cached": true,
      "letter": "AB"
     }
    ],
-   "slot": 477135573,
+   "slot": 477317674,
    "decidedBy": [
     "chain"
    ],
-   "cgAsOf": "2026-12-03T14:07:25.566Z",
-   "evidenceRoot": "030f2a9a13f264184c9ff331191aa2836bac96d6d47d8be5f8fc4436bf321c84",
-   "rulingHash": "9e206e03d75a089082ed46970c82dc6f3e630398a528afdfdee707ef1dac192b"
+   "cgAsOf": "2026-12-04T03:19:35.653Z",
+   "evidenceRoot": "6e383ec22b6a315e2ae5fbc1799688e336244fdaac23f2ed6501a9aad13080e2",
+   "rulingHash": "03c0bcff920e6a145230886d692bc606e864e56c03d7b48e02b8dc596e792e8c"
   },
   {
    "claimId": "kamino-c19",
@@ -859,7 +859,7 @@
    "slug": "kamino",
    "rule": "W-205",
    "ruleVersion": 3,
-   "checkedAt": "2026-12-03T22:17:25.496Z",
+   "checkedAt": "2026-12-04T09:07:48.210Z",
    "verdict": "holds",
    "explanationRequested": false,
    "headline": "An account of Kamino Lend",
@@ -881,16 +881,16 @@
       }
      ],
      "url": "https://api.mainnet-beta.solana.com",
-     "ms": 246,
-     "at": "2026-12-03T22:17:23.496Z",
-     "slot": 477135569,
-     "sha256": "45a03f30c3b325e3596d233189b821657f1c1808f76badaea9e8eb4f3960d732",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135569},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":495636867,\"owner\":\"KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD\",\"rentEpoch\":18446744073709551615,\"space\":4664}},\"id\":188}\n",
+     "ms": 232,
+     "at": "2026-12-04T09:07:46.201Z",
+     "slot": 477317671,
+     "sha256": "7c2316823d20cd7a818fc6b848e1fe9dee2ced2c7780d658daff699a18c2140e",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317671},\"value\":{\"data\":[\"\",\"base64\"],\"executable\":false,\"lamports\":495636867,\"owner\":\"KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD\",\"rentEpoch\":18446744073709551615,\"space\":4664}},\"id\":328}\n",
      "cached": false,
      "letter": "AC"
     }
    ],
-   "slot": 477135569,
+   "slot": 477317671,
    "tolerance": "exact",
    "decidedBy": [
     "chain"
@@ -1016,26 +1016,26 @@
    }
   }
  ],
- "priceUsd": 0.02149302,
- "supplyNow": 9999954272.383228,
+ "priceUsd": 0.02171199,
+ "supplyNow": 9999954272.118616,
  "seal": {
-  "sealId": "S-498984",
-  "tx": "5dSZ5uh7JKGDboahaDZiqsmpXzWCBZFpTYYbAorhUTWdUUsi6g5chiofsNBg1JPDHW8diuDBZb4qHX4reLZdcsuz",
+  "sealId": "S-498994",
+  "tx": "WnhzhHQnznPhTBcVFgVvbDUHQinidnsHsGgUAkm1VgxWLG5nJDDGqNvMKgHqdKW499W4FoK3Rnb7n3EdNvxGut1",
   "cluster": "devnet",
-  "root": "a5b81ac9a63c394c0733b69552ecdb184d77a5be0e8f48bb96d2b20e9fbb13b7"
+  "root": "78c521048c8dde65f00f65629f4d59e14072e8dea63aacd7742322ad0ced24fc"
  },
  "findings": {
   "topHolders": {
-   "at": "2026-12-03T14:07:25.812Z",
+   "at": "2026-12-04T03:19:35.815Z",
    "exhibit": {
     "source": "coingecko",
     "label": "Top holders (Coingecko)",
     "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS/top_holders",
     "status": 200,
-    "ms": 188,
-    "at": "2026-12-03T14:07:25.812Z",
-    "sha256": "d710a877e9941941542581fb44904799f244f609e8d30b2d3475335c9acc733f",
-    "excerpt": "{\"data\":{\"id\":\"solana_KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-03T14:04:33.943Z\",\"holders\":[{\"rank\":1,\"address\":\"GvXkGJiAnGv9wBW6XTD9ALYNFWsjJhQ4aA3NBbAEiRVU\",\"label\":null,\"amount\":\"1989505884.409367\",\"percentage\":\"19.8951\",\"value\":\"43277628.45\"},{\"rank\":2,\"address\":\"Ec6MuWtpvFcVyMsp7vipKCg1CMkKrWHZpWPdnJF16G57\",\"label\":null,\"amount\":\"613496165.868164\",\"percentage\":\"6.135\",\"value\":\"13345353.4\"},{\"rank\":3,\"address\":\"8civ8uAA4RMY8Ho6DmJzgatAqutsRDL4hkmmCXtxZ8ew\",\"label\":null,\"amount\":\"565681470.000001\",\"percentage\":\"5.6568\",\"value\"…",
+    "ms": 111,
+    "at": "2026-12-04T03:19:35.815Z",
+    "sha256": "0210a8b084b003ed13c1dc7db844159b3193311159cb7e8dd1b1c7bcca3c0b2f",
+    "excerpt": "{\"data\":{\"id\":\"solana_KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"type\":\"top_holder\",\"attributes\":{\"last_updated_at\":\"2026-12-04T03:19:28.049Z\",\"holders\":[{\"rank\":1,\"address\":\"GvXkGJiAnGv9wBW6XTD9ALYNFWsjJhQ4aA3NBbAEiRVU\",\"label\":null,\"amount\":\"1989505884.409367\",\"percentage\":\"19.8951\",\"value\":\"43254367.87\"},{\"rank\":2,\"address\":\"Ec6MuWtpvFcVyMsp7vipKCg1CMkKrWHZpWPdnJF16G57\",\"label\":null,\"amount\":\"613484325.158288\",\"percentage\":\"6.1349\",\"value\":\"13337923.2\"},{\"rank\":3,\"address\":\"8civ8uAA4RMY8Ho6DmJzgatAqutsRDL4hkmmCXtxZ8ew\",\"label\":null,\"amount\":\"565681470.000001\",\"percentage\":\"5.6568\",\"value…",
     "cached": true
    },
    "undeclared": [
@@ -1045,7 +1045,7 @@
      "label": null,
      "amount": 1989505884.409367,
      "percent": 19.8951,
-     "usd": 43277628.45,
+     "usd": 43254367.87,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1053,9 +1053,9 @@
      "rank": 2,
      "address": "Ec6MuWtpvFcVyMsp7vipKCg1CMkKrWHZpWPdnJF16G57",
      "label": null,
-     "amount": 613496165.868164,
-     "percent": 6.135,
-     "usd": 13345353.4,
+     "amount": 613484325.158288,
+     "percent": 6.1349,
+     "usd": 13337923.2,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1065,7 +1065,7 @@
      "label": null,
      "amount": 565681470.000001,
      "percent": 5.6568,
-     "usd": 12305242.56,
+     "usd": 12298628.82,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1075,7 +1075,7 @@
      "label": null,
      "amount": 400000001,
      "percent": 4,
-     "usd": 8701181.31,
+     "usd": 8696504.66,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1085,7 +1085,7 @@
      "label": null,
      "amount": 367000001.000001,
      "percent": 3.67,
-     "usd": 7983333.86,
+     "usd": 7979043.03,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1095,7 +1095,7 @@
      "label": null,
      "amount": 333333333,
      "percent": 3.3333,
-     "usd": 7250984.4,
+     "usd": 7247087.19,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1105,7 +1105,7 @@
      "label": null,
      "amount": 328390935.0019,
      "percent": 3.2839,
-     "usd": 7143472.65,
+     "usd": 7139633.22,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1115,7 +1115,7 @@
      "label": null,
      "amount": 255251141.297361,
      "percent": 2.5525,
-     "usd": 5552466.14,
+     "usd": 5549481.83,
      "owner": "11111111111111111111111111111111",
      "ask": true
     },
@@ -1125,7 +1125,7 @@
      "label": null,
      "amount": 240000001,
      "percent": 2.4,
-     "usd": 5220708.8,
+     "usd": 5217902.8,
      "owner": null,
      "ask": false
     },
@@ -1135,7 +1135,7 @@
      "label": null,
      "amount": 167518163.778828,
      "percent": 1.6752,
-     "usd": 3644014.78,
+     "usd": 3642056.22,
      "owner": "11111111111111111111111111111111",
      "ask": true
     }
@@ -1144,24 +1144,24 @@
    "checked": 10
   },
   "cgVsChain": {
-   "at": "2026-12-03T14:07:25.381Z",
+   "at": "2026-12-04T03:19:35.456Z",
    "platforms": [
     "solana"
    ],
    "multichain": false,
-   "chainSupply": 9999954272.383228,
-   "cgTotal": 9999954273.52176,
+   "chainSupply": 9999954272.118616,
+   "cgTotal": 9999954272.383228,
    "cgCirculating": 6134931899.5,
-   "totalGapPercent": 1.1385378448120295e-8,
+   "totalGapPercent": 2.6461340789702944e-9,
    "exhibits": [
     {
      "source": "coingecko",
      "label": "Coin record (Coingecko)",
      "url": "https://pro-api.coingecko.com/api/v3/coins/kamino?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
      "status": 200,
-     "ms": 212,
-     "at": "2026-12-03T14:07:25.381Z",
-     "sha256": "4fbdce1342a27d34ba37df1eacb0a69971c512a04fcb979dbe6c4e00978db6d0",
+     "ms": 235,
+     "at": "2026-12-04T03:19:35.456Z",
+     "sha256": "f2259e5d170765f7cc1742d6169da64c4ca4ac2ae712efdcd0349858d1ebb30e",
      "excerpt": "{\"id\":\"kamino\",\"symbol\":\"kmno\",\"name\":\"Kamino\",\"web_slug\":\"kamino\",\"asset_platform_id\":\"solana\",\"platforms\":{\"solana\":\"KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\"},\"detail_platforms\":{\"solana\":{\"decimal_place\":6,\"contract_address\":\"KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\",\"geckoterminal_url\":\"https://www.geckoterminal.com/solana/tokens/KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS\"}},\"block_time_in_minutes\":0,\"hashing_algorithm\":null,\"categories\":[\"Decentralized Finance (DeFi)\",\"Lending/Borrowing Protocols\",\"Solana Ecosystem\",\"Binance Alpha Spotlight\"],\"preview_listing\":false,\"public_notice…",
      "cached": true
     },
@@ -1177,10 +1177,10 @@
      ],
      "url": "https://api.mainnet-beta.solana.com",
      "ms": 249,
-     "at": "2026-12-03T22:17:24.249Z",
-     "slot": 477135573,
-     "sha256": "70e643fada87fb910e4b520a10385a2dbdd35a4db4a39cbe40139694d2cdee21",
-     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477135573},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272383227\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":191}\n",
+     "at": "2026-12-04T09:07:46.952Z",
+     "slot": 477317674,
+     "sha256": "626ba2611358f89992653584270fa3ba17f0fc0f491a90aeaa4cc49f2fd78e57",
+     "excerpt": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477317674},\"value\":{\"data\":{\"parsed\":{\"info\":{\"decimals\":6,\"freezeAuthority\":null,\"isInitialized\":true,\"mintAuthority\":null,\"supply\":\"9999954272118617\"},\"type\":\"mint\"},\"program\":\"spl-token\",\"space\":82},\"executable\":false,\"lamports\":2150415911,\"owner\":\"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA\",\"rentEpoch\":18446744073709551615,\"space\":82}},\"id\":331}\n",
      "cached": false,
      "letter": "AA"
     }
