@@ -2,6 +2,7 @@
 // Coingecko-decided findings that are not claims of the filing (undeclared large holders,
 // declared non-circulating wallets vs Coingecko's supply breakdown).
 import { evidenceRootOf, hashRulingObject } from "../lib/core/hash";
+import { getPublicIds } from "../lib/core/pubids";
 import { DeadlineError } from "../lib/core/deadline";
 import { asksExplanation } from "../lib/core/publication";
 import { cg, cgPaths } from "../lib/core/cg";
@@ -48,7 +49,7 @@ function letters(i: number): string {
 }
 
 export function hashRuling(r: Ruling): string {
-  return hashRulingObject(r as any);
+  return hashRulingObject(r as any, getPublicIds());
 }
 
 export function fetchersFor(meta: FilingMeta, fresh?: boolean) {
@@ -214,6 +215,7 @@ export function c102Ruling(nc: NonNullable<Findings["nonCirculating"]>, meta: Fi
     slug: meta.slug,
     rule: "C-102",
     ruleVersion: 1,
+    basis: "coingecko_data",
     verdict: nc.verdict,
     headline: nc.headline,
     said: `The filing declares ${n} wallet${n === 1 ? "" : "s"} as locked, team, treasury or reserve (tokens a data provider counts as not circulating).`,

@@ -25,6 +25,24 @@ describe("check_token", () => {
   });
 });
 
+describe("check_token and Coingecko-data checks", () => {
+  it("never counts a C-102 ruling (a check on Coingecko's data) against the issuer", async () => {
+    const reg = await getRegister();
+    let seen = 0;
+    for (const row of reg.rows) {
+      const r: any = await checkToken(row.meta.mint);
+      const dc = r.body.coingeckoDataChecks ?? [];
+      if (!dc.length) continue;
+      seen++;
+      const f: any = (await import("../lib/server/data")).getFiling ? await (await import("../lib/server/data")).getFiling(row.meta.slug) : null;
+      const raw = f?.rulings?.counts ?? {};
+      for (const d of dc) expect(r.body.rulings[d.verdict]).toBe(raw[d.verdict] - dc.filter((x: any) => x.verdict === d.verdict).length);
+      expect(r.body.summary).not.toMatch(/Coingecko's data/);
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+});
+
 describe("MCP", () => {
   it("initialises and lists four read-only tools", async () => {
     const i = await rpc("initialize", { protocolVersion: "2025-06-18" });

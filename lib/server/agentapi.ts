@@ -3,6 +3,7 @@ import "server-only";
 // notices, the latest seal. Everything here reads the gated public files (a ruling under review
 // is only ever "under_review" with its notice number), never Coingecko or the chain live.
 import { isPubkey } from "../core/address";
+import { getPublicIds } from "../core/pubids";
 import { leafNode, proofFromNodes, sealNodes } from "../core/hash";
 import { apiView } from "../core/notices";
 import { getFiling, getIndex, getNotices, getSeal } from "./data";
@@ -27,7 +28,13 @@ export async function checkToken(mint: string) {
     return { ok: true as const, body: { mint, filingFound: false, status: "no_filing" as CheckStatus, summary: "Sworn holds no filing for this mint. That says nothing about the token.", registerSize: idx.filter((m) => !m.demo).length, lastSeal: seal, disclaimer: NOT_ADVICE } };
   }
   const f = await getFiling(meta.slug);
-  const counts = f?.rulings?.counts ?? null;
+  // Counts are about the filing's claims. C-102 is Sworn's check on Coingecko's data, not a claim of the issuer,
+  // so it is counted apart and never against the issuer.
+  const all = f?.rulings?.rulings ?? [];
+  const dataChecks = all.filter((r) => r.rule === "C-102");
+  const counts = f?.rulings?.counts
+    ? dataChecks.reduce((c, r) => ({ ...c, [r.verdict]: Math.max(0, (c[r.verdict] ?? 0) - 1) }), { ...f.rulings.counts } as Record<string, number>)
+    : null;
   const notices = (await getNotices()).filter((n) => n.slug === meta.slug && (n.status ?? "open") === "open");
   const findings = counts ? BAD.reduce((s, k) => s + (counts[k] ?? 0), 0) : 0;
   const review = counts?.under_review ?? 0;
@@ -52,6 +59,7 @@ export async function checkToken(mint: string) {
             ? `${findings} of ${total} rulings differ from, breach or no longer match what the filing says.`
             : `No ruling differs from the filing. ${counts?.holds ?? 0} of ${total} hold; ${counts?.cant_check ?? 0} could not be checked.`,
       rulings: counts ? { total, ...counts } : null,
+      coingeckoDataChecks: dataChecks.map((r) => ({ claimId: r.claimId, rule: r.rule, verdict: r.verdict, headline: r.headline, note: "Sworn's check on Coingecko's data, not a claim of the filing; never counted against the issuer." })),
       ruledAt: f?.rulings?.ruledAt ?? null,
       openNotices: notices.length,
       lastSeal: seal,
@@ -63,9 +71,11 @@ export async function checkToken(mint: string) {
 
 /** One ruling by claim id, with its exhibits and the Merkle proof into the latest seal. */
 export async function getRuling(claimId: string) {
-  const slug = claimId.replace(/-c\d+$/, "");
+  // a public id ("jito-3fa1b2") or, for a claim that is not held, its internal one: both name the same ruling
+  const slug = claimId.replace(/-(?:c\d+|[0-9a-f]{6})$/, "");
   const f = await getFiling(slug);
-  const r = f?.rulings?.rulings.find((x) => x.claimId === claimId);
+  const pid = getPublicIds()?.pub(claimId) ?? claimId;
+  const r = f?.rulings?.rulings.find((x) => x.claimId === pid);
   if (!f || !r) return null;
   const seal = await getSeal();
   const leaves = sealNodes(seal);

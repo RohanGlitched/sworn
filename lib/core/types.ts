@@ -163,6 +163,8 @@ export interface Ruling {
   said: string; // what the filing says (plain)
   shows: string; // what the chain/data shows (plain)
   note?: string;
+  /** "coingecko_data": Sworn's check on Coingecko's data (C-102). The ruling has no claim in the filing and no issuer quote. */
+  basis?: "coingecko_data";
   tolerance?: string;
   delta?: { tokens?: number; usd?: number; percent?: number };
   explanationRequested: boolean;
