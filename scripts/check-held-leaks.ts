@@ -1,19 +1,28 @@
 // Checks that nothing public names a claim that is held for hand-check: for every held claim (state/held-ids.json
 // plus the claims now held in state/rulings) it looks for the claim id and the ruling hash in every file under
 // data/public, and that the open leaves of the seals do not include a held claim. Needs the worker's state area.
+// With the register in the bucket, download state/ and public/ and point SWORN_DATA_DIR at them.
 // Usage: node node_modules/vite-node/vite-node.mjs scripts/check-held-leaks.ts
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const state = path.join(root, "data", "state");
-const pub = path.join(root, "data", "public");
-const ids = new Set<string>(existsSync(path.join(state, "held-ids.json")) ? JSON.parse(readFileSync(path.join(state, "held-ids.json"), "utf8")) : []);
+const dataDir = process.env.SWORN_DATA_DIR || path.join(root, "data");
+const state = path.join(dataDir, "state");
+const pub = path.join(dataDir, "public");
+const readList = (f: string): string[] => (existsSync(path.join(state, f)) ? JSON.parse(readFileSync(path.join(state, f), "utf8")) : []);
+// every claim ever held, and every claim held now: both lists must exist and be non-empty, or the check proves nothing
+const ids = new Set<string>([...readList("held-ids.json"), ...readList("held-now.json")]);
+if (!ids.size) {
+  console.error("No held list found under data/state (held-ids.json, held-now.json): this check needs the worker's state area. Refusing to report 'no leak' for an empty list.");
+  process.exit(2);
+}
 const hashes = new Set<string>();
 for (const f of existsSync(path.join(state, "rulings")) ? readdirSync(path.join(state, "rulings")) : []) {
   if (!f.endsWith(".json")) continue;
   const set = JSON.parse(readFileSync(path.join(state, "rulings", f), "utf8"));
   for (const r of set.rulings ?? []) if (ids.has(r.claimId) && r.rulingHash) hashes.add(r.rulingHash);
+  for (const r of set.struck ?? []) if (ids.has((r as any).claimId) && (r as any).rulingHash) hashes.add((r as any).rulingHash);
 }
 const walk = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(path.join(d, n)).isDirectory() ? walk(path.join(d, n)) : [path.join(d, n)]));
 let bad = 0;

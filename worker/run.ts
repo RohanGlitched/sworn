@@ -132,6 +132,14 @@ async function main() {
         console.log(`${await rehashAll()} ruling hashes moved to version 3 (public claim ids)`);
         break;
       }
+      case "regate": {
+        const { regateAll } = await import("./publish");
+        const g = await regateAll();
+        console.log(`${g.withheld} held claims, ${g.rewritten} public files rewritten`);
+        const { writeRegister } = await import("./examiner");
+        await writeRegister();
+        break;
+      }
       case "seal": {
         const { sealChanged, sealNotices } = await import("./notary");
         await sealChanged();
