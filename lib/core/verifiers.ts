@@ -407,6 +407,8 @@ const S102: VerifierDef = {
       const md = h.data?.market_data;
       const mc = md?.market_cap?.usd;
       const px = md?.current_price?.usd;
+      // A failed read is not an empty one: only a 200 with no market data means Coingecko has no history for the date.
+      if (!h.ok) return cant("Coingecko history unavailable in this run", said, okEx(h.exhibit), h.error);
       if (!mc || !px) return cant("No Coingecko history for that date", said, okEx(h.exhibit));
       const implied = mc / px;
       const rel = (implied - amount) / amount;
@@ -512,6 +514,7 @@ const S104: VerifierDef = {
         }
       }
     }
+    if ((!mc || !px) && !h.ok) return cant("Coingecko history unavailable in this run", said, ex, h.error);
     if (!mc || !px) return cant(`No Coingecko market cap on ${fmtDate(date)} or the three days after`, said, ex, "Coingecko's record for launch day, and its market chart for the three days after, have no market cap, so circulating supply then can't be implied.");
     const implied = mc / px;
     const rel = (implied - amount) / amount;
@@ -1092,7 +1095,7 @@ function byRole(rows: TimelineRow[]): Map<string, TimelineRow[]> {
 
 const W201: VerifierDef = {
   code: "W-201",
-  version: 5,
+  version: 6,
   family: "Wallets",
   title: "Declared wallet holds the token",
   rule: "A wallet the filing labels as holding this token must hold a balance that counts: above 0.01% of supply or $1,000 (or the stated amount ± 5%, and no more than the allocation bucket its label names). Every declared wallet's balance is rebuilt on the filing date from its own history (closed token accounts included) and compared with today: a change of more than a quarter for a team, investor, treasury or reserve wallet (more than half for any other role), tokens that left for wallets the filing does not declare worth more than a fifth of the filing-date balance, a move from a community, DAO or treasury wallet into a team or investor wallet, or a date the filing itself gives (\"we expect this wallet to be empty by July 2025\") that has passed while the wallet still holds tokens, makes it Changed since filing; the last two ask the issuer a question. An empty or near-empty wallet is dated by its own history, rebuilt backwards from today and forwards from zero; if the two don't meet, the history is incomplete and no peak is printed. A burn is a burn, never a transfer. An account of a program (a claim distributor, Magna, Streamflow, Jupiter Lock) is named by its program, never called a wallet. Tokens moved to another wallet of the same role hold only while that wallet still holds them; otherwise the ruling follows them. A wallet empty on the filing date is Differs; one emptied later is Changed since filing, and its headline cites only events after the filing date, burns first. An address with no account is read through its own transaction history first: a closed account is not a missing one. Coingecko lists every outgoing transfer since the filing, priced in USD, with burns counted apart.",
@@ -1120,7 +1123,29 @@ const W201: VerifierDef = {
       const mv = await movedSinceFiling(h, ctx);
       const st = await walletStory(h, ctx, supply);
       const withMoved = { ...base, exhibits: [...h.exhibits, ...mv.exhibits, ...st.exhibits], moved: mv.moved };
-      const bal0 = st.balAtFiling;
+      // The filing-date balance. A history that read zero balance changes proves a flat balance only when the read was
+      // complete and Coingecko lists no outflow: otherwise "+0.0% since" would be an invented baseline (v6).
+      let bal0 = st.balAtFiling;
+      let baseNote = "";
+      let baseFromCg = false;
+      const cgOutAll = mv.moved ? mv.moved.tokens + mv.moved.burned : 0;
+      if (bal0 !== null && st.rows.length === 0 && (!historyComplete(st) || !neg(cgOutAll))) {
+        bal0 = null;
+        baseNote = !neg(cgOutAll) ? ` The chain history read gave no balance changes, although Coingecko lists ${fmt(cgOutAll)} ${T(ctx)} sent out since the filing, so the history is not trusted as a baseline.` : ` The chain history read gave no balance changes and could not be shown complete, so it is not trusted as a baseline.`;
+      }
+      // No chain baseline: rebuild it from Coingecko's transfers, balance now + sent − received, when both lists are complete.
+      if (bal0 === null && mv.moved && !mv.moved.capped) {
+        const tin = await ctx.fx.cgTransfersAll(h.holder, { token: ctx.meta.mint, direction: "in", from: filed, to: today });
+        if (tin.ok && !tin.capped) {
+          const inTok = tin.rows.filter((x: any) => x.direction === "in").reduce((a: number, x: any) => a + Number(x.amount), 0);
+          const est = h.balance + cgOutAll - inTok;
+          if (est >= 0 && Number.isFinite(est)) {
+            bal0 = est;
+            baseFromCg = true;
+            withMoved.exhibits = [...withMoved.exhibits, ...tin.exhibits.slice(0, 1).map((e) => ({ ...e, label: "Coingecko transfers in since the filing" }))];
+          }
+        }
+      }
       const ins = st.rows.filter((r) => isAfter(r) && r.change > 0);
       const outsAfter = st.rows.filter((r) => isAfter(r) && r.change < 0);
       await nameRows([...ins, ...outsAfter], ctx);
@@ -1131,9 +1156,9 @@ const W201: VerifierDef = {
       const bigMove = delta !== null && !neg(Math.abs(delta)) && Math.abs(delta) >= (supply ? supply * 0.001 : 0) && (bal0! <= 0 || Math.abs(delta) / bal0! > (tight ? 0.25 : 0.5));
       // Tokens that left for wallets the filing does not declare (not burns, not program accounts).
       const undeclaredOut = outsAfter.filter(isUndeclaredWallet).reduce((s, r) => s - r.change, 0);
-      const leaked = tight && bal0 !== null && bal0 > 0 && !neg(undeclaredOut) && undeclaredOut / bal0 > 0.2;
+      const leaked = bal0 !== null && bal0 > 0 && !neg(undeclaredOut) && undeclaredOut / bal0 > 0.2;
       const passed = !!commit && commit.by < today;
-      const filingBalText = bal0 !== null ? ` On the filing date, ${fmtDate(filed)}, it held ${fmt(bal0)} ${T(ctx)}${bal0 > 0 && delta !== null ? ` (${delta >= 0 ? "+" : ""}${((delta / bal0) * 100).toFixed(1)}% since)` : ""}.` : ` Its balance on the filing date could not be rebuilt${st.incomplete ? ` (${st.issues.join("; ")})` : st.capped ? ` (the history read starts after it: newest ${fmtInt(st.rows.length)} balance changes of ${fmtInt(st.total)} transactions)` : ""}.`;
+      const filingBalText = bal0 !== null ? ` On the filing date, ${fmtDate(filed)}, it held ${fmt(bal0)} ${T(ctx)}${baseFromCg ? " (rebuilt from Coingecko's transfers: balance now plus sent minus received, not from the chain history)" : ""}${bal0 > 0 && delta !== null ? ` (${delta >= 0 ? "+" : ""}${((delta / bal0) * 100).toFixed(1)}% since)` : ""}.` : `${baseNote} Its balance on the filing date could not be rebuilt${st.incomplete ? ` (${st.issues.join("; ")})` : st.capped ? ` (the history read starts after it: newest ${fmtInt(st.rows.length)} balance changes of ${fmtInt(st.total)} transactions)` : ""}.`;
 
       if (passed || crossIn.length || bigMove || leaked) {
         const insTop = [...ins].sort((a, b) => b.change - a.change).slice(0, 4);
@@ -1169,6 +1194,9 @@ const W201: VerifierDef = {
         } as Draft;
       }
 
+      // No filing-date balance, so nothing to compare today's balance with: never a Holds.
+      if (bal0 === null)
+        return cant("No filing-date balance", said, withMoved.exhibits, `The wallet holds ${fmt(h.balance)} ${T(ctx)} at slot ${fmtInt(h.slot)}${pct ? ` (${pct.toFixed(2)}% of supply)` : ""}.${filingBalText}${agreeNote(h, ctx)}${mv.text} Without the balance on the filing date the wallet can't be ruled to have kept what it held, so this is not a Holds.`);
       if (c.values.amount) {
         const rel = (h.balance - c.values.amount) / c.values.amount;
         if (Math.abs(rel) > 0.05)

@@ -144,7 +144,8 @@ async function hourly(trigger = "trigger: schedule (hourly)") {
   // it is stopped (unless it is already sealing), and the hourly waits at most 2 minutes for the
   // lane to clear. The schedule is never held by the watcher.
   const w = lanes.watch;
-  if (w.current && w.phase !== "seal") {
+  // a watcher load is short and the watcher cannot start without it: it is waited for, never aborted
+  if (w.current && w.phase !== "seal" && !/load$/.test(w.current)) {
     await log({ actor: "scheduler", action: `stopped "${w.current}" so the hourly run can start`, reason: "the hourly run re-rules every filing and takes the register's seal; a watcher job never holds it" }).catch(() => {});
     w.ctl?.abort();
   }
@@ -269,6 +270,27 @@ async function pollRequests() {
 
 // ---------------------------------------------------------------- declared wallets on mainnet
 let mainWatch: MainnetWatcher | null = null;
+/** Set while the mainnet watcher is not polling (never started, or its load keeps failing). */
+let mainWatchDownSince: string | null = null;
+let mainWatchLastError = "";
+/** Load the watcher's targets and start it. A failed load is retried with a growing pause until it works. */
+async function startMainWatch() {
+  mainWatchDownSince = new Date().toISOString();
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const w = mainWatch ?? (mainWatch = new MainnetWatcher(ruleWatched));
+      await job("mainnet-watch-load", () => w.load());
+      w.start();
+      mainWatchDownSince = null;
+      mainWatchLastError = "";
+      return;
+    } catch (e) {
+      mainWatchLastError = (e as Error).message.slice(0, 200);
+      await log({ actor: "watcher", action: "mainnet watcher could not load; will retry", reason: "watcher", outputs: `${mainWatchLastError} (attempt ${attempt + 1})` }).catch(() => {});
+      await new Promise((r) => setTimeout(r, Math.min(30_000 * 2 ** attempt, 10 * 60_000)));
+    }
+  }
+}
 const deferred = new Map<string, WatchTarget>();
 
 /** Re-rule the claims whose wallets moved (staged), then seal and publish them with the register. */
@@ -334,10 +356,52 @@ async function clerkAlarm(): Promise<Alarm | null> {
 }
 const staleHoursLabel = () => String(Number(process.env.SWORN_STALE_ALARM_MS || 4 * 3600_000) / 3600_000);
 
+function mainWatchAlarm(): Alarm | null {
+  if (process.argv.includes("--no-mainnet-watch")) return null;
+  const since = mainWatchDownSince;
+  const polled = mainWatch?.status().lastPollAt;
+  // down: the load keeps failing, or it started but has not polled for 10 minutes (polls are every 2)
+  if (since && Date.now() - Date.parse(since) > 10 * 60_000) return { kind: "mainnet_watcher_down", since, message: `The mainnet watcher has not been running since ${since.slice(11, 16)} UTC${mainWatchLastError ? ` (${mainWatchLastError})` : ""}.` };
+  if (!since && polled && Date.now() - Date.parse(polled) > 10 * 60_000) return { kind: "mainnet_watcher_down", since: polled, message: `The mainnet watcher last polled at ${polled.slice(11, 16)} UTC.` };
+  return null;
+}
+
+/** Watcher status and per-filing freshness, merged into public/health.json (served by /api/health). */
+let extrasAt = 0;
+async function publishHealthExtras() {
+  if (Date.now() - extrasAt < 5 * 60_000) return;
+  extrasAt = Date.now();
+  const index = (await store.readJSON<{ slug: string; filingId: string; demo?: boolean }[]>("public", "filings/index.json").catch(() => null)) ?? [];
+  const staleRows = (await store.readJSON<{ rows?: { slug: string }[] }>("state", "daemon/stale.json").catch(() => null))?.rows ?? [];
+  const behind = new Set(staleRows.map((r) => r.slug));
+  const filings: Record<string, { lastRuledAt: string | null; behind: boolean }> = {};
+  for (const m of index) {
+    if (m.demo) continue;
+    const set = await store.readJSON<{ ruledAt?: string }>("public", `rulings/${m.filingId}.json`).catch(() => null);
+    filings[m.slug] = { lastRuledAt: set?.ruledAt ?? null, behind: behind.has(m.slug) };
+  }
+  const st = mainWatch?.status();
+  const h = (await store.readJSON<Record<string, any>>("public", "health.json").catch(() => null)) ?? {};
+  await store
+    .writeJSON("public", "health.json", {
+      ...h,
+      mainnetWatcher: { alive: !!st && !mainWatchDownSince, mode: "mainnet, read-only", downSince: mainWatchDownSince, lastError: mainWatchLastError || null, ...(st ?? {}) },
+      freshness: {
+        rule: "Every filing is re-ruled every hour, filings behind the current rules first and oldest ruling first. A filing whose ruling is current and under 2 hours old is skipped. Filings with long wallet histories are finished in a second lane over several runs; a ruling on superseded rules for more than 4 hours raises the filing-stale alarm. A declared wallet's balance change re-rules its claim within minutes.",
+        freshMs: 2 * 3600_000,
+        staleAlarmMs: Number(process.env.SWORN_STALE_ALARM_MS || 4 * 3600_000),
+        updatedAt: new Date().toISOString(),
+        filings,
+      },
+    })
+    .catch(() => {});
+}
+
 async function heartbeat() {
   const last = (await runs())[0];
-  const alarm = hourlyMissedAlarm(Date.now(), state.lastBeganAt, state.hourlyRunning, Date.parse(startedAt)) ?? hourlyAlarm(Date.now(), state.lastHourly?.startedAt ?? null, state.hourlyRunning, state.lastHourly?.ms ?? 10 * 60_000) ?? (await staleAlarm()) ?? (await clerkAlarm());
+  const alarm = mainWatchAlarm() ?? hourlyMissedAlarm(Date.now(), state.lastBeganAt, state.hourlyRunning, Date.parse(startedAt)) ?? hourlyAlarm(Date.now(), state.lastHourly?.startedAt ?? null, state.hourlyRunning, state.lastHourly?.ms ?? 10 * 60_000) ?? (await staleAlarm()) ?? (await clerkAlarm());
   await publishAlarm(alarm);
+  await publishHealthExtras().catch(() => {});
   await store.writeJSON("public", "heartbeat.json", {
     alarm,
     hourlyDueAt: new Date(lastSlot()).toISOString(),
@@ -391,15 +455,7 @@ async function main() {
     job("warm", warmLock).catch(() => {});
   } else await log({ actor: "watcher", action: "not started", reason: "the demonstration token or its keys are not on this machine" });
 
-  if (!process.argv.includes("--no-mainnet-watch")) {
-    mainWatch = new MainnetWatcher(ruleWatched);
-    job("mainnet-watch-load", () => mainWatch!.load())
-      .then(() => mainWatch?.start())
-      .catch(async (e) => {
-        mainWatch = null;
-        await log({ actor: "watcher", action: "mainnet watcher could not start", reason: "watcher", outputs: (e as Error).message.slice(0, 200) });
-      });
-  }
+  if (!process.argv.includes("--no-mainnet-watch")) startMainWatch().catch(() => {});
 
   await heartbeat().catch(() => {});
   setInterval(() => heartbeat().catch((e) => console.error("heartbeat", e.message)), 60_000);
