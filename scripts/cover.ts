@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 import fs from "node:fs";
 async function main() {
   const base = process.argv[2] ?? "https://sworn-three.vercel.app";
-  const b = await chromium.launch();
+  const b = await chromium.launch({ executablePath: process.env.PW_CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe" });
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: "dark", reducedMotion: "reduce" });
   const pg = await ctx.newPage();
   await pg.goto(`${base}/filings/streamflow`, { waitUntil: "networkidle", timeout: 90_000 });

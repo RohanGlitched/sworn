@@ -6,7 +6,7 @@
 <img alt="Filings" src="https://img.shields.io/badge/Solana%20filings-32-1a2233">
   <img alt="Seals" src="https://img.shields.io/badge/seals-Solana%20devnet-b3142e">
   <img alt="Data" src="https://img.shields.io/badge/data-Coingecko%20Pro%20API-f2c230">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-passing-1e3fae">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-159%20passing-1e3fae">
 <!--/stats:badges-->
   <img alt="License" src="https://img.shields.io/badge/license-MIT-5e6672">
 </p>
@@ -35,7 +35,7 @@ npm run dev         # http://localhost:3101, serving the committed register in d
 ```
 
 <!--stats:tests-->
-130 of 132 unit tests pass, in 14 files
+159 of 161 unit tests pass, in 18 files
 <!--/stats:tests-->.
 
 With no Coingecko key the site serves the committed rulings, and "Re-run this check" falls back to the stored ruling. One part of the agent runs end to end with no Coingecko key, because Coingecko doesn't index devnet tokens: re-rule Sworn's own demonstration filing against Solana devnet.
@@ -62,34 +62,32 @@ Each claim the reader finds in a filing is ruled with one of six verdicts:
 | **Can't check** | Nothing public settles it, and the ruling says what would. An address whose stated role nothing on chain records is counted here, never with Holds. |
 
 <!--stats:register-->
-The register holds **261 rulings over 32 filings** (Sworn's own demonstration filing is not counted). 6 are withheld ("under review" or "held for hand-check") until a person has checked them and the issuer has had 48 hours' notice; the other 255 are public:
+The register holds **256 rulings over 32 filings** (Sworn's own demonstration filing is not counted). 0 are withheld ("under review" or "held for hand-check") until a person has checked them and the issuer has had 48 hours' notice; the other 256 are public:
 
 | Verdict | Rulings |
 |---|---|
-| Holds | 143 |
-| Changed since filing | 6 |
-| Can't check | 106 |
-| Held for hand-check or under review (withheld) | 6 |
+| Holds | 134 |
+| Changed since filing | 3 |
+| Differs | 1 |
+| Can't check | 118 |
 
-Of the 143 Holds, 52 are identity checks (the mint is the token, a deployed program) and 91 are substantive; a filing's page counts them apart.
+Of the 134 Holds, 52 are identity checks (the mint is the token, a deployed program) and 82 are substantive; a filing's page counts them apart.
 <!--/stats:register-->
 
 <!--stats:sources-->
-Coingecko data is one of the sources behind 30 of the 255 public rulings (it decides 7 alone); the others rest on the chain or on the filing's own numbers, and 106 are Can't check.
+Coingecko data is one of the sources behind 30 of the 256 public rulings (it decides 7 alone); the others rest on the chain or on the filing's own numbers, and 118 are Can't check.
 <!--/stats:sources-->
 
 <!--stats:evidence-->
-97 of the 255 public rulings carry an evidence root: a Merkle root over the hashes of the exhibits the ruling rests on, inside the sealed ruling hash. `npx tsx scripts/verify-attestation.ts` recomputes it. Rulings made before the root was added carry the ruling hash only; they are re-ruled hour by hour and gain one as they are.
-
-**Commit now, reveal later.** A ruling held for hand-check is still a leaf of the sealed Merkle root, but the public seal shows it only as its leaf hash (`{ leaf, held: true }`): no claim id and no ruling hash. The root and every other ruling's proof still verify from those hashes. When the claim is published, its claim id and ruling hash are shown, and anyone can check that they hash to the leaf that was sealed.
+133 of the 256 public rulings carry an evidence root: a Merkle root over the hashes of the exhibits the ruling rests on, inside the sealed ruling hash. `npx tsx scripts/verify-attestation.ts` recomputes it. Rulings made before the root was added carry the ruling hash only; they are re-ruled hour by hour and gain one as they are.
 <!--/stats:evidence-->
 
 <!--stats:seal-->
-The latest seal is S-498980: 261 leaves, root `44146921d6d8998c…`, devnet transaction `3w4d23RTt5xE…`.
+The latest seal is S-498995-3: 265 leaves, root `455490774643c68b…`, devnet transaction `4VTABDk1GTrU…`.
 <!--/stats:seal-->
 
 <!--stats:notices-->
-Notices: 5 about real issuers are under review (only the number and filing are public), 4 were withdrawn before any hand check (their text stays private; the withdrawal is sealed), and 29 are demonstration notices (D-series, on Sworn's own devnet token).
+Notices: 8 about real issuers are under review (only the number and filing are public), 4 were withdrawn before any hand check (their text stays private; the withdrawal is sealed), and 35 are demonstration notices (D-series, on Sworn's own devnet token).
 <!--/stats:notices-->
 A notice that is withdrawn before anyone has checked it by hand is kept as a stub: number, filing, dates and seals, never its text. Issuers reply through a public GitHub issue form (`CONTACT_URL`). Every notice and withdrawal is sealed on Solana devnet.
 
@@ -135,7 +133,7 @@ Coingecko decides rulings, not only prices. All calls are server-side through a 
 Every filing page lists the large holders (1% or more) that Coingecko's top_holders shows and the filing doesn't name, with their kind (plain wallet or program account); that is context, not a verdict, since exchanges and pools are rarely named.
 
 <!--stats:wallets-->
-Sworn publishes the declared wallets with balances at [`/api/declared-wallets`](https://sworn-three.vercel.app/api/declared-wallets): 12 of 32 filings declare wallets, 41 wallets in all. Coingecko publishes a supply breakdown with wallets for 1 of them, and the filing page compares that breakdown with the declared wallets.
+Sworn publishes the declared wallets with balances at [`/api/declared-wallets`](https://sworn-three.vercel.app/api/declared-wallets): 12 of 32 filings declare wallets, 40 wallets in all. Coingecko publishes a supply breakdown with wallets for 1 of them, and the filing page compares that breakdown with the declared wallets.
 <!--/stats:wallets-->
 
 Data provided by [Coingecko](https://www.coingecko.com/en/api). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com).
@@ -152,15 +150,15 @@ Data provided by [Coingecko](https://www.coingecko.com/en/api). On-chain data pr
 [/demo](https://sworn-three.vercel.app/demo) stages a breach of Sworn's own demonstration filing on devnet. The watcher sees the token account change, W-202 rules Breached, the crier files a notice and the notary seals it; after the cure the ruling returns to Holds, the notice is marked cured and the cure is sealed. One staging every 10 minutes, 40 a day.
 
 <!--stats:demo-->
-Measured on the worker VM over 28 staged breaches, from the breach transaction's confirmation (commitment confirmed, as the sender saw it). These are the figures `/api/demo/status` shows now, and they include operator bench runs as well as runs started from the site; the split is on [/demo](https://sworn-three.vercel.app/demo).
+Measured on the worker VM over 34 staged breaches, from the breach transaction's confirmation (commitment confirmed, as the sender saw it). These are the figures `/api/demo/status` shows now, and they include operator bench runs as well as runs started from the site; the split is on [/demo](https://sworn-three.vercel.app/demo).
 
 | Step | Median | 90th pct | Slowest |
 |---|---|---|---|
-| Watcher sees the token account change | 0.38 s | 1.01 s | 1.11 s |
-| (the same, counted from sending the transaction) | 1.17 s | 1.93 s | 2.10 s |
-| W-202 rules Breached and the notice is filed | 3.41 s | 6.42 s | 45.56 s |
-| The notice's memo confirms on devnet | 4.67 s | 8.26 s | 46.64 s |
-| Watcher sees the cure | 0.24 s | 0.84 s | 1.01 s |
+| Watcher sees the token account change | 0.36 s | 0.76 s | 1.11 s |
+| (the same, counted from sending the transaction) | 1.11 s | 1.70 s | 2.10 s |
+| W-202 rules Breached and the notice is filed | 3.59 s | 7.00 s | 45.56 s |
+| The notice's memo confirms on devnet | 4.84 s | 10.01 s | 46.64 s |
+| Watcher sees the cure | 0.24 s | 0.63 s | 1.01 s |
 <!--/stats:demo-->
 
 The slowest runs are cold-cache ones: devnet RPC reads of the lock wallet's history, which the worker now reads when it starts. The hourly run has its own process, so a staging never waits for it. The worker both stages the transfer and watches for it; this measures the pipeline, not an outside observer.
@@ -231,5 +229,5 @@ tests/          vitest
 MIT licence.
 
 <!--stats:asof-->
-_Numbers in this README were generated by `scripts/readme-stats.ts` from sworn-three.vercel.app on 2026-12-03 21:49 UTC._
+_Numbers in this README were generated by `scripts/readme-stats.ts` from sworn-three.vercel.app on 2026-12-04 11:55 UTC._
 <!--/stats:asof-->
