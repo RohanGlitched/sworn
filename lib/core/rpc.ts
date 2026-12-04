@@ -129,14 +129,17 @@ export async function rpc<T = any>(
       const body = await res.text();
       const ms = Date.now() - started;
       const at = new Date().toISOString();
-      if (res.status === 429 || res.status >= 500) {
+      // the public RPC also answers "too many requests" inside a 200 body (JSON-RPC error 429 or -32005)
+      const bodyBusy = /"error"\s*:\s*\{\s*"code"\s*:\s*(429|-32005|-32004|-32009)/.test(body.slice(0, 200));
+      if (res.status === 429 || res.status >= 500 || bodyBusy) {
         lastErr = "Solana RPC status " + res.status;
         emit({ method, ms, ok: false, cached: false, at });
         await sleep(400 * 2 ** attempt + Math.random() * 300);
         continue;
       }
       emit({ method, ms, ok: true, cached: false, at, sha256: sha256Hex(body) });
-      if (ttl > 0 && res.ok && !(method === "getTransaction" && body.includes('"result":null'))) {
+      // an error answer (version not supported, rate limit, node behind) is never kept: only a real result is
+      if (ttl > 0 && res.ok && !/^\s*\{\s*"jsonrpc"\s*:\s*"2.0"\s*,\s*"error"/.test(body.slice(0, 80)) && !/"error"\s*:\s*\{/.test(body.slice(0, 120)) && !(method === "getTransaction" && body.includes('"result":null'))) {
         store.set(key, { body, at, ms }, ttl);
         if (diskKey && txDisk) txDisk.set(diskKey, { body, at, ms });
       }
