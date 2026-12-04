@@ -1119,7 +1119,7 @@
   color: var(--tx-4);
 }
 .af {
-  max-height: 560px;
+  max-height: 380px;
   overflow: auto;
   margin-top: 16px;
   padding: 20px 24px;
@@ -1199,4 +1199,18 @@
   gap: 12px;
   padding: 4px 0;
   border-top: 1px solid var(--line);
+}
+
+/* As filed: marks with the ruling in the margin */
+.fl-sec-af { padding-top: 24px; padding-bottom: 8px; }
+.af-b { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 8px 24px; align-items: start; }
+.af-b .af-mr { padding-top: 2px; }
+.af-mr a { display: block; margin-bottom: 8px; padding: 6px 10px; border-left: 2px solid var(--c); font-size: 12.5px; line-height: 1.4; color: var(--tx-3); text-decoration: none; background: color-mix(in srgb, var(--c) 6%, transparent); border-radius: 0 6px 6px 0; }
+.af-mr a b { display: block; font-weight: 600; color: var(--c); font-size: 12px; }
+.af-mr a:hover { background: color-mix(in srgb, var(--c) 14%, transparent); }
+.af-m.sel { background: color-mix(in srgb, var(--c) 26%, transparent); }
+.af-b.marked .af-p { margin-bottom: 14px; }
+@media (max-width: 860px) {
+  .af-b { grid-template-columns: 1fr; gap: 0; }
+  .af-mr a { margin-left: 8px; }
 }

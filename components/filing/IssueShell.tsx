@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Verdict } from "@/lib/core/types";
 import { Dot, V } from "@/components/ui/verdict";
+import { SEL_EVENT } from "./AfShell";
 
 export interface NavItem {
   id: string;
@@ -31,6 +32,7 @@ export function IssueShell({ groups, alias, children, total, held = 0 }: { group
       if (!ids.includes(lead)) return;
       setSel(lead);
       show(lead);
+      window.dispatchEvent(new CustomEvent(SEL_EVENT, { detail: lead }));
       if (how !== "hash" && how !== "init" && location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
       const m = main.current;
       if (!m) return;
@@ -49,6 +51,7 @@ export function IssueShell({ groups, alias, children, total, held = 0 }: { group
       if (h) pick(h, how);
     };
     fromHash("init");
+    window.dispatchEvent(new CustomEvent(SEL_EVENT, { detail: (alias[decodeURIComponent(location.hash.slice(1))] ?? decodeURIComponent(location.hash.slice(1))) || ids[0] }));
     const onHash = () => fromHash("hash");
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);

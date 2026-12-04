@@ -164,8 +164,8 @@ export async function benchFiling(slug: string): Promise<BenchFiling | null> {
   const seal = await getSeal();
   const leaves = new Set((seal?.leaves ?? []).map((l) => l.rulingHash));
   const claimById = Object.fromEntries(f.claims.kept.map((c) => [c.id, c]));
-  const num = (id: string) => Number(id.match(/c(\d+)$/)?.[1] ?? 0);
-  const rulings = [...f.rulings.rulings].sort((a, b) => num(a.claimId) - num(b.claimId));
+  const at = new Map(f.claims.kept.map((c, i) => [c.id, i])); // the filing's own order: public ids carry no number
+  const rulings = [...f.rulings.rulings].sort((a, b) => (at.get(a.claimId) ?? 1e6) - (at.get(b.claimId) ?? 1e6));
   return {
     slug,
     issuer: f.meta.issuer,
@@ -322,11 +322,11 @@ export async function verdictExamples() {
   // a preferred example is used only while it still has that verdict; a withheld ruling never has one,
   // and no filing with a ruling under review is used as an example at all
   const prefer: Record<string, [string, string][]> = {
-    holds: [["marinade", "marinade-c05"]],
+    holds: [["marinade", "marinade-c5f57b"]],
     differs: [],
-    changed: [["marinade", "marinade-c01"], ["cloud", "cloud-c06"]],
+    changed: [["marinade", "marinade-0f8197"]],
     doesnt_add_up: [],
-    cant_check: [["marinade", "marinade-c03"], ["cloud", "withheld-claim"]],
+    cant_check: [["marinade", "marinade-37b5e9"]],
   };
   const reg = await getRegister();
   const out: { verdict: Verdict; issuer: string; ticker: string; slug: string; claimId: string; sect: string; quote: string; headline: string; rule: string; calls: number }[] = [];

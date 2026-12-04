@@ -11,7 +11,11 @@ import { endpointOf } from "@/lib/server/stats";
 import { heroCase } from "./hero";
 import { callName, RULE_TITLES, verdictExamples } from "./site";
 
-const num = (id: string) => Number(id.match(/c(\d+)$/)?.[1] ?? 0);
+/** Rulings in the order the filing states the claims (public ids carry no number); claims with no text of their own follow. */
+const inDocumentOrder = (rulings: Ruling[], kept: { id: string }[]) => {
+  const at = new Map(kept.map((c, i) => [c.id, i]));
+  return [...rulings].sort((a, b) => (at.get(a.claimId) ?? 1e6) - (at.get(b.claimId) ?? 1e6));
+};
 const sect = (section?: string | null, sub?: string | null) => (section ? `§${section}${sub ? (sub.startsWith("(") ? sub : `(${sub})`) : ""}` : "");
 
 export interface HeroRow {
@@ -83,7 +87,7 @@ export async function heroWindow() {
   if (kase) {
     const f = await getFiling(kase.slug);
     if (f?.rulings && f.claims) {
-      const rulings = [...f.rulings.rulings].sort((a, b) => num(a.claimId) - num(b.claimId));
+      const rulings = inDocumentOrder(f.rulings.rulings, f.claims.kept);
       const pick = kase.claims.map((id) => rulings.find((r) => r.claimId === id)).filter(Boolean) as Ruling[];
       const r = pick.find((x) => x.rule === "S-101" && x.verdict !== "holds") ?? pick.find((x) => x.verdict !== "holds" && x.verdict !== "cant_check") ?? pick[0];
       if (r) featured = featuredFrom(f, r, rulings, seal);

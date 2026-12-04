@@ -48,12 +48,10 @@ export interface HeroCase {
 
 export const HERO_CASES: Record<string, HeroCase> = {
   // Streamflow: the allocation adds up, then 70% of supply burned after filing, and the reserve wallet emptied by those burns
-  streamflow: { slug: "streamflow", claims: ["streamflow-c05", "streamflow-c06", "streamflow-c08"], chapter: "streamflow-c08" },
-  // Sanctum: the allocation adds up, a team wallet holds, and the Community Cold Multisig's 250M burned
-  cloud: { slug: "cloud", claims: ["cloud-c02", "withheld-claim", "cloud-c06"], chapter: "cloud-c06" },
+  streamflow: { slug: "streamflow", claims: ["streamflow-36b5db", "streamflow-7283d3", "streamflow-391b9d"], chapter: "streamflow-391b9d" },
 };
 export const DEFAULT_CASE = "streamflow";
-const CASE_ORDER = ["streamflow", "cloud"];
+const CASE_ORDER = ["streamflow"];
 
 /** Why a case can't play now, or null when it can. */
 async function refusal(c: HeroCase): Promise<string | null> {

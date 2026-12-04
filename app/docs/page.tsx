@@ -100,7 +100,7 @@ export default async function DocsPage() {
       path: "/api/rerun",
       shown: "/api/rerun",
       does: "Re-run one claim now, under the same rule, against Coingecko and Solana mainnet.",
-      curl: `curl -s -X POST ${origin}/api/rerun -H 'content-type: application/json' -d '{"slug":"marinade","claimId":"marinade-c01"}'`,
+      curl: `curl -s -X POST ${origin}/api/rerun -H 'content-type: application/json' -d '{"slug":"marinade","claimId":"marinade-0f8197"}'`,
       note: "Capped per address and per day. The button on each exhibit does the same thing.",
     },
   ];

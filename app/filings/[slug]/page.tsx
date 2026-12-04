@@ -136,7 +136,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
   const behind = set.filter((r) => r.verdict !== "under_review" && CURRENT_RULE[r.rule] && r.ruleVersion < CURRENT_RULE[r.rule]).length;
   const afClaims: AfClaim[] = order
     .filter((id) => v.rulings[id]!.verdict !== "under_review" && v.claims[id]?.quote)
-    .map((id) => ({ id: alias[id] ?? id, quote: v.claims[id]!.quote, verdict: v.rulings[id]!.verdict }));
+    .map((id) => ({ id: alias[id] ?? id, quote: v.claims[id]!.quote, verdict: v.rulings[id]!.verdict, headline: v.rulings[id]!.headline }));
 
   const lede = [
     explainN ? `${explainN} ${explainN === 1 ? "ruling asks" : "rulings ask"} the issuer to explain.` : "",
@@ -207,6 +207,24 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
           </div>
         </div>
       </header>
+
+      {v.blocks?.length ? (
+        <section className="fl-sec fl-sec-af" id="as-filed">
+          <div className="wrap">
+            <div className="fl-card">
+              <div className="fl-card-h">
+                <I name="doc" />
+                <h2>As filed</h2>
+                <span className="n">{afClaims.length} marked</span>
+              </div>
+              <p className="fl-card-p">
+                {m.issuer}&apos;s filing as written. Each claim the reader found and Sworn has ruled is underlined in its verdict colour; the margin carries its ruling, and the box follows the claim you select below. The sentences are the issuer&apos;s, unedited.
+              </p>
+              <AsFiled blocks={v.blocks} claims={afClaims} issuer={m.issuer} initial={sortedItems[0]?.id ?? ""} />
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="fl-body">
         <div className="wrap fl-grid">
@@ -346,24 +364,6 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
           </aside>
         </div>
       </section>
-
-      {v.blocks?.length ? (
-        <section className="fl-sec" id="as-filed">
-          <div className="wrap">
-            <div className="fl-card">
-              <div className="fl-card-h">
-                <I name="doc" />
-                <h2>As filed</h2>
-                <span className="n">{afClaims.length} marked</span>
-              </div>
-              <p className="fl-card-p">
-                {m.issuer}&apos;s filing as written. Each claim the reader found and Sworn has ruled is underlined in its verdict colour; select one to open its ruling. The sentences are the issuer&apos;s, unedited.
-              </p>
-              <AsFiled blocks={v.blocks} claims={afClaims} issuer={m.issuer} />
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       <section className="fl-sec">
         <div className="wrap fl-two">

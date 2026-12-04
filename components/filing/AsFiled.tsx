@@ -3,16 +3,18 @@
 import type { Block } from "@/lib/core/filing";
 import type { Verdict } from "@/lib/core/types";
 import { V } from "@/components/ui/verdict";
+import { AfShell } from "./AfShell";
 
 export interface AfClaim {
   id: string; // the claim shown in the list (an aliased follower maps to its lead)
   quote: string;
   verdict: Verdict;
+  headline?: string;
 }
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
 
-function render(b: Block, claims: AfClaim[]) {
+function render(b: Block, claims: AfClaim[]): { node: React.ReactNode; marks: AfClaim[] } {
   const text = b.text;
   const low = norm(text);
   // character-level match on the original text, ignoring case; fall back to marking the whole block
@@ -39,30 +41,55 @@ function render(b: Block, claims: AfClaim[]) {
       at = sp.e;
     });
     if (at < text.length) out.push(text.slice(at));
-    return out;
+    return { node: out, marks: clean.map((x) => x.c) };
   }
   // a quote that spans blocks (a table row): mark the block when the quote contains it
   const whole = claims.find((c) => low.length > 24 && norm(c.quote).includes(low));
   if (whole)
-    return (
-      <a href={`#${whole.id}`} className="af-m" data-claim={whole.id} style={{ "--c": V[whole.verdict].c } as React.CSSProperties} title={V[whole.verdict].n}>
-        {text}
-      </a>
-    );
-  return text;
+    return {
+      node: (
+        <a href={`#${whole.id}`} className="af-m" data-claim={whole.id} style={{ "--c": V[whole.verdict].c } as React.CSSProperties} title={V[whole.verdict].n}>
+          {text}
+        </a>
+      ),
+      marks: [whole],
+    };
+  return { node: text, marks: [] };
 }
 
-export function AsFiled({ blocks, claims, issuer }: { blocks: Block[]; claims: AfClaim[]; issuer: string }) {
+/** The ruling beside a marked sentence: its verdict and one-line finding. */
+function Margin({ marks }: { marks: AfClaim[] }) {
+  if (!marks.length) return null;
+  return (
+    <div className="af-mr">
+      {marks.map((c) => (
+        <a key={c.id} href={`#${c.id}`} style={{ "--c": V[c.verdict].c } as React.CSSProperties}>
+          <b>{V[c.verdict].n}</b>
+          {c.headline ? <span>{c.headline}</span> : null}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export function AsFiled({ blocks, claims, issuer, initial }: { blocks: Block[]; claims: AfClaim[]; issuer: string; initial: string }) {
   const body = blocks.filter((b) => !b.template && b.text.trim());
   return (
-    <div className="af" role="region" aria-label={`${issuer}'s filing as written`} tabIndex={0}>
+    <AfShell initial={initial} label={`${issuer}'s filing as written`}>
       {body.map((b) => {
-        const inner = b.kind === "row" && b.cells?.length ? b.cells.join("  |  ") : render(b, claims);
         const sect = b.section ? `§${b.section}${b.sub ?? ""}` : "";
         if (b.kind === "h2" || b.kind === "h3" || b.kind === "h4") return b.kind === "h2" ? <h4 key={b.id} className="af-h">{b.text}</h4> : <h5 key={b.id} className="af-h2">{b.text}</h5>;
-        if (b.kind === "li") return <p key={b.id} className="af-li" style={{ marginLeft: (b.depth ?? 0) * 16 }} data-sect={sect}>{inner}</p>;
-        return <p key={b.id} className={b.kind === "row" ? "af-row" : "af-p"} data-sect={sect}>{inner}</p>;
+        const r = b.kind === "row" && b.cells?.length ? { node: b.cells.join("  |  "), marks: [] as AfClaim[] } : render(b, claims);
+        const cls = b.kind === "li" ? "af-li" : b.kind === "row" ? "af-row" : "af-p";
+        return (
+          <div key={b.id} className={`af-b${r.marks.length ? " marked" : ""}`}>
+            <p className={cls} style={b.kind === "li" ? { marginLeft: (b.depth ?? 0) * 16 } : undefined} data-sect={sect}>
+              {r.node}
+            </p>
+            <Margin marks={r.marks} />
+          </div>
+        );
       })}
-    </div>
+    </AfShell>
   );
 }
