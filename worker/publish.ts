@@ -64,10 +64,14 @@ export async function regateAll(): Promise<{ withheld: number; rewritten: number
   const gate = await currentGate();
   let rewritten = 0;
   const withheld: Withheld[] = [];
+  // Claim ids that were ever withheld live in private state: a withheld row's real id must never sit
+  // in public next to "under review", not even after the notice is withdrawn.
+  const everHeld = new Set<string>((await store.readJSON<string[]>("state", "held-ids.json")) ?? []);
+  const everBefore = everHeld.size;
   for (const m of index) {
     const full = await readFull(m.filingId);
     if (!full) continue;
-    if (!m.demo) for (const r of full.rulings) if (gate.has(r.claimId)) withheld.push({ claimId: r.claimId, headline: r.headline, slug: m.slug, notice: gate.get(r.claimId) });
+    if (!m.demo) for (const r of full.rulings) if (gate.has(r.claimId)) { everHeld.add(r.claimId); withheld.push({ claimId: r.claimId, headline: r.headline, slug: m.slug, notice: gate.get(r.claimId) }); }
     const pub = m.demo ? full : gateSet(full, gate);
     const before = await store.readText("public", FULL(m.filingId));
     const after = JSON.stringify(pub, null, 2);
@@ -83,9 +87,12 @@ export async function regateAll(): Promise<{ withheld: number; rewritten: number
       if (!h) continue;
       let changed = false;
       const verdicts = h.verdicts.map(([id, v, hash]) => {
-        if (gate.has(id) && v !== "under_review") {
+        if (id.startsWith("held-")) return [id, v, hash] as [string, string, string];
+        // a row that was withheld at the time (or is now) shows only its opaque id
+        if (v === "under_review" || (gate.has(id) && v !== "under_review")) {
+          everHeld.add(id);
           changed = true;
-          return [id, "under_review", hash] as [string, string, string];
+          return [heldId(hash), "under_review", hash] as [string, string, string];
         }
         return [id, v, hash] as [string, string, string];
       });
@@ -95,6 +102,9 @@ export async function regateAll(): Promise<{ withheld: number; rewritten: number
       }
     }
   }
+  if (everHeld.size !== everBefore) await store.writeJSON("state", "held-ids.json", [...everHeld].sort());
+  const seen = new Set(withheld.map((w) => w.claimId));
+  for (const id of everHeld) if (!seen.has(id)) withheld.push({ claimId: id, headline: "" });
   rewritten += await scrubLogs(withheld);
   return { withheld: withheld.length, rewritten };
 }
