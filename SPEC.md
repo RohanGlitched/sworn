@@ -2,7 +2,7 @@
 
 Long Tail (Coingecko API x Superteam), **AI Agents track**. Spec written Dec 2 2026. Build Dec 3 → Dec 15. **Deadline Dec 15 23:59 UTC = Dec 16 05:29 IST** (our cut-off: Dec 15 20:00 IST). Results Dec 22.
 
-Inputs: `../BRIEF.md`, `RESEARCH.md`, `PLAYBOOK.md` (A–F, L, M, N, R). Raw evidence: `filings/*.md` (14 TTF filings), `spikes/2026-12-02/` (spike scripts + 31 raw API responses; scripts read the key from `../.env.local`, no key in any file).
+Inputs: `../BRIEF.md`, `RESEARCH.md`, the team's build checklist. Raw evidence: `filings/*.md` (14 TTF filings), `spikes/2026-12-02/` (spike scripts + 31 raw API responses; scripts read the key from `../.env.local`, no key in any file).
 
 ---
 
@@ -534,7 +534,7 @@ Vitest for core/extract (verifier fixtures, guard traps from §1.2, a randomised
 
 `import 'server-only'` in web; base `https://pro-api.coingecko.com/api/v3`, header `x-cg-pro-api-key`. Gate (≤ 4 in flight, ≥ 150 ms spacing), backoff on 429/5xx (250 ms × 2^n + jitter, max 4 tries, honours `Retry-After` ≤ 10 s), 8 s timeout, cache by exact URL (TTL per endpoint: markets 60 s, coin 5 min, token info 10 min, top_holders 15 min, history ∞, transfers 2 min), credit counter, stale-on-error, error normalised to one sentence. Each response yields an **exhibit record** `{url (key-free), status, ms, at, sha256(body), excerpt}`. Fallback when the key is missing: keyless public API for `/coins/{id}` and `/simple/price`, GeckoTerminal public for token info (labelled "keyless mode").
 
-### 8.3 Storage (GCS bucket in the user's GCP project)
+### 8.3 Storage (GCS bucket in the project's GCP account)
 
 | Path | Content | Writer | Reader |
 |---|---|---|---|
@@ -609,7 +609,7 @@ Record per M6/I4 (Playwright 1920×1080 scripted scenes + one live human click o
 | Solana integration | Mainnet memo seals verifiable in browser; declared-wallet RPC reads and websocket watch; reply/countersign Blink; demo token mint + txs on Explorer | VERIFY.md with every address and tx; CLI `verify-attestation` exits 0 |
 | Design and demo | The signature sheet; calm everything else; 3-minute story above | Screenshots 1440/390 light+dark reviewed (lean pass), video ≤ 3:00 |
 | Agents lens: acts reliably, grounded | Agent log with reasons; rulings by rule ids; guard strikes visible; heartbeat; first-run eval published | 72 h unattended run before submission with no gaps in log |
-| Disqualifier guards | No keys in repo (secret scan), no fabricated results (every number reproducible), not a Builder Kit recipe (not a market agent, not a screener), demo labelled | Pre-submit audit by 3 cold judge agents (judge-agent loop) |
+| Disqualifier guards | No keys in repo (secret scan), no fabricated results (every number reproducible), not a Builder Kit recipe (not a market agent, not a screener), demo labelled | Pre-submit audit by 3 independent cold reviews |
 
 ---
 
@@ -617,7 +617,7 @@ Record per M6/I4 (Playwright 1920×1080 scripted scenes + one live human click o
 
 | Day | Milestone | Risks / notes |
 |---|---|---|
-| Dec 3 | Repo, monorepo skeleton, `cg()` + `rpc()` clients with gate/cache/exhibits, store interface (memory + GCS), fixtures from today's spike; human tasks sent | GCP project choice |
+| Dec 3 | Repo, monorepo skeleton, `cg()` + `rpc()` clients with gate/cache/exhibits, store interface, fixtures from today's spike; human tasks sent | GCP project choice |
 | Dec 4 | Verifiers T/S/W/A families pure + tested on fixtures; verdict rules; Jito/Raydium/Marinade rulings reproduced from fixtures matching §1.3 | tolerance choices documented |
 | Dec 5 | Extraction: schema, prompts, guard, omission sweep; hand-labelled ground truth for 5 filings (labels before first model run); first eval run saved unedited | Vertex quota/model id |
 | Dec 6 | Worker on VM: clerk (sitemap → Solana filter → fetch), reader, examiner jobs, GCS writes, heartbeat, agent log; all Solana filings ingested | Blockworks rate limits (space 10 s) |
@@ -627,8 +627,8 @@ Record per M6/I4 (Playwright 1920×1080 scripted scenes + one live human click o
 | Dec 10 | Register, token page, notices + RSS, /demo with stage/cure queue, agent log page | — |
 | Dec 11 | Docs (rules, verifier forms, API/MCP, data sources, limits, eval), pricing, about; MCP server; Reply/Countersign Blinks; x402 if time | Blink unfurl needs Dialect registry for X (site works without) |
 | Dec 12 | Hardening: all states, caps, health bar, error copy, OG images, 404, robots/sitemap; E2E on deployed URL; lean screenshot pass 1440/390 light/dark | — |
-| Dec 13 | Judge-agent loop round 1 (domain judge = listing analyst, Coingecko judge, Solana judge, design judge, adversary); fix P0/P1; hand-check every public notice; right-of-reply emails drafted for the user | defamation wording |
-| Dec 14 | README with cover, VERIFY.md, SECURITY.md; video recording + user voiceover; judge round 2 | VO time from the user |
+| Dec 13 | External review round 1 (a listing analyst, a Coingecko reader, a Solana reader, a design reader, an adversarial reader); fix P0/P1; hand-check every public notice; right-of-reply emails drafted for the user | defamation wording |
+| Dec 14 | README with cover, VERIFY.md, SECURITY.md; video recording + user voiceover; review round 2 | VO time from the user |
 | Dec 15 | Final deploy, Superteam Earn submission by the user before 20:00 IST; post-submit health watch | deadline 05:29 IST Dec 16 |
 
 Riskiest assumptions (and fallbacks):
@@ -638,7 +638,7 @@ Riskiest assumptions (and fallbacks):
 4. **Defamation/legal exposure** from public "Differs" on real issuers. Neutral wording, hand-check, reply path, 48 h notice before X posts, corrections log.
 5. **Public RPC websocket stability** on an e2-micro over 2 weeks. Poll fallback every 20 s; optional Helius key.
 6. **Demo token indexing by Coingecko** (unknown). Fallback stated in UI.
-7. **Free e2-micro availability** in the user's GCP account (other projects may hold it). Fallback e2-small ~$13/month with OK, or Cloud Run + Scheduler at 1-min cadence (latency ≤ 70 s; then the target becomes "about a minute").
+7. **Free e2-micro availability** in the project's GCP account (other projects may hold it). Fallback e2-small ~$13/month with OK, or Cloud Run + Scheduler at 1-min cadence (latency ≤ 70 s; then the target becomes "about a minute").
 8. **Analyst credit share** across four entries. Sworn's ceiling 49k/month with automatic degradation at 80%.
 
 ### Human tasks for the user (send on Dec 3, in one list)
