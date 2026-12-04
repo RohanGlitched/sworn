@@ -177,6 +177,21 @@ export function RulingView({ it, ctx, first }: { it: RulingItem; ctx: RulingCtx;
       ) : null}
       {held ? null : (
         <>
+      {r.rule === "C-102" ? (
+        <>
+          <p className="fl-dc-k">
+            <I name="gecko" />
+            Sworn&apos;s check on Coingecko data
+          </p>
+          <h2 className="fl-q fl-dc long" id={`h-${it.id}`}>
+            {it.quote}
+          </h2>
+          <p className="fl-src">
+            Not a quote from the filing: Sworn compared the wallets the filing declares with Coingecko&apos;s own supply figures for {ctx.issuer}. <span className="faint">{title}.</span>
+          </p>
+        </>
+      ) : (
+        <>
       <h2 className={`fl-q${it.quote.length > 170 ? " long" : ""}`} id={`h-${it.id}`}>
         &ldquo;{it.quote.length > 420 ? it.quote.slice(0, 417).replace(/\s+\S*$/, "") + " …" : it.quote}&rdquo;
       </h2>
@@ -186,6 +201,8 @@ export function RulingView({ it, ctx, first }: { it: RulingItem; ctx: RulingCtx;
           {title}. Claim {it.group.join(", ")}.
         </span>
       </p>
+        </>
+      )}
 
         </>
       )}

@@ -200,7 +200,7 @@ export default async function Home() {
                     <p className="def">{MEANS[v]}</p>
                     {x ? (
                       <div className="ex">
-                        <q>{x.quote}</q>
+                        {x.rule === "C-102" ? <span className="dc-note">Sworn&apos;s check on Coingecko data: {x.quote}</span> : <q>{x.quote}</q>}
                         <span className="hl" style={{ "--c": V[v].c } as CSSProperties}>
                           <I name={v === "holds" ? "check" : v === "cant_check" ? "clock" : "spark"} />
                           {x.headline}
