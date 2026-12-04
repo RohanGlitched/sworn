@@ -220,7 +220,7 @@ export default async function FilingPage({ params }: { params: Promise<{ slug: s
               <p className="fl-card-p">
                 {m.issuer}&apos;s filing as written. Each claim the reader found and Sworn has ruled is underlined in its verdict colour; the margin carries its ruling, and the box follows the claim you select below. The sentences are the issuer&apos;s, unedited.
               </p>
-              <AsFiled blocks={v.blocks} claims={afClaims} issuer={m.issuer} initial={sortedItems[0]?.id ?? ""} />
+              <AsFiled blocks={v.blocks} claims={afClaims} issuer={m.issuer} initial={(sortedItems.find((x) => afClaims.some((c) => c.id === x.id)) ?? sortedItems[0])?.id ?? ""} />
             </div>
           </div>
         </section>
