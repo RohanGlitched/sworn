@@ -1,402 +1,361 @@
 {
- "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
- "slug": "jito",
- "extractedAt": "2026-12-02T09:30:48.183Z",
- "reader": "gemini",
- "model": "gemini-3.5-flash",
- "promptVersion": "reader-v1",
- "inputTokens": 6788,
- "outputTokens": 1571,
- "responseSha256": "ce2f58fb4b83f2ae095208aebdf23e25026d156ee8b0d5483ccb1e560ab17e20",
- "kept": [
-  {
-   "id": "jito-c01",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "3",
-   "sub": "(b)",
-   "quote": "A Security Council exists that utilises a 4 of 7 spl-governance structure",
-   "type": "multisig_threshold",
-   "subject": null,
-   "values": {
-    "m": 4,
-    "n": 7
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "jito-c02",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "7",
-   "sub": "(a)",
-   "quote": "JTO launched with 1 billion tokens.",
-   "type": "total_supply",
-   "subject": null,
-   "values": {
-    "amount": 1000000000
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "jito-c03",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "7",
-   "sub": "(a)",
-   "quote": "Initial circulating supply (total supply minus Foundation allocation and locked supply) was 115,000,000 JTO.",
-   "type": "supply_at_launch",
-   "subject": "initial circulating",
-   "values": {
-    "amount": 115000000,
-    "role": "initial circulating"
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "jito-c04",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "7",
-   "sub": "(a)",
-   "quote": "Initial float (All unlocked tokens) was 532,857,143 JTO.",
-   "type": "supply_at_launch",
-   "subject": "initial float",
-   "values": {
-    "amount": 532857143,
-    "role": "initial float"
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "withheld-claim",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "7",
-   "sub": "(b)",
-   "quote": "[withheld]",
-   "type": "allocation_table",
-   "subject": null,
-   "values": {
-    "rows": [
-     {
-      "label": "Initial airdrop",
-      "amount": 100000000
-     },
-     {
-      "label": "Jito Foundation",
-      "amount": 250000000
-     },
-     {
-      "label": "DAO",
-      "amount": 232857143
-     },
-     {
-      "label": "core contributors",
-      "amount": 245000000
-     }
-    ]
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "jito-c06",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "8",
-   "sub": "a",
-   "quote": "Of the 245 million tokens allocated to Labs, 136 million had vested as of Q1 2026.",
-   "type": "vesting_progress",
-   "subject": null,
-   "values": {
-    "grant": 245000000
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "withheld-claim",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "11",
-   "sub": null,
-   "quote": "Foundation Wallet | solana | HLksszpjGgiRb yumXyQe5Vpm JLuJEnf6YcRz ghyDc8Fo",
-   "type": "declared_wallet",
-   "subject": "Foundation Wallet",
-   "values": {
-    "address": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
-    "role": "Foundation Wallet"
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G3 address is a valid Solana address written in the quote",
-      "ok": true
-     }
-    ]
-   },
-   "writtenAs": {
-    "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo"
-   }
-  },
-  {
-   "id": "jito-c08",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "11",
-   "sub": null,
-   "quote": "DAO Treasury Wallet | solana | 5eosrve6LktM ZgVNszYzebg mmC7BjLK8No WyRQtcmGTF",
-   "type": "declared_wallet",
-   "subject": "DAO Treasury Wallet",
-   "values": {
-    "address": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
-    "role": "DAO Treasury Wallet"
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G3 address is a valid Solana address written in the quote",
-      "ok": true
-     }
-    ]
-   },
-   "writtenAs": {
-    "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF"
-   }
-  },
-  {
-   "id": "jito-c09",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "12",
-   "sub": null,
-   "quote": "Market Maker Name: Ampersan Token Allocation Committed: .20% Term Duration: 12 months Structure Name: Loan + call option",
-   "type": "market_maker_loan",
-   "subject": "Ampersan",
-   "values": {
-    "counterparty": "Ampersan",
-    "percent": 0.2,
-    "termMonths": 12
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "jito-c10",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "12",
-   "sub": null,
-   "quote": "Market Maker Name: GSR Token Allocation Committed: .24% Term Duration: 12 months Structure Name: Loan + call option",
-   "type": "market_maker_loan",
-   "subject": "GSR",
-   "values": {
-    "counterparty": "GSR",
-    "percent": 0.24,
-    "termMonths": 12
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "jito-c11",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "12",
-   "sub": null,
-   "quote": "Market Maker Name: IMC Token Allocation Committed: .15% Term Duration: 12 months Structure Name: Loan + call option",
-   "type": "market_maker_loan",
-   "subject": "IMC",
-   "values": {
-    "counterparty": "IMC",
-    "percent": 0.15,
-    "termMonths": 12
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     },
-     {
-      "rule": "G2 every number is written in the quote",
-      "ok": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "jito-c12",
-   "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
-   "slug": "jito",
-   "section": "19",
-   "sub": null,
-   "quote": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL | Solana | Direct token issuance",
-   "type": "mint_address",
-   "subject": null,
-   "values": {
-    "address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL"
-   },
-   "commitment": "state",
-   "source": "model",
-   "guard": {
-    "status": "kept",
-    "checks": [
-     {
-      "rule": "G1 quote is verbatim in the cited section",
-      "ok": true
-     },
-     {
-      "rule": "G3 address is a valid Solana address written in the quote",
-      "ok": true
-     }
-    ]
-   }
+  "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+  "slug": "jito",
+  "extractedAt": "2026-12-02T09:30:48.183Z",
+  "reader": "gemini",
+  "model": "gemini-3.5-flash",
+  "promptVersion": "reader-v1",
+  "inputTokens": 6788,
+  "outputTokens": 1571,
+  "responseSha256": "ce2f58fb4b83f2ae095208aebdf23e25026d156ee8b0d5483ccb1e560ab17e20",
+  "kept": [
+    {
+      "id": "jito-c01",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "3",
+      "sub": "(b)",
+      "quote": "A Security Council exists that utilises a 4 of 7 spl-governance structure",
+      "type": "multisig_threshold",
+      "subject": null,
+      "values": {
+        "m": 4,
+        "n": 7
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jito-c02",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "7",
+      "sub": "(a)",
+      "quote": "JTO launched with 1 billion tokens.",
+      "type": "total_supply",
+      "subject": null,
+      "values": {
+        "amount": 1000000000
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jito-c03",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "7",
+      "sub": "(a)",
+      "quote": "Initial circulating supply (total supply minus Foundation allocation and locked supply) was 115,000,000 JTO.",
+      "type": "supply_at_launch",
+      "subject": "initial circulating",
+      "values": {
+        "amount": 115000000,
+        "role": "initial circulating"
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jito-c04",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "7",
+      "sub": "(a)",
+      "quote": "Initial float (All unlocked tokens) was 532,857,143 JTO.",
+      "type": "supply_at_launch",
+      "subject": "initial float",
+      "values": {
+        "amount": 532857143,
+        "role": "initial float"
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jito-c06",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "8",
+      "sub": "a",
+      "quote": "Of the 245 million tokens allocated to Labs, 136 million had vested as of Q1 2026.",
+      "type": "vesting_progress",
+      "subject": null,
+      "values": {
+        "grant": 245000000
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "withheld-claim",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "11",
+      "sub": null,
+      "quote": "Foundation Wallet | solana | HLksszpjGgiRb yumXyQe5Vpm JLuJEnf6YcRz ghyDc8Fo",
+      "type": "declared_wallet",
+      "subject": "Foundation Wallet",
+      "values": {
+        "address": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo",
+        "role": "Foundation Wallet"
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G3 address is a valid Solana address written in the quote",
+            "ok": true
+          }
+        ]
+      },
+      "writtenAs": {
+        "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo": "HLksszpjGgiRbyumXyQe5VpmJLuJEnf6YcRzghyDc8Fo"
+      }
+    },
+    {
+      "id": "jito-c08",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "11",
+      "sub": null,
+      "quote": "DAO Treasury Wallet | solana | 5eosrve6LktM ZgVNszYzebg mmC7BjLK8No WyRQtcmGTF",
+      "type": "declared_wallet",
+      "subject": "DAO Treasury Wallet",
+      "values": {
+        "address": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "role": "DAO Treasury Wallet"
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G3 address is a valid Solana address written in the quote",
+            "ok": true
+          }
+        ]
+      },
+      "writtenAs": {
+        "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF"
+      }
+    },
+    {
+      "id": "jito-c09",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "12",
+      "sub": null,
+      "quote": "Market Maker Name: Ampersan Token Allocation Committed: .20% Term Duration: 12 months Structure Name: Loan + call option",
+      "type": "market_maker_loan",
+      "subject": "Ampersan",
+      "values": {
+        "counterparty": "Ampersan",
+        "percent": 0.2,
+        "termMonths": 12
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jito-c10",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "12",
+      "sub": null,
+      "quote": "Market Maker Name: GSR Token Allocation Committed: .24% Term Duration: 12 months Structure Name: Loan + call option",
+      "type": "market_maker_loan",
+      "subject": "GSR",
+      "values": {
+        "counterparty": "GSR",
+        "percent": 0.24,
+        "termMonths": 12
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jito-c11",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "12",
+      "sub": null,
+      "quote": "Market Maker Name: IMC Token Allocation Committed: .15% Term Duration: 12 months Structure Name: Loan + call option",
+      "type": "market_maker_loan",
+      "subject": "IMC",
+      "values": {
+        "counterparty": "IMC",
+        "percent": 0.15,
+        "termMonths": 12
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          },
+          {
+            "rule": "G2 every number is written in the quote",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "jito-c12",
+      "filingId": "f428edba-d2b5-45ad-aed9-b9e44c468b08",
+      "slug": "jito",
+      "section": "19",
+      "sub": null,
+      "quote": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL | Solana | Direct token issuance",
+      "type": "mint_address",
+      "subject": null,
+      "values": {
+        "address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL"
+      },
+      "commitment": "state",
+      "source": "model",
+      "guard": {
+        "status": "kept",
+        "checks": [
+          {
+            "rule": "G1 quote is verbatim in the cited section",
+            "ok": true
+          },
+          {
+            "rule": "G3 address is a valid Solana address written in the quote",
+            "ok": true
+          }
+        ]
+      }
+    }
+  ],
+  "struck": [],
+  "stats": {
+    "returned": 12,
+    "kept": 12,
+    "struck": 0,
+    "sweep": 0
   }
- ],
- "struck": [],
- "stats": {
-  "returned": 12,
-  "kept": 12,
-  "struck": 0,
-  "sweep": 0
- }
 }
