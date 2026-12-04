@@ -80,7 +80,10 @@ export async function rpc<T = any>(
   opts: { ttlMs?: number; url?: string } = {},
 ): Promise<RpcResult<T>> {
   const endpoint = opts.url ?? SOLANA_RPC();
-  const spread = !!FALLBACK_RPC && !opts.url && /mainnet/.test(endpoint) && (method === "getTransaction" || method === "getSignaturesForAddress");
+  // Only transaction reads are spread: the second node answers a signature list with an EMPTY list for
+  // addresses that have history, which reads as "no history" (a false "Never held"). Lists always come
+  // from the main node.
+  const spread = !!FALLBACK_RPC && !opts.url && /mainnet/.test(endpoint) && method === "getTransaction";
   let usedEp = endpoint;
   const key = endpoint + "|" + method + "|" + JSON.stringify(params);
   const ttl = opts.ttlMs ?? 20_000;
@@ -327,7 +330,9 @@ interface SigStore {
  */
 export async function pagedSignatures(addr: string, maxPages: number, url?: string): Promise<{ ok: boolean; complete: boolean; sigs: SigRow[]; exhibit: Exhibit | null; pages: number }> {
   const key = "sigs:" + addr + "|" + (url ?? "");
-  const stored: SigStore | null = sigDisk?.get(key) ?? null;
+  const storedRaw: SigStore | null = sigDisk?.get(key) ?? null;
+  // an empty stored list is never trusted (an earlier read from a node that blanked it): read the address again
+  const stored: SigStore | null = storedRaw && storedRaw.sigs.length ? storedRaw : null;
   const index = new Map<string, number>();
   stored?.sigs.forEach((x, i) => index.set(x[0], i));
   const fresh: SigRow[] = [];
