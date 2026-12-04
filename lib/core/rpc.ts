@@ -24,6 +24,11 @@ export interface RpcCallRecord {
 
 // Public RPC allows ~100 req / 10 s per IP. Stay well under: 3 in flight, 120 ms spacing.
 const gate = new Gate(3, Number(process.env.RPC_SPACING_MS || 250));
+// A second free public mainnet endpoint takes half of the reads (and every retry after a rate limit):
+// the main one allows only about 4 calls a second per method and is shared by everything on the machine.
+const FALLBACK_RPC = process.env.SOLANA_RPC_FALLBACK === "off" ? "" : process.env.SOLANA_RPC_FALLBACK || "https://solana-rpc.publicnode.com";
+const gate2 = new Gate(3, Number(process.env.RPC_SPACING_MS || 250));
+let rrCount = 0;
 const cache = new TtlCache<{ body: string; at: string; ms: number }>(600);
 // Confirmed transactions never change: a separate, larger cache so the hourly run re-reads none.
 const txCache = new TtlCache<{ body: string; at: string; ms: number }>(1500);
@@ -69,6 +74,8 @@ export async function rpc<T = any>(
   opts: { ttlMs?: number; url?: string } = {},
 ): Promise<RpcResult<T>> {
   const endpoint = opts.url ?? SOLANA_RPC();
+  const spread = !!FALLBACK_RPC && !opts.url && /mainnet/.test(endpoint) && (method === "getTransaction" || method === "getSignaturesForAddress");
+  let usedEp = endpoint;
   const key = endpoint + "|" + method + "|" + JSON.stringify(params);
   const ttl = opts.ttlMs ?? 20_000;
   const mk = (body: string, at: string, ms: number, cached: boolean): RpcResult<T> => {
@@ -89,7 +96,7 @@ export async function rpc<T = any>(
         label,
         method,
         params,
-        url: publicRpcName(endpoint),
+        url: publicRpcName(usedEp),
         ms,
         at,
         slot,
@@ -117,8 +124,9 @@ export async function rpc<T = any>(
     checkDeadline();
     const started = Date.now();
     try {
-      const res = await gate.run(() =>
-        fetch(endpoint, {
+      usedEp = spread && (rrCount++ + attempt) % 2 === 1 ? FALLBACK_RPC : endpoint;
+      const res = await (usedEp === endpoint ? gate : gate2).run(() =>
+        fetch(usedEp, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ jsonrpc: "2.0", id: idSeq++, method, params }),
