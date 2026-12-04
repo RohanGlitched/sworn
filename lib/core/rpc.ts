@@ -53,7 +53,13 @@ export function setPersistentSigCache(c: typeof sigDisk) {
  * each missing one cost three more calls and several seconds of waiting, and a few hundred of
  * them kept a filing from ever finishing inside its time limit.
  */
-const MISSING_TTL_MS = 6 * 3600_000;
+const MISSING_TTL_MS = 24 * 3600_000;
+// Only a transaction known to be more than an hour old may be remembered as "not returned": a fresh one
+// the node has not seen yet must be asked for again.
+const oldSigs = new Set<string>();
+export function noteOldSig(sig: string, blockTime: number | null | undefined) {
+  if (blockTime && Date.now() / 1000 - blockTime > 3600) oldSigs.add(sig);
+}
 export function txMissingRecently(sig: string): boolean {
   const d = txDisk?.get("null:" + sig);
   return !!d && Date.now() - d.at < MISSING_TTL_MS;
@@ -119,12 +125,20 @@ export async function rpc<T = any>(
       return mk(c.body, c.at, c.ms, true);
     }
   }
+  if (method === "getTransaction" && oldSigs.has(String((params as unknown[])[0])) && txMissingRecently(String((params as unknown[])[0]))) {
+    // asked for in the last day and answered "no such transaction" by both endpoints: not asked again now
+    emit({ method, ms: 0, ok: true, cached: true, at: new Date().toISOString() });
+    return mk('{"jsonrpc":"2.0","result":null,"id":0}', new Date().toISOString(), 0, true);
+  }
   let lastErr = "";
+  let triedBoth = false;
+  let usedEpForce = "";
   for (let attempt = 0; attempt < 4; attempt++) {
     checkDeadline();
     const started = Date.now();
     try {
-      usedEp = spread && (rrCount++ + attempt) % 2 === 1 ? FALLBACK_RPC : endpoint;
+      usedEp = usedEpForce || (spread && (rrCount++ + attempt) % 2 === 1 ? FALLBACK_RPC : endpoint);
+      usedEpForce = "";
       const res = await (usedEp === endpoint ? gate : gate2).run(() =>
         fetch(usedEp, {
           method: "POST",
@@ -146,6 +160,17 @@ export async function rpc<T = any>(
         continue;
       }
       emit({ method, ms, ok: true, cached: false, at, sha256: sha256Hex(body) });
+      if (method === "getTransaction" && body.includes('"result":null')) {
+        // this endpoint has no such transaction (public nodes keep limited history): ask the other one once
+        if (spread && !triedBoth) {
+          triedBoth = true;
+          attempt--;
+          rrCount += 1;
+          usedEpForce = usedEp === endpoint ? FALLBACK_RPC : endpoint;
+          continue;
+        }
+        if (oldSigs.has(String((params as unknown[])[0]))) markTxMissing(String((params as unknown[])[0]));
+      }
       // an error answer (version not supported, rate limit, node behind) is never kept: only a real result is
       if (ttl > 0 && res.ok && !/^\s*\{\s*"jsonrpc"\s*:\s*"2.0"\s*,\s*"error"/.test(body.slice(0, 80)) && !/"error"\s*:\s*\{/.test(body.slice(0, 120)) && !(method === "getTransaction" && body.includes('"result":null'))) {
         store.set(key, { body, at, ms }, ttl);

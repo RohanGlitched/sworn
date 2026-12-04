@@ -2,7 +2,7 @@
 // plus the exhibit(s) that prove it. Memoised per examiner run by exact request.
 import { PublicKey } from "@solana/web3.js";
 import { cg, cgPaths, transferWindows, type CgResult, type TransferQuery } from "./cg";
-import { BPF_UPGRADEABLE, markTxMissing, txMissingRecently, getAccountOwner, getMint, getParsed, getSignatures, pagedSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
+import { BPF_UPGRADEABLE, markTxMissing, noteOldSig, txMissingRecently, getAccountOwner, getMint, getParsed, getSignatures, pagedSignatures, getTokenBalance, getTx, rpc, SQUADS_V4_PROGRAM, type MintInfo } from "./rpc";
 import type { Exhibit } from "./types";
 import { canonical, sha256Hex } from "./hash";
 import { movementsOf, type TxMovement } from "./txparse";
@@ -323,6 +323,7 @@ export class Fetchers {
         if (r.ok) {
           const seen = new Set(sigs.map((x) => x.signature));
           const own = ((r.result ?? []) as Sig[]).filter((x) => !x.err && !seen.has(x.signature));
+          for (const x of own) noteOldSig(x.signature, x.blockTime);
           {
             let next = 0;
             const worker = async () => {
@@ -351,6 +352,7 @@ export class Fetchers {
         capped = true;
         use = uniq.slice(-maxTx);
       }
+      for (const x of use) noteOldSig(x.signature, x.blockTime);
       const decimals = (await this.mint(mint)).info?.decimals ?? 9;
       const moves: Movement[] = [];
       const missing: string[] = [];
