@@ -1,4 +1,6 @@
 // Rules of the public "Stage the breach" button, shared by the site and the worker.
+/** The demonstration filing's slug. It sits outside the register (filings/index.json does not list it). */
+export const DEMO_SLUG = "sworn-demo";
 export const STAGE_AMOUNT = 5_000_000;
 export const CURE_AFTER_MS = 120_000;
 export const MIN_GAP_MS = 10 * 60_000;

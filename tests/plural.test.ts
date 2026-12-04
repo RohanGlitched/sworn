@@ -22,3 +22,15 @@ describe("demonstration ids", () => {
     expect(out.other).toBe("acme-c03");
   });
 });
+
+describe("demonstration ids from the store", () => {
+  it("are set when the public ids load, though the demonstration filing is not in the index", async () => {
+    const { loadPublicIds } = await import("../lib/core/pubstore");
+    const { getDemoPublicIds } = await import("../lib/core/pubids");
+    const files: Record<string, unknown> = { "state/public-id-salt.json": { salt: "s" }, "public/filings/index.json": [{ slug: "acme" }] };
+    const raw: any = { readJSON: async (a: string, k: string) => files[`${a}/${k}`] ?? null };
+    await loadPublicIds(raw, false);
+    expect(getDemoPublicIds()!.publicize("sworn-demo-c03")).toMatch(/^sworn-demo-[0-9a-f]{6}$/);
+    expect(getDemoPublicIds()!.publicize("acme-c03")).toBe("acme-c03");
+  });
+});
