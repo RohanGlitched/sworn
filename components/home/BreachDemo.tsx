@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 import type { DemoRun } from "@/lib/core/demo";
 import { explorerTx } from "@/lib/view/ui";
 import { I, type IconName } from "@/components/ui/Icons";
+import { DemoStage } from "./DemoStage";
+import { MYRUN_EVENT, type MyRun } from "./MyRunRow";
 
 interface Status {
   worker: { at: string; ageSeconds: number | null; online: boolean; current: string | null; watcher: { mode?: string } | null; hourly?: string | null } | null;
@@ -16,6 +18,15 @@ interface Status {
 
 const s1 = (ms?: number) => (typeof ms === "number" ? `${(ms / 1000).toFixed(ms < 1000 ? 2 : 1)} s` : "");
 const t = (iso?: string) => (iso ? iso.slice(11, 19) : "");
+function agoLong(iso: string, now: number) {
+  const s = Math.max(0, Math.round((now - Date.parse(iso)) / 1000));
+  if (s < 90) return "a minute ago";
+  const m = Math.round(s / 60);
+  if (m < 90) return `${m} minutes ago`;
+  const h = Math.round(m / 60);
+  if (h < 36) return `${h} hours ago`;
+  return `${Math.round(h / 24)} days ago`;
+}
 
 export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; amount: string; medianMs?: number }) {
   const [st, setSt] = useState<Status | null>(null);
@@ -27,6 +38,13 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
   const [myState, setMyState] = useState<string>("queued");
   const [tick, setTick] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const h = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(h);
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -94,6 +112,8 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
         setMine({ id: j.request.id, at: Date.now() });
         setMsg(`Sent as ${j.request.id}. ${j.note ? j.note + " " : ""}Each step fills in as it happens.`);
         poll(j.request.id);
+        // on a phone the steps sit below the button: bring them into view
+        if (window.matchMedia("(max-width: 720px)").matches) setTimeout(() => stageRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }), 80);
       } else {
         setMine(null);
         setMsg(j.error ?? j.why ?? "Not queued.");
@@ -108,6 +128,11 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
   }
   const elapsed = mine && !mineDone ? Math.max(0, (Date.now() - mine.at) / 1000) : null;
   const mySeal = mine && run?.ms?.seal ? run.ms.seal : null;
+  // tell the timings card, which sits outside this component
+  useEffect(() => {
+    const d: MyRun = mine ? (mySeal ? { state: "done", seal: mySeal } : { state: "running", elapsed: elapsed ?? 0 }) : { state: "idle" };
+    window.dispatchEvent(new CustomEvent(MYRUN_EVENT, { detail: d }));
+  }, [mine, mySeal, elapsed]);
 
   const online = st?.worker?.online;
   const shown: DemoRun | null = run ?? (mine ? ({ id: mine.id, trigger: "public" } as DemoRun) : null);
@@ -184,7 +209,9 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
   const label = busy
     ? "Sending"
     : active
-      ? "Running, back in about 2 min"
+      ? mine
+        ? "Running, back in about 2 min"
+        : "A run is in progress"
       : !st
         ? "Stage the breach"
         : !online
@@ -231,8 +258,19 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
           {msg}
         </p>
       ) : null}
+      <div ref={stageRef} className="bd-stagewrap">
       {shown ? (
-        <ol className="bd-steps" aria-label={`${live ? "This run" : "The latest run"}, ${shown.id}`}>
+        <>
+          <DemoStage opened={!!shown.stageTx} breached={!!shown.noticeId} cured={!!shown.cureVerdict} seal={shown.sealTx ?? null} idle={!live && !mine} />
+          {!live && !mine ? (
+            <p className="bd-last">
+              Last run {shown.sentAt ? (now ? agoLong(shown.sentAt, now) : shown.sentAt.slice(0, 10)) : "(date not recorded)"}, {shown.id}. Press the button for a fresh one.
+            </p>
+          ) : null}
+        </>
+      ) : null}
+      {shown ? (
+        <ol className={`bd-steps${!live && !mine ? " stale" : ""}`} aria-label={`${live ? "This run" : "The latest run"}, ${shown.id}`}>
           {steps.map((x, i) => {
             const now = !x.done && i === next && live;
             return (
@@ -254,11 +292,12 @@ export function BreachDemo({ initial, amount, medianMs }: { initial: DemoRun[]; 
           <b>No run yet</b>The first press starts one.
         </div>
       )}
+      </div>
       {runs.length > 1 ? (
         <div className="bd-foot">
           <div className="eh">
             <span>Earlier runs</span>
-            <span>{runs.length} shown</span>
+            <span>{Math.min(4, runs.length - 1)} of {runs.length - 1}</span>
           </div>
           <ul className="bd-runs">
             {runs.slice(1, 5).map((r) => (

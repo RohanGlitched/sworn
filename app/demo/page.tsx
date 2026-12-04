@@ -10,6 +10,8 @@ import { PageHead } from "@/components/ui/PageHead";
 import { I, type IconName } from "@/components/ui/Icons";
 import { Pill } from "@/components/ui/verdict";
 import { BreachDemo } from "@/components/home/BreachDemo";
+import { MyRunRow } from "@/components/home/MyRunRow";
+import type { DemoRun } from "@/lib/core/demo";
 
 interface DemoToken {
   mint: string;
@@ -53,6 +55,16 @@ export default async function DemoPage() {
   ]);
   // the worker is published as the worker, never by its machine name
   const lat = raw ? { runs: raw.runs as number, detect: raw.detect as Stat | undefined, notice: raw.notice as Stat | undefined, seal: raw.seal as Stat | undefined, cureDetect: raw.cureDetect as Stat | undefined } : null;
+  // the same runs, split by who started them: the site's visitors or the operator's bench
+  const all = (await getStore().readJSON<DemoRun[]>("public", "demo/runs.json").catch(() => null)) ?? [];
+  const q = (a: number[], p: number) => (a.length ? [...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(p * (a.length - 1)))] : null);
+  const byOrigin = ([
+    ["Started from this site", all.filter((r) => !/bench/.test(r.trigger))],
+    ["Operator bench", all.filter((r) => /bench/.test(r.trigger))],
+  ] as [string, DemoRun[]][]).map(([k, rs]) => {
+    const sealed = rs.map((r) => r.ms?.seal).filter((x): x is number => typeof x === "number");
+    return { k, n: sealed.length, med: q(sealed, 0.5), p90: q(sealed, 0.9) };
+  });
   const rows = lat
     ? ([
         ["Watcher sees the change", lat.detect],
@@ -123,6 +135,29 @@ export default async function DemoPage() {
                         </td>
                         <td className="n">{s(v.p90)}</td>
                         <td className="n">{s(v.max)}</td>
+                      </tr>
+                    ))}
+                    <MyRunRow medianMs={lat?.seal?.median} />
+                  </tbody>
+                </table>
+                <table className="dm-tbl dm-origin">
+                  <thead>
+                    <tr>
+                      <th>Sealed notice, by who started it</th>
+                      <th className="n">Runs</th>
+                      <th className="n">Median</th>
+                      <th className="n">p90</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {byOrigin.map((o) => (
+                      <tr key={o.k}>
+                        <td>{o.k}</td>
+                        <td className="n">{o.n}</td>
+                        <td className="n">
+                          <b>{o.med !== null ? s(o.med) : ""}</b>
+                        </td>
+                        <td className="n">{o.p90 !== null ? s(o.p90) : ""}</td>
                       </tr>
                     ))}
                   </tbody>

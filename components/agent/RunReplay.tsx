@@ -10,9 +10,21 @@ import { I } from "@/components/ui/Icons";
 const SRC: Record<BenchCall["source"], string> = { coingecko: "Coingecko", "solana-rpc": "Solana RPC", arithmetic: "Arithmetic", filing: "Filing", "issuer-docs": "Issuer docs" };
 const ms = (n: number | null) => (n === null ? "" : n < 1000 ? `${n} ms` : `${(n / 1000).toFixed(1)} s`);
 
+const SEV: Record<string, number> = { breached: 0, changed: 1, differs: 2, doesnt_add_up: 3, holds: 4, cant_check: 5 };
+const isHeld = (x: { verdict: string }) => x.verdict === "under_review";
+/** The ruling the pane opens on: the most severe public one, never a held one. -1 when none is public. */
+function firstPublic(rs: BenchFiling["rulings"]): number {
+  let best = -1;
+  rs.forEach((x, i) => {
+    if (isHeld(x)) return;
+    if (best < 0 || (SEV[x.verdict] ?? 9) < (SEV[rs[best].verdict] ?? 9)) best = i;
+  });
+  return best;
+}
+
 export function RunReplay({ initial, options }: { initial: BenchFiling; options: { slug: string; issuer: string }[] }) {
   const [f, setF] = useState<BenchFiling>(initial);
-  const [sel, setSel] = useState(0);
+  const [sel, setSel] = useState(() => firstPublic(initial.rulings));
   const [play, setPlay] = useState<{ r: number; c: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -22,8 +34,9 @@ export function RunReplay({ initial, options }: { initial: BenchFiling; options:
     try {
       const r = await fetch(`/api/bench/${encodeURIComponent(slug)}`);
       if (r.ok) {
-        setF(await r.json());
-        setSel(0);
+        const j: BenchFiling = await r.json();
+        setF(j);
+        setSel(firstPublic(j.rulings));
         setPlay(null);
         if (push) {
           const u = new URL(window.location.href);
@@ -48,6 +61,12 @@ export function RunReplay({ initial, options }: { initial: BenchFiling; options:
       setPlay(null);
       return;
     }
+    if (isHeld(ru)) {
+      timer.current = setTimeout(() => setPlay((p) => (p ? (p.r + 1 < f.rulings.length ? { r: p.r + 1, c: 0 } : null) : p)), 60);
+      return () => {
+        if (timer.current) clearTimeout(timer.current);
+      };
+    }
     if (sel !== play.r) setSel(play.r);
     const call = ru.calls[play.c];
     const wait = call ? Math.min(700, Math.max(40, (call.ms ?? 60) / 3)) : 260;
@@ -71,8 +90,9 @@ export function RunReplay({ initial, options }: { initial: BenchFiling; options:
     setPlay({ r: 0, c: 0 });
   };
 
-  const r = f.rulings[sel];
-  const total = f.rulings.reduce((s, x) => s + x.calls.length, 0);
+  const r = f.rulings[sel] && !isHeld(f.rulings[sel]) ? f.rulings[sel] : undefined;
+  const heldCount = f.rulings.filter(isHeld).length;
+  const total = f.rulings.reduce((s, x) => s + (isHeld(x) ? 0 : x.calls.length), 0);
   const shownCalls = r ? (play && play.r === sel ? r.calls.slice(0, play.c) : r.calls) : [];
   const maxMs = Math.max(1, ...(r?.calls.map((c) => c.ms ?? 0) ?? [1]));
 
@@ -97,7 +117,7 @@ export function RunReplay({ initial, options }: { initial: BenchFiling; options:
           <I name="caret" />
         </label>
         <span className="ag-meta">
-          {f.rulings.length} rulings, {total} calls, claims read once by {f.model}
+          {f.rulings.length - heldCount} rulings{heldCount ? ` and ${heldCount} held for hand-check` : ""}, {total} calls, claims read once by {f.model}
           {f.struck ? `, ${f.struck} struck by the guard` : ""}
         </span>
         <button type="button" className="btn btn-sm btn-ghost ag-play" onClick={start} aria-pressed={!!play}>
@@ -110,6 +130,18 @@ export function RunReplay({ initial, options }: { initial: BenchFiling; options:
           {f.rulings.map((x, i) => {
             const done = !play || i < play.r || (i === play.r && play.c >= x.calls.length);
             const now = play?.r === i;
+            if (isHeld(x))
+              return (
+                <li key={x.claimId} className="ag-held">
+                  <span className="ag-ru wait" aria-disabled="true">
+                    <span className="sect">&middot;</span>
+                    <span className="h">
+                      <b>Under review</b>
+                    </span>
+                    <Pill v="under_review" />
+                  </span>
+                </li>
+              );
             return (
               <li key={x.claimId}>
                 <button type="button" className={`ag-ru${i === sel ? " on" : ""}${now ? " now" : ""}${done ? "" : " wait"}`} onClick={() => (setPlay(null), setSel(i))} aria-current={i === sel ? "true" : undefined}>
@@ -126,7 +158,7 @@ export function RunReplay({ initial, options }: { initial: BenchFiling; options:
         </ol>
         {r ? (
           <div className="ag-calls-pane">
-            <p className="ag-q">&ldquo;{r.quote}&rdquo;</p>
+            {r.quote ? <p className="ag-q">&ldquo;{r.quote}&rdquo;</p> : null}
             <p className="ag-rule">
               <span className="c-rule">{r.rule}</span> {r.ruleTitle}
               {r.rulingHash ? (
@@ -158,7 +190,8 @@ export function RunReplay({ initial, options }: { initial: BenchFiling; options:
           </div>
         ) : (
           <div className="empty">
-            <b>No rulings</b>This filing has not been ruled yet.
+            <b>{f.rulings.length ? "Nothing public to replay" : "No rulings"}</b>
+            {f.rulings.length ? "Every ruling on this filing is held for hand-check." : "This filing has not been ruled yet."}
           </div>
         )}
       </div>

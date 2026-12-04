@@ -2596,3 +2596,4 @@
 .ag-fresh-t summary { display: flex; gap: 8px; align-items: center; padding: 12px 14px; cursor: pointer; list-style: none; font-weight: 500; }
 .ag-fresh-t summary em { font-style: normal; font-weight: 400; opacity: .65; margin-left: auto; font-size: 13px; }
 .ag-fresh-t[open] summary .ag-chev { transform: rotate(90deg); }
+.ag-held .ag-ru { cursor: default; pointer-events: none; opacity: .75; }
